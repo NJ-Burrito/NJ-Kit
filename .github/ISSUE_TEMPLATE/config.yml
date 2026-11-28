@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/NJ-Burrito/NJ-Kit/blob/main/SECURITY.md
+    about: Found a security issue? Follow SECURITY.md and report it privately, not in a public issue.
