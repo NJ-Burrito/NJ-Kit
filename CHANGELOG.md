@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.5.0 — 2026-11-28
+
+- **New skill `nj-anti-sabotage`**: before-you-X checks against an agent that fakes "done", weakens or skips tests, hard-codes expected values, swallows errors, deletes code, bypasses gates, runs destructive git, or loses its rules after compaction; plus `scripts/sabotage_check.py`, a deterministic diff gate (11 rules, `--range`, stdin, `--accept RULE:glob=reason`, `--selftest`, 22 cases). A finding passes only with a reason, which stays in the output. `nj-method` routes "before done, before commit, check my diff" to it.
+- Skill counts: 30 plugin skills, 49 with the kit installer. Plugin 2.8.0.
+
 ## 3.4.0 — 2026-11-28
 
 - **Removed `nj-qa` and `nj-rank` from the public repo.** Both are employee-only tools (the NJ-QA test crew and the Jira work log). They were published in 2.3.0 by mistake. The folders are gone from the tree (git history keeps them), from the plugin's skill list, the manifest, the README and the website. `nj-kit/scripts/export.py` now has `PUBLIC_EXCLUDED` and skips them, and `scripts/publish-check.py` fails if either name appears as a skill folder or in a skill list. `nj-method` no longer routes to `nj-qa`. Skill counts: 29 plugin skills, 48 with the kit installer.
