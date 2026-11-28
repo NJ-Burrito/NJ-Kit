@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.1 — 2026-11-28
+
+- **Advisor is Fable:** `advisorModel: "claude-fable-5-2"` (was `"opus"`, the same model as the main session). Opus or Sonnet runs the session; Fable is consulted before committing to an approach and before declaring done.
+- Plugin 2.6.1.
+
 ## 3.3.0 — 2026-11-28
 
 - **"No AI-slop fallback" standing rule** in nj-taste-frontend, nj-premium-design, nj-redesign and nj-site-audit: every route ships its content in raw HTML (`curl` with no JS shows it); generated copy and template visuals pass `nj-de-slop` detect plus a line-by-line read before publish; never fall back to generic copy or visuals.
