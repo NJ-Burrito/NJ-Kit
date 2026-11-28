@@ -289,6 +289,12 @@ WHY = {
 # derives them; `manifest.json` → `project_skills` is the hand-maintained record
 # of where each one lives and why it exists, and `install.py` links them.
 # Added 2026-09-06 (project-tests).
+# Employee-only skills (owner rule 2026-11-10/11; published by mistake in 2.3.0, removed in 3.4.0).
+# They never go into this repo: `collect()` skips them and `bundle_plugin()` drops them from the plugin
+# copy, so a future export cannot re-add them. `scripts/publish-check.py` fails if either name
+# appears as a skill folder or in a skill list.
+PUBLIC_EXCLUDED = {"nj-qa", "nj-rank"}
+
 PROJECT_SKILLS = {
     # ACME (<your-project>/.claude/skills), 2026-09-16 -- the five
     # sector skills; they read the project's kb.py, so they cannot live outside it.
@@ -401,7 +407,7 @@ def collect() -> dict:
         # Following the link and bundling it would copy a file the repo tracks
         # and then ship the copy for ever; `manifest.json` → `project_skills`
         # carries these instead, and install.py re-creates the link.
-        if d.name in PROJECT_SKILLS:
+        if d.name in PROJECT_SKILLS or d.name in PUBLIC_EXCLUDED:
             continue
         why = WHY.get(d.name) or describe(d)
         if d.name in KNOWN_SOURCES:
@@ -643,8 +649,15 @@ def bundle_plugin(bundled: Path) -> list[str]:
     dst = bundled / "nj-plugin"
     if dst.exists():
         shutil.rmtree(dst)
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(
-        "node_modules", "__pycache__", "*.pyc", ".git", "*.bak-*", "*.bak"))
+    base_ignore = shutil.ignore_patterns("node_modules", "__pycache__", "*.pyc", ".git", "*.bak-*", "*.bak")
+
+    def ignore(d, names):
+        skip = set(base_ignore(d, names))
+        if Path(d).name == "skills":
+            skip |= PUBLIC_EXCLUDED & set(names)
+        return skip
+
+    shutil.copytree(src, dst, ignore=ignore)
     return [f"nj-plugin: bundled from {origin} ({src})"]
 
 

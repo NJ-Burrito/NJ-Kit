@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.4.0 — 2026-11-28
+
+- **Removed `nj-qa` and `nj-rank` from the public repo.** Both are employee-only tools (the NJ-QA test crew and the Jira work log). They were published in 2.3.0 by mistake. The folders are gone from the tree (git history keeps them), from the plugin's skill list, the manifest, the README and the website. `nj-kit/scripts/export.py` now has `PUBLIC_EXCLUDED` and skips them, and `scripts/publish-check.py` fails if either name appears as a skill folder or in a skill list. `nj-method` no longer routes to `nj-qa`. Skill counts: 29 plugin skills, 48 with the kit installer.
+- **`nj-taste-frontend` is now tasteskill 2.5.1** (Leonxlnx, MIT): a rewrite with a browser checker, a finish gate (a Stop hook in the skill's own frontmatter; no settings entry needed), reference files, effects, scenes and UI fragments. About 32 MB of assets come with it. The Unsplash-licensed demo photographs are left out of this public copy; the rest keep their licences and credits (`nj-kit/bundled/nj-taste-frontend/NOTICE.md`, `THIRD_PARTY.md`). The "No AI-slop fallback" rule stays at the end of its `SKILL.md`.
+- `publish-check.py`: the vendored folder skips four pattern rules (SVG numbers and sample emails matched them); all other rules still apply to it.
+- Plugin 2.7.0.
+
 ## 3.3.1 — 2026-11-28
 
 - **Advisor is Fable:** `advisorModel: "claude-fable-5-2"` (was `"opus"`, the same model as the main session). Opus or Sonnet runs the session; Fable is consulted before committing to an approach and before declaring done.
