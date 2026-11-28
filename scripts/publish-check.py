@@ -71,6 +71,10 @@ BINARY_EXT = {".zip", ".7z", ".rar", ".tar", ".gz", ".mp4", ".webm", ".mov", ".m
 MAX_BYTES = 2 * 1024 * 1024
 # Reviewed by a person: the project's own banner artwork, not a recording or a screenshot of a system.
 REVIEWED_LARGE = {"docs/assets/banner.gif", "site/assets/banner.gif"}
+# Owner decision (Nader, 2026-11-28): the website self-hosts these three Thmanyah web fonts.
+# Exact files only; any other font file anywhere still fails.
+ALLOWED_FONTS = {"site/assets/fonts/thmanyah-sans-400.woff2", "site/assets/fonts/thmanyah-sans-700.woff2",
+                 "site/assets/fonts/thmanyah-serif-display-700.woff2"}
 
 
 def files() -> list[str]:
@@ -108,6 +112,8 @@ def scan() -> int:
         if FORBIDDEN_NAMES.search(rel):
             hits.append(f"{rel}  forbidden-file")
         if ext in FONT_EXT:
+            if rel in ALLOWED_FONTS:
+                continue
             hits.append(f"{rel}  font-file")
             continue
         if ext in BINARY_EXT:
