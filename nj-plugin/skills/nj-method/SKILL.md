@@ -125,6 +125,14 @@ count, not the summary.
 Re-read what was asked and check each item off. Say plainly what was not done
 and why. Report failures with their output; never round a partial result up.
 
+**Consult the advisor before declaring done on non-trivial work** (2026-11-28):
+`advisorModel: "opus"` in user settings gives the session Claude Code's built-in
+`advisor` tool (same subscription, no new service). Call it once before
+committing to an approach and once before "done" on multi-step work, after the
+result is saved to a file. Skip it on one-liners; `/advisor off` when usage runs
+high. It reviews the session's reasoning; it is not a second check of a
+machine's output.
+
 **Verification the client would otherwise do is a gate in the pipeline, not a
 courtesy** (session review 2026-09-17: a day that shipped unverified output came
 back as 96 redeliveries against 16 deliveries, all faults a machine gate could

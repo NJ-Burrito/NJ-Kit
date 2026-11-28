@@ -84,6 +84,14 @@ So, on creating or adjusting a skill, in the same turn:
    `bundled/`) and write its entry, with a real `why`, into the manifest by
    hand.
 
+**Gate before any third-party import or frozen-copy merge (2026-11-28):**
+`skillspector scan <upstream-dir> --no-llm` on the exact files about to land
+(static + YARA only: no model call, no cost; its default LLM provider is not
+Claude, so never drop `--no-llm`). Save the verdict beside the work; a HIGH
+finding blocks the import until it is read and explained. Frozen `nj-` copies
+are refreshed by a 3-way merge (base = the commit in their `SOURCE.md`, local,
+upstream HEAD), never a re-fetch.
+
 Then `python scripts/export.py --zip` if you want the change carried
 immediately rather than at the end of the turn.
 

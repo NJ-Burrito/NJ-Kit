@@ -1204,3 +1204,11 @@ But that is **web glassmorphism / frosted-glass approximation**, not official Ap
 ---
 
 **End of appendices.** Install commands above are reality anchors. The Apple Liquid Glass skeleton is a labeled approximation, not an Apple-issued package. For canonical docs per design system, consult the system's official docs (links in Section 2 plus Appendix B).
+
+## No AI-slop fallback (standing rule, 2026-11-28)
+
+Binding on every page, site or screen this skill produces or reviews:
+
+1. **Content ships in the raw HTML.** Every route carries its real text, headings and links in the server response (static or prerendered), not only after JavaScript runs. Check: `curl -s <url>` with no JS shows the headline, body copy and nav links; a route that returns an empty shell fails.
+2. **Nothing generated ships unaudited.** Generated copy and template visuals pass `nj-de-slop` in detect mode, then a line-by-line read, before publish. Fix every hit (em-dash chains, filler triads, "elevate / seamless / unlock", stock gradients, placeholder icons, lorem, generic hero art).
+3. **Never fall back to generic.** When real content, data or an asset is missing, leave a visible TODO and report it; do not fill the gap with plausible boilerplate copy or stock template visuals.

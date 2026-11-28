@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.3.0 — 2026-11-28
+
+- **"No AI-slop fallback" standing rule** in nj-taste-frontend, nj-premium-design, nj-redesign and nj-site-audit: every route ships its content in raw HTML (`curl` with no JS shows it); generated copy and template visuals pass `nj-de-slop` detect plus a line-by-line read before publish; never fall back to generic copy or visuals.
+- **nj-method step 5:** consult Claude Code's built-in advisor (`advisorModel: "opus"`) before declaring done on non-trivial work.
+- **Import gate:** `skillspector scan <dir> --no-llm` (static only, no model call) before any third-party skill import or frozen-copy merge; frozen `nj-` copies are refreshed by a 3-way merge, never a re-fetch (nj-kit SKILL.md, manifest `house_style.third_party_import_gate`).
+- **Manifest:** `house_style` gains `advisor`, `mcp_skills` (Skills over MCP: own servers ship their skills, plugin copy stays the fallback) and `frontend_no_slop`; `tooling` gains skillspector and vibium.
+- `export.py` `KNOWN_SOURCES`: ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help (Ponytail 5).
+- README: one-line install at the top.
+- Plugin 2.6.0.
+
 ## 3.2.1 — 2026-11-28
 
 - **nj-site-audit: new Group G, Search (SEO)** — SEO without paid tools: `scripts/seo_audit.py` (live site or folder; titles, descriptions, 1200x630 social images by real pixel size, hreflang pairs, canonical, JSON-LD and reused @ids, headings, alt and image weight, 404, sitemap and robots, llms.txt, noindex leaks, both forms of Google verification, sibling-site cross-links; PASS/FAIL), `scripts/lighthouse_local.py` (Lighthouse run locally instead of a paid audit), `scripts/keyword_ideas.py` (free autocomplete keyword ideas, EN and AR, honest about not being search volumes), `scripts/test_seo.py` (20 tests: every check fails on a bad sample). Plus the rules learned from a real 9-site run: index first, fix generated pages at their source, verify the live page after merge, title and description formulas.
