@@ -153,7 +153,11 @@
     "models": "the owner 2026-10-10: Lead = Opus 5.5 at effort medium; workers = Sonnet 5.5 and Haiku 5.5, the Lead decides per stage which model and effort (Haiku: mechanical/bounded work and the interpreter; Sonnet: diagnosis, fixes, authoring, live runs). relay.py route --start haiku|sonnet learns effort; a failed verifier escalates one tier once (haiku -> sonnet -> opus). Supersedes 'Sonnet 5.5, never lower' (2026-10-02). Model ids: nj-delegate/reference/runtime-map.md.",
     "adhd_output": "ALL outputs are ADHD-friendly (owner, 2026-10-11), in every pipeline and skill: verdict + count chips first (e.g. 3 fail · 5 pass · 2 blocked), red first, one idea per card, short headings, <=2-line paragraphs, colour + icon + word for every state, detail collapsed by default, a «الخطوة التالية» next-step line per item, sticky TOC on long HTML, section tabs + page numbers in PDF, line length ~70ch. Full checklist: nj-qa-pipeline/references/adhd-standard.md.",
     "qa_pipeline": "Jira/QA work runs by nj-qa-pipeline (2026-10-11): nj-jira reads/files/re-checks/tracks, nj-jira-to-automation turns notes into one test per note, nj-automation-suite scaffolds the portable suite (lib/paths.ts, reports, PDF, Docker). Harvest = open Bugs only (To Do/In Progress/In QA), service-only, no link depth, latest dated statement wins. Credentials never printed or stored in a skill. Thmanyah fonts never ship in a shared image/archive/7z (licence). Customs checks run on QA only.",
-    "trigger_only_agents": "HARD RULE (owner, 2026-10-14): agents sleep by default, wake only on a parent's brief or a child's completion, report once upward (receipt + <=25 lines), parent reviews then assigns or delivers; Lead Opus -> Sonnet service lead -> Haiku helpers (foreground batch, helpers never spawn). Why: no wake storms, clear review chain. Canonical: nj-delegate SKILL.md s0.3a."
+    "trigger_only_agents": "HARD RULE (owner, 2026-10-14): agents sleep by default, wake only on a parent's brief or a child's completion, report once upward (receipt + <=25 lines), parent reviews then assigns or delivers; Lead Opus -> Sonnet service lead -> Haiku helpers (foreground batch, helpers never spawn). Why: no wake storms, clear review chain. Canonical: nj-delegate SKILL.md s0.3a.",
+    "advisor": "2026-11-28: advisorModel 'opus' in ~/.claude/settings.json gives every session Claude Code's built-in advisor tool (same subscription, counts toward plan limits). Intended pairing: Sonnet main + Opus advisor; call it before committing to an approach and before declaring done (nj-method step 5); '/advisor off' when usage runs high.",
+    "mcp_skills": "2026-11-28: Skills over MCP (extension io.modelcontextprotocol/skills, Claude Code >= 2.1.331). Your own MCP servers ship their skills over MCP so the skill always matches the server version (allow Skill(mcp__<server>__*) in user settings); keep a plugin copy as the fallback because MCP skills do not load in claude -p, the Agent SDK, workflows or cloud sessions. Third-party MCP skills: ask first and scan with skillspector --no-llm.",
+    "frontend_no_slop": "2026-11-28, standing rule in nj-taste-frontend, nj-premium-design, nj-redesign and nj-site-audit ('No AI-slop fallback'): every route ships its content in raw HTML (curl with no JS shows it); no generated copy or template visuals ship unaudited (nj-de-slop detect + a line-by-line read); never fall back to generic copy or visuals, leave a visible TODO instead.",
+    "third_party_import_gate": "2026-11-28: before any third-party skill/plugin import or frozen-copy merge, run 'skillspector scan <dir> --no-llm' (static analysis only, no model call). A HIGH finding blocks the import until read and explained."
   },
   "libraries": {
     "root": "<your-project>/library",
@@ -281,6 +285,16 @@
         "cmd": "pymupdf",
         "why": "nj-knowledge-book check_report.py reads the PDF outline (bookmarks) with it; without it that check prints SKIP and the gate exits 3 (INCOMPLETE), never PASS. fontTools (pyftsubset's package) drives its glyph-gap check the same way.",
         "install": "uv pip install pymupdf fonttools"
+      },
+      {
+        "cmd": "skillspector",
+        "why": "Import gate for third-party skills and frozen-copy merges. Always '--no-llm' (static + YARA only), so no model call and no cost.",
+        "install": "uv tool install skillspector"
+      },
+      {
+        "cmd": "vibium",
+        "why": "Browser CLI as a sidekick to Playwright (nj-playwright-practices): 'find image' (local match) as a self-healing locator fallback that is still reported HEALED, 'codegen' from a recording as a reference. AI provider Anthropic or none. 'vibium check' is not used as a verdict gate. CLI only, no global MCP.",
+        "install": "npm i -g vibium"
       }
     ],
     "python_env": {

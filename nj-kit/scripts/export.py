@@ -235,6 +235,12 @@ KNOWN_SOURCES = {
     # statusLine to ~/.claude/settings.json, which we did NOT install).
     "ponytail": "dietrichgebert/ponytail",
     "ponytail-review": "dietrichgebert/ponytail",
+    # Ponytail 5 (5.3.3, 2026-11-28): four new prompt-only skills in the same
+    # plugin, same licence and review verdict as above.
+    "ponytail-audit": "dietrichgebert/ponytail",
+    "ponytail-debt": "dietrichgebert/ponytail",
+    "ponytail-gain": "dietrichgebert/ponytail",
+    "ponytail-help": "dietrichgebert/ponytail",
     # github/awesome-copilot — behaviour-preserving refactoring method, added
     # 2026-09-07. MIT, one SKILL.md, prompt text only: no scripts, no hooks, no
     # network, no credential or environment reads, no install-time action.

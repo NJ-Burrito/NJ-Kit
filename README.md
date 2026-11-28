@@ -31,6 +31,8 @@
 > 🚀 **Start:** paste 2 lines into Claude Code. [Go ↓](#plugin)\
 > 🌐 **Website:** [nj-burrito.github.io/NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [بالعربية](https://nj-burrito.github.io/NJ-Kit/ar/)
 
+> 📋 **Install in one line** (terminal): `claude plugin marketplace add NJ-Burrito/NJ-Kit && claude plugin install nj-kit@nj-kit`
+
 🧭 **Jump to:** [Start here](#start-here) · [How it works](#how) · [What's new](#new) · [Skills](#whats-inside) · [PASS/FAIL](#gates) · [NJ-Narration](#narration) · [Compare](#compare) · [Safety](#safe) · [Questions](#faq) · [Credits](#credits) · [Contribute](#contribute) · [NJ-Font](#nj-font) · [العربية](#ar)
 
 ---
@@ -116,6 +118,14 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 ---
 
 <a id="new"></a>
+
+## 🆕 What's new in 3.3.0
+
+Release: [v3.3.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.3.0).
+
+- 🧹 **"No AI-slop fallback"** in the design skills and `nj-site-audit`: content in raw HTML on every route, `nj-de-slop` + a line read before publish, never generic filler.
+- 🧭 **`nj-method`:** ask Claude Code's built-in advisor before declaring done on non-trivial work.
+- 🛡️ **Import gate:** `skillspector scan --no-llm` before any third-party skill lands.
 
 ## 🆕 What's new in 3.1.6
 
