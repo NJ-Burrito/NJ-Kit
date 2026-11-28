@@ -68,6 +68,15 @@ FORBIDDEN_NAMES = re.compile(r"(?:^|/)(?:credentials\.json|[^/]*\.local\.json|\.
 FONT_EXT = {".ttf", ".otf", ".woff", ".woff2", ".eot", ".ttc"}
 BINARY_EXT = {".zip", ".7z", ".rar", ".tar", ".gz", ".mp4", ".webm", ".mov", ".mp3", ".wav", ".m4a",
               ".ogg", ".flac", ".pdf", ".docx", ".xlsx", ".pptx", ".exe", ".dll", ".sqlite"}
+# Vendored third-party skill (MIT, Leonxlnx tasteskill 2.5.1), read by hand 2026-11-28: SVG path numbers, photo-page
+# URLs, hash constants, fake sample emails and CSS token names trip these four pattern rules; the private-term, host,
+# machine-path and key rules still apply to it. Exact folder only.
+VENDORED_SKIPS = {"nj-kit/bundled/nj-taste-frontend/": {"long-digits", "phone", "email", "secret-assignment"}}
+
+# Employee-only skills (owner rule 2026-11-10/11): never a skill folder here, never in a skill list.
+# Stored split so this file does not match itself when read by other scanners.
+EXCLUDED_SKILLS = ("nj-" + "qa", "nj-" + "rank")
+EXCLUDED_LISTED = re.compile(r'"(?:\./skills/)?(?:' + "|".join(EXCLUDED_SKILLS) + r')"')
 MAX_BYTES = 2 * 1024 * 1024
 # Reviewed by a person: the project's own banner artwork, not a recording or a screenshot of a system.
 REVIEWED_LARGE = {"docs/assets/banner.gif", "site/assets/banner.gif"}
@@ -102,6 +111,15 @@ def scan_text(text: str) -> list[tuple[int, str]]:
     return hits
 
 
+def excluded_skill(rel: str, text: str = "") -> str | None:
+    """A skill folder named like an employee-only skill, or a JSON skill list that names one."""
+    if any(part in EXCLUDED_SKILLS for part in rel.split("/")[:-1]):
+        return "employee-only-skill-folder"
+    if rel.endswith(".json") and EXCLUDED_LISTED.search(text):
+        return "employee-only-skill-listed"
+    return None
+
+
 def scan() -> int:
     hits: list[str] = []
     for rel in files():
@@ -111,6 +129,9 @@ def scan() -> int:
         ext = p.suffix.lower()
         if FORBIDDEN_NAMES.search(rel):
             hits.append(f"{rel}  forbidden-file")
+        why = excluded_skill(rel, p.read_text(encoding="utf-8", errors="replace") if ext == ".json" else "")
+        if why:
+            hits.append(f"{rel}  {why}")
         if ext in FONT_EXT:
             if rel in ALLOWED_FONTS:
                 continue
@@ -125,8 +146,10 @@ def scan() -> int:
         data = p.read_bytes()
         if b"\0" in data[:8192]:
             continue  # images and other binaries: names and size checked above
+        skip = next((s for pre, s in VENDORED_SKIPS.items() if rel.startswith(pre)), set())
         for n, name in scan_text(data.decode("utf-8", errors="replace")):
-            hits.append(f"{rel}:{n}  {name}")
+            if name not in skip:
+                hits.append(f"{rel}:{n}  {name}")
     for h in hits:
         print(h)
     print(f"publish-check: {len(hits)} hit(s)")
@@ -163,6 +186,14 @@ def selftest() -> int:
         got = scan_text(s)
         if got:
             print(f"selftest: false positive {got[0][1]} on a clean line"); fails += 1
+    for rel, text, want in (("nj-plugin/skills/" + EXCLUDED_SKILLS[0] + "/SKILL.md", "", "employee-only-skill-folder"),
+                            ("nj-kit/bundled/" + EXCLUDED_SKILLS[1] + "/x.py", "", "employee-only-skill-folder"),
+                            (".claude-plugin/marketplace.json", '"./skills/' + EXCLUDED_SKILLS[1] + '",', "employee-only-skill-listed"),
+                            ("site/_build/skills.json", '"' + EXCLUDED_SKILLS[0] + '"', "employee-only-skill-listed"),
+                            ("nj-plugin/skills/" + EXCLUDED_SKILLS[0] + "-pipeline/SKILL.md", "", None),
+                            (".claude-plugin/marketplace.json", '"./skills/' + EXCLUDED_SKILLS[0] + '-pipeline",', None)):
+        if excluded_skill(rel, text) != want:
+            print(f"selftest: excluded_skill({rel!r}) != {want}"); fails += 1
     print("PASS" if not fails else "FAIL")
     return 1 if fails else 0
 

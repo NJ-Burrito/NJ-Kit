@@ -20,7 +20,7 @@ What is inside:
 - Agents: `nj-delegate`, `nj-agent-ops` and `nj-supervise` describe a lead, team agent and helper tree with briefs, receipts and a result ledger.
 - Writing and language: `nj-proofread` for Arabic, English and bilingual text, `nj-impact-copy`, `nj-writer`, `nj-workflow-diagram`.
 - Documents and media: `nj-pdf-typography` (PDFs whose text stays real), `nj-voice-clean` (ffmpeg voice mastering), `nj-music` (licence-cleared beds and sound effects), `nj-director`, `nj-site-audit`.
-- QA and Jira: `nj-jira`, `nj-jira-to-automation`, `nj-qa-pipeline`, `nj-automation-suite`, `nj-rank`, `nj-wrapup`. These need your own Jira server and credentials; skip them if you do not use Jira.
+- QA and Jira: `nj-jira`, `nj-jira-to-automation`, `nj-qa-pipeline`, `nj-automation-suite`, `nj-wrapup`. These need your own Jira server and credentials; skip them if you do not use Jira.
 
 Arabic and English are both first-class: where a skill has a bilingual output, the pair is the unit.
 

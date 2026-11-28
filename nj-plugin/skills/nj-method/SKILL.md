@@ -37,7 +37,7 @@ Order of work:
 2. **Reuse evidence**: existing handoffs, gate logs, diffs, prior artefacts.
 3. **Do it in this context.** A subagent is used only when the task really
    needs parallel work (independent pieces, a broad search, or a crew a skill
-   defines, such as `nj-multimedia` or a named `nj-qa` run). Its brief carries
+   defines, such as `nj-multimedia`). Its brief carries
    exact paths, commands, constraints and the standing rules it needs;
    evidence already extracted is handed over by path; it leaves a checkpoint
    on disk; the session checks the smallest diff or gate line that settles a
@@ -74,10 +74,9 @@ picking silently.
 | QA automation | `nj-playwright-practices`, Playwright MCP, the project's own e2e skill |
 | Jira: read / analyse a ticket, file Bugs, QA re-check, tracker | `nj-jira` |
 | Jira ticket or open Bugs into runnable checks | `nj-jira-to-automation` |
-| After testing a service / end of a work session: file Bugs + untestable Tasks + blocker, nj-rank Done Tasks, outputs to QA, boss email AR+EN (سكّر الشغل، ارفع النتائج) | `nj-wrapup` |
+| After testing a service / end of a work session: file Bugs + untestable Tasks + blocker, Done Tasks, outputs to QA, boss email AR+EN (سكّر الشغل، ارفع النتائج) | `nj-wrapup` |
 | Create an automation-tests folder (portable, reports, PDF, Docker) | `nj-automation-suite` |
 | Whole QA round: Jira -> notes -> walks -> Bugs -> re-check -> Docker | `nj-qa-pipeline` |
-| Agent crew testing a service's notes, only when Nader names NJ-QA | `nj-qa` |
 | An agent opens a browser window, in any project | `nj-agent-halo` |
 | Any chart, dashboard, KPI row or report with charts | `nj-chart` |
 | UI, design, theming | `frontend-design`, `ui-ux-pro-max`; check with the project's own deterministic gates (layout probe, contrast script, glyph coverage) and `nj-ui-guidelines` |

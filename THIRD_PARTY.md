@@ -12,10 +12,12 @@
 
 | Tool | Used by | Licence |
 |---|---|---|
-| Flint by Microsoft Corporation (`flint-chart`, `flint-chart-mcp`) | `nj-plugin/skills/nj-chart`, the nj-rank metrics tab | MIT, https://github.com/microsoft/flint-chart |
+| Flint by Microsoft Corporation (`flint-chart`, `flint-chart-mcp`) | `nj-plugin/skills/nj-chart` | MIT, https://github.com/microsoft/flint-chart |
 
 No font files are distributed in this repository.
 
 ## Skills by other authors (in `nj-kit/bundled`)
 
 brandkit, nj-taste-frontend, nj-premium-design, nj-minimalist-ui, nj-redesign, nj-hyperframes-studio, nj-video and graphify are the work of their original authors and are included with credit; `nj-kit/manifest.json` records each one's source. `install.py` re-fetches them from source so you get the current version. The graphify package itself (Apache-2.0 and MIT, PyPI `graphifyy` 0.9.66) is not stored in this repository: `nj-kit/bundled/graphify` keeps only its `skill.md`, and `python nj-kit/scripts/fetch_assets.py graphify-package` downloads the rest from PyPI and verifies its sha256. If you are an author and want yours removed, open an issue.
+
+`nj-kit/bundled/nj-taste-frontend` is tasteskill 2.5.1 by Leonxlnx (MIT, `LICENSE-tasteskill` inside it) with its scripts and assets. Its photographs come from Wikimedia Commons under CC0, CC BY, CC BY-SA or the Public Domain Mark, credited per photograph in its `photos.json` and `credits.json`; the Unsplash-licensed demo photographs are left out, and its brand icons are CC0, MIT or ISC drawings of marks that stay their owners' trademarks. Details: `nj-kit/bundled/nj-taste-frontend/NOTICE.md`.
