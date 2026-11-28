@@ -1,10 +1,10 @@
 {
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
-  "version": "3.1.0",
-  "current": "3.4.0",
+  "version": "3.5.0",
+  "current": "3.5.0",
   "skills": [
-   "nj-ui-motion-laws"
+   "nj-anti-sabotage"
   ]
  },
  "groups": [
@@ -23,6 +23,7 @@
     "nj-wrapup",
     "nj-devil",
     "nj-security-review",
+    "nj-anti-sabotage",
     "nj-agent-halo"
    ]
   },
@@ -106,6 +107,10 @@
   "nj-security-review": {
    "en": "Audit third-party skills, plugins and MCP servers before installing.",
    "ar": "دقّق مهارات الأطراف الخارجية وإضافاتها وخوادم <bdi dir=\"ltr\">MCP</bdi> قبل التثبيت."
+  },
+  "nj-anti-sabotage": {
+   "en": "Stop an agent faking done: weakened tests, swallowed errors, bypassed gates. Checks by moment, plus a diff gate that prints PASS or FAIL.",
+   "ar": "امنع الوكيل من ادّعاء الإنجاز زورًا: اختبارات مُضعَفة وأخطاء مبتلَعة وبوابات متجاوَزة. فحوص حسب اللحظة وبوابة تفحص التعديلات وتطبع <bdi dir=\"ltr\">PASS</bdi> أو <bdi dir=\"ltr\">FAIL</bdi>."
   },
   "nj-jira": {
    "en": "Analyse a ticket, file Bugs with evidence, re-check QA, keep a tracker.",

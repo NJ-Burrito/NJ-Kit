@@ -88,6 +88,7 @@ picking silently.
 | Library docs | `context7` MCP — current, not remembered |
 | Directing animation: shot brief, character acting, animatic, beat timing, Rive / Theatre.js direction | `nj-animation-direction` |
 | Raise animations, illustrations or screens to a high bar, "art crew", "a crew on each one", "high-quality assets" | `nj-art-crew`: one crew per piece in its own worktree, the liked piece as the bar, off-screen self-review up to 3 rounds, a lead check of every variant |
+| Before saying done, before a commit or merge, after a long or compacted session; a test that went green after the tests were touched; "did I break anything", "check my diff" (هل خرّبت شيئاً، افحص التعديلات) | `nj-anti-sabotage`: before-you-X checks, then `scripts/sabotage_check.py` on the diff (PASS/FAIL, file:line); paste its last line and every ACCEPTED line in the report |
 | UI motion and UX laws: micro-interactions, hover/press feedback, timing, easing, hit areas, menus, reduced motion (حركة الواجهة) | `nj-ui-motion-laws` |
 | Casting or engineering a TTS voice for a story or character | `nj-narration` (within the one-model voice rule) |
 | Judging sound you cannot hear: pick SFX/music, check a mix or sync | `nj-sound-judge` |
