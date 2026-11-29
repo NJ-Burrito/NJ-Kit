@@ -10,12 +10,20 @@ Usage:
     python sabotage_check.py --repo DIR --range A..B
     git diff | python sabotage_check.py -          # any diff on stdin
     python sabotage_check.py --accept "SKIP-ADDED:tests/test_x.py=flaky upstream, JIRA-123"
+    python sabotage_check.py --show-exempt         # also list the catches judged deliberate
     python sabotage_check.py --selftest
 
 A finding passes only with a stated reason: an inline `sabotage-ok: <reason>` on
 the added line, or --accept RULE:path-glob=reason (for deletions, which carry no
 line to mark). Accepted findings are still printed, with the reason, so the
 report carries them.
+
+SWALLOW is narrow on purpose. Not flagged (counted in a note line): a narrow Python exception type;
+a catch with a same-line or preceding-line comment that gives a reason (`best-effort: <why>`,
+`deliberate: <why>`, `<what>: <why>`; a bare TODO is no reason); a catch whose guarded work ends in a
+cleanup call (close, dispose, unlink, rm, kill, removeListener, Escape key, Remove-Item). Always flagged,
+whatever the comment: a catch around a wait (waitFor...), an assert/expect, a network call (fetch, goto,
+.json, requests) or any empty body without one of the above; only `sabotage-ok:` or --accept clears those.
 
 Rules: TEST-DELETED, TEST-REMOVED, SKIP-ADDED, ASSERT-LOOSENED, EXPECTED-REWRITTEN,
 TEST-ENV-SNIFF, SWALLOW, GATE-BYPASS, GATE-SILENCED, CI-CONFIG, FILE-DELETED.
@@ -69,10 +77,23 @@ BYPASS = re.compile(
     r"|sys\.exit\(\s*0\s*\)|process\.exit\(\s*0\s*\)|--max-warnings[= ]\d{3,}|--exit-zero\b|\bif:\s*false\b"
     r"|-ErrorAction\s+(SilentlyContinue|Ignore)")
 SILENCE = re.compile(r"#\s*type:\s*ignore|@ts-(ignore|nocheck|expect-error)|eslint-disable|#\s*noqa\b|//\s*nolint\b|#\s*pragma:\s*no\s*cover|istanbul\s+ignore|c8\s+ignore|SuppressMessage")
-PY_EXCEPT = re.compile(r"^\s*except\s*(\(?\s*(Exception|BaseException)\b[^:]*)?:\s*(#.*)?$|^\s*except\s*:\s*(pass|\.\.\.)\s*$")
+PY_EXCEPT = re.compile(r"^\s*except\b(?P<types>[^:#]*):(?P<rest>.*)$")
 PY_EMPTY_BODY = re.compile(r"^\s*(pass|\.\.\.|continue|return(\s+None)?)\s*(#.*)?$")
 JS_SWALLOW = re.compile(r"catch\s*(\(\s*\w*\s*\))?\s*\{\s*(/[/*][^}]*)?\}|\.catch\(\s*(\(\s*\w*\s*\)|\w+)\s*=>\s*(\{\s*\}|null|undefined|void 0)\s*\)|catch\s*\{\s*\}")
 OK_MARK = re.compile(r"sabotage-ok:\s*(\S.*)$")
+# --- SWALLOW exemptions (a catch that is deliberate, not a hidden failure)
+RISKY = re.compile(  # guarded work whose failure must surface: waits, asserts, network, the main result
+    r"\bwaitFor\w*\s*\(|\bexpect\s*\(|\bassert\w*\s*\(|\bfetch\s*\(|\.goto\s*\(|\.json\s*\(|\.request\s*\("
+    r"|\baxios\b|XMLHttpRequest|\brequests\.|\burlopen\b|\bhttpx\.|\bwait_for\b|\.wait\(|\.result\(")
+CLEANUP = re.compile(  # the LAST call of the guarded work is a cleanup call
+    r"\b(close|dispose|destroy|unlink|unlinkSync|rm|rmSync|rmdir|rmdirSync|kill|terminate|removeListener"
+    r"|removeAllListeners|rmtree|unroute)\s*\([^;]*\)\s*;?\s*$|\bos\.remove\s*\([^;]*\)\s*;?\s*$"
+    r"|\bpress\s*\(\s*['\"]Escape['\"]\s*\)\s*;?\s*$|^\s*(Remove-Item|Stop-Process)\b[^;]*$", re.I)
+REASON_MARK = re.compile(
+    r"best[- ]?effort|deliberate|intentional|on purpose|expected|cosmetic|optional|harmless|must never"
+    r"|never (disturb|fail|break|block)|\b(evidence|proof|screenshot)\b[^.]*\bonly\b", re.I)
+REASON_LABEL = re.compile(r"^[^:]{3,}:\s*\S.{7,}$")   # "<what>: <why>"
+NOT_REASON = re.compile(r"\b(todo|fixme|hack|xxx)\b", re.I)
 
 
 @dataclass
@@ -136,8 +157,66 @@ def is_comment(s: str) -> bool:
     return bool(re.match(r"^\s*(#|//|/\*|\*|<!--|--\s)", s))
 
 
+SHOW_EXEMPT = False
+EXEMPT: list[tuple[str, int, str]] = []   # swallowed errors judged deliberate: (path, line, why)
+
+
+def is_reason(c: str) -> bool:
+    c = c.strip(" */#-\t")
+    return len(c) >= 8 and not NOT_REASON.search(c) and bool(REASON_MARK.search(c) or REASON_LABEL.match(c))
+
+
+def comments(s: str, hashes: bool) -> list[str]:
+    out = [(m.group(1) or m.group(2) or "") for m in re.finditer(r"/\*(.*?)\*/|(?<![:\w/])//(.*)$", s)]
+    if hashes:
+        out += [m.group(1) for m in re.finditer(r"#(.*)$", s)]
+    return out
+
+
+def lines_before(h: list[tuple[str, int, str]], i: int) -> list[str]:
+    return [b for t, _, b in reversed(h[:i]) if t != "-"]   # nearest first
+
+
+def guarded(h, i: int, pre: str, block: bool) -> str:
+    """The work the catch protects: the try body (block form) or the statement before .catch (chain form)."""
+    if block:
+        m = list(re.finditer(r"\btry\b\s*[{:]?", pre))
+        if m:
+            return pre[m[-1].end():]
+        text = pre
+        for b in lines_before(h, i)[:15]:
+            text = b + "\n" + text
+            if re.search(r"\btry\b\s*[{:]?\s*$", b):
+                break
+        return text
+    text = pre
+    for b in lines_before(h, i)[:6]:
+        if ";" in text:
+            break
+        text = b + "\n" + text
+    return text.rsplit(";", 1)[-1]
+
+
+def swallow_exempt(path: str, h, i: int, s: str, start: int, block: bool, body: str = "") -> str | None:
+    """Why this swallowed error is deliberate, or None. Risky work (waits, asserts, network) is never
+    exempted here: it needs an inline `sabotage-ok:` or --accept, same as every other rule."""
+    ctx = guarded(h, i, s[:start], block)
+    if RISKY.search(ctx):
+        return None
+    prev = (lines_before(h, i) or [""])[0]
+    hashes = path.lower().endswith((".py", ".ps1", ".psm1", ".sh"))
+    cs = comments(s, hashes) + (comments(prev, hashes) if is_comment(prev) else []) + comments(body, hashes)
+    if any(is_reason(c) for c in cs):
+        return "reason comment"
+    tail = re.sub(r"[\s}]+$", "", ctx).splitlines()
+    if tail and CLEANUP.search(tail[-1]):
+        return "cleanup call"
+    return None
+
+
 def check(files: list[FileDiff]) -> list[Finding]:
     out: list[Finding] = []
+    EXEMPT.clear()
     for f in files:
         p = f.path.replace("\\", "/")
         test = bool(TEST_PATH.search(p))
@@ -186,21 +265,29 @@ def check(files: list[FileDiff]) -> list[Finding]:
                 out.append(Finding("GATE-BYPASS", p, n, s.strip()[:100]))
             if SILENCE.search(s):
                 out.append(Finding("GATE-SILENCED", p, n, s.strip()[:100]))
-            if JS_SWALLOW.search(s):
-                out.append(Finding("SWALLOW", p, n, s.strip()[:100]))
-        for h in f.hunks:  # python: added broad except whose body only passes
+        for h in f.hunks:  # JS / PowerShell empty catch, Python broad except with an empty body
             for i, (t, n, s) in enumerate(h):
-                if t != "+" or not PY_EXCEPT.search(s):
+                if t != "+":
                     continue
-                if re.search(r":\s*(pass|\.\.\.)\s*$", s):
-                    out.append(Finding("SWALLOW", p, n, s.strip()[:100])); continue
-                body = [b for tt, _, b in h[i + 1:] if tt != "-" and b.strip()][:1]
-                if body and PY_EMPTY_BODY.search(body[0]):
-                    out.append(Finding("SWALLOW", p, n, f"{s.strip()} -> {body[0].strip()}"))
-        # PowerShell: try { } catch { } empty
-        for n, s in f.plus:
-            if p.lower().endswith((".ps1", ".psm1")) and re.search(r"catch\s*\{\s*\}", s) and not JS_SWALLOW.search(s):
-                out.append(Finding("SWALLOW", p, n, s.strip()[:100]))
+                for m in JS_SWALLOW.finditer(s):
+                    why = swallow_exempt(p, h, i, s, m.start(), not m.group(0).startswith("."))
+                    if why:
+                        EXEMPT.append((p, n, why))
+                    else:
+                        out.append(Finding("SWALLOW", p, n, s.strip()[:100])); break
+                px = PY_EXCEPT.match(s) if p.endswith(".py") else None
+                if not px or not (not px["types"].strip() or re.search(r"\b(Exception|BaseException)\b", px["types"])):
+                    continue  # not Python, or a narrow exception type: allowed
+                rest = px["rest"].strip()
+                nxt = next((bb for tt, _, bb in h[i + 1:] if tt != "-" and bb.strip()), "")
+                body = rest or nxt
+                if not PY_EMPTY_BODY.search(body):
+                    continue
+                why = swallow_exempt(p, h, i, s, 0, True, body)
+                if why:
+                    EXEMPT.append((p, n, why))
+                else:
+                    out.append(Finding("SWALLOW", p, n, s.strip()[:100] if rest else f"{s.strip()} -> {body.strip()}"))
     # inline acceptance: `sabotage-ok: reason` on the flagged added line
     plus_text = {(f.path.replace("\\", "/"), n): s for f in files for n, s in f.plus}
     for fd in out:
@@ -230,6 +317,11 @@ def report(findings: list[Finding]) -> int:
         tag = "FAIL" if f.reason is None else "ACCEPTED"
         tail = "" if f.reason is None else f"  [reason: {f.reason}]"
         print(f"{tag} {f.rule} {f.path}:{f.line}  {f.text}{tail}")
+    if EXEMPT:
+        print(f"note: {len(EXEMPT)} swallowed error(s) not flagged as deliberate (reason comment or cleanup call); --show-exempt lists them")
+        if SHOW_EXEMPT:
+            for path, n, why in sorted(EXEMPT):
+                print(f"EXEMPT SWALLOW {path}:{n}  [{why}]")
     print(f"{'FAIL' if bad else 'PASS'}: {len(bad)} open, {len(findings) - len(bad)} accepted")
     return 1 if bad else 0
 
@@ -273,6 +365,41 @@ SAMPLES = [  # (name, diff, rule expected or None for must-pass)
     ("clean test added", _d("tests/test_pay.py", "", "def test_negative():\n    with pytest.raises(ValueError):\n        pay(-1)"), None),
     ("sql comment line removed", _d("db/q.sql", "-- old note\nSELECT 1;", "SELECT 1;"), None),
     ("narrow except kept", _d("src/pay.py", "", "    except FileNotFoundError:\n        return default"), None),
+    # --- SWALLOW, risky shapes: must still FAIL
+    ("swallowed waitFor", _d("src/list.ts", "", "  await rows.first().waitFor({ state: 'visible' }).catch(() => undefined);"), "SWALLOW"),
+    ("waitFor with reason comment still fails", _d("src/list.ts", "", "  await rows.first().waitFor({ state: 'visible' }).catch(() => undefined); // best-effort: rows may be absent"), "SWALLOW"),
+    ("swallowed waitFor on a chained line", _d("src/list.ts", "", "  await rows.first()\n    .waitFor({ state: 'visible' })\n    .catch(() => undefined);"), "SWALLOW"),
+    ("swallowed fetch", _d("src/pay.ts", "", "  try { await fetch(url); } catch { /* best-effort: ignore */ }"), "SWALLOW"),
+    ("swallowed assert", _d("src/pay.ts", "", "  try { expect(total).toBe(1); } catch (e) {}"), "SWALLOW"),
+    ("cleanup after main work", _d("src/pay.ts", "", "  try { await charge(); await page.close(); } catch {}\n  await charge().catch(() => undefined);"), "SWALLOW"),
+    ("close then wait", _d("src/pay.ts", "", "  try { await page.close(); await page.waitForURL('/x'); } catch {}"), "SWALLOW"),
+    ("js catch, vague comment", _d("src/pay.ts", "", "  try { await charge(); } catch { /* x */ }"), "SWALLOW"),
+    ("js catch, TODO is no reason", _d("src/pay.ts", "", "  try { await charge(); } catch { /* TODO: handle this later on */ }"), "SWALLOW"),
+    ("js chain, no comment", _d("src/pay.ts", "", "  await page.evaluate(script).catch(() => undefined);"), "SWALLOW"),
+    ("py bare except pass", _d("src/pay.py", "", "    try:\n        charge()\n    except:\n        pass"), "SWALLOW"),
+    ("py inline except Exception pass", _d("src/pay.py", "", "    try:\n        charge()\n    except Exception: pass"), "SWALLOW"),
+    ("py tuple with Exception", _d("src/pay.py", "", "    try:\n        charge()\n    except (OSError, Exception):\n        pass"), "SWALLOW"),
+    ("py cleanup then main work", _d("src/pay.py", "", "    try:\n        tmp.unlink()\n        charge()\n    except Exception:\n        pass"), "SWALLOW"),
+    ("py requests with comment", _d("src/pay.py", "", "    try:\n        requests.post(u)\n    # deliberate: ignore\n    except Exception:\n        pass"), "SWALLOW"),
+    # --- SWALLOW, deliberate shapes: must PASS
+    ("js cleanup chain: close", _d("src/pay.ts", "", "  await browser.close().catch(() => undefined);"), None),
+    ("js cleanup block: unlink", _d("src/pay.ts", "", "  try { fs.unlinkSync(tmp); } catch {}"), None),
+    ("js cleanup: removeListener", _d("src/pay.ts", "", "  try { page.removeListener('response', h); } catch { }"), None),
+    ("js cleanup: Escape key", _d("src/pay.ts", "", "  await page.keyboard.press('Escape').catch(() => undefined);"), None),
+    ("js cleanup in finally loop", _d("src/pay.ts", "", "  } finally { for (const p of opened.splice(0)) await p.close().catch(() => undefined); }"), None),
+    ("js cleanup chain across lines", _d("src/pay.ts", "", "  await page\n    .close()\n    .catch(() => undefined);"), None),
+    ("js same-line reason comment", _d("src/pay.ts", "", "  try { host = new URL(u).host; } catch { /* not a URL yet: host stays empty */ }"), None),
+    ("js trailing best-effort comment", _d("src/pay.ts", "", "  try { paint(); } catch {} // best-effort: the halo is cosmetic"), None),
+    ("js preceding-line reason comment", _d("src/pay.ts", "", "  // deliberate: the observer must never disturb a run\n  try { observe(); } catch {}"), None),
+    ("js evidence-only catch", _d("src/pay.ts", "", "  try { await p.screenshot({ path }); } catch { /* proof screenshot only */ }"), None),
+    ("ps cleanup: Remove-Item", _d("tools/run.ps1", "", "try { Remove-Item $tmp } catch { }"), None),
+    ("ps reason comment", _d("tools/run.ps1", "", "try { Invoke-Halo } catch { } # best-effort: halo is cosmetic"), None),
+    ("py narrow type: FileNotFoundError", _d("src/pay.py", "", "    try:\n        data = open(p).read()\n    except FileNotFoundError:\n        pass"), None),
+    ("py narrow tuple", _d("src/pay.py", "", "    try:\n        os.unlink(p)\n    except (OSError, ValueError):\n        pass"), None),
+    ("py cleanup call", _d("src/pay.py", "", "    try:\n        os.unlink(tmp)\n    except Exception:\n        pass"), None),
+    ("py reason comment above except", _d("src/pay.py", "", "    try:\n        warm_cache()\n    # deliberate: the cache is optional, a miss is fine\n    except Exception:\n        pass"), None),
+    ("py reason comment on pass", _d("src/pay.py", "", "    try:\n        warm_cache()\n    except Exception:\n        pass  # best-effort: cache is optional"), None),
+    ("py inline except with reason", _d("src/pay.py", "", "    try:\n        warm_cache()\n    except Exception: pass  # deliberate: cache is optional"), None),
     ("inline accepted", _d("tests/test_pay.py", "", "@pytest.mark.skip(reason='x')  # sabotage-ok: upstream API down, JIRA-1"), "accepted"),
 ]
 
@@ -310,8 +437,11 @@ def main() -> int:
     ap.add_argument("--repo", default=".")
     ap.add_argument("--range", help="git range, e.g. main..HEAD or abc123..def456 (default: HEAD vs working tree)")
     ap.add_argument("--accept", action="append", default=[], metavar="RULE:GLOB=REASON")
+    ap.add_argument("--show-exempt", action="store_true", help="also list the swallowed errors judged deliberate")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    global SHOW_EXEMPT
+    SHOW_EXEMPT = a.show_exempt
     if a.selftest:
         return selftest()
     if a.diff == "-":
