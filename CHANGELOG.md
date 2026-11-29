@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.1 — 2026-11-29
+
+- **MCP trust rule** (`house_style.mcp_trust`, `nj-kit/SKILL.md`): skills a server ships over MCP are instructions written by someone else, and the server can change them at any time. Treat them like third-party code: connect only servers you trust, read a server's skills before first use, and run the same import gate (`skillspector scan --no-llm`) on a third-party server's skills. Your own servers are trusted.
+- **`nj-taste-frontend` demo pages no longer show broken images.** The 23 Unsplash photographs left out in 3.4.0 are replaced by photographs already bundled from Wikimedia Commons (CC0, Public Domain Mark, CC BY-SA); the credit line of every changed page and each `credits.json` follow. The photo kit's `room`, `platform` and `concrete` are now CC0 files. Listed in `NOTICE.md`.
+- Plugin 2.8.1.
+
 ## 3.5.0 — 2026-11-28
 
 - **New skill `nj-anti-sabotage`**: before-you-X checks against an agent that fakes "done", weakens or skips tests, hard-codes expected values, swallows errors, deletes code, bypasses gates, runs destructive git, or loses its rules after compaction; plus `scripts/sabotage_check.py`, a deterministic diff gate (11 rules, `--range`, stdin, `--accept RULE:glob=reason`, `--selftest`, 22 cases). A finding passes only with a reason, which stays in the output. `nj-method` routes "before done, before commit, check my diff" to it.

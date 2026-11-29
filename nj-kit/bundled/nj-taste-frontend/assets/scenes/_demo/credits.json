@@ -2,19 +2,6 @@
  "note": "Credits for the photographs in this folder (the demo pages' placeholders; a shipped scene uses the client's own pictures). Print them in the page's one footer credits line, and write \"adapted\" after any photograph shown through an effect or a grade.",
  "photos": [
   {
-   "file": "photo-809.jpg",
-   "id": "809",
-   "alt": "Rocky mountain peak breaking through thick white clouds",
-   "by": "Namphuong Van",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/sP4UZnpSiN4",
-   "source": "Unsplash",
-   "usedBy": [
-    "descend-through-weather"
-   ]
-  },
-  {
    "file": "photo-c393.jpg",
    "id": "c393",
    "alt": "White farmhouse with red roofs on a green fjord shore, dark mountains and golden evening cloud behind",
@@ -40,33 +27,6 @@
    "source": "Wikimedia Commons",
    "usedBy": [
     "fly-into-the-shape"
-   ]
-  },
-  {
-   "file": "photo-507.jpg",
-   "id": "507",
-   "alt": "Long fjord between steep green-grey walls seen from a high rocky edge under big white cumulus cloud",
-   "where": "Lysefjord, Norway",
-   "by": "Jeff Sheldon",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/oOFrXiz8-0A",
-   "source": "Unsplash",
-   "usedBy": [
-    "shaped-window-over-fixed-world"
-   ]
-  },
-  {
-   "file": "concrete.jpg",
-   "id": "942",
-   "alt": "White angular concrete building against a black sky",
-   "by": "Carl Nenzen Loven",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/busqfOj6i80",
-   "source": "Unsplash, via Lorem Picsum (copied from assets/objects/photo-kit)",
-   "usedBy": [
-    "letter-physics"
    ]
   }
  ],
