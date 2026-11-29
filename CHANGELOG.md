@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.5.3 — 2026-11-29
+
+- **Subagent model chosen per agent:** the session (Opus 5.5) orchestrates and picks Sonnet 5.5 or Haiku 5.5 for each subagent, passing `model` on every `Agent` / workflow call: Haiku for mechanical, bounded work (listing, probing, running a given script, formatting, harvesting), Sonnet for anything that needs judgement (diagnosis, building, fixing, authoring, live runs). Unset, the default stays Sonnet (`CLAUDE_CODE_SUBAGENT_MODEL=sonnet`); a skill's own model map wins; a Haiku agent that fails its gate moves once to Sonnet. In `nj-method` («The session does the work») and `house_style.models`.
+- Plugin 2.8.3.
+
 ## 3.5.2 — 2026-11-29
 
 - **`nj-anti-sabotage`: the swallowed-error rule (SWALLOW) is narrower, so the gate stops crying wolf.** A routine diff of a real test suite used to fail on deliberate best-effort code. Now not flagged (and counted in a `note:` line, listed with the new `--show-exempt`): a narrow exception type; a catch with a same-line or preceding-line comment that gives a reason (`best-effort: <why>`, `deliberate: <why>`, `<what>: <why>`; a bare TODO is no reason); a catch whose guarded work ends in a cleanup call (close, dispose, unlink, rm, kill, removeListener, the Escape key, `Remove-Item`). Still flagged, whatever the comment says: a catch around a wait (`waitFor`), an assert or `expect`, or a network call (`fetch`, `goto`, `.json()`, `requests`); only `sabotage-ok:` or `--accept` clears those. Also fixed: a one-line `except Exception: pass` and `except (OSError, Exception):` were not caught before. On two real diffs of a Playwright suite the open findings went from 8 to 4 and from 14 to 9, and the swallowed `waitFor` is still caught.

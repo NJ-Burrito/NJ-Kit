@@ -25,8 +25,14 @@ A method performed rather than followed costs attention and buys nothing.
 ## The session does the work (plain mode, Nader 2026-10-30)
 
 The main session analyses, routes, plans, builds, fixes, runs the scripts and
-reviews, itself, on the normal model (Sonnet 5.5 unless the owner sets
-another). There is no Lead/worker split, no helper tier, no receipts, relay,
+reviews, itself (Opus 5.5 orchestrates, the owner 2026-11-28). When a
+subagent is used, the session picks its model per agent and passes `model` on
+every `Agent` / workflow call (2026-11-29): `haiku` (Haiku 5.5) for mechanical,
+bounded work (listing, probing, running a given script, formatting, harvesting),
+`sonnet` (Sonnet 5.5) for anything that needs judgement (diagnosis, building,
+fixing, authoring, live runs). Unset, it defaults to Sonnet
+(`CLAUDE_CODE_SUBAGENT_MODEL=sonnet`); a skill's own model map wins; a Haiku
+agent that fails its gate moves once to Sonnet. There is no Lead/worker split, no helper tier, no receipts, relay,
 ledger or interpreter. `nj-delegate`, `nj-agent-ops`, `nj-supervise` and
 `nj-director` run only when the owner names them.
 

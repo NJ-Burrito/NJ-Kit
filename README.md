@@ -119,6 +119,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.5.3
+
+Release: [v3.5.3 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.5.3).
+
+- 🧭 **Subagent model per agent:** Opus orchestrates and picks Haiku 5.5 for mechanical, bounded work or Sonnet 5.5 for anything that needs judgement, passing `model` on every call. Default stays Sonnet; a failed Haiku gate moves once to Sonnet.
+
 ## 🆕 What's new in 3.5.2
 
 Release: [v3.5.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.5.2).
