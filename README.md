@@ -119,6 +119,13 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.5.1
+
+Release: [v3.5.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.5.1).
+
+- 🔐 **MCP trust rule:** skills a server ships over MCP are someone else's instructions, and the server can change them at any time. Connect only servers you trust, read a server's skills before first use, and scan a third-party server's skills with `skillspector scan --no-llm`.
+- 🖼️ **`nj-taste-frontend` demo pages show every image again:** the Unsplash photographs left out in 3.4.0 are replaced by bundled Wikimedia Commons photographs, credited on each page.
+
 ## 🆕 What's new in 3.5.0
 
 Release: [v3.5.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.5.0).

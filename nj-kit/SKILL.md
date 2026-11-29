@@ -240,6 +240,11 @@ tested by the critic before anyone looks at frames.
   the dated pointer.
 - **Narration voice = Kore registered styles, 2026-10-01:** registry `nj-writer/voice-styles.json`, rules `NARRATION.md` §11, gate `nj-writer/scripts/voice_style_gate.py`; first use in any project runs `voice_style.py list` (`house_style.tts_engine`).
 - **Arabic tashkeel KB, 2026-10-01:** `nj-writer/reference/arabic-tashkeel/` (`README.ar.md`, `kb/rules/tashkeel.md` R-TASHKEEL-001..009, `evidence/` raw runs); the verifier `tashkeel_verify.py` (gemini-3.6-flash) was REMOVED 2026-10-03 — hard rule: gemini-3.1-flash-tts-preview is the only model a voice pipeline calls, one take, no verify. Portal wording stays as written; tashkeel goes in `tts_text` only; the gate now allows the source's own marks (fails over 50% marked) and rejects a split shadda or a control character. PROJ: `normalizeTtsAr` in `src/manual/narrate.ts` (Kore lines only).
+- **MCP trust (2026-11-29):** skills a server ships over MCP are instructions written
+  by someone else, and the server can change them at any time: treat them like
+  third-party code. Connect only servers you trust, read a server's skills before
+  first use, run `skillspector scan --no-llm` on a third-party server's skills.
+  Your own servers are trusted (`house_style.mcp_trust`).
 - **Masters at −14 LUFS integrated, −1 dBTP.** Verify with `ebur128`, and with
   `silencedetect` for gaps.
 - **No product warnings in frame** — grant notes, storage notes, amber cards.

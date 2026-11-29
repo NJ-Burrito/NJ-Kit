@@ -25,35 +25,35 @@
     {
       "key": "room",
       "file": "photos/room.jpg",
-      "kind": "room",
-      "libraryId": 625,
-      "set": "interior-and-table",
-      "alt": "Wooden dining table with white moulded chairs beside large windows",
-      "by": "Breather",
-      "licence": "Unsplash licence",
-      "source": "Unsplash, via Lorem Picsum",
-      "page": "https://unsplash.com/photos/DEdM9Vs6s8w",
+      "kind": "detail",
+      "libraryId": "m130857602",
+      "set": "crafts",
+      "alt": "A heavy anvil wrapped in a chain on an oak block in a brick-floored forge, hammers and tongs racked on the wall behind",
+      "by": "Kleseus",
+      "licence": "CC0",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Anvil,_northern_German_type_with_upsetting_block.jpg",
       "size": [
         1920,
         1280
       ],
       "focus": [
-        0.52,
+        0.5,
         0.55
       ],
-      "licenceUrl": "https://unsplash.com/license"
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "key": "platform",
       "file": "photos/platform.jpg",
-      "kind": "person from behind",
-      "libraryId": 821,
-      "set": "people",
-      "alt": "Woman seen from behind on a platform as a train blurs past",
-      "by": "Eutah Mizushima",
-      "licence": "Unsplash licence",
-      "source": "Unsplash, via Lorem Picsum",
-      "page": "https://unsplash.com/photos/2TlAsvhqiL0",
+      "kind": "detail",
+      "libraryId": "m117663639",
+      "set": "parts",
+      "alt": "Side-on close-up of a rusty chain wrapped on a worn seven-speed cassette, brick wall blurred behind",
+      "by": "NonNerd",
+      "licence": "CC0",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Close_up_seven_speed_gear.jpg",
       "size": [
         1920,
         1280
@@ -62,20 +62,19 @@
         0.5,
         0.5
       ],
-      "licenceUrl": "https://unsplash.com/license",
-      "caution": "Her white top meets the white train: in halftone, engraving and dither the figure loses its outline. Use it only with clarity at 0.5 or more, or pick a figure against a darker ground."
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "key": "concrete",
       "file": "photos/concrete.jpg",
-      "kind": "place",
-      "libraryId": 942,
-      "set": "architecture",
-      "alt": "White angular concrete building against a black sky",
-      "by": "Carl Nenzen Loven",
-      "licence": "Unsplash licence",
-      "source": "Unsplash, via Lorem Picsum",
-      "page": "https://unsplash.com/photos/busqfOj6i80",
+      "kind": "texture",
+      "libraryId": "c823",
+      "set": "texture",
+      "alt": "Overlapping sheets of pale grey-green card scattered at angles, seen from above",
+      "by": "Brandi Redd",
+      "licence": "CC0",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Scattered_white_paper_(Unsplash).jpg",
       "size": [
         1920,
         1280
@@ -84,7 +83,7 @@
         0.5,
         0.5
       ],
-      "licenceUrl": "https://unsplash.com/license"
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ]
 }

@@ -2,26 +2,6 @@
  "note": "Credits for the photographs in this folder. Print them on the page (a credits line or an Image credits dialog), and write \"adapted\" after any photograph shown through an effect or a colour grade.",
  "photos": [
   {
-   "file": "photo-465.jpg",
-   "id": "465",
-   "alt": "Dark rocky peak emerging from thick white cloud",
-   "by": "Paula Vermeulen",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/_f2m3mEkaaU",
-   "source": "Unsplash"
-  },
-  {
-   "file": "photo-1081.jpg",
-   "id": "1081",
-   "alt": "Stepped white modern building corner rising into a pale blue sky",
-   "by": "Julien Moreau",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/688Fna1pwOQ",
-   "source": "Unsplash"
-  },
-  {
    "file": "photo-c8.jpg",
    "id": "c8",
    "alt": "Milk poured into a cream cup of latte art held in one hand, warm bokeh behind",
@@ -40,26 +20,6 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Lamp_with_a_lampshade_illuminated_by_sunlight.jpg",
    "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-855.jpg",
-   "id": "855",
-   "alt": "Small figure walking past a huge bright yellow wall",
-   "by": "Rodion Kutsaev",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/IJ25m7fXqtk",
-   "source": "Unsplash"
-  },
-  {
-   "file": "photo-1068.jpg",
-   "id": "1068",
-   "alt": "Small plant in a vase on a white table against a blue wall",
-   "by": "Padurariu Alexandru",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/iNmouRApXYM",
-   "source": "Unsplash"
   },
   {
    "file": "photo-c823.jpg",
@@ -152,16 +112,6 @@
    "source": "Wikimedia Commons"
   },
   {
-   "file": "photo-559.jpg",
-   "id": "559",
-   "alt": "Snow-covered lane lined with bare frosted trees",
-   "by": "Ali Inay",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/yNaGxHqjOuw",
-   "source": "Unsplash"
-  },
-  {
    "file": "photo-c400.jpg",
    "id": "c400",
    "alt": "Tiered waterfall spreading in veils over dark basalt steps above a mossy green slope, Westfjords of Iceland",
@@ -181,45 +131,6 @@
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Beans-coffee-hand-morning_(24326707285).jpg",
    "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-949.jpg",
-   "files": [
-    "photo-949.jpg"
-   ],
-   "id": "949",
-   "alt": "White spiral atrium with a glass dome skylight, seen from below",
-   "by": "Drew Patrick Miller",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/VLT62-JzddA",
-   "source": "Unsplash"
-  },
-  {
-   "file": "photo-954.jpg",
-   "files": [
-    "photo-954.jpg"
-   ],
-   "id": "954",
-   "alt": "Narrow opening in a white wall revealing a white staircase",
-   "by": "Todd Quackenbush",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/JJB_K8aCPU4",
-   "source": "Unsplash"
-  },
-  {
-   "file": "photo-887.jpg",
-   "files": [
-    "photo-887.jpg"
-   ],
-   "id": "887",
-   "alt": "White apartment block facade with repeating balconies and windows",
-   "by": "Roman Kraft",
-   "licence": "Unsplash License",
-   "licenceUrl": "https://unsplash.com/license",
-   "page": "https://unsplash.com/photos/7sMHTVJ0OTA",
-   "source": "Unsplash"
   }
  ]
 }

@@ -1,14 +1,48 @@
 {
- "about": "Photographs used only by the moment demo pages. All are Unsplash photographs served by Lorem Picsum (picsum.photos) under the Unsplash License, from the skill's vetted library (assets/photos/photos.json). Mid to dark tones with edges and detail only: a pale dusk sky reads lavender and shows no ripple.",
+ "about": "Photographs used by the moment demo pages: bundled Wikimedia Commons photographs (CC0, Public Domain Mark, CC BY-SA 2.0), the same files as assets/photos and assets/layout/img. Their author, licence and source page are listed here and in assets/photos/photos.json.",
  "photos": [
-  { "file": "photo-855.jpg", "id": "855", "by": "Rodion Kutsaev", "page": "https://unsplash.com/photos/855", "licence": "Unsplash License" },
-  { "file": "photo-887.jpg", "id": "887", "by": "Roman Kraft", "licence": "Unsplash License" },
-  { "file": "photo-1081.jpg", "id": "1081", "by": "Julien Moreau", "licence": "Unsplash License" },
-  { "file": "photo-702.jpg", "id": "702", "by": "Dominik Schröder", "licence": "Unsplash License" },
-  { "file": "photo-702-tall.jpg", "id": "702", "by": "Dominik Schröder", "licence": "Unsplash License" },
-  { "file": "photo-1049.jpg", "id": "1049", "by": "Rosan Harmens", "licence": "Unsplash License" },
-  { "file": "photo-1049-tall.jpg", "id": "1049", "by": "Rosan Harmens", "licence": "Unsplash License" },
-  { "file": "photo-640.jpg", "id": "640", "by": "Sarah Bürvenich", "licence": "Unsplash License" }
+  {
+   "file": "../../layout/img/photo-c823.jpg",
+   "id": "c823",
+   "by": "Brandi Redd",
+   "page": "https://commons.wikimedia.org/wiki/File:Scattered_white_paper_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  {
+   "file": "../../photos/img/m130857602-1200.webp",
+   "id": "m130857602",
+   "by": "Kleseus",
+   "page": "https://commons.wikimedia.org/wiki/File:Anvil,_northern_German_type_with_upsetting_block.jpg",
+   "licence": "CC0"
+  },
+  {
+   "file": "../../photos/img/m111881197-1200.webp",
+   "id": "m111881197",
+   "by": "Barry Marsh",
+   "page": "https://commons.wikimedia.org/wiki/File:Stunning_Westfjords,_Iceland_(48816583203).jpg",
+   "licence": "Public Domain Mark 1.0"
+  },
+  {
+   "file": "../../photos/img/m108358720-1200.webp",
+   "id": "m108358720",
+   "by": "Barry Marsh",
+   "page": "https://commons.wikimedia.org/wiki/File:624_Road,_Westfjords,_Iceland_(48802800941).jpg",
+   "licence": "Public Domain Mark 1.0"
+  },
+  {
+   "file": "../../photos/img/m164989354-1200.webp",
+   "id": "m164989354",
+   "by": "Eric Kilby",
+   "page": "https://commons.wikimedia.org/wiki/File:East_Coastal_Cliffs_-_Iceland.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "file": "../../photos/img/m175976897-1200.webp",
+   "id": "m175976897",
+   "by": "Eric Kilby",
+   "page": "https://commons.wikimedia.org/wiki/File:Coastline_Looking_North_-_Iceland.jpg",
+   "licence": "CC BY-SA 2.0"
+  }
  ],
- "line": "Photographs by Rodion Kutsaev, Roman Kraft, Julien Moreau, Dominik Schröder, Rosan Harmens and Sarah Bürvenich on Unsplash."
+ "line": "Photographs by Brandi Redd (CC0), Kleseus (CC0), Barry Marsh (Public Domain Mark) and Eric Kilby (CC BY-SA 2.0), via Wikimedia Commons."
 }
