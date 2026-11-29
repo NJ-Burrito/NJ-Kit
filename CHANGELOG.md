@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.2 — 2026-11-29
+
+- **`nj-anti-sabotage`: the swallowed-error rule (SWALLOW) is narrower, so the gate stops crying wolf.** A routine diff of a real test suite used to fail on deliberate best-effort code. Now not flagged (and counted in a `note:` line, listed with the new `--show-exempt`): a narrow exception type; a catch with a same-line or preceding-line comment that gives a reason (`best-effort: <why>`, `deliberate: <why>`, `<what>: <why>`; a bare TODO is no reason); a catch whose guarded work ends in a cleanup call (close, dispose, unlink, rm, kill, removeListener, the Escape key, `Remove-Item`). Still flagged, whatever the comment says: a catch around a wait (`waitFor`), an assert or `expect`, or a network call (`fetch`, `goto`, `.json()`, `requests`); only `sabotage-ok:` or `--accept` clears those. Also fixed: a one-line `except Exception: pass` and `except (OSError, Exception):` were not caught before. On two real diffs of a Playwright suite the open findings went from 8 to 4 and from 14 to 9, and the swallowed `waitFor` is still caught.
+- `--selftest` has 55 cases (was 22): every old case kept, 33 new (15 risky shapes that must fail, 18 deliberate ones that must pass).
+- Plugin 2.8.2.
+
 ## 3.5.1 — 2026-11-29
 
 - **MCP trust rule** (`house_style.mcp_trust`, `nj-kit/SKILL.md`): skills a server ships over MCP are instructions written by someone else, and the server can change them at any time. Treat them like third-party code: connect only servers you trust, read a server's skills before first use, and run the same import gate (`skillspector scan --no-llm`) on a third-party server's skills. Your own servers are trusted.

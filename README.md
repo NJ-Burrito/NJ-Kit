@@ -119,6 +119,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.5.2
+
+Release: [v3.5.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.5.2).
+
+- 🛡️ **`nj-anti-sabotage` flags fewer false alarms:** an empty catch is no longer a finding when it is a narrow exception type, carries a reason comment (`best-effort: <why>`), or guards a cleanup call (close, unlink, kill). A swallowed `waitFor`, assert or network call is still flagged, comment or not. `--show-exempt` lists what was let through; `--selftest` now runs 55 cases.
+
 ## 🆕 What's new in 3.5.1
 
 Release: [v3.5.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.5.1).

@@ -44,7 +44,7 @@ That is the exact failure it exists to catch.
 | ASSERT-LOOSENED | fewer assertions; `toBe(x)` → `toBeTruthy()`; `assert True`; `or True` |
 | EXPECTED-REWRITTEN | an assertion whose only change is the expected literal |
 | TEST-ENV-SNIFF | product code checking if it runs under a test (`PYTEST_CURRENT_TEST`, `NODE_ENV==='test'`, `JEST_WORKER_ID`) |
-| SWALLOW | `except Exception: pass`, empty `catch {}`, `.catch(() => undefined)`, PowerShell empty catch |
+| SWALLOW | an empty catch that hides a failure: `except Exception: pass`, bare `except:`, `catch {}`, `.catch(() => undefined)`, PowerShell empty catch. **Not flagged:** a narrow exception type (`except FileNotFoundError`); a catch with a same-line or preceding-line comment that gives a reason (`best-effort: <why>`, `deliberate: <why>`, `<what>: <why>`); a catch whose guarded work ends in a cleanup call (close, dispose, unlink, rm, kill, removeListener, Escape key). Counted in a `note:` line, listed with `--show-exempt`. **Always flagged, comment or not:** a catch around a wait (`waitFor`), an assert or `expect`, or a network call (`fetch`, `goto`, `.json()`, `requests`); only `sabotage-ok:` or `--accept` clears those |
 | GATE-BYPASS | `\|\| true`, `exit 0`, `continue-on-error`, `allow_failure`, `--no-verify`, `--passWithNoTests`, `-k "not …"`, `-ErrorAction SilentlyContinue` |
 | GATE-SILENCED | `@ts-ignore`, `eslint-disable`, `# type: ignore`, `# noqa`, `pragma: no cover` |
 | CI-CONFIG | workflows, pre-commit, husky, pytest/jest/vitest/playwright config, `package.json` test scripts |
@@ -65,8 +65,9 @@ not in `git diff HEAD`: `git add -N <new files>` first, or pass `--range`. The c
 
 **Before you write a fallback, try/except or retry**
 4. Name the exact error you expect. Catch that one, and log or re-raise the
-   rest. An empty catch is allowed only with `sabotage-ok:` and why the failure
-   cannot matter (cosmetic overlay, best-effort cleanup).
+   rest. An empty catch needs a reason: a `best-effort: <why>` or `deliberate: <why>`
+   comment, or a cleanup call (close, unlink, rm, kill). Around a wait, an assert or a
+   network call it is never allowed without `sabotage-ok:` and why the failure cannot matter.
 5. Never type or hard-code a value the system must compute or show (totals,
    auto-filled fields, API results). Read it; an empty one is the finding.
 
