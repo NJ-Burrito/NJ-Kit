@@ -1,0 +1,37 @@
+{
+ "db": "kb/qa.db",
+ "rules": "kb/rules",
+ "sectors": [
+  "foundation",
+  "advanced",
+  "specialist",
+  "expert",
+  "tools",
+  "practice"
+ ],
+ "primary_hosts": {
+  "istqb.org": 1,
+  "docs.cypress.io": 1,
+  "learn.microsoft.com": 1,
+  "www.zaproxy.org": 1,
+  "playwright.dev": 1,
+  "git-scm.com": 1,
+  "learning.postman.com": 1,
+  "grafana.com": 1,
+  "www.selenium.dev": 1,
+  "docs.github.com": 1,
+  "support.atlassian.com": 1,
+  "docs.getxray.app": 1,
+  "raw.githubusercontent.com": 1,
+  "github.com": 1,
+  "registry.npmjs.org": 1,
+  "jmeter.apache.org": 1,
+  "api.github.com": 1,
+  "developer.atlassian.com": 1,
+  "www.w3.org": 1,
+  "pypi.org": 1,
+  "www.atlassian.com": 1,
+  "support.smartbear.com": 1,
+  "developer.chrome.com": 1
+ }
+}

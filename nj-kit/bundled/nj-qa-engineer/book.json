@@ -1,0 +1,104 @@
+{
+ "title": "QA Engineering Knowledge Base",
+ "slug": "QA-Knowledge-Base",
+ "lang": "en",
+ "pages": "knowledge",
+ "twin": "knowledge-ar",
+ "terms": "knowledge-ar/_terms.md",
+ "practice": "practice",
+ "kinds": {
+  "01-foundation": "certification",
+  "02-advanced": "certification",
+  "03-specialist": "certification",
+  "04-expert": "certification",
+  "05-tools": "tool",
+  "06-practice": "practice"
+ },
+ "objective_id": "[A-Za-z]{2,5}-\\d+(\\.\\d+)+",
+ "numbers": {
+  "certification": "fail",
+  "tool": "warn",
+  "practice": "warn"
+ },
+ "parts": [
+  [
+   "Part I — Foundation",
+   [
+    "01-foundation/ctfl.md"
+   ]
+  ],
+  [
+   "Part II — Advanced",
+   [
+    "02-advanced/ctal-at.md",
+    "02-advanced/ctal-tae.md",
+    "02-advanced/ctal-tm.md",
+    "03-specialist/ct-sec.md"
+   ]
+  ],
+  [
+   "Part III — Specialist",
+   [
+    "03-specialist/ct-act.md",
+    "03-specialist/ct-ai.md",
+    "03-specialist/ct-atlas.md",
+    "03-specialist/ct-aut.md",
+    "03-specialist/ct-genai.md",
+    "03-specialist/ct-mbt.md",
+    "03-specialist/ct-pt.md",
+    "03-specialist/ct-qdo.md",
+    "03-specialist/ct-ste.md",
+    "03-specialist/ct-tas.md",
+    "03-specialist/ct-ut.md"
+   ]
+  ],
+  [
+   "Part IV — Expert",
+   [
+    "04-expert/*.md"
+   ]
+  ],
+  [
+   "Part V — Tools",
+   [
+    "05-tools/*.md"
+   ]
+  ],
+  [
+   "Part VI — Practice",
+   [
+    "06-practice/00-start-here.md",
+    "06-practice/mentor-path.md",
+    "06-practice/pitfalls-compendium.md",
+    "06-practice/qa-workflow.md",
+    "06-practice/glossary.md"
+   ]
+  ]
+ ],
+ "front": "report/front.md",
+ "rules": "kb/rules",
+ "banks": {
+  "print": true
+ },
+ "teach": {
+  "path": "knowledge/06-practice/mentor-path.md"
+ },
+ "twin_front": "report-ar/front.md",
+ "twin_title": "قاعدة معرفة مهندس ضمان الجودة",
+ "twin_report": "report-ar",
+ "twin_lang": "ar",
+ "twin_parts": [
+  "الجزء الأول — المستوى التأسيسي",
+  "الجزء الثاني — المستوى المتقدم",
+  "الجزء الثالث — المستوى التخصصي",
+  "الجزء الرابع — مستوى الخبير",
+  "الجزء الخامس — الأدوات",
+  "الجزء السادس — الممارسة"
+ ],
+ "audit_tolerance": {
+  "banks": {
+   "max_misses": 1,
+   "decided_by": "Nader, 2026-10-16 (third draw 91/92; the miss Q-ctel-itp-atp-27 fixed after the draw)"
+  }
+ }
+}

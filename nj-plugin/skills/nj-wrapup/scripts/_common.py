@@ -11,22 +11,24 @@ def nat(k):  # natural sort key: N2 < N10
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(k))]
 
 def load_creds(path=None):
-    """env JIRA_BASE_URL/JIRA_USER/JIRA_PASS first, else a JSON file (flat or {"jira":{...}})."""
-    b, u, p = (os.environ.get(k) for k in ("JIRA_BASE_URL", "JIRA_USER", "JIRA_PASS"))
-    if not (b and u and p) and path:
+    """env JIRA_BASE_URL/JIRA_USER/JIRA_PASS first, else a JSON file (flat or {"jira":{...}}).
+    A Personal Access Token (env JIRA_TOKEN, else `token` in the file) is sent as Bearer and wins over the password."""
+    b, u, p, t = (os.environ.get(k) for k in ("JIRA_BASE_URL", "JIRA_USER", "JIRA_PASS", "JIRA_TOKEN"))
+    if not (b and (t or (u and p))) and path:
         d = json.load(open(path, encoding="utf-8"))
         d = d.get("jira", d)
         b = b or d.get("baseUrl") or d.get("base_url")
         u = u or d.get("user")
         p = p or d.get("password") or d.get("pass")
-    if not (b and u and p):
+        t = t or d.get("token")
+    if not (b and (t or (u and p))):
         raise SystemExit("credentials missing: set JIRA_BASE_URL/JIRA_USER/JIRA_PASS or pass --creds FILE")
-    return b.rstrip("/"), u, p
+    return b.rstrip("/"), u, p, t
 
 def jira_get(creds):
     """Return get(path)->(status, json|None). Secrets never appear in output."""
-    base, user, pw = creds
-    auth = "Basic " + base64.b64encode(f"{user}:{pw}".encode()).decode()
+    base, user, pw, tok = creds
+    auth = "Bearer " + tok if tok else "Basic " + base64.b64encode(f"{user}:{pw}".encode()).decode()
     def get(path):
         req = urllib.request.Request(base + path, headers={"Authorization": auth, "Accept": "application/json"})
         try:

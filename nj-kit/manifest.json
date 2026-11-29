@@ -582,6 +582,18 @@
         "category": "research"
       },
       {
+        "skill": "nj-qa-engineer",
+        "from": "local",
+        "why": "Act as a senior, ISTQB-grounded QA engineer backed by a verified knowledge base: 21 ISTQB certifications, 11 tools, rules of work, pitfalls, a mentor path and practice banks, English and Arabic",
+        "category": "qa"
+      },
+      {
+        "skill": "nj-roles",
+        "from": "local",
+        "why": "A planning panel of five senior roles (Business Analyst, Senior QA Engineer, Product Owner / PM, Solution Architect, UX / Arabic content reviewer) that read the same work and each answer from their own seat",
+        "category": "method"
+      },
+      {
         "skill": "nj-laya",
         "from": "local",
         "why": "Decide whether a local, token-free classifier (Laya) applies before reaching for it — for routing a free-text choice, triaging a Playwright/test failure, or pic",
@@ -697,7 +709,9 @@
     "nj-automation-suite": "2026-10-18: ships the observe-only heal log (heal-log, reporter, report, selftest); rules point to nj-qa-pipeline section 5. 2026-10-12: findings scan, review gate and per-build recheck added (suite §3b/§4b/standard parts). 2026-10-11: scaffold recipe that POINTS at the PROJ reference suite instead of duplicating its code (no scripts/ on purpose). Portability via lib/paths.ts, run-report PDF with Thmanyah TrueType only, image-only Docker share, sweep-chrome, sign-in lock.",
     "nj-qa-pipeline": "2026-10-18 (heal-observe): section 5 'Test oracles and self-healing' = canonical R1-R8, H1-H7, G1-G9, verdicts incl. OBSERVED/HEALED/HEAL-REJECTED, metrics, observe-only window 2026-10-18 -> 2026-11-15 (no apply mode, HEAL_MODE observe|off). 2026-10-18: dropped / no-action notes are never called untestable - labelled DROPPED or NO SYSTEM CHANGE with ticket/comment/author/date/quote, still checked, Bug header «مكان النقاش وما قيل» (§1b). 2026-10-12 lessons (references/lessons-2026-10-12.md): verdict rules, no clock holds, output inspection at the signing desk, report and email rules. 2026-10-12: findings scan, review gate and per-build recheck added (suite §3b/§4b/standard parts). 2026-10-11: umbrella over the three skills above; holds the orchestration rules proven that day (background workers + AMEND, one agent per service, route shares i%N==K, 503 pause, Lead decides) and the ADHD output standard.",
     "nj-wrapup": "2026-10-16 v2 (devil + 5-POV council, 3 dry-run trials x2, plugin 1.8.0): rebuilt from v1 after trials showed it would have filed all 8 later Not-Bugs of the 2026-10-12 run, filed PROJ-1234 five times, mis-counted the blocker, and spawned ~20 agents for a 16-ticket close-out. v2 = router by session type (notes test / re-check / multi-service run / non-testing / blocked env / zero-defect) + size ceilings (A<6 Lead only; 6-15 one filer; >=16 <=4 lanes by root cause) + gates as scripts with exit codes: discover.py, gates.py (6 cited gate cells per row, root-cause claims), reconcile.py (counts, GET read-back, Not-Bug refusal), render.py (AR/EN email, QA message, rank titles from trace only; leak lint; --work-summary). Risky rows held to one end-of-run question; PROJ hooks live in references/profile-proj.md. Research + votes: <NJ_PLUGIN_ROOT>/research/nj-wrapup-2026-10-16/.",
-    "nj-knowledge-book": "Ours, 2026-10-16, distilled from <QA-Engineer-root> (21 ISTQB certifications + 11 tools, 37 pages EN+AR, 1,049 verified entries, 384/389-page PDFs) and hardened by a 5-POV devil council over 3 rounds (scores r1 6/5/6/6/5 -> r2 7x5 -> r3 7/6/7/6/6.5; r3 broke ~70 inputs, every blocking break fixed as a selftest assertion, 86 total). The book layer on top of nj-evidence: page kinds with built-in templates, teaching gate (objectives, banks, keys apart, calc evaluated), quote-bound verification, blind audit before authoring, Arabic twin pair gate with en-sha stamps, report with outline/TOC page numbers/Method page, plan command for topology, council stage. Scripts run in place, never copied into projects. Why: the QA run's gates passed while verification was a status flip (1,057 verifies in 29 min), 162 entries passed under an alias, the PDFs had no bookmarks and nothing gated teaching."
+    "nj-knowledge-book": "Ours, 2026-10-16, distilled from <QA-Engineer-root> (21 ISTQB certifications + 11 tools, 37 pages EN+AR, 1,049 verified entries, 384/389-page PDFs) and hardened by a 5-POV devil council over 3 rounds (scores r1 6/5/6/6/5 -> r2 7x5 -> r3 7/6/7/6/6.5; r3 broke ~70 inputs, every blocking break fixed as a selftest assertion, 86 total). The book layer on top of nj-evidence: page kinds with built-in templates, teaching gate (objectives, banks, keys apart, calc evaluated), quote-bound verification, blind audit before authoring, Arabic twin pair gate with en-sha stamps, report with outline/TOC page numbers/Method page, plan command for topology, council stage. Scripts run in place, never copied into projects. Why: the QA run's gates passed while verification was a status flip (1,057 verifies in 29 min), 162 entries passed under an alias, the PDFs had no bookmarks and nothing gated teaching.",
+    "nj-qa-engineer": "Ours, 2026-11-29 (the owner: make the QA Engineer KB a skill, fully, and publish it). The <QA-Engineer-root> knowledge base as a role: 37 EN + 37 AR pages (21 ISTQB certifications, 11 tools, practice), practice banks per language, 1,999 verified kb.py entries and the rules of work; facts queried with nj-evidence's kb.py via BOOK_ROOT, pages read on demand. Public kb/qa.db made by scripts/make_public_db.py: agent log emptied, sample-exam quotes blanked, quotes over 400 chars trimmed (ISTQB copyright: link, never copy). Not shipped: the raw research archive (third-party syllabus PDFs), samples, compiled PDFs (embed licensed fonts), run logs.",
+    "nj-roles": "Ours, 2026-11-29 (the owner: a role prompt for an experienced BA and other roles, used in a QA crew's planning phase by the director and leader). Five seat files read by path, so agents without the Skill tool can use them; output is a roles-panel.md checkpoint the plan cites. Distinct from nj-personas (customer personas, not team seats)."
   },
   "plugins": {
     "why": "Plugins are not skills: they register hooks and ship agents, so they change the harness rather than adding a file to a folder. Each one here was named by the owner, reviewed, and installed on his word. export.py does not touch this block.",
@@ -800,6 +814,7 @@
         "nj-handoff",
         "nj-learn",
         "nj-method",
+        "nj-roles",
         "nj-supervise",
         "nj-wrapup"
       ]
@@ -810,6 +825,7 @@
         "nj-automation-suite",
         "nj-jira",
         "nj-jira-to-automation",
+        "nj-qa-engineer",
         "nj-qa-pipeline"
       ]
     },

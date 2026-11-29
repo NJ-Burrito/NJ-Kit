@@ -4,14 +4,14 @@
 
 # NJ-Kit: Claude Code skills that end in PASS or FAIL
 
-### ✅ One working method and 49 skills for Claude Code. Every skill ends in a script that checks the work.
+### ✅ One working method and 51 skills for Claude Code. Every skill ends in a script that checks the work.
 
 **NJ-Kit by [Nader Alzghoul](https://nj-burrito.github.io/) (NJ-Burrito)**: free, open-source Claude Code skills and plugin, in Arabic and English. [Website](https://nj-burrito.github.io/NJ-Kit/) · [LinkedIn](https://www.linkedin.com/in/nader-alzghoul)
 
 [![Website](https://img.shields.io/badge/website-nj--burrito.github.io%2FNJ--Kit-c2ea4e?labelColor=0e1311)](https://nj-burrito.github.io/NJ-Kit/)
 [![CI](https://github.com/NJ-Burrito/NJ-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/NJ-Burrito/NJ-Kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c2ea4e?labelColor=0e1311)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-49-c2ea4e?labelColor=0e1311)](#whats-inside)
+[![Skills](https://img.shields.io/badge/skills-51-c2ea4e?labelColor=0e1311)](#whats-inside)
 
 <details>
 <summary>🏷️ More badges</summary>
@@ -26,7 +26,7 @@
 </div>
 
 > ### ⚡ In 10 seconds
-> 🧠 **What:** a free method and 49 skills for Claude Code.\
+> 🧠 **What:** a free method and 51 skills for Claude Code.\
 > ✅ **Why:** a script prints **PASS** or **FAIL**. No "should work".\
 > 🚀 **Start:** paste 2 lines into Claude Code. [Go ↓](#plugin)\
 > 🌐 **Website:** [nj-burrito.github.io/NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [بالعربية](https://nj-burrito.github.io/NJ-Kit/ar/)
@@ -118,6 +118,14 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 ---
 
 <a id="new"></a>
+
+## 🆕 What's new in 3.6.0
+
+Release: [v3.6.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.0).
+
+- 🧪 **New skill `nj-qa-engineer`:** a senior, ISTQB-grounded QA engineer with its knowledge base inside: 21 ISTQB certifications, 11 tools, rules of work, pitfalls, a mentor path and practice banks, in English and Arabic. Every exam fact is a verified `kb.py` entry, cited `[KB#id]`, or the answer says "not confirmed".
+- 🧑‍💼 **New skill `nj-roles`:** a five-seat planning panel (Business Analyst, Senior QA Engineer, Product Owner / PM, Solution Architect, UX / Arabic content reviewer) that writes a `roles-panel.md` checkpoint before work starts.
+- 🔑 `nj-wrapup`: Jira Personal Access Token (Bearer) support.
 
 ## 🆕 What's new in 3.5.3
 
@@ -273,7 +281,7 @@ Also: `scripts/publish-check.py`, the gate every release now passes before it is
 
 ## 📦 30 Claude Code skills · tap a row to open
 
-All 30 come with the plugin. The kit installer adds 19 more (49 in all). Every one ends in a PASS or FAIL gate.
+All 30 come with the plugin. The kit installer adds 21 more (51 in all). Every one ends in a PASS or FAIL gate.
 
 <details open>
 <summary>🧩 <b>In the plugin</b> · 31 skills · generated from each <code>SKILL.md</code></summary>
@@ -335,11 +343,11 @@ All 30 come with the plugin. The kit installer adds 19 more (49 in all). Every o
 </details>
 
 <details>
-<summary>🧰 <b>Bundled with the kit</b> · 19 more · research, design, decks, code</summary>
+<summary>🧰 <b>Bundled with the kit</b> · 21 more · research, design, decks, code</summary>
 
 | Group | Skills |
 |---|---|
-| 🔬 By NJ · 10 | nj-evidence · nj-knowledge-book · nj-researcher · nj-style-film · nj-multimedia · nj-motion-deck · nj-laya · nj-pinterest · nj-doc-verifier · nj-safe-delete |
+| 🔬 By NJ · 12 | nj-evidence · nj-knowledge-book · nj-qa-engineer · nj-roles · nj-researcher · nj-style-film · nj-multimedia · nj-motion-deck · nj-laya · nj-pinterest · nj-doc-verifier · nj-safe-delete |
 | 🎨 Third-party design · 7 | nj-brandkit · nj-taste-frontend · nj-premium-design · nj-minimalist-ui · nj-redesign · nj-hyperframes-studio · nj-video |
 | 🕸️ Third-party code · 2 | nj-codebase-graph (graphify) · nj-untangle-codebase |
 
@@ -359,7 +367,7 @@ You can combine them. NJ-Kit skills are plain `SKILL.md` folders, so they work n
 
 | Project | What it is | Reach for it when |
 |---|---|---|
-| ✅ **NJ-Kit** | A working method and 49 skills. Every skill ends in a PASS or FAIL script. Arabic and English | You want the agent to prove a task is done |
+| ✅ **NJ-Kit** | A working method and 51 skills. Every skill ends in a PASS or FAIL script. Arabic and English | You want the agent to prove a task is done |
 | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic's public repository for Agent Skills | You want the skills Anthropic publishes itself |
 | [obra/superpowers](https://github.com/obra/superpowers) | An agentic skills framework and software development methodology | You want a software development methodology built from skills |
 | [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | A hand-picked list of Claude Code resources: skills, agents, plugins, tools | You want to browse what exists |
@@ -435,7 +443,7 @@ Get-ChildItem NJ-Font\ttf\*.ttf | ForEach-Object {
 
 <details><summary>🧠 What is NJ-Kit?</summary>
 
-A free, open-source Claude Code plugin: one working method and 49 skills. Every skill ends in a script gate that prints PASS or FAIL. MIT licence, by Nader Alzghoul.
+A free, open-source Claude Code plugin: one working method and 51 skills. Every skill ends in a script gate that prints PASS or FAIL. MIT licence, by Nader Alzghoul.
 </details>
 
 <details><summary>📂 What are Claude Code skills?</summary>
@@ -591,7 +599,7 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <div dir="rtl" lang="ar">
 
-**NJ-Kit** منهج عمل مجاني و49 مهارة لـ Claude Code. تنتهي كل مهارة بسكربت يفحص النتيجة ويطبع PASS أو FAIL، فتعني «تم» أن فحصًا جرى فعلًا.
+**NJ-Kit** منهج عمل مجاني و51 مهارة لـ Claude Code. تنتهي كل مهارة بسكربت يفحص النتيجة ويطبع PASS أو FAIL، فتعني «تم» أن فحصًا جرى فعلًا.
 
 - 🚀 **ابدأ:** الصق السطرين في Claude Code، فتحصل على 30 مهارة في نحو دقيقة. [السطران ↑](#plugin)
 - 🧰 **الحزمة كاملة:** يضيف مثبّت الحزمة الـ19 الباقية. [المثبّت ↑](#kit)

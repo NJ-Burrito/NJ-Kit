@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6.0 — 2026-11-29
+
+- **New bundled skill `nj-qa-engineer`:** a QA knowledge base turned into a role. It has 37 English and 37 Arabic pages (21 ISTQB certifications from Foundation to Expert, 11 tools, practice pages), practice banks per language, 1,999 verified fact entries and the rules of work. Facts are queried with `nj-evidence`'s `kb.py` (`BOOK_ROOT`), and pages are read on demand. The public `kb/qa.db` comes from `scripts/make_public_db.py`, which empties the agent log, blanks sample-exam quotes and trims quotes to 400 characters, because ISTQB material is linked, never copied. The raw syllabus archive and the compiled PDFs are not shipped.
+- **New bundled skill `nj-roles`:** a five-seat planning panel (Business Analyst, Senior QA Engineer, Product Owner / PM, Solution Architect, UX / Arabic content reviewer). Each seat file can be read by path, so an agent without the Skill tool can use it. The panel writes `roles-panel.md`, and the plan cites it.
+- `nj-wrapup`: `_common.py` accepts a Jira Personal Access Token (env `JIRA_TOKEN` or `token` in the file), sent as Bearer.
+- Counts: 51 skills, 30 in the plugin and 21 bundled. Plugin 2.8.4.
+
 ## 3.5.3 — 2026-11-29
 
 - **Subagent model chosen per agent:** the session (Opus 5.5) orchestrates and picks Sonnet 5.5 or Haiku 5.5 for each subagent, passing `model` on every `Agent` / workflow call: Haiku for mechanical, bounded work (listing, probing, running a given script, formatting, harvesting), Sonnet for anything that needs judgement (diagnosis, building, fixing, authoring, live runs). Unset, the default stays Sonnet (`CLAUDE_CODE_SUBAGENT_MODEL=sonnet`); a skill's own model map wins; a Haiku agent that fails its gate moves once to Sonnet. In `nj-method` («The session does the work») and `house_style.models`.
