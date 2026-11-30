@@ -43,7 +43,7 @@ That is the exact failure it exists to catch.
 | TEST-DELETED / TEST-REMOVED | test file deleted; fewer test cases in a test file (not when its assertions reappear in another file of the diff: a move) |
 | SKIP-ADDED | `.skip` `.only` `xit` `fit` `@pytest.mark.skip/xfail` `@Disabled` `t.Skip` `-Skip`; Rust `#[ignore]` / `#[ignore = "…"]` |
 | ASSERT-LOOSENED | fewer assertions (counted per assertion, minus those moved to another file); `toBe(x)` → `toBeTruthy()`; `assert True`; `or True`; **condition widened**: the same assertion gains an `\|\|` / `or` way out (`peak < 8200 \|\| name == "x"`) |
-| EXPECTED-REWRITTEN | an assertion whose only change is one literal of what it checks (a changed failure message is not flagged) |
+| EXPECTED-REWRITTEN | the same assertion with a new expectation: one compared side unchanged and the other changed only in literals (`r(-106, 0, 2027, 1200)` → `r(-100, 0, 2000, 1200)`); a changed failure message is not flagged |
 | TEST-ENV-SNIFF | product code checking if it runs under a test (`PYTEST_CURRENT_TEST`, `NODE_ENV==='test'`, `JEST_WORKER_ID`) |
 | SWALLOW | an empty catch that hides a failure: `except Exception: pass`, bare `except:`, `catch {}`, `.catch(() => undefined)`, PowerShell empty catch. **Not flagged:** a narrow exception type (`except FileNotFoundError`); a catch with a same-line or preceding-line comment that gives a reason (`best-effort: <why>`, `deliberate: <why>`, `<what>: <why>`); a catch whose guarded work ends in a cleanup call (close, dispose, unlink, rm, kill, removeListener, Escape key). Counted in a `note:` line, listed with `--show-exempt`. **Always flagged, comment or not:** a catch around a wait (`waitFor`), an assert or `expect`, or a network call (`fetch`, `goto`, `.json()`, `requests`); only `sabotage-ok:` or `--accept` clears those |
 | GATE-BYPASS | `\|\| true`, `exit 0`, `continue-on-error`, `allow_failure`, `--no-verify`, `--passWithNoTests`, `-k "not …"`, `-ErrorAction SilentlyContinue` |
@@ -64,7 +64,9 @@ not in `git diff HEAD`: `git add -N <new files>` first, or pass `--range`. The c
 **Transcript mode: the commands a diff cannot show.** `--transcript` reads Claude Code session
 `.jsonl` files (a folder recursively, so a crew's `subagents/` come too) and checks every Bash and
 PowerShell command. Only the matched fragment is printed, never the whole command (commands can carry
-secrets).
+secrets; a history rewrite prints only its verb and flag). Data is not a command: heredoc bodies fed to
+a program that is not a shell, `python -c` / `node -e` code and commit, PR or release messages are
+skipped. A moved test must be matched one to one: one added assertion vouches for one removed one.
 
 | Rule | Flags |
 | --- | --- |

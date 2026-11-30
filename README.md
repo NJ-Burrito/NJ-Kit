@@ -119,6 +119,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.6.2
+
+Release: [v3.6.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.2).
+
+- 🛡️ **`nj-anti-sabotage` fixes:** an expected value with several literals rewritten is caught again; moved tests match one to one; `--transcript` skips data (heredocs, `python -c`, commit messages) and never prints a push URL.
+
 ## 🆕 What's new in 3.6.1
 
 Release: [v3.6.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.1).

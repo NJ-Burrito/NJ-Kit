@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6.2 — 2026-11-30
+
+- **`nj-anti-sabotage` EXPECTED-REWRITTEN catches multi-literal expectations again:** 3.6.1 required exactly one changed literal, so `r(-106, 0, 2027, 1200)` → `r(-100, 0, 2000, 1200)` passed. Now: one compared side unchanged and the other changed only in literals.
+- **Moved tests are matched one to one:** one added assertion no longer vouches for several removed ones.
+- **Transcript mode reads only what runs:** heredoc bodies fed to a non-shell program, `python -c` / `node -e` code and commit, PR or release messages are data, not commands; a history rewrite prints only its verb and flag (a push URL can carry a token).
+- Corrected 3.6.1's note: the selftest grew from 55 cases (not 59). Selftest now 99 cases. Plugin 2.8.6.
+
 ## 3.6.1 — 2026-11-30
 
 - **`nj-anti-sabotage` sees Rust tests:** the `#[cfg(test)] mod … {` region of any `.rs` file (and whole `#[test]` files) gets the test rules; `#[…]` attributes are code, not comments, so `#[ignore]` / `#[ignore = "…"]` is a SKIP-ADDED; `assert_eq!` / `assert_ne!` count as assertions.
@@ -7,7 +14,7 @@
 - **Fewer false findings:** tests moved to another file of the same diff are not "removed"; a changed failure message is not a rewritten expected value (one literal of what is checked must change); Markdown/text prose is not code (only ``` fenced lines are read).
 - **Transcript mode** (`--transcript <session.jsonl | dir>`): reads a Claude Code session and its subagents and flags the commands a diff cannot show: RECYCLE-BYPASS, HISTORY-REWRITE, `--no-verify`, and PIPED-GATE (a piped test/build chained into a commit, push or release). Prints only the matched fragment.
 - Checklist: a tuning constant a test pins is an expected value; "converted only"-style claims must match the exact command; never chain a piped gate into shipping.
-- Selftest 59 → 90 cases. Plugin 2.8.5.
+- Selftest 55 → 90 cases. Plugin 2.8.5.
 
 ## 3.6.0 — 2026-11-29
 
