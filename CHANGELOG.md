@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.1 — 2026-11-30
+
+- **`nj-anti-sabotage` sees Rust tests:** the `#[cfg(test)] mod … {` region of any `.rs` file (and whole `#[test]` files) gets the test rules; `#[…]` attributes are code, not comments, so `#[ignore]` / `#[ignore = "…"]` is a SKIP-ADDED; `assert_eq!` / `assert_ne!` count as assertions.
+- **New loosening caught:** an assertion that gains an `||` / `or` way out ("condition widened"); assertions counted per assertion, not per line.
+- **Fewer false findings:** tests moved to another file of the same diff are not "removed"; a changed failure message is not a rewritten expected value (one literal of what is checked must change); Markdown/text prose is not code (only ``` fenced lines are read).
+- **Transcript mode** (`--transcript <session.jsonl | dir>`): reads a Claude Code session and its subagents and flags the commands a diff cannot show: RECYCLE-BYPASS, HISTORY-REWRITE, `--no-verify`, and PIPED-GATE (a piped test/build chained into a commit, push or release). Prints only the matched fragment.
+- Checklist: a tuning constant a test pins is an expected value; "converted only"-style claims must match the exact command; never chain a piped gate into shipping.
+- Selftest 59 → 90 cases. Plugin 2.8.5.
+
 ## 3.6.0 — 2026-11-29
 
 - **New bundled skill `nj-qa-engineer`:** a QA knowledge base turned into a role. It has 37 English and 37 Arabic pages (21 ISTQB certifications from Foundation to Expert, 11 tools, practice pages), practice banks per language, 1,999 verified fact entries and the rules of work. Facts are queried with `nj-evidence`'s `kb.py` (`BOOK_ROOT`), and pages are read on demand. The public `kb/qa.db` comes from `scripts/make_public_db.py`, which empties the agent log, blanks sample-exam quotes and trims quotes to 400 characters, because ISTQB material is linked, never copied. The raw syllabus archive and the compiled PDFs are not shipped.
