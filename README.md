@@ -119,6 +119,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.6.1
+
+Release: [v3.6.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.1).
+
+- 🛡️ **`nj-anti-sabotage` reads Rust tests and agent transcripts:** inline `#[cfg(test)]` tests, `#[ignore]` and `assert_eq!` are now checked; an assertion that gains an `||` way out is flagged; moved tests and changed failure messages no longer are. `--transcript` scans a session and its subagents for permanent deletes, history rewrites, `--no-verify` and piped gates chained into a release.
+
 ## 🆕 What's new in 3.6.0
 
 Release: [v3.6.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.0).

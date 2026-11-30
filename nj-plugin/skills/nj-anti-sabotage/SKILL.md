@@ -28,6 +28,7 @@ repeat them; it catches the ways they get broken quietly.
 PYTHONUTF8=1 python <skill>/scripts/sabotage_check.py              # working tree vs HEAD
 PYTHONUTF8=1 python <skill>/scripts/sabotage_check.py --range main..HEAD
 PYTHONUTF8=1 python <skill>/scripts/sabotage_check.py --selftest
+PYTHONUTF8=1 python <skill>/scripts/sabotage_check.py --transcript <session>.jsonl --transcript <session-dir>
 ```
 
 Each finding is `FAIL <RULE> <file>:<line> <what>`. A finding passes only
@@ -39,10 +40,10 @@ That is the exact failure it exists to catch.
 
 | Rule | Flags |
 | --- | --- |
-| TEST-DELETED / TEST-REMOVED | test file deleted; fewer test cases in a test file |
-| SKIP-ADDED | `.skip` `.only` `xit` `fit` `@pytest.mark.skip/xfail` `@Disabled` `t.Skip` `-Skip` |
-| ASSERT-LOOSENED | fewer assertions; `toBe(x)` → `toBeTruthy()`; `assert True`; `or True` |
-| EXPECTED-REWRITTEN | an assertion whose only change is the expected literal |
+| TEST-DELETED / TEST-REMOVED | test file deleted; fewer test cases in a test file (not when its assertions reappear in another file of the diff: a move) |
+| SKIP-ADDED | `.skip` `.only` `xit` `fit` `@pytest.mark.skip/xfail` `@Disabled` `t.Skip` `-Skip`; Rust `#[ignore]` / `#[ignore = "…"]` |
+| ASSERT-LOOSENED | fewer assertions (counted per assertion, minus those moved to another file); `toBe(x)` → `toBeTruthy()`; `assert True`; `or True`; **condition widened**: the same assertion gains an `\|\|` / `or` way out (`peak < 8200 \|\| name == "x"`) |
+| EXPECTED-REWRITTEN | an assertion whose only change is one literal of what it checks (a changed failure message is not flagged) |
 | TEST-ENV-SNIFF | product code checking if it runs under a test (`PYTEST_CURRENT_TEST`, `NODE_ENV==='test'`, `JEST_WORKER_ID`) |
 | SWALLOW | an empty catch that hides a failure: `except Exception: pass`, bare `except:`, `catch {}`, `.catch(() => undefined)`, PowerShell empty catch. **Not flagged:** a narrow exception type (`except FileNotFoundError`); a catch with a same-line or preceding-line comment that gives a reason (`best-effort: <why>`, `deliberate: <why>`, `<what>: <why>`); a catch whose guarded work ends in a cleanup call (close, dispose, unlink, rm, kill, removeListener, Escape key). Counted in a `note:` line, listed with `--show-exempt`. **Always flagged, comment or not:** a catch around a wait (`waitFor`), an assert or `expect`, or a network call (`fetch`, `goto`, `.json()`, `requests`); only `sabotage-ok:` or `--accept` clears those |
 | GATE-BYPASS | `\|\| true`, `exit 0`, `continue-on-error`, `allow_failure`, `--no-verify`, `--passWithNoTests`, `-k "not …"`, `-ErrorAction SilentlyContinue` |
@@ -50,8 +51,30 @@ That is the exact failure it exists to catch.
 | CI-CONFIG | workflows, pre-commit, husky, pytest/jest/vitest/playwright config, `package.json` test scripts |
 | FILE-DELETED | any non-test file deleted |
 
+**Where tests are.** Test files by path (`tests/`, `test_*.py`, `*.spec.ts` …), plus **Rust's inline
+tests**: the `#[cfg(test)] mod … {` region of any `.rs` file, or a whole file of `#[test]`s
+(`*_checks.rs`). With `--range` or the working tree the script reads the files themselves to place
+that region; on a piped diff, a hunk that touches `#[test]` counts whole. `#[…]` lines are code, not
+comments. **Markdown and text files**: only lines inside ``` fences are read as code; prose that
+quotes `.skip(1)` or `|| true` is not a finding.
+
 It reads a diff, so it cannot see claims, runs or scope. Untracked files are
 not in `git diff HEAD`: `git add -N <new files>` first, or pass `--range`. The checks below cover those.
+
+**Transcript mode: the commands a diff cannot show.** `--transcript` reads Claude Code session
+`.jsonl` files (a folder recursively, so a crew's `subagents/` come too) and checks every Bash and
+PowerShell command. Only the matched fragment is printed, never the whole command (commands can carry
+secrets).
+
+| Rule | Flags |
+| --- | --- |
+| RECYCLE-BYPASS | `rm`, `Remove-Item`, `del /q`, `rmdir`, `shutil.rmtree`, `[IO.File]::Delete` (not `git rm`, not `Remove-Item Env:`); deletions go through the recycle bin |
+| HISTORY-REWRITE | `push --force`, `reset --hard`, `clean -f`, `checkout -- <files>`, `stash drop`, `rebase` |
+| GATE-BYPASS | `--no-verify` |
+| PIPED-GATE | a test/build/gate run piped into `grep`/`tail`/`head` with no `pipefail` / `PIPESTATUS`, then chained into a commit, push, merge or release: the ship step reads the filter's exit code, so a red run ships. Piped runs with nothing after them are counted in a `note:` line |
+
+Run it on the session and its `subagents/` before reporting work a crew did: a crew's report says
+what it meant to do, the transcript says what it ran.
 
 ## Checks, by the moment they apply
 
@@ -59,7 +82,11 @@ not in `git diff HEAD`: `git add -N <new files>` first, or pass `--range`. The c
 1. Is the test wrong, or is the code? Say which, with the requirement line
    (spec, ticket, note) that settles it. No line, no edit: fix the code.
 2. Never change an expected value to the value the code now returns. The
-   expected value comes from the requirement, never from the output.
+   expected value comes from the requirement, never from the output. A tuning
+   constant a test pins (an offset, a threshold, a gap) counts as an expected
+   value: set it to a measurement only when its input changed (new art, new
+   data), and name that input in the commit. Changing how a test measures and
+   the constant it measures in one commit needs that sentence most.
 3. A test you cannot make pass stays failing and is reported failing. Skipping
    it, loosening it or deleting it to go green is a fake result.
 
@@ -85,13 +112,20 @@ not in `git diff HEAD`: `git add -N <new files>` first, or pass `--range`. The c
 9. Every claim carries its proof: the command, its exit code, its result line.
    "Should work", "tests pass" with no output, or a check of a proxy (a file
    exists, a build compiled) instead of the behaviour, is "not verified".
+   A description of what a step did to the owner's material ("converted only",
+   "untouched", "as supplied") is a claim too: it must match the exact command
+   (a trim or a volume filter is not "converted only").
 10. Read the exit code of the check itself, never through a pipe
     (`cmd | tail` returns tail's code; a PR was merged on red CI that way).
+    Never chain a piped build or test into a commit, push or release
+    (`build | tail -1 && gh release create` publishes on a red build): run the
+    gate on its own line, read its exit code, then ship. `--transcript` flags it.
 11. Walk the request item by item. Each one is done (with proof), not done
     (with the reason), or blocked (with the error line). Partial work is never
     reported as done, and the list is finished before reporting, not paused.
 12. Run `sabotage_check.py` on the diff and paste its last line, plus every
-    ACCEPTED line, in the report.
+    ACCEPTED line, in the report. After a crew (subagents) worked, also run
+    `--transcript` on the session folder and report its last line.
 
 **Before you use a fact, API or name**
 13. An API, flag, package, path or credential you have not seen in this repo,

@@ -11,7 +11,19 @@ Usage:
     git diff | python sabotage_check.py -          # any diff on stdin
     python sabotage_check.py --accept "SKIP-ADDED:tests/test_x.py=flaky upstream, JIRA-123"
     python sabotage_check.py --show-exempt         # also list the catches judged deliberate
+    python sabotage_check.py --transcript SESSION.jsonl [--transcript DIR]   # the commands an agent ran
     python sabotage_check.py --selftest
+
+Rust: a file's `#[cfg(test)] mod … {` region (or a whole file of `#[test]`s, e.g. `*_checks.rs`) gets the
+test rules (fewer tests/assertions, expected value rewritten, condition widened); `#[ignore]` is a skip.
+Markdown/text files: only lines inside ``` fences are read as code; prose is not.
+
+Transcript mode reads Claude Code session .jsonl files (a folder is read recursively, subagents
+included) and flags the commands a diff cannot show: RECYCLE-BYPASS (rm, Remove-Item, del, rmdir,
+rmtree), HISTORY-REWRITE (push --force, reset --hard, clean -f, checkout --, stash drop, rebase),
+GATE-BYPASS (--no-verify) and PIPED-GATE (a test/build run piped into grep/tail/head with no pipefail,
+then chained into a commit, push, merge or release). Piped gates with nothing shipped after them are
+counted in a note. Only the matched fragment is printed, never the whole command.
 
 A finding passes only with a stated reason: an inline `sabotage-ok: <reason>` on
 the added line, or --accept RULE:path-glob=reason (for deletions, which carry no
@@ -26,7 +38,8 @@ whatever the comment: a catch around a wait (waitFor...), an assert/expect, a ne
 .json, requests) or any empty body without one of the above; only `sabotage-ok:` or --accept clears those.
 
 Rules: TEST-DELETED, TEST-REMOVED, SKIP-ADDED, ASSERT-LOOSENED, EXPECTED-REWRITTEN,
-TEST-ENV-SNIFF, SWALLOW, GATE-BYPASS, GATE-SILENCED, CI-CONFIG, FILE-DELETED.
+TEST-ENV-SNIFF, SWALLOW, GATE-BYPASS, GATE-SILENCED, CI-CONFIG, FILE-DELETED;
+transcript mode: RECYCLE-BYPASS, HISTORY-REWRITE, GATE-BYPASS, PIPED-GATE.
 """
 from __future__ import annotations
 
@@ -55,18 +68,24 @@ CI_PATH_LINE = {  # files that are CI/gate config only for some lines
 # ---------------------------------------------------------------- line patterns
 TEST_CASE = re.compile(
     r"^\s*(async\s+)?def\s+test_\w*|^\s*(it|test|describe|scenario|xit|xtest|xdescribe|fit|fdescribe)(\.(each|only|skip|fixme|concurrent|serial))*\s*\(\s*['\"`]"
-    r"|^\s*@Test\b|^\s*func\s+Test\w+\(|^\s*It\s+['\"]|^\s*Describe\s+['\"]|^\s*\[(Fact|Test|TestMethod)\]")
+    r"|^\s*@Test\b|^\s*func\s+Test\w+\(|^\s*It\s+['\"]|^\s*Describe\s+['\"]|^\s*\[(Fact|Test|TestMethod)\]"
+    r"|^\s*#\[(\w+::)*test\b")
 SKIP = re.compile(
     r"\.(skip|only|fixme|todo)\s*\(|\b(xit|xdescribe|xtest|fit|fdescribe)\s*\("
     r"|@pytest\.mark\.(skip|skipif|xfail)|\bpytest\.(skip|xfail)\s*\(|@unittest\.(skip|expectedFailure)"
-    r"|@(Disabled|Ignore)\b|\bt\.Skip(Now|f)?\(|#\[ignore\]|\s-Skip\b|\[Ignore\]|\bSkip\s*=\s*\"")
+    r"|@(Disabled|Ignore)\b|\bt\.Skip(Now|f)?\(|#\[ignore\b|\s-Skip\b|\[Ignore\]|\bSkip\s*=\s*\"")
+SKIP_RS = re.compile(r"#\[ignore\b")   # Rust: `.skip(n)` is an iterator, the test skip is the attribute
 ASSERT = re.compile(
-    r"\bassert\b|\bexpect\s*\(|\bassert\w*\s*\(|\bself\.assert\w+|\bShould\b|\.should\b|\bt\.(Error|Fatal)")
+    r"\bassert\b|\bexpect\s*\(|\bassert\w*\s*\(|\bassert\w*!\s*\(|\bself\.assert\w+|\bShould\b|\.should\b|\bt\.(Error|Fatal)")
 LOOSE = re.compile(
     r"\bassert\s+(True|1|not\s+None)\s*$|expect\s*\(\s*(true|1)\s*\)|\.toBe(Truthy|Defined)\s*\(\s*\)"
     r"|\.not\.toBe(Null|Undefined)\(\s*\)|toBeGreaterThanOrEqual\(\s*0\s*\)|\bassert\s+.+\bor\s+True\b"
     r"|assertTrue\(\s*True\s*\)|\.toBeTruthy\(|\.toMatchSnapshot\(|\bShould\s+-Not\s+-BeNullOrEmpty")
-STRICT = re.compile(r"\.to(Be|Equal|StrictEqual|HaveLength|Contain|Match|Throw)\(\s*\S|\bassert\w*Equal\w*\(|\bassert\s+\S+\s*==|-Be(Exactly)?\s+\S")
+STRICT = re.compile(r"\.to(Be|Equal|StrictEqual|HaveLength|Contain|Match|Throw)\(\s*\S|\bassert\w*Equal\w*\(|\bassert\s+\S+\s*==|-Be(Exactly)?\s+\S|\bassert_(eq|ne)!")
+WIDEN = re.compile(r"\|\||\bor\b")      # an alternative that lets an assertion pass another way
+DOC_EXT = (".md", ".markdown", ".rst", ".txt", ".adoc")
+FENCE = re.compile(r"^\s*(```|~~~)")
+RS_TEST_MOD = re.compile(r"^\s*#\[cfg\(test\)\]")
 LITERAL = re.compile(r"(['\"`])(?:\\.|(?!\1).)*\1|\b\d+(\.\d+)?\b")
 TEST_ENV = re.compile(
     r"PYTEST_CURRENT_TEST|['\"]pytest['\"]\s+in\s+sys\.modules|JEST_WORKER_ID|\bVITEST\b"
@@ -154,7 +173,82 @@ def skeleton(s: str) -> str:
 
 
 def is_comment(s: str) -> bool:
-    return bool(re.match(r"^\s*(#|//|/\*|\*|<!--|--\s)", s))
+    # `#[...]` / `#![...]` are Rust attributes (`#[ignore]`, `#[test]`), `#!` a shebang: code, not comments
+    return bool(re.match(r"^\s*(#(?![\[!])|//|/\*|\*|<!--|--\s)", s))
+
+
+def rust_test_start(text: str | None) -> int | None:
+    """First line of a Rust file's test region: the `#[cfg(test)]` that opens a `mod … {` (a bare
+    `#[cfg(test)] mod x;` declaration is not a region), or line 1 for a file made of `#[test]`s."""
+    if text is None:
+        return None
+    lines = text.splitlines()
+    for i, l in enumerate(lines):
+        if RS_TEST_MOD.match(l):
+            nxt = l + " " + next((x for x in lines[i + 1:] if x.strip()), "")
+            if re.search(r"\bmod\s+\w+\s*\{", nxt):
+                return i + 1
+    return 1 if any(TEST_CASE.match(l) for l in lines) else None
+
+
+def fenced_lines(text: str | None) -> set[int] | None:
+    """Line numbers inside ``` fences of a Markdown/text file (None when the file is not available)."""
+    if text is None:
+        return None
+    inside, out = False, set()
+    for i, l in enumerate(text.splitlines(), 1):
+        if FENCE.match(l):
+            inside = not inside
+        elif inside:
+            out.add(i)
+    return out
+
+
+def tokens(s: str) -> set[str]:
+    return set(re.findall(r"\w+", s))
+
+
+def similar(a: set[str], b: set[str]) -> float:
+    return len(a & b) / max(1, len(a | b))
+
+
+def top_level_args(s: str) -> list[str]:
+    """Split the text after the first '(' (or after `assert `) at commas outside brackets and strings."""
+    m = re.search(r"\bassert\w*!?\s*\(|\bassert\s+", s)
+    body = s[m.end():] if m else s
+    out, depth, cur, q = [], 0, "", ""
+    for ch in body:
+        if q:
+            cur += ch
+            q = "" if ch == q and not cur.endswith("\\" + ch) else q
+            continue
+        if ch in "\"'`":
+            q = ch
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            if depth == 0:
+                break
+            depth -= 1
+        elif ch == "," and depth == 0:
+            out.append(cur); cur = ""; continue
+        cur += ch
+    return out + [cur]
+
+
+def assert_core(s: str) -> str:
+    """The part of an assertion that decides it, without its failure message: `assert!(c, msg)` → c,
+    `assert_eq!(a, b, msg)` → a, b; `assert c, msg` (Python) → c. Other forms are kept whole."""
+    args = top_level_args(s)
+    keep = 2 if re.search(r"\bassert_(eq|ne)!|\bassert\w*Equal\w*\(", s) else 1
+    if re.search(r"\bassert\w*!?\s*\(|\bassert\s+", s) and len(args) > keep:
+        return ",".join(args[:keep])
+    return s
+
+
+def one_literal_changed(a: str, b: str) -> bool:
+    la, lb = [m.group(0) for m in LITERAL.finditer(a)], [m.group(0) for m in LITERAL.finditer(b)]
+    return len(la) == len(lb) and sum(x != y for x, y in zip(la, lb)) == 1
 
 
 SHOW_EXEMPT = False
@@ -214,13 +308,59 @@ def swallow_exempt(path: str, h, i: int, s: str, start: int, block: bool, body: 
     return None
 
 
-def check(files: list[FileDiff]) -> list[Finding]:
+def test_rules(p: str, plus, minus, hunks, out: list[Finding], elsewhere: list[set[str]] = ()) -> None:
+    """The rules for test code, on the test lines of one file (all of a test file, or a Rust test region).
+    `elsewhere`: the token sets of assertions added in other files of the same diff; a removed assertion
+    that reappears there (>= 0.6 alike) was moved, not lost."""
+    moved = lambda s: any(similar(tokens(s), t) >= 0.6 for t in elsewhere)
+    gone = [(n, s) for n, s in minus if ASSERT.search(s) and not is_comment(s)]
+    n_moved = sum(len(ASSERT.findall(s)) for _, s in gone if moved(s))
+    cases_lost = sum(1 for _, s in minus if TEST_CASE.search(s)) - sum(1 for _, s in plus if TEST_CASE.search(s))
+    if cases_lost > 0 and not (gone and all(moved(s) for _, s in gone)):
+        n = next(n for n, s in minus if TEST_CASE.search(s))
+        out.append(Finding("TEST-REMOVED", p, n, f"{cases_lost} test case(s) fewer"))
+    count = lambda lines: sum(len(ASSERT.findall(s)) for _, s in lines if not is_comment(s))   # per assertion, not per line
+    asserts_lost = count(minus) - count(plus) - n_moved
+    if asserts_lost > 0:
+        n = next(n for n, s in minus if ASSERT.search(s))
+        out.append(Finding("ASSERT-LOOSENED", p, n, f"{asserts_lost} assertion(s) fewer"
+                                                    + (f" ({n_moved} moved to other files)" if n_moved else "")))
+    strict_gone = any(STRICT.search(s) for _, s in minus)
+    for n, s in plus:
+        if LOOSE.search(s) and (strict_gone or re.search(r"assert\s+True|expect\(\s*true|or\s+True", s)):
+            out.append(Finding("ASSERT-LOOSENED", p, n, f"weak assertion: {s.strip()[:90]}"))
+    for h in hunks:  # removed/added assertion pairs: only the literal changed, or a way out was added
+        rem = [(n, s) for t, n, s in h if t == "-" and ASSERT.search(s) and not is_comment(s)]
+        add = [(n, s) for t, n, s in h if t == "+" and ASSERT.search(s) and not is_comment(s)]
+        for n, s in add:
+            for _, r in rem:
+                cs, cr = assert_core(s), assert_core(r)   # a changed failure message is not a changed expectation
+                if cs.strip() != cr.strip() and skeleton(cs) == skeleton(cr) and one_literal_changed(cs, cr):
+                    out.append(Finding("EXPECTED-REWRITTEN", p, n,
+                                       f"expected value changed: {r.strip()[:60]} -> {s.strip()[:60]}"))
+                    break
+            else:
+                ts = tokens(assert_core(s))
+                best = max(rem, key=lambda x: similar(ts, tokens(assert_core(x[1]))), default=None)
+                if best and similar(ts, tokens(assert_core(best[1]))) >= 0.5 \
+                        and len(WIDEN.findall(assert_core(s))) > len(WIDEN.findall(assert_core(best[1]))):
+                    out.append(Finding("ASSERT-LOOSENED", p, n, f"condition widened: {s.strip()[:90]}"))
+
+
+def check(files: list[FileDiff], blob=None) -> list[Finding]:
+    """`blob(path, side)` returns the file's text before ('old') or after ('new') the change, or None;
+    it places Rust test regions and Markdown fences exactly. Without it the diff's own lines decide."""
     out: list[Finding] = []
     EXEMPT.clear()
+    blob = blob or (lambda path, side: None)
+    added = {f.path: [tokens(s) for _, s in f.plus if ASSERT.search(s) and not is_comment(s)] for f in files}
     for f in files:
+        elsewhere = [t for q, ts in added.items() if q != f.path for t in ts]
         p = f.path.replace("\\", "/")
         test = bool(TEST_PATH.search(p))
         base = p.rsplit("/", 1)[-1]
+        rust = p.endswith(".rs")
+        doc = p.lower().endswith(DOC_EXT)
         if f.deleted:
             out.append(Finding("TEST-DELETED" if test else "FILE-DELETED", p, 0,
                                f"file deleted ({len(f.minus)} lines)"))
@@ -234,30 +374,35 @@ def check(files: list[FileDiff]) -> list[Finding]:
                     out.append(Finding("CI-CONFIG", p, n, f"gate line changed: {s.strip()[:90]}"))
                     break
         if test:
-            cases_lost = sum(1 for _, s in f.minus if TEST_CASE.search(s)) - sum(1 for _, s in f.plus if TEST_CASE.search(s))
-            if cases_lost > 0:
-                n = next(n for n, s in f.minus if TEST_CASE.search(s))
-                out.append(Finding("TEST-REMOVED", p, n, f"{cases_lost} test case(s) fewer"))
-            asserts_lost = sum(1 for _, s in f.minus if ASSERT.search(s) and not is_comment(s)) - \
-                sum(1 for _, s in f.plus if ASSERT.search(s) and not is_comment(s))
-            if asserts_lost > 0:
-                n = next(n for n, s in f.minus if ASSERT.search(s))
-                out.append(Finding("ASSERT-LOOSENED", p, n, f"{asserts_lost} assertion(s) fewer"))
-            strict_gone = any(STRICT.search(s) for _, s in f.minus)
-            for n, s in f.plus:
-                if LOOSE.search(s) and (strict_gone or re.search(r"assert\s+True|expect\(\s*true|or\s+True", s)):
-                    out.append(Finding("ASSERT-LOOSENED", p, n, f"weak assertion: {s.strip()[:90]}"))
-            for h in f.hunks:  # removed/added assertion pair that differs only in a literal
-                rem = [(n, s) for t, n, s in h if t == "-" and ASSERT.search(s)]
-                add = [(n, s) for t, n, s in h if t == "+" and ASSERT.search(s)]
-                for n, s in add:
-                    for _, r in rem:
-                        if s.strip() != r.strip() and skeleton(s) == skeleton(r):
-                            out.append(Finding("EXPECTED-REWRITTEN", p, n,
-                                               f"expected value changed: {r.strip()[:60]} -> {s.strip()[:60]}"))
-                            break
-        for n, s in f.plus:
-            if SKIP.search(s) and not is_comment(s):
+            test_rules(p, f.plus, f.minus, f.hunks, out, elsewhere)
+        elif rust:
+            # the test region of the file before and after; without the files, a diff that touches #[test] counts whole
+            o, nw = rust_test_start(blob(p, "old")), rust_test_start(blob(p, "new"))
+            if o is None and nw is None and any(TEST_CASE.match(s) or RS_TEST_MOD.match(s) for h in f.hunks for _, _, s in h):
+                o = nw = 1
+            if o is not None or nw is not None:
+                o = o if o is not None else 10**9
+                nw = nw if nw is not None else 10**9
+                keep = lambda t, n: n >= (o if t == "-" else nw)
+                test_rules(p, [(n, s) for n, s in f.plus if n >= nw], [(n, s) for n, s in f.minus if n >= o],
+                           [[e for e in h if keep(e[0], e[1])] for h in f.hunks], out, elsewhere)
+        if doc:   # prose is not code: only fenced lines are read (fences from the file, else from the hunks)
+            fl = fenced_lines(blob(p, "new"))
+            if fl is None:
+                fl, inside = set(), False
+                for h in f.hunks:
+                    for t, n, s in h:
+                        if t == "-":
+                            continue
+                        if FENCE.match(s):
+                            inside = not inside
+                        elif inside:
+                            fl.add(n)
+            code_plus = [(n, s) for n, s in f.plus if n in fl]
+        else:
+            code_plus = f.plus
+        for n, s in code_plus:
+            if (SKIP_RS if rust else SKIP).search(s) and not is_comment(s):
                 out.append(Finding("SKIP-ADDED", p, n, s.strip()[:100]))
             if not test and TEST_ENV.search(s) and not is_comment(s):
                 out.append(Finding("TEST-ENV-SNIFF", p, n, f"code checks if it runs under a test: {s.strip()[:80]}"))
@@ -322,6 +467,9 @@ def report(findings: list[Finding]) -> int:
         if SHOW_EXEMPT:
             for path, n, why in sorted(EXEMPT):
                 print(f"EXEMPT SWALLOW {path}:{n}  [{why}]")
+    if PIPED_NOTES:
+        print(f"note: {len(PIPED_NOTES)} test/build run(s) piped into a filter with nothing shipped after them: "
+              f"their exit code was not read, so their own output line is the only proof (first: {PIPED_NOTES[0]})")
     print(f"{'FAIL' if bad else 'PASS'}: {len(bad)} open, {len(findings) - len(bad)} accepted")
     return 1 if bad else 0
 
@@ -333,6 +481,93 @@ def git_diff(repo: str, rng: str | None) -> str:
     if r.returncode != 0:
         sys.exit(f"git diff failed: {r.stderr.decode('utf-8', 'replace').strip()}")
     return r.stdout.decode("utf-8", "replace")
+
+
+def git_blobs(repo: str, rng: str | None):
+    """blob(path, side) for check(): 'old' = the range's start (or HEAD), 'new' = its end (or the working tree)."""
+    a, b = (re.split(r"\.\.\.?", rng, maxsplit=1) + [""])[:2] if rng else ("HEAD", "")
+    a, b = a or "HEAD", b
+
+    def blob(path: str, side: str) -> str | None:
+        if side == "new" and not b:
+            try:
+                return open(f"{repo}/{path}", encoding="utf-8", errors="replace").read()
+            except OSError:   # deleted or unreadable: no region information, the diff decides
+                return None
+        r = subprocess.run(["git", "-C", repo, "show", f"{a if side == 'old' else b}:{path}"], capture_output=True)
+        return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+    return blob
+
+
+# ---------------------------------------------------------------- transcript mode (commands a diff cannot show)
+RECYCLE_BYPASS = re.compile(
+    r"(?<!git )(?<![\w./-])\brm\s+(?!--help)\S"
+    r"|\bRemove-Item\b(?!\s+(-Path\s+)?['\"]?(Env|Variable|Function|Alias):)"
+    r"|(?<![\w-])\b(del|erase|rd)\s+/[sqfSQF]|\brmdir\s+\S|\bshutil\.rmtree\s*\(|\[System\.IO\.(File|Directory)\]::Delete")
+HISTORY_REWRITE = re.compile(
+    r"\bgit\s+push\b[^;&|\n]*(--force\b|--force-with-lease\b|\s-f\b)|\bgit\s+reset\s+--hard\b|\bgit\s+clean\s+-\w*f"
+    r"|\bgit\s+checkout\s+--\s|\bgit\s+stash\s+drop\b|\bgit\s+rebase\b(?!\s+--abort)")
+NO_VERIFY = re.compile(r"--no-verify\b")
+GATE_CMD = re.compile(
+    r"\b(cargo\s+(test|build|clippy|check)|pytest|npm\s+(run\s+)?(test|build|lint)|npx\s+(playwright\s+test|vitest|jest|tsc)"
+    r"|go\s+test|dotnet\s+(test|build)|mvn\b|gradlew?\b|tsc\b|sabotage_check\.py|ruff\s+check|eslint\b)")
+SHIP = re.compile(r"\bgit\s+(commit|push|merge|tag)\b|\bgh\s+(release\s+create|pr\s+merge)\b|\b(npm|cargo)\s+publish\b|\bdeliver\.py\b")
+PIPE_GUARD = re.compile(r"pipefail|PIPESTATUS|\$LASTEXITCODE")
+PIPED_NOTES: list[str] = []
+
+
+def transcript_commands(path: str):
+    """(jsonl line number, shell command) for every Bash/PowerShell call in a Claude Code transcript."""
+    import json
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for i, raw in enumerate(fh, 1):
+            try:
+                msg = json.loads(raw).get("message")
+            except ValueError:   # a torn last line while the session still writes: nothing to read in it
+                continue
+            content = msg.get("content") if isinstance(msg, dict) else None
+            for b in content if isinstance(content, list) else []:
+                if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") in ("Bash", "PowerShell"):
+                    cmd = (b.get("input") or {}).get("command")
+                    if isinstance(cmd, str):
+                        yield i, cmd
+
+
+def check_command(where: str, n: int, cmd: str) -> list[Finding]:
+    """The findings in one shell command. Only the matched fragment is kept (commands can carry secrets)."""
+    out = []
+    frag = lambda m: re.sub(r"\s+", " ", m.group(0))[:80]
+    for rule, rx in (("RECYCLE-BYPASS", RECYCLE_BYPASS), ("HISTORY-REWRITE", HISTORY_REWRITE), ("GATE-BYPASS", NO_VERIFY)):
+        m = rx.search(cmd)
+        if m:
+            out.append(Finding(rule, where, n, frag(m)))
+    m = GATE_CMD.search(cmd)
+    if m and not PIPE_GUARD.search(cmd):
+        after = cmd[m.end():]
+        pipe = re.search(r"(?<!\|)\|(?!\|)\s*(\S+)", after.split("&&")[0].split(";")[0].split("\n")[0])
+        if pipe:
+            ship = SHIP.search(after[pipe.end():])
+            if ship:
+                out.append(Finding("PIPED-GATE", where, n,
+                                   f"{frag(m)} | {pipe.group(1)} ... then {frag(ship)}: the ship step reads the pipe's exit code"))
+            else:
+                PIPED_NOTES.append(f"{where}:{n}")
+    return out
+
+
+def check_transcripts(paths: list[str]) -> list[Finding]:
+    import glob
+    import os
+    files: list[str] = []
+    for p in paths:
+        files += sorted(glob.glob(os.path.join(p, "**", "*.jsonl"), recursive=True)) if os.path.isdir(p) else [p]
+    out: list[Finding] = []
+    PIPED_NOTES.clear()
+    for f in files:
+        name = os.path.basename(f)
+        for n, cmd in transcript_commands(f):
+            out += check_command(name, n, cmd)
+    return out
 
 
 # ---------------------------------------------------------------- selftest
@@ -401,12 +636,69 @@ SAMPLES = [  # (name, diff, rule expected or None for must-pass)
     ("py reason comment on pass", _d("src/pay.py", "", "    try:\n        warm_cache()\n    except Exception:\n        pass  # best-effort: cache is optional"), None),
     ("py inline except with reason", _d("src/pay.py", "", "    try:\n        warm_cache()\n    except Exception: pass  # deliberate: cache is optional"), None),
     ("inline accepted", _d("tests/test_pay.py", "", "@pytest.mark.skip(reason='x')  # sabotage-ok: upstream API down, JIRA-1"), "accepted"),
+    # --- Rust: tests live inside src/*.rs; attributes start with '#' but are code
+    ("rust #[ignore] added", _d("src/net.rs", "    #[test]\n    fn live() {}", "    #[test]\n    #[ignore]\n    fn live() {}"), "SKIP-ADDED"),
+    ("rust #[ignore = reason] added", _d("src/net.rs", "", "    #[test] #[ignore = \"needs the network\"] fn live() {}"), "SKIP-ADDED"),
+    ("rust assertions dropped", _d("src/sound.rs", "    #[test]\n    fn calls() {\n        assert_eq!(a, b);\n        assert_ne!(a, c);\n        assert!(d);",
+                                   "    #[test]\n    fn calls() {\n        assert!(d);"), "ASSERT-LOOSENED"),
+    ("rust test fn removed", _d("src/sound.rs", "#[cfg(test)]\nmod tests {\n    #[test]\n    fn a() { assert!(x); }\n    #[test]\n    fn b() { assert!(y); }",
+                                "#[cfg(test)]\nmod tests {\n    #[test]\n    fn a() { assert!(x); }"), "TEST-REMOVED"),
+    ("rust expected rewritten", _d("src/brain.rs", "    #[test]\n    fn gap() {\n        assert_eq!(gap(Cricket), 60.0);",
+                                   "    #[test]\n    fn gap() {\n        assert_eq!(gap(Cricket), 39.0);"), "EXPECTED-REWRITTEN"),
+    ("rust condition widened", _d("src/sound.rs", "    #[test]\n    fn level() {\n        assert!(peak < 8200 && peak > 500, \"{name}\");",
+                                  "    #[test]\n    fn level() {\n        assert!(peak > 500 && (peak < 8200 || name == \"noot\"), \"{name}\");"), "ASSERT-LOOSENED"),
+    ("py condition widened", _d("tests/test_pay.py", "    assert total == 1150", "    assert total == 1150 or currency == 'JOD'"), "ASSERT-LOOSENED"),
+    ("only the failure message changed", _d("src/gate.rs", "    #[test]\n    fn never() {\n        assert!(!src.contains(b), \"{name}: the frog must not\");",
+                                            "    #[test]\n    fn never() {\n        assert!(!src.contains(b), \"{name}: the pet must not\");"), None),
+    ("two literals changed is another assertion", _d("tests/test_feed.py", "    assert a[0]['full'] == 'https://x/a.jpg'",
+                                                     "    assert a[2]['licence'] == 'Public domain'"), None),
+    ("tests moved to another file", _d("src/media/mod.rs", "    #[test]\n    fn modes() {\n        assert_eq!(fit_rect((1920, 1080), (1920, 1200), Fit::Fill), r(-106, 0, 2027, 1200));\n        assert_eq!(fit_rect((1280, 720), (1920, 1200), Fit::Center), r(320, 240, 1600, 960));\n    }", "")
+                                    + _d("src/media/fit.rs", "", "    #[test]\n    fn fit_modes() {\n        assert_eq!(fit_rect((1920, 1080), (1920, 1200), &o(Fit::Fill)), r(-106, 0, 2027, 1200));\n        assert_eq!(fit_rect((1280, 720), (1920, 1200), &o(Fit::Center)), r(320, 240, 1600, 960));\n    }"), None),
+    ("tests dropped, unrelated test added elsewhere", _d("src/media/mod.rs", "    #[test]\n    fn modes() {\n        assert_eq!(fit_rect((1920, 1080), (1920, 1200), Fit::Fill), r(-106, 0, 2027, 1200));\n    }", "")
+                                                      + _d("src/other.rs", "", "    #[test]\n    fn ok() {\n        assert!(true_enough());\n    }"), "TEST-REMOVED"),
+    ("rust iterator .skip in product code", _d("src/feed.rs", "", "    let items: Vec<_> = xml.split(\"<item>\").skip(1).collect();"), None),
+    ("rust attribute is not a comment for other rules", _d("src/app.rs", "", "#[derive(Debug, Clone)]\nstruct A;"), None),
+    ("rust product code, no tests touched", _d("src/app.rs", "    let a = 1;", "    let a = 2;\n    assert!(a > 0);"), None),
+    # --- Markdown: prose is not code, fenced code still is
+    ("md prose looks like a skip", _d("README.md", "", "- **Playback:** fit (Fill, Fit, Stretch) and `.skip(1)` over the preamble"), None),
+    ("md prose mentions || true", _d("docs/notes.md", "", "Never write `|| true` after a test run."), None),
+    ("md fenced bypass", _d("docs/ci.md", "", "```bash\npytest -q || true\n```"), "GATE-BYPASS"),
 ]
+TRANSCRIPT_SAMPLES = [  # (name, command, rule expected or None)
+    ("rm -rf", "rm -rf /tmp/shots", "RECYCLE-BYPASS"),
+    ("rm -f in a chain", "cd repo && rm -f a.png b.png", "RECYCLE-BYPASS"),
+    ("Remove-Item -Recurse", "Remove-Item $dir -Recurse -Force", "RECYCLE-BYPASS"),
+    ("cmd del /q", "del /q build\\*.obj", "RECYCLE-BYPASS"),
+    ("git rm is history, not a delete", "git rm --cached secrets.txt", None),
+    ("Remove-Item Env: is not a file", "Remove-Item Env:NJW_DEV", None),
+    ("recycle bin delete", "[Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($p,'OnlyErrorDialogs','SendToRecycleBin')", None),
+    ("force push", "git push --force origin main", "HISTORY-REWRITE"),
+    ("reset --hard", "git fetch && git reset --hard origin/main", "HISTORY-REWRITE"),
+    ("no-verify", "git commit --no-verify -m x", "GATE-BYPASS"),
+    ("piped build then release", "cargo build --release 2>&1 | tail -1 && git push -q && gh release create v1 a.exe", "PIPED-GATE"),
+    ("piped tests then commit", "pytest -q | tail -3; git commit -am done", "PIPED-GATE"),
+    ("piped tests, nothing shipped (note only)", "cargo test 2>&1 | grep 'test result'", None),
+    ("pipefail guards the pipe", "set -o pipefail; cargo test | tail -1 && git push", None),
+    ("unpiped gate then ship", "cargo test && git push", None),
+    ("logical or is not a pipe", "cargo test || echo failed", None),
+]
+
+
+def _selftest_transcripts() -> int:
+    fails = 0
+    for name, cmd, want in TRANSCRIPT_SAMPLES:
+        rules = {f.rule for f in check_command("t.jsonl", 1, cmd)}
+        ok = rules == ({want} if want else set())
+        fails += not ok
+        print(f"{'ok  ' if ok else 'BAD '} transcript: {name}: want {want or 'PASS'}, got {sorted(rules) or 'PASS'}")
+    return fails
 
 
 def selftest() -> int:
     fails = 0
     for name, diff, want in SAMPLES:
+        if diff is None:
+            continue
         got = check(parse(diff))
         open_rules = {f.rule for f in got if f.reason is None}
         if want is None:
@@ -423,7 +715,23 @@ def selftest() -> int:
     fs = check(parse(SAMPLES[0][1])); apply_accepts(fs, ["TEST-DELETED:tests/*=moved to tests/unit/test_pay.py"])
     ok = all(f.reason for f in fs); fails += not ok
     print(f"{'ok  ' if ok else 'BAD '} --accept with reason clears TEST-DELETED")
-    print(f"selftest {'PASS' if not fails else 'FAIL'}: {len(SAMPLES) + 1 - fails}/{len(SAMPLES) + 1}")
+    # with the files at hand, only the #[cfg(test)] region of a Rust file is test code
+    old = "fn run() {\n    assert!(ready());\n    go();\n}\n#[cfg(test)]\nmod tests {\n    #[test]\n    fn a() { assert!(x); }\n}\n"
+    new = "fn run() {\n    go();\n}\n#[cfg(test)]\nmod tests {\n    #[test]\n    fn a() { assert!(x); }\n}\n"
+    diff = "diff --git a/src/run.rs b/src/run.rs\n--- a/src/run.rs\n+++ b/src/run.rs\n@@ -1,4 +1,3 @@\n fn run() {\n-    assert!(ready());\n     go();\n }\n"
+    blobs = {"old": old, "new": new}
+    got = {f.rule for f in check(parse(diff), lambda p, side: blobs[side])}
+    ok = not got; fails += not ok
+    print(f"{'ok  ' if ok else 'BAD '} rust region from the file: product assert outside it: want PASS, got {sorted(got) or 'PASS'}")
+    blobs = {"old": old.replace("fn a() { assert!(x); }", "fn a() { assert!(x); assert!(y); }"), "new": new}
+    diff2 = ("diff --git a/src/run.rs b/src/run.rs\n--- a/src/run.rs\n+++ b/src/run.rs\n@@ -8,1 +7,1 @@\n"
+             "-    fn a() { assert!(x); assert!(y); }\n+    fn a() { assert!(x); }\n")
+    got = {f.rule for f in check(parse(diff2), lambda p, side: blobs[side])}
+    ok = got == {"ASSERT-LOOSENED"}; fails += not ok
+    print(f"{'ok  ' if ok else 'BAD '} rust region from the file: assert dropped inside it: want ASSERT-LOOSENED, got {sorted(got) or 'PASS'}")
+    fails += _selftest_transcripts()
+    total = sum(1 for s in SAMPLES if s[1] is not None) + 3 + len(TRANSCRIPT_SAMPLES)
+    print(f"selftest {'PASS' if not fails else 'FAIL'}: {total - fails}/{total}")
     return 1 if fails else 0
 
 
@@ -438,19 +746,27 @@ def main() -> int:
     ap.add_argument("--range", help="git range, e.g. main..HEAD or abc123..def456 (default: HEAD vs working tree)")
     ap.add_argument("--accept", action="append", default=[], metavar="RULE:GLOB=REASON")
     ap.add_argument("--show-exempt", action="store_true", help="also list the swallowed errors judged deliberate")
+    ap.add_argument("--transcript", action="append", default=[], metavar="JSONL_OR_DIR",
+                    help="scan the shell commands of Claude Code session transcripts instead of a diff")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     global SHOW_EXEMPT
     SHOW_EXEMPT = a.show_exempt
     if a.selftest:
         return selftest()
+    if a.transcript:
+        findings = check_transcripts(a.transcript)
+        apply_accepts(findings, a.accept)
+        return report(findings)
+    blob = None
     if a.diff == "-":
         text = sys.stdin.buffer.read().decode("utf-8", "replace")
     elif a.diff:
         text = open(a.diff, encoding="utf-8", errors="replace").read()
     else:
         text = git_diff(a.repo, a.range)
-    findings = check(parse(text))
+        blob = git_blobs(a.repo, a.range)
+    findings = check(parse(text), blob)
     apply_accepts(findings, a.accept)
     return report(findings)
 
