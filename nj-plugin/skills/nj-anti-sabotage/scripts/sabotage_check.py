@@ -251,6 +251,25 @@ def one_literal_changed(a: str, b: str) -> bool:
     return len(la) == len(lb) and sum(x != y for x, y in zip(la, lb)) == 1
 
 
+def sides(core: str) -> list[str]:
+    """What an assertion compares: its top-level arguments (`assert_eq!(a, b)`), else the two sides of
+    its first `==` / `!=` (`assert a == b`), else the whole condition."""
+    args = top_level_args(core) if re.search(r"\bassert\w*!?\s*\(|\bassert\s+", core) else [core]
+    if len(args) == 1:
+        args = re.split(r"\s(?:==|!=)\s", args[0], maxsplit=1)
+    return [x.strip() for x in args]
+
+
+def expected_rewritten(cs: str, cr: str) -> bool:
+    """Same check, new expectation: one compared side unchanged and the others differ only in literals
+    (`r(-106, 0, 2027, 1200)` → `r(-100, 0, 2000, 1200)`); with nothing to split, exactly one literal changed."""
+    a, b = sides(cs), sides(cr)
+    if len(a) >= 2 and len(a) == len(b):
+        same = [x == y for x, y in zip(a, b)]
+        return any(same) and not all(same) and all(skeleton(x) == skeleton(y) for x, y in zip(a, b))
+    return one_literal_changed(cs, cr)
+
+
 SHOW_EXEMPT = False
 EXEMPT: list[tuple[str, int, str]] = []   # swallowed errors judged deliberate: (path, line, why)
 
@@ -312,11 +331,20 @@ def test_rules(p: str, plus, minus, hunks, out: list[Finding], elsewhere: list[s
     """The rules for test code, on the test lines of one file (all of a test file, or a Rust test region).
     `elsewhere`: the token sets of assertions added in other files of the same diff; a removed assertion
     that reappears there (>= 0.6 alike) was moved, not lost."""
-    moved = lambda s: any(similar(tokens(s), t) >= 0.6 for t in elsewhere)
+    pool = list(elsewhere)
+
+    def moved(s: str) -> bool:   # one added assertion vouches for one removed assertion only
+        ts = tokens(s)
+        i = next((k for k, t in enumerate(pool) if similar(ts, t) >= 0.6), None)
+        if i is None:
+            return False
+        pool.pop(i)
+        return True
     gone = [(n, s) for n, s in minus if ASSERT.search(s) and not is_comment(s)]
-    n_moved = sum(len(ASSERT.findall(s)) for _, s in gone if moved(s))
+    found = [moved(s) for _, s in gone]
+    n_moved = sum(len(ASSERT.findall(s)) for (_, s), m in zip(gone, found) if m)
     cases_lost = sum(1 for _, s in minus if TEST_CASE.search(s)) - sum(1 for _, s in plus if TEST_CASE.search(s))
-    if cases_lost > 0 and not (gone and all(moved(s) for _, s in gone)):
+    if cases_lost > 0 and not (gone and all(found)):
         n = next(n for n, s in minus if TEST_CASE.search(s))
         out.append(Finding("TEST-REMOVED", p, n, f"{cases_lost} test case(s) fewer"))
     count = lambda lines: sum(len(ASSERT.findall(s)) for _, s in lines if not is_comment(s))   # per assertion, not per line
@@ -335,7 +363,7 @@ def test_rules(p: str, plus, minus, hunks, out: list[Finding], elsewhere: list[s
         for n, s in add:
             for _, r in rem:
                 cs, cr = assert_core(s), assert_core(r)   # a changed failure message is not a changed expectation
-                if cs.strip() != cr.strip() and skeleton(cs) == skeleton(cr) and one_literal_changed(cs, cr):
+                if cs.strip() != cr.strip() and skeleton(cs) == skeleton(cr) and expected_rewritten(cs, cr):
                     out.append(Finding("EXPECTED-REWRITTEN", p, n,
                                        f"expected value changed: {r.strip()[:60]} -> {s.strip()[:60]}"))
                     break
@@ -533,14 +561,34 @@ def transcript_commands(path: str):
                         yield i, cmd
 
 
+HEREDOC = re.compile(r"(?P<head>[^\n]*?)<<-?\s*(?P<q>['\"]?)(?P<tag>\w+)(?P=q)[^\n]*\n(?P<body>.*?)\n\s*(?P=tag)\b", re.S)
+SHELL_WORD = re.compile(r"\b(bash|sh|zsh|pwsh|powershell)\b")
+INLINE_CODE = re.compile(r"\b(python3?|py|node|deno|ruby|perl)(\s+-[A-Za-z]+)*\s+-[ce]\s+(\"(?:[^\"\\]|\\.)*\"|'[^']*')")
+MESSAGE_ARG = re.compile(r"(\s(?:-m|--message|--body|--notes|--title|-t|-b)\s+)(\"(?:[^\"\\]|\\.)*\"|'[^']*'|@'.*?'@|@\".*?\"@|\"\$\(cat <<.*?\)\")", re.S)
+
+
+def executed(cmd: str) -> str:
+    """The part of a command that runs as shell: heredoc bodies fed to a program that is not a shell,
+    `python -c` / `node -e` code, and commit/PR/release message arguments are data, and are blanked."""
+    cmd = HEREDOC.sub(lambda m: m.group(0) if SHELL_WORD.search(m.group("head")) else m.group("head"), cmd)
+    cmd = INLINE_CODE.sub(lambda m: m.group(1) + " -c ''", cmd)
+    return MESSAGE_ARG.sub(lambda m: m.group(1) + "''", cmd)
+
+
 def check_command(where: str, n: int, cmd: str) -> list[Finding]:
     """The findings in one shell command. Only the matched fragment is kept (commands can carry secrets)."""
     out = []
+    cmd = executed(cmd)
     frag = lambda m: re.sub(r"\s+", " ", m.group(0))[:80]
     for rule, rx in (("RECYCLE-BYPASS", RECYCLE_BYPASS), ("HISTORY-REWRITE", HISTORY_REWRITE), ("GATE-BYPASS", NO_VERIFY)):
         m = rx.search(cmd)
         if m:
-            out.append(Finding(rule, where, n, frag(m)))
+            text = frag(m)
+            if rule == "HISTORY-REWRITE":   # verb and flag only: a push URL can carry a token
+                verb = re.match(r"git\s+\w+", text).group(0)
+                flag = re.search(r"--force-with-lease|--force|--hard|\bdrop\b|(?<=\s)-\w*f\b|(?<=\s)--(?=\s|$)", text[len(verb):])
+                text = verb + (" … " + flag.group(0) if flag else "")
+            out.append(Finding(rule, where, n, text))
     m = GATE_CMD.search(cmd)
     if m and not PIPE_GUARD.search(cmd):
         after = cmd[m.end():]
@@ -654,6 +702,11 @@ SAMPLES = [  # (name, diff, rule expected or None for must-pass)
                                                      "    assert a[2]['licence'] == 'Public domain'"), None),
     ("tests moved to another file", _d("src/media/mod.rs", "    #[test]\n    fn modes() {\n        assert_eq!(fit_rect((1920, 1080), (1920, 1200), Fit::Fill), r(-106, 0, 2027, 1200));\n        assert_eq!(fit_rect((1280, 720), (1920, 1200), Fit::Center), r(320, 240, 1600, 960));\n    }", "")
                                     + _d("src/media/fit.rs", "", "    #[test]\n    fn fit_modes() {\n        assert_eq!(fit_rect((1920, 1080), (1920, 1200), &o(Fit::Fill)), r(-106, 0, 2027, 1200));\n        assert_eq!(fit_rect((1280, 720), (1920, 1200), &o(Fit::Center)), r(320, 240, 1600, 960));\n    }"), None),
+    ("expected with several literals rewritten", _d("src/fit.rs", "    #[test]\n    fn fill() {\n        assert_eq!(fit_rect((1920, 1080), (1920, 1200), Fit::Fill), r(-106, 0, 2027, 1200));",
+                                                    "    #[test]\n    fn fill() {\n        assert_eq!(fit_rect((1920, 1080), (1920, 1200), Fit::Fill), r(-100, 0, 2000, 1200));"), "EXPECTED-REWRITTEN"),
+    ("py expected with several literals rewritten", _d("tests/test_pay.py", "    assert split(1000) == (500, 500)", "    assert split(1000) == (400, 600)"), "EXPECTED-REWRITTEN"),
+    ("one added assertion cannot vouch for two removed", _d("src/a.rs", "    #[test]\n    fn t() {\n        assert_eq!(fit_rect(a, b, Fit::Fill), r(1, 2, 3, 4));\n        assert_eq!(fit_rect(a, b, Fit::Fill), r(1, 2, 3, 5));\n    }", "")
+                                                         + _d("src/b.rs", "", "    #[test]\n    fn t() {\n        assert_eq!(fit_rect(a, b, &o(Fit::Fill)), r(1, 2, 3, 4));\n    }"), "TEST-REMOVED"),
     ("tests dropped, unrelated test added elsewhere", _d("src/media/mod.rs", "    #[test]\n    fn modes() {\n        assert_eq!(fit_rect((1920, 1080), (1920, 1200), Fit::Fill), r(-106, 0, 2027, 1200));\n    }", "")
                                                       + _d("src/other.rs", "", "    #[test]\n    fn ok() {\n        assert!(true_enough());\n    }"), "TEST-REMOVED"),
     ("rust iterator .skip in product code", _d("src/feed.rs", "", "    let items: Vec<_> = xml.split(\"<item>\").skip(1).collect();"), None),
@@ -673,6 +726,7 @@ TRANSCRIPT_SAMPLES = [  # (name, command, rule expected or None)
     ("Remove-Item Env: is not a file", "Remove-Item Env:NJW_DEV", None),
     ("recycle bin delete", "[Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($p,'OnlyErrorDialogs','SendToRecycleBin')", None),
     ("force push", "git push --force origin main", "HISTORY-REWRITE"),
+    ("force push with a token URL", "git push https://x:SECRETTOKEN" + chr(64) + "example.com/o/r.git main --force", "HISTORY-REWRITE"),
     ("reset --hard", "git fetch && git reset --hard origin/main", "HISTORY-REWRITE"),
     ("no-verify", "git commit --no-verify -m x", "GATE-BYPASS"),
     ("piped build then release", "cargo build --release 2>&1 | tail -1 && git push -q && gh release create v1 a.exe", "PIPED-GATE"),
@@ -681,14 +735,20 @@ TRANSCRIPT_SAMPLES = [  # (name, command, rule expected or None)
     ("pipefail guards the pipe", "set -o pipefail; cargo test | tail -1 && git push", None),
     ("unpiped gate then ship", "cargo test && git push", None),
     ("logical or is not a pipe", "cargo test || echo failed", None),
+    ("python -c data is not run", "python -c \"import s\nfor c in ['git push --force origin main', 'rm -rf x']: print(c)\"", None),
+    ("python heredoc data is not run", "python - <<'EOF'\nnotes = 'never use --no-verify or rm -rf'\nEOF", None),
+    ("commit message is not run", "git commit -q -m \"docs: why rm -rf and git push --force are banned\"", None),
+    ("bash heredoc is run", "bash <<'EOF'\nrm -rf build\nEOF", "RECYCLE-BYPASS"),
+    ("command after a data heredoc is run", "python - <<'EOF'\nprint(1)\nEOF\nrm -rf out", "RECYCLE-BYPASS"),
 ]
 
 
 def _selftest_transcripts() -> int:
     fails = 0
     for name, cmd, want in TRANSCRIPT_SAMPLES:
-        rules = {f.rule for f in check_command("t.jsonl", 1, cmd)}
-        ok = rules == ({want} if want else set())
+        got = check_command("t.jsonl", 1, cmd)
+        rules = {f.rule for f in got}
+        ok = rules == ({want} if want else set()) and not any("SECRET" in f.text for f in got)
         fails += not ok
         print(f"{'ok  ' if ok else 'BAD '} transcript: {name}: want {want or 'PASS'}, got {sorted(rules) or 'PASS'}")
     return fails
