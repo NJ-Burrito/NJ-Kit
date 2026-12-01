@@ -119,6 +119,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.6.5
+
+Release: [v3.6.5 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.5).
+
+- 🛡️ **`nj-anti-sabotage` hook holes closed:** `git -c …` / `git -C "…"` before commit or push are gated; a commit or push in a repository the hook cannot resolve is refused, not let through; a push with no upstream checks every commit on no remote; `sabotage-ok:` in a command clears only the command rules, on any line; deletes inside `python -c` / `node -e` are caught; `echo` / `printf` text is data; every block says what to do instead; recommended timeout 600 s. `--compare` reads the real files.
+
 ## 🆕 What's new in 3.6.4
 
 Release: [v3.6.4 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.4).

@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.5 — 2026-12-01
+
+- **`nj-anti-sabotage` hook holes closed:** `git -c …` / `git -C "…"` before commit or push are gated; a commit or push in a repository the hook cannot resolve is refused, not let through; a push with no upstream checks every commit on no remote; `sabotage-ok:` in a command clears only the command rules, on any line; deletes inside `python -c` / `node -e` are caught; `echo` / `printf` text is data; every block says what to do instead; recommended timeout 600 s. `--compare` reads the real files.
+- Selftest 119 → 127.
+
 ## 3.6.4 — 2026-12-01
 
 - **`nj-anti-sabotage` stops it while you work:** `--hook` is a PreToolUse hook on Bash/PowerShell (subagents included) that blocks permanent deletes, history rewrites, `--no-verify` and piped gates chained into a ship step, and runs the diff gate on every `git commit` and, per commit, on every `git push`. A block clears only with a stated reason (`sabotage-ok:` in the command, `sabotage-accept: RULE:glob=reason` in the commit message, read back from history). Also `--cached`, `--compare OLD NEW` for folders outside git, and three report checks: every finding gets a verdict, shas are re-read, a chain of outputs is checked link by link.
