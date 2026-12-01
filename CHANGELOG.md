@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.6.8 — 2026-12-01
+
+- `nj-agent-halo`: the Lens Warden look (`d`: a thin role-colour line with a champagne hairline, a night-glass tab with the eye mark, the face and TYPE: name) is now the default; 11 crew colours, with a copper for the automator and its new face (`faces/automator.webp`); the self-test counts 11.
+- `nj-ui-motion-laws`: eight companion rules for explanatory motion (E1 to E8: show the broken version first, one idea per segment, zoom then change one value, no count-up, draw the proof as a graph, short captions, end on the held result, show a real context).
+- `nj-premium-design`: radius arithmetic for nested corners (inner radius = outer - border - padding; hold at half the outer radius past that gap). Plugin 2.8.11.
+
 ## 3.6.7 — 2026-12-01
 
 - `nj-qa-pipeline`: the oracle-integrity source is named inside the QA knowledge base, which now ships as a queryable graph, instead of by an old folder path. Plugin 2.8.10.

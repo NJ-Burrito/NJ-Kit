@@ -25,7 +25,7 @@ The hues come from NJ-QA's `brand/palette.md` and live in `scripts/halo.js` (`CO
 
 ## The look: one switch
 
-`STYLE` in `scripts/halo.js` picks one of three directions (`a` lit glow edge with the face in a glass tab, `b` corner tab badge, `c` dusk ribbon with an outline). `c` is the default. Every direction stays at the window edge (rim at most 28 px deep, label at most 28 px tall), uses Thmanyah when installed, and is `pointer-events:none`. `NJ_QA_HALO_STYLE=a|b|c` overrides it for one run.
+`STYLE` in `scripts/halo.js` picks one of four directions (`a` lit glow edge with the face in a glass tab, `b` corner tab badge, `c` dusk ribbon with an outline, `d` Lens Warden: a 2 px role-colour line with a champagne hairline, a night-glass tab with the eye mark, the face and TYPE: name). `d` is the default since 2026-12-01 (the NJ-QA hub identity); the role colours and faces are unchanged. Every direction stays at the window edge (rim at most 28 px deep, label at most 28 px tall), uses Thmanyah when installed, and is `pointer-events:none`. `NJ_QA_HALO_STYLE=a|b|c|d` overrides it for one run.
 
 ## The text
 
