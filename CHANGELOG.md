@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.6.7 — 2026-12-01
+
+- `nj-qa-pipeline`: the oracle-integrity source is named inside the QA knowledge base, which now ships as a queryable graph, instead of by an old folder path. Plugin 2.8.10.
+
 ## 3.6.6 — 2026-12-01
 
 - `nj-qa-engineer`: `make_public_db.py` no longer names a machine path in its docstring. The source db is still passed as an argument.

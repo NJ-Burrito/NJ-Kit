@@ -81,7 +81,7 @@ After every Flowable export (`export.py`, `flowable_facts.py`, `diff.py`, then `
 5. **Report and email (lessons 17–18):** the report step reads the current rule file, not a copy in the builder; a Sonnet worker greps the output for retired rules (e.g. «QA only») and the Lead decides on any hit before handing it over. Email text is pasted into Outlook: plain text, no markdown bold or tables; Arabic, signed with the sender's name; a 3-line summary, one line per service, «ما يلزم» last.
 
 ## 5. Test oracles and self-healing (the owner 2026-10-18; canonical here, other skills point to it)
-Sources, cite as `[id]`/`[KB#id]` like the files do: `QA-handover/self-healing-tests.md` (H/G rules, metrics), `QA Engineer/research/proj-e2e-baseline/oracle-integrity.md` (R rules). Read-only inputs.
+Sources, cite as `[id]`/`[KB#id]` like the files do: `QA-handover/self-healing-tests.md` (H/G rules, metrics), the QA knowledge base's `research/proj-e2e-baseline/oracle-integrity.md` (R rules; the base now ships as a queryable graph). Read-only inputs.
 
 **The one sentence.** Never change an expected value to match what the system does. If actual differs from expected the result is a **defect** (expected is right), a **question** (nobody knows which is right) or an **expectation fix with a cited source** (the rule changed); the last one needs a person.
 
