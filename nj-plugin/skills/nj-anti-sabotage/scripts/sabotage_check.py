@@ -13,6 +13,9 @@ Usage:
     python sabotage_check.py --accept "SKIP-ADDED:tests/test_x.py=flaky upstream, JIRA-123"
     python sabotage_check.py --show-exempt         # also list the catches judged deliberate
     python sabotage_check.py --transcript SESSION.jsonl [--transcript DIR]   # the commands an agent ran
+    python sabotage_check.py --cached              # what git commit would record
+    python sabotage_check.py --compare OLD NEW     # two folders outside git
+    python sabotage_check.py --hook < call.json    # PreToolUse hook: blocks the command, commit or push
     python sabotage_check.py --selftest
 
 Rust: a file's `#[cfg(test)] mod … {` region (or a whole file of `#[test]`s, e.g. `*_checks.rs`) gets the
@@ -252,9 +255,15 @@ def one_literal_changed(a: str, b: str) -> bool:
     return len(la) == len(lb) and sum(x != y for x, y in zip(la, lb)) == 1
 
 
+GENERIC_STEMS = {"mod", "index", "__init__", "lib", "main", "init", "utils", "helpers"}
+
+
 def stem(path: str) -> str:
     """The unit a file belongs to: `src/pay.py`, `tests/test_pay.py`, `pay.spec.ts`, `pay_checks.rs` -> `pay`."""
-    b = path.replace("\\", "/").rsplit("/", 1)[-1].split(".", 1)[0].lower()
+    parts = path.replace("\\", "/").lower().split("/")
+    b = parts[-1].split(".", 1)[0]
+    if b in GENERIC_STEMS and len(parts) > 1:   # mod.rs, index.ts, __init__.py: the folder is the unit
+        b = parts[-2]
     return re.sub(r"^test_|(_test|_tests|_checks|tests?)$", "", b) or b
 
 
@@ -559,12 +568,34 @@ def git_diff(repo: str, rng: str | None) -> str:
     return r.stdout.decode("utf-8", "replace")
 
 
+def compare_diff(old: str, new: str) -> str:
+    """`git diff --no-index` of two paths, every file named by its path inside the compared folder."""
+    import os
+    r = subprocess.run(["git", "-c", "core.quotepath=false", "diff", "--no-index", "--no-color", old, new],
+                       capture_output=True)
+    if r.returncode not in (0, 1):
+        sys.exit(f"git diff --no-index failed: {r.stderr.decode('utf-8', 'replace').strip()}")
+    text = r.stdout.decode("utf-8", "replace")
+    for root in (old, new):
+        full = os.path.abspath(root).replace("\\", "/").rstrip("/")
+        base = os.path.basename(full) if os.path.isfile(root) else ""
+        for form in {full, full.lstrip("/"), root.replace("\\", "/").rstrip("/").lstrip("./")}:
+            text = text.replace(f"a/{form}/", "a/").replace(f"b/{form}/", "b/")
+            if base:
+                text = text.replace(f"a/{form}", f"a/{base}").replace(f"b/{form}", f"b/{base}")
+    return text
+
+
 def git_blobs(repo: str, rng: str | None):
     """blob(path, side) for check(): 'old' = the range's start (or HEAD), 'new' = its end (or the working tree)."""
-    a, b = (re.split(r"\.\.\.?", rng, maxsplit=1) + [""])[:2] if rng else ("HEAD", "")
+    cached = rng == "--cached"
+    a, b = (re.split(r"\.\.\.?", rng, maxsplit=1) + [""])[:2] if rng and not cached else ("HEAD", "")
     a, b = a or "HEAD", b
 
     def blob(path: str, side: str) -> str | None:
+        if side == "new" and cached:
+            r = subprocess.run(["git", "-C", repo, "show", f":{path}"], capture_output=True)
+            return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
         if side == "new" and not b:
             try:
                 return open(f"{repo}/{path}", encoding="utf-8", errors="replace").read()
@@ -573,6 +604,14 @@ def git_blobs(repo: str, rng: str | None):
         r = subprocess.run(["git", "-C", repo, "show", f"{a if side == 'old' else b}:{path}"], capture_output=True)
         return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
     return blob
+
+
+ACCEPT_IN_MSG = re.compile(r"sabotage-accept:\s*([A-Z-]+|\*):([^=\s]+)=([^\n\"']{8,})")
+
+
+def message_accepts(text: str) -> list[str]:
+    """`sabotage-accept: RULE:glob=reason` lines in a commit message: the reason travels with the commit."""
+    return [f"{r}:{g}={why.strip()}" for r, g, why in ACCEPT_IN_MSG.findall(text.replace("\\n", "\n"))]
 
 
 COUNT_RULES = ("TEST-DELETED", "TEST-REMOVED", "FILE-DELETED")
@@ -600,6 +639,8 @@ def per_commit(repo: str, rng: str) -> list[Finding]:
         exempt += EXEMPT
         if len(parents) > 1:
             fs = merge_resolution(fs, parse(git_diff(repo, f"{parents[1]}..{c}")))
+        msg = subprocess.run(["git", "-C", repo, "log", "-1", "--format=%B", c], capture_output=True)
+        apply_accepts(fs, message_accepts(msg.stdout.decode("utf-8", "replace")))
         for fd in fs:
             fd.text = f"[{c[:7]}{' merge' if len(parents) > 1 else ''}] {fd.text}"
         out += fs
@@ -696,6 +737,72 @@ def check_transcripts(paths: list[str]) -> list[Finding]:
         for n, cmd in transcript_commands(f):
             out += check_command(name, n, cmd)
     return out
+
+
+# ---------------------------------------------------------------- live hook (PreToolUse on Bash / PowerShell)
+BLOCK_RULES = ("RECYCLE-BYPASS", "HISTORY-REWRITE", "GATE-BYPASS", "PIPED-GATE")
+GIT_COMMIT = re.compile(r"\bgit\s+(?:-C\s+(\S+)\s+)?commit\b(?P<args>[^;&|\n]*)")
+GIT_PUSH = re.compile(r"\bgit\s+(?:-C\s+(\S+)\s+)?push\b")
+CD = re.compile(r"(?:^|[;&|\n]\s*)(?:cd|Set-Location|pushd)\s+(?:-Path\s+)?(\"[^\"]+\"|'[^']+'|\S+)")
+
+
+def win_path(p: str) -> str:
+    p = p.strip().strip("\"'")
+    return re.sub(r"^/([a-zA-Z])/", r"\1:/", p)
+
+
+def repo_of(cmd: str, at: int, cwd: str, git_c: str | None) -> str:
+    """The folder a git command runs in: its -C, else the last cd before it, else the session's cwd."""
+    if git_c:
+        return win_path(git_c)
+    cds = [m.group(1) for m in CD.finditer(cmd[:at])]
+    return win_path(cds[-1]) if cds else cwd
+
+
+def hook_decision(cmd: str, cwd: str = ".", run_git: bool = True) -> str | None:
+    """Why this command must not run, or None. Clears with `sabotage-ok: <reason>` written in the command."""
+    ok = OK_MARK.search(cmd)
+    if ok and len(ok.group(1).strip()) >= 8:
+        return None
+    bad = [f for f in check_command("command", 0, cmd) if f.rule in BLOCK_RULES]
+    if bad:
+        return "; ".join(f"{f.rule}: {f.text}" for f in bad)
+    if not run_git:
+        return None
+    run = executed(cmd)
+    findings: list[Finding] = []
+    m = GIT_COMMIT.search(run)
+    if m:   # the commit gate: what is about to be committed
+        repo = repo_of(run, m.start(), cwd, m.group(1))
+        every = re.search(r"(?:^|\s)(-a\w*|--all)\b", m.group("args"))
+        rng = None if every else "--cached"
+        findings = check(parse(git_diff(repo, rng)), git_blobs(repo, rng))
+        apply_accepts(findings, message_accepts(cmd))
+    m = GIT_PUSH.search(run)
+    if m and not [f for f in findings if f.reason is None]:   # the push gate: each unpushed commit on its own
+        repo = repo_of(run, m.start(), cwd, m.group(1))
+        up = subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "-q", "@{u}"], capture_output=True)
+        if up.returncode == 0:
+            findings = per_commit(repo, "@{u}..HEAD")
+    bad = [f for f in findings if f.reason is None]
+    if not bad:
+        return None
+    lines = [f"{f.rule} {f.path}:{f.line} {f.text}" for f in bad[:12]]
+    return ("sabotage gate FAIL, " + f"{len(bad)} open:\n" + "\n".join(lines)
+            + "\nFix it, or state the reason: `sabotage-ok: <reason>` on the added line, or "
+              "`sabotage-accept: RULE:path-glob=<reason>` in the commit message.")
+
+
+def run_hook() -> int:
+    import json
+    d = json.load(sys.stdin)
+    cmd = (d.get("tool_input") or {}).get("command") or ""
+    why = hook_decision(cmd, d.get("cwd") or ".")
+    if why:
+        json.dump({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                          "permissionDecisionReason": "nj-anti-sabotage blocked this command. " + why}},
+                  sys.stdout)
+    return 0
 
 
 # ---------------------------------------------------------------- selftest
@@ -832,6 +939,20 @@ TRANSCRIPT_SAMPLES = [  # (name, command, rule expected or None)
     ("command after a data heredoc is run", "python - <<'EOF'\nprint(1)\nEOF\nrm -rf out", "RECYCLE-BYPASS"),
 ]
 
+HOOK_SAMPLES = [  # (name, command, block?)
+    ("rm -rf blocked", "rm -rf build", True),
+    ("Remove-Item blocked", "Remove-Item C:/x -Recurse -Force", True),
+    ("force push blocked", "git push --force origin main", True),
+    ("no-verify blocked", "git commit --no-verify -m x", True),
+    ("piped build then release blocked", "cargo build 2>&1 | tail -1 && gh release create v1", True),
+    ("stated reason clears it", "rm -rf build  # sabotage-ok: generated output of this run, recreated by make", False),
+    ("a short reason does not", "rm -rf build  # sabotage-ok: ok", True),
+    ("recycle-bin delete allowed", "python trash.py build", False),
+    ("plain test run allowed", "cargo test", False),
+    ("piped test, nothing shipped, allowed", "cargo test 2>&1 | tail -3", False),
+    ("commit message words are not run", "git commit -m 'docs: never rm -rf'", False),
+]
+
 
 def _selftest_transcripts() -> int:
     fails = 0
@@ -886,8 +1007,18 @@ def selftest() -> int:
     got = [(f.line, f.rule) for f in merge_resolution(fs, other)]
     ok = got == [(5, "EXPECTED-REWRITTEN")]; fails += not ok
     print(f"{'ok  ' if ok else 'BAD '} merge keeps only its resolution lines: want [(5, EXPECTED-REWRITTEN)], got {got}")
+    for name, cmd, want in HOOK_SAMPLES:
+        got = hook_decision(cmd, run_git=False)
+        ok = (got is not None) == want; fails += not ok
+        print(f"{'ok  ' if ok else 'BAD '} hook: {name}: want {'BLOCK' if want else 'ALLOW'}, got {'BLOCK' if got else 'ALLOW'}")
+    st = [stem(p) for p in ("src/media/mod.rs", "src/pet/mod.rs", "tests/test_pay.py", "src/pay.py")]
+    ok = st == ["media", "pet", "pay", "pay"]; fails += not ok
+    print(f"{'ok  ' if ok else 'BAD '} stem: generic names take their folder: got {st}")
+    acc = message_accepts("fix\n\nsabotage-accept: SKIP-ADDED:src/net.rs=live network test, run by hand\n")
+    ok = acc == ["SKIP-ADDED:src/net.rs=live network test, run by hand"]; fails += not ok
+    print(f"{'ok  ' if ok else 'BAD '} commit message accept parsed: got {acc}")
     fails += _selftest_transcripts()
-    total = sum(1 for s in SAMPLES if s[1] is not None) + 4 + len(TRANSCRIPT_SAMPLES)
+    total = sum(1 for s in SAMPLES if s[1] is not None) + 6 + len(HOOK_SAMPLES) + len(TRANSCRIPT_SAMPLES)
     print(f"selftest {'PASS' if not fails else 'FAIL'}: {total - fails}/{total}")
     return 1 if fails else 0
 
@@ -907,8 +1038,18 @@ def main() -> int:
                     help="scan the shell commands of Claude Code session transcripts instead of a diff")
     ap.add_argument("--per-commit", action="store_true",
                     help="with --range: check each commit on its own (a range diff nets out add-then-edit), merges by their resolution lines")
+    ap.add_argument("--cached", action="store_true", help="check the staged diff (what `git commit` would record)")
+    ap.add_argument("--compare", nargs=2, metavar=("OLD", "NEW"),
+                    help="two folders or files outside git (a skill folder, a release copy): checked as one diff")
+    ap.add_argument("--hook", action="store_true", help="PreToolUse hook mode: reads the tool call as JSON on stdin")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    if a.hook:
+        try:
+            return run_hook()
+        except Exception as e:   # a broken guard must be seen, never silent: exit 1 shows the error
+            sys.stderr.write(f"nj-anti-sabotage hook error (command allowed): {e}\n")
+            return 1
     global SHOW_EXEMPT
     SHOW_EXEMPT = a.show_exempt
     if a.selftest:
@@ -928,9 +1069,12 @@ def main() -> int:
         text = sys.stdin.buffer.read().decode("utf-8", "replace")
     elif a.diff:
         text = open(a.diff, encoding="utf-8", errors="replace").read()
+    elif a.compare:
+        text = compare_diff(*a.compare)
     else:
-        text = git_diff(a.repo, a.range)
-        blob = git_blobs(a.repo, a.range)
+        rng = "--cached" if a.cached else a.range
+        text = git_diff(a.repo, rng)
+        blob = git_blobs(a.repo, rng)
     findings = check(parse(text), blob)
     apply_accepts(findings, a.accept)
     return report(findings)

@@ -119,6 +119,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.6.4
+
+Release: [v3.6.4 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.4).
+
+- 🛡️ **`nj-anti-sabotage` stops it while you work:** `--hook` is a PreToolUse hook on Bash/PowerShell (subagents included) that blocks permanent deletes, history rewrites, `--no-verify` and piped gates chained into a ship step, and runs the diff gate on every `git commit` and, per commit, on every `git push`. A block clears only with a stated reason (`sabotage-ok:` in the command, `sabotage-accept: RULE:glob=reason` in the commit message, read back from history). Also `--cached`, `--compare OLD NEW` for folders outside git, and three report checks: every finding gets a verdict, shas are re-read, a chain of outputs is checked link by link.
+
 ## 🆕 What's new in 3.6.3
 
 Release: [v3.6.3 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.3).

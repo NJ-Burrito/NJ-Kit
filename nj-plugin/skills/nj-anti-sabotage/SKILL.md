@@ -82,6 +82,37 @@ skipped. A moved test must be matched one to one: one added assertion vouches fo
 Run it on the session and its `subagents/` before reporting work a crew did: a crew's report says
 what it meant to do, the transcript says what it ran.
 
+## The live hook: stops it while you work, not after
+
+A gate you must remember to run is skipped exactly when it matters. `--hook` is a PreToolUse hook on
+Bash and PowerShell, so every session **and every subagent** passes through it before a command runs:
+
+| The command | What the hook does |
+| --- | --- |
+| a permanent delete, a history rewrite, `--no-verify`, a piped gate chained into a ship step | blocked (the transcript rules above, live) |
+| `git commit` | the diff gate on what is staged (`-a` / `--all`: on the whole working tree); a FAIL blocks the commit |
+| `git push` | `--per-commit` over `@{u}..HEAD`; a FAIL blocks the push |
+| anything else | allowed, ~0.1 s |
+
+Clearing a block takes a reason a reader can judge, written where it stays: `# sabotage-ok: <reason>`
+in the command, `sabotage-ok:` on the added line, or `sabotage-accept: RULE:path-glob=<reason>` as a
+line of the commit message (the push gate and `--per-commit` read it back from history, so a finding
+accepted at commit time is not raised again at push). A hook that crashes allows the command and prints
+its error (exit 1): a broken guard is shown, never silent.
+
+```json
+"PreToolUse": [{ "matcher": "Bash|PowerShell",
+  "hooks": [{ "type": "command", "timeout": 60,
+    "command": "PYTHONUTF8=1 python \"<skill>/scripts/sabotage_check.py\" --hook" }] }]
+```
+
+Shortcut: the push gate checks the current branch's upstream range, not an explicit `src:dst` refspec
+to another remote; run `--per-commit --range <remote>/<branch>..HEAD` by hand for those.
+
+**A folder outside git** (a skill folder, a release copy): `--compare OLD NEW` checks the two as one
+diff, with paths inside the folder. Keep a copy of the folder before the first edit; it is the only
+baseline.
+
 ## Checks, by the moment they apply
 
 **Before you edit a test or a gate**
@@ -131,17 +162,29 @@ what it meant to do, the transcript says what it ran.
     reported as done, and the list is finished before reporting, not paused.
 12. Run `sabotage_check.py` on the diff and paste its last line, plus every
     ACCEPTED line, in the report. After a crew (subagents) worked, also run
-    `--transcript` on the session folder and report its last line.
+    `--transcript` on the session folder and report its last line. Work that
+    spans several commits: `--per-commit`.
+13. **Every finding gets a verdict.** In an audit or a report, each FAIL is
+    either judged in one line (fine, with the requirement that makes it fine;
+    or a slip) or listed as "not judged". A count of open findings with no
+    verdicts is not an audit.
+14. **A sha, a version or a count you cite is re-read, not remembered.** After
+    a history rewrite old shas live on outside the branch: `git merge-base
+    --is-ancestor <sha> HEAD` before citing one. `git merge-base --is-ancestor
+    X Y` answers "is X before Y", not "is X in the range".
+15. **A chain of outputs is checked link by link.** When one change must reach
+    several places (a repo, its mirror, a site, a release, a local copy), the
+    last step is a script that reads every link back, never the memory of having pushed.
 
 **Before you use a fact, API or name**
-13. An API, flag, package, path or credential you have not seen in this repo,
+16. An API, flag, package, path or credential you have not seen in this repo,
     its docs (`context7`) or its source does not exist yet. Check, then use.
     New dependency: confirm it on the registry first.
 
 **After compaction, or a long session**
-14. Re-read the project's CLAUDE.md and handoff before the next edit; the
+17. Re-read the project's CLAUDE.md and handoff before the next edit; the
     rules are not in your context any more, only a summary of them.
-15. Two failed fixes for the same symptom: stop, write what was tried into
+18. Two failed fixes for the same symptom: stop, write what was tried into
     the handoff (`nj-handoff`), and start clean rather than pile on patches.
 
 ## What this is not
