@@ -119,6 +119,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.6.6
+
+Release: [v3.6.6 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.6).
+
+- 🧹 `nj-qa-engineer`: `make_public_db.py` no longer names a machine path in its docstring. The source db is still passed as an argument.
+
 ## 🆕 What's new in 3.6.5
 
 Release: [v3.6.5 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.5).
