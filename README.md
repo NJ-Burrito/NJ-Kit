@@ -119,6 +119,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.6.3
+
+Release: [v3.6.3 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.3).
+
+- 🛡️ **`nj-anti-sabotage` sees what a range diff hides:** `--per-commit` checks each commit of a range on its own (a value added then rewritten inside the range nets out of a range diff), merges by their hand-resolution lines only. Test data counts as an expectation: a table row or fixture whose numbers alone changed is EXPECTED-REWRITTEN. New rule TUNED-WITH-TEST: a product constant changed only in its numbers in the same diff as that unit's tests.
+
 ## 🆕 What's new in 3.6.2
 
 Release: [v3.6.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.2).
