@@ -5,15 +5,16 @@ const path = require('path');
 
 const COLOURS = { scavenger: '#38B6FF', tester: '#FF8A1F', leader: '#2EDB82', director: '#FF4D4D', harvester: '#B87CFF',
   // 2026-11-12: the crew grew to 11. Teal for the Batch Monitor; gold, indigo, magenta and olive are the FINAL hues (art lane: brand/palette.md).
-  monitor: '#17D4C0', judge: '#FFE23A', scribe: '#4046EE', regression: '#EE3FDA', data: '#B5E61D' };
+  monitor: '#17D4C0', judge: '#FFE23A', scribe: '#4046EE', regression: '#EE3FDA', data: '#B5E61D',
+  automator: '#F09A72' }; // Sani copper (Nader 2026-11-17)
 const HOST_ID = 'nj-qa-halo';
 const OUTLINE = { light: '#F7F0FF', dark: '#05030A' }; // the ribbon's outline pair: one of the two separates it from any page
 const HIDE = `#${HOST_ID}{display:none!important}`;
 const FACES = path.join(__dirname, '..', 'faces'); // the crew member's clay face, a 48 px S cut baked at 2x (redesign/clay/sheets), webp
 
-// THE ONE SWITCH (Nader picked 'c', 2026-11-13): 'a' lit glow edge + face pill, 'b' corner tab badge, 'c' dusk ribbon with an outline.
+// THE ONE SWITCH (Nader picked 'c', 2026-11-13): 'a' lit glow edge + face pill, 'b' corner tab badge, 'c' dusk ribbon with an outline, 'd' Lens Warden (night glass, champagne hairline, the eye mark; default since 2026-12-01).
 // Changing it, or the STYLES table below, touches nothing else. NJ_QA_HALO_STYLE overrides it for one run (used by the frames).
-const STYLE = 'c';
+const STYLE = 'd';
 
 // Names are small letters; codes such as PROJ-5494 or S-157 stay in capitals (Nader 2026-11-09).
 function nameText(name) {
@@ -43,6 +44,9 @@ const COMMON = `
   .dot{flex:none;width:8px;height:8px;border-radius:50%}
   .k,.o,.f{display:none}
   @media (prefers-reduced-motion:reduce){.tab,.dot{animation:none!important}}`;
+
+// The eye mark of the Lens Warden identity (brand/logo/CONCEPT.md, line construction), as a CSS image in the role colour.
+const EYE = (c) => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 32A30.03 30.03 0 0 1 58 32A30.03 30.03 0 0 1 6 32Z' fill='none' stroke='%23ECEAE3' stroke-width='4.6' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23${c.slice(1)}' stroke-width='4'/%3E%3Cpolygon points='36.25,33.76 33.76,36.25 30.24,36.25 27.75,33.76 27.75,30.24 30.24,27.75 33.76,27.75 36.25,30.24' fill='%23ECEAE3'/%3E%3C/svg%3E")`;
 
 const STYLES = {
   // (a) a lit glow edge: a 2 px line, a soft inner light 26 px deep, and a glass tab hanging from the top edge with the clay face.
@@ -80,6 +84,20 @@ const STYLES = {
     .type{color:${c}} .who{color:#C2B3E0}
     .dot{background:${c};box-shadow:0 0 8px ${c}}
     @keyframes in{from{opacity:0;translate:-50% -10px}to{opacity:1;translate:-50% 0}}`,
+  // (d) Lens Warden (2026-12-01): a thin role-colour line with a champagne hairline inside it, and a night-glass pill: the eye mark, the clay face, TYPE: name.
+  // The eye is drawn by the .k layer (an inline SVG in the role colour); the dusk layers and the state dot are not used.
+  d: (c) => `
+    .rim{inset:0;border-radius:8px;box-shadow:inset 0 0 0 2px ${c},inset 0 0 0 3px rgba(226,185,101,.5),inset 0 0 24px -8px ${c}}
+    .tab{top:0;left:50%;translate:-50% 0;gap:8px;padding:0 16px 0 8px;height:28px;border-radius:0 0 16px 16px;background:rgba(15,26,56,.9);color:#ECEAE3;
+      -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+      border:1px solid rgba(226,185,101,.55);border-top:0;box-shadow:0 0 0 1px ${c},0 6px 18px rgba(2,4,14,.5),inset 0 -1px 0 rgba(255,243,207,.14);animation:in .26s cubic-bezier(.2,.9,.3,1) both}
+    .k{display:block;position:static;flex:none;width:20px;height:20px;background:${EYE(c)} center/contain no-repeat}
+    .o,.f,.dot{display:none}
+    .face{width:20px;height:20px;box-shadow:0 0 0 1.5px ${c}}
+    .type{font-family:'Thmanyah Sans','Thmanyah Serif Display',system-ui,sans-serif;font-size:14px;color:${c}} .who{font-family:'Thmanyah Sans','Thmanyah Serif Text',system-ui,sans-serif;font-weight:500;color:rgba(236,234,227,.86)}
+    @keyframes in{from{opacity:0;translate:-50% -8px}to{opacity:1;translate:-50% 0}}
+    @media (prefers-reduced-transparency:reduce){.tab{background:#0F1A38;-webkit-backdrop-filter:none;backdrop-filter:none}}
+    @media (prefers-contrast:more){.tab{background:#060B1B}.rim{box-shadow:inset 0 0 0 4px ${c}}}`,
 };
 
 // «TYPE: name». A role that is not one of the crew gets no halo at all (the old catch-all colour is gone, 2026-11-13).
@@ -174,7 +192,7 @@ if (require.main === module) {
     for (const [r, c] of Object.entries({ monitor: '#17D4C0', judge: '#FFE23A', scribe: '#4046EE', regression: '#EE3FDA', data: '#B5E61D' })) {
       assert.ok(haloScript(r, 'x').includes(c) && haloScript(r, 'x').includes(JSON.stringify(`${r.toUpperCase()}:`)), r);
     }
-    assert.strictEqual(Object.keys(COLOURS).length, 10, 'ten crew keys carry a halo (the eleventh, Awn, has none)');
+    assert.strictEqual(Object.keys(COLOURS).length, 11, 'eleven crew keys carry a halo (Sani copper since 2026-11-17; Awn has none)');
     assert.strictEqual(new Set(Object.values(COLOURS)).size, Object.keys(COLOURS).length, 'every crew hue is its own');
     // the catch-all case is gone: a role outside the crew draws nothing
     assert.strictEqual(haloScript('sonnet-lead'), null);

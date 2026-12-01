@@ -119,6 +119,14 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.6.8
+
+Release: [v3.6.8 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.8).
+
+- 🟠 `nj-agent-halo`: the Lens Warden look is the default, with 11 crew colours (copper for the automator).
+- 🎞️ `nj-ui-motion-laws`: eight companion rules (E1 to E8) for motion that explains.
+- 🎨 `nj-premium-design`: the radius arithmetic for nested corners.
+
 ## 🆕 What's new in 3.6.7
 
 Release: [v3.6.7 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.7).
