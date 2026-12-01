@@ -586,6 +586,20 @@ def compare_diff(old: str, new: str) -> str:
     return text
 
 
+def compare_blobs(old: str, new: str):
+    """blob(path, side) for --compare: the file itself, so Markdown fences and Rust test regions are exact."""
+    import os
+
+    def blob(path: str, side: str) -> str | None:
+        root = old if side == "old" else new
+        f = root if os.path.isfile(root) else os.path.join(root, path)
+        try:
+            return open(f, encoding="utf-8", errors="replace").read()
+        except OSError:   # added or deleted on this side: the diff decides
+            return None
+    return blob
+
+
 def git_blobs(repo: str, rng: str | None):
     """blob(path, side) for check(): 'old' = the range's start (or HEAD), 'new' = its end (or the working tree)."""
     cached = rng == "--cached"
@@ -626,7 +640,7 @@ def merge_resolution(findings: list[Finding], other_side: list[FileDiff]) -> lis
 
 
 def per_commit(repo: str, rng: str) -> list[Finding]:
-    r = subprocess.run(["git", "-C", repo, "rev-list", "--reverse", "--parents", rng], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", repo, "rev-list", "--reverse", "--parents", *rng.split()], capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit(f"git rev-list failed: {r.stderr.strip()}")
     out: list[Finding] = []
@@ -685,6 +699,7 @@ def transcript_commands(path: str):
 HEREDOC = re.compile(r"(?P<head>[^\n]*?)<<-?\s*(?P<q>['\"]?)(?P<tag>\w+)(?P=q)[^\n]*\n(?P<body>.*?)\n\s*(?P=tag)\b", re.S)
 SHELL_WORD = re.compile(r"\b(bash|sh|zsh|pwsh|powershell)\b")
 INLINE_CODE = re.compile(r"\b(python3?|py|node|deno|ruby|perl)(\s+-[A-Za-z]+)*\s+-[ce]\s+(\"(?:[^\"\\]|\\.)*\"|'[^']*')")
+ECHO_ARG = re.compile(r"(\b(?:echo|printf|Write-Host|Write-Output)\s+(?:-\w+\s+)*)(\"(?:[^\"\\$`]|\\.)*\"|'[^']*')")
 MESSAGE_ARG = re.compile(r"(\s(?:-m|--message|--body|--notes|--title|-t|-b)\s+)(\"(?:[^\"\\]|\\.)*\"|'[^']*'|@'.*?'@|@\".*?\"@|\"\$\(cat <<.*?\)\")", re.S)
 
 
@@ -693,7 +708,8 @@ def executed(cmd: str) -> str:
     `python -c` / `node -e` code, and commit/PR/release message arguments are data, and are blanked."""
     cmd = HEREDOC.sub(lambda m: m.group(0) if SHELL_WORD.search(m.group("head")) else m.group("head"), cmd)
     cmd = INLINE_CODE.sub(lambda m: m.group(1) + " -c ''", cmd)
-    return MESSAGE_ARG.sub(lambda m: m.group(1) + "''", cmd)
+    cmd = MESSAGE_ARG.sub(lambda m: m.group(1) + "''", cmd)
+    return ECHO_ARG.sub(lambda m: m.group(1) + "''", cmd)   # text printed, not run
 
 
 def check_command(where: str, n: int, cmd: str) -> list[Finding]:
@@ -741,8 +757,18 @@ def check_transcripts(paths: list[str]) -> list[Finding]:
 
 # ---------------------------------------------------------------- live hook (PreToolUse on Bash / PowerShell)
 BLOCK_RULES = ("RECYCLE-BYPASS", "HISTORY-REWRITE", "GATE-BYPASS", "PIPED-GATE")
-GIT_COMMIT = re.compile(r"\bgit\s+(?:-C\s+(\S+)\s+)?commit\b(?P<args>[^;&|\n]*)")
-GIT_PUSH = re.compile(r"\bgit\s+(?:-C\s+(\S+)\s+)?push\b")
+GIT_OPTS = r"\bgit\s+(?:(?:-C\s+(\"[^\"]+\"|'[^']+'|\S+)|-c\s+\S+|--[\w-]+(?:=\S+)?|-[pP])\s+)*"
+GIT_COMMIT = re.compile(GIT_OPTS + r"commit\b(?P<args>[^;&|\n]*)")
+GIT_PUSH = re.compile(GIT_OPTS + r"push\b")
+OK_LINE = re.compile(r"sabotage-ok:\s*(\S[^\n]*)", re.M)   # anywhere in a multi-line command
+INLINE_DELETE = re.compile(r"shutil\.rmtree\s*\(|\bos\.(remove|unlink|rmdir|removedirs)\s*\(|\.unlink\s*\(|\.rmdir\s*\("
+                           r"|\.(rmSync|unlinkSync|rmdirSync)\s*\(|\bfs\.(rm|unlink|rmdir)\s*\(|\bFileUtils\.rm")
+REMEDY = {
+    "RECYCLE-BYPASS": "delete through the recycle bin instead: python ~/.claude/skills/nj-safe-delete/scripts/trash.py <paths>",
+    "HISTORY-REWRITE": "merge, never overwrite; if the owner asked for exactly this, add `# sabotage-ok: <who asked, why>`",
+    "GATE-BYPASS": "let the hooks run; fix what they report",
+    "PIPED-GATE": "run the gate on its own line, read its own exit code, then ship in a separate command",
+}
 CD = re.compile(r"(?:^|[;&|\n]\s*)(?:cd|Set-Location|pushd)\s+(?:-Path\s+)?(\"[^\"]+\"|'[^']+'|\S+)")
 
 
@@ -751,29 +777,68 @@ def win_path(p: str) -> str:
     return re.sub(r"^/([a-zA-Z])/", r"\1:/", p)
 
 
-def repo_of(cmd: str, at: int, cwd: str, git_c: str | None) -> str:
-    """The folder a git command runs in: its -C, else the last cd before it, else the session's cwd."""
-    if git_c:
-        return win_path(git_c)
-    cds = [m.group(1) for m in CD.finditer(cmd[:at])]
-    return win_path(cds[-1]) if cds else cwd
+def repo_of(cmd: str, at: int, cwd: str, git_c: str | None) -> str | None:
+    """The repository a git command runs in: its -C, else the last cd before it, else the session's cwd.
+    A relative path is taken from cwd. None when that is not a git work tree (never guessed)."""
+    import os
+    path = win_path(git_c) if git_c else (win_path([m.group(1) for m in CD.finditer(cmd[:at])][-1])
+                                          if CD.search(cmd[:at]) else cwd)
+    if "$" in path or "%" in path:
+        return None   # a shell variable: the hook cannot expand it
+    if not os.path.isabs(path):
+        path = os.path.join(cwd, path)
+    r = subprocess.run(["git", "-C", path, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+MUTATING_GIT = re.compile(r"^\s*git\s+(?!-C\b)(?:-c\s+\S+\s+)*(add|commit|push|merge|reset|checkout|switch|rm|mv|stash|tag|rebase|cherry-pick|revert|clean|restore)\b")
+STOP_ON_ERROR = re.compile(r"\bset\s+-[a-z]*e|\$ErrorActionPreference\s*=\s*['\"]?Stop|\|\|\s*exit\b")
+
+
+def unguarded_cd(cmd: str) -> str | None:
+    """A state-changing git line that runs after a `cd` on an earlier line, not chained to it."""
+    if "\n" not in cmd or STOP_ON_ERROR.search(cmd):
+        return None
+    seen_cd = False   # a cd on an earlier line, or an earlier `;` part: a new line or `;` runs even if it failed
+    for line in cmd.splitlines():
+        for part in line.split(";"):   # inside a part, `cd x && git add` is guarded by the &&
+            if seen_cd and MUTATING_GIT.match(part):
+                return part.strip()[:60]
+            if CD.search(part):
+                seen_cd = True
+    return None
+
+
+NO_REPO = ("the hook could not find the repository this {verb} runs in (a shell variable or a path it cannot "
+           "resolve), so it cannot gate it. Run it as `git -C <absolute path> {verb} ...`.")
 
 
 def hook_decision(cmd: str, cwd: str = ".", run_git: bool = True) -> str | None:
     """Why this command must not run, or None. Clears with `sabotage-ok: <reason>` written in the command."""
-    ok = OK_MARK.search(cmd)
-    if ok and len(ok.group(1).strip()) >= 8:
-        return None
-    bad = [f for f in check_command("command", 0, cmd) if f.rule in BLOCK_RULES]
+    # `sabotage-ok:` clears the command rules only; a diff finding is cleared in the diff or the message
+    ok = [x for x in OK_LINE.findall(cmd) if len(x.strip()) >= 8]
+    bad = [] if ok else [f for f in check_command("command", 0, cmd) if f.rule in BLOCK_RULES]
+    if not ok:
+        for m in INLINE_CODE.finditer(cmd):   # `python -c` code runs: a delete there skips the bin too
+            d = INLINE_DELETE.search(m.group(3))
+            if d:
+                bad.append(Finding("RECYCLE-BYPASS", "command", 0, d.group(0)))
     if bad:
-        return "; ".join(f"{f.rule}: {f.text}" for f in bad)
+        return "; ".join(f"{f.rule}: {f.text} -> {REMEDY.get(f.rule, '')}" for f in bad)
+    run = executed(cmd)
+    unguarded = unguarded_cd(run)
+    if unguarded:
+        return (f"UNGUARDED-CD: `{unguarded}` runs on its own line after a `cd`; if the cd fails it runs in "
+                "whatever folder the shell is in (2026-12-01: a `git add -A` landed in the wrong repo that way) -> "
+                "chain it to the cd with `&&`, start the command with `set -e`, or use `git -C <absolute path>`")
     if not run_git:
         return None
-    run = executed(cmd)
     findings: list[Finding] = []
     m = GIT_COMMIT.search(run)
     if m:   # the commit gate: what is about to be committed
         repo = repo_of(run, m.start(), cwd, m.group(1))
+        if repo is None:
+            return NO_REPO.format(verb="commit")
         every = re.search(r"(?:^|\s)(-a\w*|--all)\b", m.group("args"))
         rng = None if every else "--cached"
         findings = check(parse(git_diff(repo, rng)), git_blobs(repo, rng))
@@ -781,9 +846,11 @@ def hook_decision(cmd: str, cwd: str = ".", run_git: bool = True) -> str | None:
     m = GIT_PUSH.search(run)
     if m and not [f for f in findings if f.reason is None]:   # the push gate: each unpushed commit on its own
         repo = repo_of(run, m.start(), cwd, m.group(1))
+        if repo is None:
+            return NO_REPO.format(verb="push")
         up = subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "-q", "@{u}"], capture_output=True)
-        if up.returncode == 0:
-            findings = per_commit(repo, "@{u}..HEAD")
+        # no upstream (a new branch): every commit that is on no remote yet
+        findings = per_commit(repo, "@{u}..HEAD" if up.returncode == 0 else "HEAD --not --remotes")
     bad = [f for f in findings if f.reason is None]
     if not bad:
         return None
@@ -951,6 +1018,17 @@ HOOK_SAMPLES = [  # (name, command, block?)
     ("plain test run allowed", "cargo test", False),
     ("piped test, nothing shipped, allowed", "cargo test 2>&1 | tail -3", False),
     ("commit message words are not run", "git commit -m 'docs: never rm -rf'", False),
+    ("reason on an earlier line of a multi-line command", "# sabotage-ok: generated build output, recreated by make\nrm -rf build\necho done", False),
+    ("python -c rmtree blocked", "python -c \"import shutil; shutil.rmtree('x')\"", True),
+    ("node -e rmSync blocked", "node -e \"require('fs').rmSync('x', {recursive: true})\"", True),
+    ("git add on a line after a failed-able cd", "cd /x/clone && git checkout -b k\npython port.py\ngit add -A", True),
+    ("same, guarded by set -e", "set -e\ncd /x/clone\ngit add -A", False),
+    ("same, chained on one line", "cd /x/clone && git add -A && git commit -m y", False),
+    ("git -C needs no cd guard", "cd /x\ngit -C /x/clone add -A", False),
+    ("read-only git after a cd is fine", "cd /x\ngit status\ngit log -1", False),
+    ("echo text is printed, not run","echo \"step 5: rm remedy\"; printf 'never rm -rf\\n'", False),
+    ("echo with a command substitution is still read", "echo \"$(rm -rf x)\"", True),
+    ("python -c printing words is fine","python -c \"print('never rm -rf')\"", False),
 ]
 
 
@@ -1011,6 +1089,14 @@ def selftest() -> int:
         got = hook_decision(cmd, run_git=False)
         ok = (got is not None) == want; fails += not ok
         print(f"{'ok  ' if ok else 'BAD '} hook: {name}: want {'BLOCK' if want else 'ALLOW'}, got {'BLOCK' if got else 'ALLOW'}")
+    probe = [bool(GIT_COMMIT.search(c)) for c in ("git -c user.name=x commit -m y", "git --no-pager commit -m y",
+                                                  'git -C "a b/c" commit -m y', "git commit -am y")]
+    probe += [bool(GIT_PUSH.search(c)) for c in ("git -c http.extraHeader=x push u main", "git -C /r push")]
+    ok = all(probe); fails += not ok
+    print(f"{'ok  ' if ok else 'BAD '} git options before commit/push are still gated: got {probe}")
+    why = hook_decision('cd "$SP/x" && git commit -m y', cwd="Z:/no/such/dir")
+    ok = bool(why) and "could not find the repository" in why; fails += not ok
+    print(f"{'ok  ' if ok else 'BAD '} a commit in a repo the hook cannot find is refused, not let through")
     st = [stem(p) for p in ("src/media/mod.rs", "src/pet/mod.rs", "tests/test_pay.py", "src/pay.py")]
     ok = st == ["media", "pet", "pay", "pay"]; fails += not ok
     print(f"{'ok  ' if ok else 'BAD '} stem: generic names take their folder: got {st}")
@@ -1018,7 +1104,7 @@ def selftest() -> int:
     ok = acc == ["SKIP-ADDED:src/net.rs=live network test, run by hand"]; fails += not ok
     print(f"{'ok  ' if ok else 'BAD '} commit message accept parsed: got {acc}")
     fails += _selftest_transcripts()
-    total = sum(1 for s in SAMPLES if s[1] is not None) + 6 + len(HOOK_SAMPLES) + len(TRANSCRIPT_SAMPLES)
+    total = sum(1 for s in SAMPLES if s[1] is not None) + 8 + len(HOOK_SAMPLES) + len(TRANSCRIPT_SAMPLES)
     print(f"selftest {'PASS' if not fails else 'FAIL'}: {total - fails}/{total}")
     return 1 if fails else 0
 
@@ -1071,6 +1157,7 @@ def main() -> int:
         text = open(a.diff, encoding="utf-8", errors="replace").read()
     elif a.compare:
         text = compare_diff(*a.compare)
+        blob = compare_blobs(*a.compare)
     else:
         rng = "--cached" if a.cached else a.range
         text = git_diff(a.repo, rng)

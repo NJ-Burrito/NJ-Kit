@@ -89,20 +89,24 @@ Bash and PowerShell, so every session **and every subagent** passes through it b
 
 | The command | What the hook does |
 | --- | --- |
-| a permanent delete, a history rewrite, `--no-verify`, a piped gate chained into a ship step | blocked (the transcript rules above, live) |
-| `git commit` | the diff gate on what is staged (`-a` / `--all`: on the whole working tree); a FAIL blocks the commit |
-| `git push` | `--per-commit` over `@{u}..HEAD`; a FAIL blocks the push |
-| anything else | allowed, ~0.1 s |
+| a permanent delete (also `shutil.rmtree` / `os.remove` / `fs.rmSync` inside `python -c` / `node -e`), a history rewrite, `--no-verify`, a piped gate chained into a ship step | blocked, with what to do instead (the transcript rules above, live) |
+| `git commit` (git options before the verb included: `git -c …`, `git -C "…"`) | the diff gate on what is staged (`-a` / `--all`: on the whole working tree); a FAIL blocks the commit |
+| `git push` | `--per-commit` over `@{u}..HEAD`, or, with no upstream yet (a new branch), every commit on no remote; a FAIL blocks the push |
+| a state-changing `git` line (add, commit, push, reset, checkout …) after a `cd` on an earlier line or `;` part, with no `set -e` | blocked (UNGUARDED-CD): if the cd failed, it would run in whatever folder the shell is in. Chain with `&&`, start with `set -e`, or use `git -C <absolute path>` |
+| a commit or push whose repository the hook cannot resolve (a shell variable in the `cd`) | refused, never let through: rerun it as `git -C <absolute path> …` |
+| anything else | allowed, ~0.1 s; text inside `echo` / `printf` / commit messages is data, not a command |
 
-Clearing a block takes a reason a reader can judge, written where it stays: `# sabotage-ok: <reason>`
-in the command, `sabotage-ok:` on the added line, or `sabotage-accept: RULE:path-glob=<reason>` as a
-line of the commit message (the push gate and `--per-commit` read it back from history, so a finding
-accepted at commit time is not raised again at push). A hook that crashes allows the command and prints
-its error (exit 1): a broken guard is shown, never silent.
+Clearing a block takes a reason a reader can judge, written where it stays. `# sabotage-ok: <reason>`
+in the command clears the command rules only (a delete, a rewrite); it never clears the commit or push
+gate. Those clear with `sabotage-ok:` on the added line, or `sabotage-accept: RULE:path-glob=<reason>`
+as a line of the commit message (the push gate and `--per-commit` read it back from history, so a
+finding accepted at commit time is not raised again at push). A hook that crashes allows the command
+and prints its error (exit 1): a broken guard is shown, never silent. Timeout 600 s: `--per-commit`
+takes about 0.45 s a commit, and a timed-out hook lets the command run.
 
 ```json
 "PreToolUse": [{ "matcher": "Bash|PowerShell",
-  "hooks": [{ "type": "command", "timeout": 60,
+  "hooks": [{ "type": "command", "timeout": 600,
     "command": "PYTHONUTF8=1 python \"<skill>/scripts/sabotage_check.py\" --hook" }] }]
 ```
 
