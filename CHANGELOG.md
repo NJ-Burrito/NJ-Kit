@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.3 — 2026-12-01
+
+- **`nj-anti-sabotage` sees what a range diff hides:** `--per-commit` checks each commit of a range on its own (a value added then rewritten inside the range nets out of a range diff), merges by their hand-resolution lines only. Test data counts as an expectation: a table row or fixture whose numbers alone changed is EXPECTED-REWRITTEN. New rule TUNED-WITH-TEST: a product constant changed only in its numbers in the same diff as that unit's tests.
+- Measured on an 80-commit Rust history: both expected-value changes the 3.6.x range check missed are now caught (one inside a merge resolution); output on a TypeScript repo unchanged. Selftest 99 → 106.
+
 ## 3.6.2 — 2026-11-30
 
 - **`nj-anti-sabotage` EXPECTED-REWRITTEN catches multi-literal expectations again:** 3.6.1 required exactly one changed literal, so `r(-106, 0, 2027, 1200)` → `r(-100, 0, 2000, 1200)` passed. Now: one compared side unchanged and the other changed only in literals.
