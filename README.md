@@ -119,6 +119,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.6.7
+
+Release: [v3.6.7 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.7).
+
+- 🧭 `nj-qa-pipeline`: the oracle-integrity rules are named inside the QA knowledge base (now a queryable graph), not by an old folder path.
+
 ## 🆕 What's new in 3.6.6
 
 Release: [v3.6.6 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.6).
