@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.4 — 2026-12-01
+
+- **`nj-anti-sabotage` stops it while you work:** `--hook` is a PreToolUse hook on Bash/PowerShell (subagents included) that blocks permanent deletes, history rewrites, `--no-verify` and piped gates chained into a ship step, and runs the diff gate on every `git commit` and, per commit, on every `git push`. A block clears only with a stated reason (`sabotage-ok:` in the command, `sabotage-accept: RULE:glob=reason` in the commit message, read back from history). Also `--cached`, `--compare OLD NEW` for folders outside git, and three report checks: every finding gets a verdict, shas are re-read, a chain of outputs is checked link by link.
+- Generic file names (`mod.rs`, `index.ts`, `__init__.py`) pair with their tests by folder in TUNED-WITH-TEST. Selftest 106 → 119.
+
 ## 3.6.3 — 2026-12-01
 
 - **`nj-anti-sabotage` sees what a range diff hides:** `--per-commit` checks each commit of a range on its own (a value added then rewritten inside the range nets out of a range diff), merges by their hand-resolution lines only. Test data counts as an expectation: a table row or fixture whose numbers alone changed is EXPECTED-REWRITTEN. New rule TUNED-WITH-TEST: a product constant changed only in its numbers in the same diff as that unit's tests.
