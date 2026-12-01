@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.6.6 — 2026-12-01
+
+- `nj-qa-engineer`: `make_public_db.py` no longer names a machine path in its docstring. The source db is still passed as an argument.
+
 ## 3.6.5 — 2026-12-01
 
 - **`nj-anti-sabotage` hook holes closed:** `git -c …` / `git -C "…"` before commit or push are gated; a commit or push in a repository the hook cannot resolve is refused, not let through; a push with no upstream checks every commit on no remote; `sabotage-ok:` in a command clears only the command rules, on any line; deletes inside `python -c` / `node -e` are caught; `echo` / `printf` text is data; every block says what to do instead; recommended timeout 600 s. `--compare` reads the real files.

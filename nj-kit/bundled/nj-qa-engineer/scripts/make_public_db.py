@@ -1,6 +1,6 @@
 """Copy the QA knowledge base's qa.db into this skill as a publishable copy.
 
-What changes against the source db (Desktop\\QA Engineer\\kb\\qa.db, which stays untouched):
+What changes against the source db (the knowledge base's own kb\\qa.db, passed as an argument; it stays untouched):
 - `log` table emptied (agent run data, not knowledge).
 - quotes from ISTQB sample-exam sources blanked (copyrighted; we link them, never copy them).
 - every other quote longer than MAX chars trimmed to MAX + a pointer to its locator.
