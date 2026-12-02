@@ -644,6 +644,7 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 | ⚡ [**NJ-Whip**](https://nj-burrito.github.io/NJ-Whip/) | An on-screen whip that steers Claude Code. [Source](https://github.com/NJ-Burrito/NJ-Whip) |
 | 🧹 [**NJ-Flush**](https://nj-burrito.github.io/NJ-Flush/) | A free Windows RAM cleaner. |
 | 🗂️ [**NJ-Sort**](https://nj-burrito.github.io/NJ-Sort/) | Keeps Windows desktop icons where you put them, even after File Explorer restarts. |
+| 🖼️ [**NJ-Wallpaper**](https://nj-burrito.github.io/NJ-Wallpaper/) | A light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet that only pretends. [Source](https://github.com/NJ-Burrito/NJ-Wallpaper) |
 | 🎬 [**Story-Wrap**](https://nj-burrito.github.io/story-wrap/) | The series «مكتب المفقودات». [Source](https://github.com/NJ-Burrito/Story-Wrap) · [Instagram](https://www.instagram.com/nj.story.ar/) |
 | 🐙 [**GitHub**](https://github.com/NJ-Burrito) · 💼 [**LinkedIn**](https://www.linkedin.com/in/nader-alzghoul) · ✉️ [**Contact**](https://nj-burrito.github.io/#contact) | |
 | 🌐 **This kit's website** | [English](https://nj-burrito.github.io/NJ-Kit/) · [Arabic](https://nj-burrito.github.io/NJ-Kit/ar/) |
