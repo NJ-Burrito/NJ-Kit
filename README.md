@@ -8,6 +8,11 @@
 
 **NJ-Kit by [Nader Alzghoul](https://nj-burrito.github.io/) (NJ-Burrito)**: free, open-source Claude Code skills and plugin, in Arabic and English. [Website](https://nj-burrito.github.io/NJ-Kit/) · [LinkedIn](https://www.linkedin.com/in/nader-alzghoul)
 
+<a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/signature/nj-signature-dark.gif">
+  <img src="docs/assets/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
+</picture></a>
+
 [![Website](https://img.shields.io/badge/website-nj--burrito.github.io%2FNJ--Kit-c2ea4e?labelColor=0e1311)](https://nj-burrito.github.io/NJ-Kit/)
 [![CI](https://github.com/NJ-Burrito/NJ-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/NJ-Burrito/NJ-Kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c2ea4e?labelColor=0e1311)](LICENSE)
@@ -676,6 +681,13 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 - 🔐 **لا بيانات خاصة:** يمرّ كل إصدار على `scripts/publish-check.py` قبل النشر، فلا كلمات مرور ولا بيانات مشاريع ولا مسارات أجهزة ولا ملفات خطوط.
 - 💸 **مجانية** ومفتوحة المصدر برخصة MIT، وغير تابعة لشركة Anthropic ولا معتمدة منها.
 - 🌐 **الموقع بالعربية:** [nj-burrito.github.io/NJ-Kit/ar](https://nj-burrito.github.io/NJ-Kit/ar/)
+
+<p align="center">
+<a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/signature/nj-signature-dark.gif">
+  <img src="docs/assets/signature/nj-signature-light.gif" alt="توقيع نادر الزغول" width="360">
+</picture></a>
+</p>
 
 </div>
 

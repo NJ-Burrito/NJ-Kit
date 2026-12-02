@@ -377,6 +377,7 @@ footer .wrap{flex-direction:column}
 footer nav{display:flex;gap:20px;flex-wrap:wrap}
 footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--text)}
 footer a:hover{text-decoration:underline}
+footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--acc)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -826,9 +827,11 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
     
     <p>من نادر الزغول (<bdi translate="no" dir="ltr">NJ-Burrito</bdi>). مجانية ومفتوحة المصدر برخصة <bdi translate="no" dir="ltr">MIT</bdi>. غير تابعة لشركة <bdi translate="no" dir="ltr">Anthropic</bdi> ولا معتمدة منها.</p>
     <p>تُعرف أيضًا باسم <bdi translate="no" dir="ltr">NJ Kit</bdi> و<bdi translate="no" dir="ltr">nj-kit</bdi> و<bdi translate="no" dir="ltr">nj_kit</bdi>. نادر الزغول (<bdi translate="no" dir="ltr">Nader Alzghoul</bdi>) مهندس أتمتة اختبارات الجودة في عمّان، الأردن.</p>
+    <nj-signature class="sig"></nj-signature>
   </div>
 </footer>
 
+<script src="../assets/nj-signature.js" defer></script>
 <p class="sr" id="live" aria-live="polite"></p>
 <script>
 (function(){
