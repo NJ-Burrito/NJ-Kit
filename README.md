@@ -119,6 +119,13 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.7.0
+
+Release: [v3.7.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.7.0).
+
+- 🎲 New bundled skill `nj-antialgorithm` ([mankidev/antialgorithm](https://github.com/mankidev/antialgorithm), MIT). When a creative choice is left to the agent (a name, an idea, a slogan, a poster, a visual style, a layout), it first names the obvious pick, then moves away from it with a reason taken from the project. `seed.py` gives an outside starting point for a thin brief, and `moves.py` keeps the escapes from turning into new habits. Credits: `nj-kit/bundled/nj-antialgorithm/NOTICE.md`.
+- 🧭 `nj-method` routes open creative choices, and "too generic / typical AI" complaints, to it.
+
 ## 🆕 What's new in 3.6.8
 
 Release: [v3.6.8 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.6.8).
@@ -393,12 +400,12 @@ All 30 come with the plugin. The kit installer adds 21 more (51 in all). Every o
 </details>
 
 <details>
-<summary>🧰 <b>Bundled with the kit</b> · 21 more · research, design, decks, code</summary>
+<summary>🧰 <b>Bundled with the kit</b> · 22 more · research, design, decks, code</summary>
 
 | Group | Skills |
 |---|---|
 | 🔬 By NJ · 12 | nj-evidence · nj-knowledge-book · nj-qa-engineer · nj-roles · nj-researcher · nj-style-film · nj-multimedia · nj-motion-deck · nj-laya · nj-pinterest · nj-doc-verifier · nj-safe-delete |
-| 🎨 Third-party design · 7 | nj-brandkit · nj-taste-frontend · nj-premium-design · nj-minimalist-ui · nj-redesign · nj-hyperframes-studio · nj-video |
+| 🎨 Third-party design · 8 | nj-brandkit · nj-taste-frontend · nj-antialgorithm · nj-premium-design · nj-minimalist-ui · nj-redesign · nj-hyperframes-studio · nj-video |
 | 🕸️ Third-party code · 2 | nj-codebase-graph (graphify) · nj-untangle-codebase |
 
 - 🧰 The kit installer puts them in place.
