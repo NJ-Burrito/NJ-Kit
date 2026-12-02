@@ -395,6 +395,7 @@ footer .wrap{flex-direction:column}
 footer nav{display:flex;gap:20px;flex-wrap:wrap}
 footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--text)}
 footer a:hover{text-decoration:underline}
+footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--acc)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -859,9 +860,11 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
     <p data-l="en">Also known as NJ Kit, nj-kit and nj_kit. Nader Alzghoul (نادر الزغول), also NJ Burrito, is a QA Automation Engineer in Amman, Jordan.</p>
     <p data-l="ar">من نادر الزغول (<bdi dir="ltr">NJ-Burrito</bdi>). مجانية ومفتوحة المصدر برخصة <bdi dir="ltr">MIT</bdi>. غير تابعة لشركة <bdi dir="ltr">Anthropic</bdi> ولا معتمدة منها.</p>
     <p data-l="ar">تُعرف أيضًا باسم <bdi dir="ltr">NJ Kit</bdi> و<bdi dir="ltr">nj-kit</bdi> و<bdi dir="ltr">nj_kit</bdi>. نادر الزغول (<bdi dir="ltr">Nader Alzghoul</bdi>) مهندس أتمتة اختبارات الجودة في عمّان، الأردن.</p>
+    <nj-signature class="sig"></nj-signature>
   </div>
 </footer>
 
+<script src="{R}assets/nj-signature.js" defer></script>
 <p class="sr" id="live" aria-live="polite"></p>
 <script>
 (function(){
