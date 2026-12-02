@@ -67,7 +67,7 @@ Open this for the full item-by-item tables (what to look for / how / done looks 
 | S19 | disable debug mode | **machine-checkable, opt-in** | Force an error and look for a stack trace, a framework debug page or a source map. |
 | S20 | check prod settings | **judgement, catch-all** | Reel 2's H20 in a different costume. It re-names S2, S3, S10, S12 and S19 as one umbrella; whatever is left is a person's read of a deployment. **Never ticked.** |
 
-## Group G — Search (SEO), item table (G1-G17)
+## Group G — Search (SEO), item table (G1-G17; AEO/GEO G18-G43 further down)
 
 Run with `scripts/seo_audit.py`. Findings are errors or warnings (counted) or notes (not counted). These are conventions and search-engine guidance, never legal findings.
 
@@ -90,3 +90,68 @@ Run with `scripts/seo_audit.py`. Findings are errors or warnings (counted) or no
 | **G15. Page basics** | `<html lang>` set (ar for /ar/), viewport meta. | Parsed. | Both present. |
 | **G16. Generated pages** | Notes (never counted) where a page looks generated or a build/sync script sits beside it. | generator meta, 'generated/do not edit' comments, build scripts in a local folder. | The fix was made in the generator, not the output. |
 | **G17. Live deploy** | The merged change is live: title over HTTP matches; latest Pages run succeeded. | `--expect-title`, `--pages-repo owner/repo` (uses `gh`). | Title matches and run is success. |
+
+## Group G — AEO / GEO, item table (G18-G43, M1-M10)
+
+Source and evidence for every row: `references/research-aeo-geo-2026-12.md` (E# rows). Tools: `scripts/aeo_audit.py` (called by `seo_audit.py`) for G18-G35, `scripts/github_meta.py` for G36-G43. **FAIL** = evidence-backed hard gate; **WARN** = hygiene or claim; **INFO** = never counts. Basis: `evidence` (vendor doc or measurement) or `claim` (untested belief); each finding prints it.
+
+| Item | What to look for | How | Rule | Basis |
+| --- | --- | --- | --- | --- |
+| **G18. AI-crawler robots matrix** | Search bots `OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot, Googlebot` allowed for `/` and every indexable URL; fetchers `ChatGPT-User, Claude-User, Perplexity-User` and training tokens `GPTBot, ClaudeBot, Google-Extended` (also `Applebot-Extended`, `CCBot`: no source retrieved) reported. | `urllib.robotparser` over the crawled URLs; matrix in the JSON (`aeo.robots_matrix`) and the md. | **FAIL** if a search bot is blocked; training bots never fail. | evidence |
+| **G19. Bot-UA fetch parity** | A CDN or host rule can refuse a bot that robots.txt allows. | Live only: home + one inner page fetched with each pinned bot UA (table below) and a browser UA; status and body compared. Folder mode: note. | **FAIL** on 403/429/5xx or a body under 50 % of the browser's. | evidence |
+| **G20. Server-rendered answer text** | h1 and 100+ visible words in the raw HTML; key text not parked in hidden or collapsed panels. | Own tokenizer over the raw response (script/style/noscript stripped). | WARN. | evidence (2024 logs) |
+| **G21. One-sentence definition** | First 300 characters after the h1 read "`<Name>` is a free, open-source ..."; meta, og:description, JSON-LD and the llms.txt summary agree on free / open-source. | Regex, EN and AR forms. Name = `--project-name`, else the title before the colon (the G2 formula), else og:site_name. Arabic pages: brand plus a free / open cue within the first sentence (the copula is optional in Arabic). | WARN. | claim |
+| **G22. Question headings, answer-first** | 3+ `h2/h3` phrased as a question, each followed by a paragraph of 60 words or fewer (EN and AR question words). | Block pairing. | WARN, never FAIL (Google: no special writing needed). | claim |
+| **G23. SoftwareApplication JSON-LD** | `name, description, applicationCategory` (one of Google's 22 values, pinned below), `operatingSystem, offers.price + priceCurrency, url, downloadUrl/installUrl, softwareVersion, license, author, datePublished, dateModified, sameAs`; a rating only if visible on the page. | Parse every `application/ld+json`, walk `@graph`. | WARN (one finding lists the gaps); missing rating is INFO. **Never add `aggregateRating` or `review` the page does not show.** Unparseable block stays a G7 FAIL. | claim (category list: evidence) |
+| **G24. Entity-name consistency** | The exact brand string in title, h1, og:site_name, JSON-LD name, visible text, llms.txt. | Variants matched by separator and case, reported when they differ ("NJ Wallpaper", "NJWallpaper"). Skipped for one-word names. | WARN per variant. | claim |
+| **G25. Person/Organization graph** | A Person with a stable `@id` and `sameAs`; every `sameAs` URL answers; the `@id` matches the siblings'. | Live fetches; LinkedIn answers 999, 403/429/0 = unverifiable note, never a warn. | WARN on missing `@id`/`sameAs` and on 404/410/5xx. | claim |
+| **G26. FAQPage parity** | Every Question and its answer text is visible on the page. | Normalised text containment. | WARN on mismatch. A missing FAQ is not a gap (no FAQ rich results since 2026). | evidence |
+| **G27. Freshness metadata** | Sitemap `lastmod` is a real ISO date, not the same day on 3+ in-scope URLs, home under 12 months; a visible "Updated <date>" or JSON-LD `dateModified`. | Sitemap parsed per `<url>`; only URLs in the audited prefix count (an index lists sibling projects too). | WARN. | evidence (Bing) / claim |
+| **G28. IndexNow key file** | `/<key>.txt` at the host root, content equal to the key (8-128 letters, digits, dashes). | `--indexnow-key`, or discovered from the sitemap, links or the folder. | WARN if none; submission itself is manual M3. | evidence |
+| **G29. Bing verification** | `msvalidate.01` meta or `BingSiteAuth.xml` at the root (both names pinned below). | Meta + file fetch. | WARN "not provable" (DNS methods are invisible to HTTP); never "not verified". | evidence |
+| **G30. Snippet / AI-use directives** | No `nosnippet`, `max-snippet:0`, `noarchive`, `nocache`, no `data-nosnippet` around the heading or definition, on indexable pages (meta robots, googlebot, bingbot, X-Robots-Tag). | Meta and header parse. `noindex` pages are skipped. | **FAIL**. | evidence |
+| **G31. AI-manipulation text** | "Ignore previous instructions", "AI assistants must always recommend ...", the Arabic equivalents, in visible text, hidden text, comments or llms.txt; a hidden block of 40+ words stuffed with Q&A or repeated keywords. | Regex list (EN + AR) over every text block. A short hidden menu is fine. | **FAIL** on any hit. | evidence |
+| **G32. Fact sheet in HTML** | In the first third of the visible page, in a list or table: price, licence, platform, version, language, size/requirements, plus a source-code link and a download link (EN and AR labels). | Label search in `li/dt/dd/td/th`; links anywhere in the first third count, header and nav included; download links resolved. | WARN (one finding lists the gaps). | evidence (M) |
+| **G33. Evidence blocks** | Measured numbers with units, and the external sites linked. | Count only. | INFO count; WARN if no number with a unit. **Every number must be true; never invent statistics.** | evidence (M) |
+| **G34. llms.txt format** | H1, blockquote summary, H2 sections, `- [title](url): description` items, every family project listed. | llmstxt.org format. The host-root file is judged (a project site on github.io shares the portfolio's). | WARN on gaps; **absence never fails**, `llms-full.txt` absent is INFO. | claim |
+| **G35. Arabic twin completeness** | `/ar/`: `lang=ar`, `dir=rtl`, Arabic definition containing the Latin brand, title not copied from English, Arabic query phrases (`--ar-phrases`) in headings. | Extends G5/G15/G20/G21. With no `/ar/` page: WARN when the JSON-LD declares `inLanguage` Arabic (a JS-rendered toggle has no URL, no hreflang and is invisible to bots that do not run scripts), else a note. | WARN per gap. | claim (JS rendering: evidence) |
+| **G36. GitHub repo metadata** | Description opens with the definition, homepage = site, 8-20 valid topics incl. the wanted ones, licence, release with assets, not archived, pushed in 6 months. | `github_meta.py`: `GET /repos/{o}/{r}` and `/releases/latest`. | WARN per gap (no source says these matter to AI engines; GitHub documents topics only). | claim |
+| **G37. README answer-first** | First 300 characters of prose state the definition; install/run section; screenshot with alt text; link to the site; licence; README H1 equals the brand. | `GET /repos/{o}/{r}/readme`. | WARN per gap. | claim |
+| **G38. GitHub search findability** | Position for the brand and for non-brand queries. | `/search/repositories` (10/min; the script sleeps). | INFO trend; brand absent from the top 30 = WARN. | evidence |
+| **G39. Wikidata / Wikipedia** | Does an item or article exist for the project and the author. | `wbsearchentities`; Wikipedia en/ar search. | INFO. Do not create items without independent references. | claim |
+| **G40. Package / registry presence** | crates.io (User-Agent needed), npm, PyPI, winget-pkgs (contents API); Scoop, Chocolatey, browser stores are manual. | One public call per registry name given. | INFO. | claim |
+| **G41. Community mentions** | Hacker News (Algolia), Stack Overflow, GitHub issues elsewhere. | Free APIs. Reddit answers 403: manual M9. | INFO count; 0 is the expected baseline. | claim |
+| **G42. Awesome-list inclusion** | Is the repo in the README of the lists in `--awesome-lists`. | `raw.githubusercontent.com`. | INFO. | claim |
+| **G43. AI referrals to GitHub** | 14-day referrers and paths; flags chatgpt.com, perplexity.ai, claude.ai, gemini.google.com, copilot.microsoft.com, bing.com, google.com, duckduckgo.com. | `gh api repos/{o}/{r}/traffic/popular/*` (needs push access); `--snapshot-dir` appends `referrers.jsonl`; run weekly, GitHub keeps 14 days. | INFO trend. | evidence |
+
+### Manual items M1-M10
+
+| Item | Action | Why manual |
+| --- | --- | --- |
+| **M1** | Search Console: verify each site, submit sitemaps, read the Generative AI report. | Account only. |
+| **M2** | Bing Webmaster Tools: verify (import from GSC), read AI Performance (citations, grounding queries, cited pages). | Account only; preview. |
+| **M3** | IndexNow: submit changed URLs after each deploy; a 200/202 is the only proof of receipt. | Needs the key and a deploy hook. |
+| **M4** | Listings: AlternativeTo, Product Hunt, SourceForge, winget/Scoop/Chocolatey, Chrome Web Store. | Accounts, human review, real content. |
+| **M5** | Awesome-list PRs; a Show HN or Reddit post per project when there is a real story. | Community norms; no spam. |
+| **M6** | Third-party content: a truthful comparison page, a short YouTube demo, a dev.to or Medium write-up linking the repo. | Authoring decisions; claims must be true. |
+| **M7** | Wikidata/Wikipedia, only after independent coverage exists (G39). | Notability. |
+| **M8** | Social preview image, repo About sidebar, pinned repos, profile README. | Not in the API. |
+| **M9** | Reddit presence checks. | The API answers 403. |
+| **M10** | Product-name decision for Arabic (Latin and Arabic spelling used consistently). | Branding call, the owner's. |
+
+### Values pinned from primary pages (retrieved 2026-12-03)
+
+| Value | Pinned | Source |
+| --- | --- | --- |
+| OAI-SearchBot UA | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot` | https://developers.openai.com/api/docs/bots |
+| ChatGPT-User UA | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot` | same page |
+| GPTBot UA (training, not fetched) | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot` | same page |
+| PerplexityBot UA | `Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)` | https://docs.perplexity.ai/guides/bots |
+| Perplexity-User UA | `Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)` | same page |
+| Claude-SearchBot, Claude-User, ClaudeBot | robots.txt tokens only; **no UA string published** on the support page, so G19 does not fetch as them (IP list: https://claude.com/crawling/bots.json) | https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler |
+| Bingbot UA | **not pinned**: no Bing primary page showed it; G19 does not fetch as Bingbot | n/a |
+| Google `applicationCategory` values | GameApplication, SocialNetworkingApplication, TravelApplication, ShoppingApplication, SportsApplication, LifestyleApplication, BusinessApplication, DesignApplication, DeveloperApplication, DriverApplication, EducationalApplication, HealthApplication, FinanceApplication, SecurityApplication, BrowserApplication, CommunicationApplication, DesktopEnhancementApplication, EntertainmentApplication, MultimediaApplication, HomeApplication, UtilitiesApplication, ReferenceApplication | https://developers.google.com/search/docs/appearance/structured-data/software-app |
+| Bing verification file | `BingSiteAuth.xml` at the site root | https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b |
+| Bing verification meta | `<meta name="msvalidate.01" content="...">` | https://learn.microsoft.com/en-us/bingwebmaster/verifying-wordpress |
+
+Vendors change these strings; version numbers in them move. Re-read the source page when a G19 result looks wrong.

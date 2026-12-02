@@ -12,6 +12,9 @@ import urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import aeo_audit  # G18-G35, AEO/GEO
+
 UA = "nj-seo-audit/1.0 (+free local audit)"
 FAMILY_DEFAULT = {
     "qa-wrap": "https://nj-burrito.github.io/QA-Wrap/",
@@ -22,6 +25,7 @@ FAMILY_DEFAULT = {
     "nj-flush": "https://nj-burrito.github.io/NJ-Flush/",
     "nj-sort": "https://nj-burrito.github.io/NJ-Sort/",
     "story-wrap": "https://nj-burrito.github.io/story-wrap/",
+    "nj-wallpaper": "https://nj-burrito.github.io/NJ-Wallpaper/",
     "portfolio": "https://nj-burrito.github.io/",
 }
 GROUPS = {
@@ -32,6 +36,7 @@ GROUPS = {
     "G13": "noindex leaks", "G14": "Family cross-links", "G15": "Page basics (lang, viewport)",
     "G16": "Generated pages (edit the source)", "G17": "Live deploy check",
 }
+GROUPS.update(aeo_audit.AEO_GROUPS)
 PRACTICE = re.compile(r"/(try|demo|test|testing|staging|sandbox|playground|practice)(/|\.html|$)", re.I)
 
 
@@ -100,20 +105,21 @@ class Resp:
 
 class HttpSource:
     local = False
+    supports_ua = True
 
     def __init__(s, base, timeout=20, delay=0.05):
         s.base, s.timeout, s.delay, s.cache = base, timeout, delay, {}
         s.host = host_of(base)
 
-    def get(s, url, limit=2_000_000, method="GET"):
-        key = (url, limit, method)
+    def get(s, url, limit=2_000_000, method="GET", ua=None):
+        key = (url, limit, method, ua)
         if key in s.cache:
             return s.cache[key]
         p = urllib.parse.urlsplit(url)
         safe = urllib.parse.urlunsplit((p.scheme, p.netloc.encode("idna").decode(),
                                         urllib.parse.quote(p.path, safe="/%:@&=+$,;~*'()!"),
                                         urllib.parse.quote(p.query, safe="=&%+/:@,;"), ""))
-        req = urllib.request.Request(safe, headers={"User-Agent": UA, "Accept": "*/*"}, method=method)
+        req = urllib.request.Request(safe, headers={"User-Agent": ua or UA, "Accept": "*/*"}, method=method)
         time.sleep(s.delay)
         try:
             r = urllib.request.urlopen(req, timeout=s.timeout)
@@ -163,7 +169,7 @@ class FolderSource:
                 return f
         return None
 
-    def get(s, url, limit=2_000_000, method="GET"):
+    def get(s, url, limit=2_000_000, method="GET", ua=None):
         if host_of(url) != s.host:
             return Resp(0, {}, b"", url, 0, "external host not fetched in folder mode")
         f = s.file_for(url)
@@ -264,7 +270,8 @@ class Page:
 # ---------------------------------------------------------------- audit
 class Audit:
     def __init__(self, src, start, family=None, max_pages=40, google_file=None,
-                 lang_pairs=True, pages_repo=None, workflow="pages", expect_title=None):
+                 lang_pairs=True, pages_repo=None, workflow="pages", expect_title=None,
+                 aeo=True, indexnow_key=None, ar_phrases=None, project_name=None):
         self.src, self.start = src, start
         self.family = family or {}
         self.max_pages, self.google_file = max_pages, google_file
@@ -277,6 +284,9 @@ class Audit:
         self.sitemaps, self.sitemap_urls = [], set()
         self.generators = set()
         self.verify = {"file": None, "meta": False}
+        self.aeo_on, self.indexnow_key, self.ar_phrases, self.project_name = aeo, indexnow_key, ar_phrases or [], project_name
+        self.aeo, self.aeo_cache, self.llms, self.lastmods = {}, {}, None, {}
+        self.norm, self.practice = norm, PRACTICE
 
     # -- plumbing
     def add(self, code, sev, url, msg):
@@ -333,6 +343,11 @@ class Audit:
             tag = root.tag.split("}")[-1]
             locs = [(e.text or "").strip() for e in root.iter() if e.tag.split("}")[-1] == "loc"]
             self.sitemaps.append(u)
+            if tag == "urlset":
+                for e in root:
+                    kids = {c.tag.split("}")[-1]: (c.text or "").strip() for c in e}
+                    if kids.get("loc") and kids.get("lastmod"):
+                        self.lastmods[kids["loc"]] = kids["lastmod"]
             if tag == "sitemapindex":
                 queue += locs
             else:
@@ -390,6 +405,8 @@ class Audit:
         self.check_noindex()
         self.check_family()
         self.check_generators()
+        if self.aeo_on:
+            aeo_audit.run_aeo(self)
         self.check_live()
         return self
 
@@ -672,6 +689,7 @@ class Audit:
                         bad.append(f"{u} ({rr.status})")
                 if bad:
                     self.add("G12", "error", base + "llms.txt", f"llms.txt lists URL(s) that fail: {'; '.join(bad[:4])}")
+                self.llms = (base + "llms.txt", r.text())
                 return
         self.add("G12", "note", self.prefix + "llms.txt", "no llms.txt (optional)")
 
@@ -767,7 +785,8 @@ class Audit:
         n = len(self.counted())
         return {"start": self.start, "pages_audited": [pg.url for pg in self.pages.values()], "sitemaps": self.sitemaps,
                 "verification": self.verify, "findings": self.findings, "counts": c, "finding_total": n,
-                "result": "PASS" if not n else f"FAIL ({n} findings)", "search_console_checklist": self.checklist()}
+                "result": "PASS" if not n else f"FAIL ({n} findings)", "search_console_checklist": self.checklist(),
+                "aeo": self.aeo}
 
     def to_md(self):
         j = self.to_json()
@@ -775,11 +794,13 @@ class Audit:
              "| Code | Check | Findings |", "| --- | --- | --- |"]
         for code, name in GROUPS.items():
             o.append(f"| {code} | {name} | {j['counts'].get(code, 0)} |")
-        o += ["", "## Findings", "", "| Code | Severity | Where | Finding |", "| --- | --- | --- | --- |"]
+        o += ["", "## Findings", "", "| Code | Severity | Basis | Where | Finding |", "| --- | --- | --- | --- | --- |"]
         for f in self.findings:
-            o.append(f"| {f['code']} | {f['sev']} | {self.short(f['url'])} | {f['msg'].replace('|', '/')} |")
+            o.append(f"| {f['code']} | {f['sev']} | {f.get('basis', '')} | {self.short(f['url'])} | {f['msg'].replace('|', '/')} |")
         o += ["", "## Search Console checklist (no free API for index status)", ""]
         o += [f"- {x}" if not x.startswith("    ") else f"  - {x.strip()}" for x in j["search_console_checklist"]]
+        if self.aeo_on:
+            o += aeo_audit.md_section(self)
         o += ["", "Fix at the source: pages marked G16 may be generated; edit the generator, never the output."]
         return "\n".join(o) + "\n"
 
@@ -826,18 +847,24 @@ def main(argv=None):
     ap.add_argument("--pages-repo", help="owner/repo: also check the latest GitHub Pages run (needs gh)")
     ap.add_argument("--workflow", default="pages")
     ap.add_argument("--expect-title", help="live start-page title that must match (post-merge check)")
+    ap.add_argument("--no-aeo", action="store_true", help="skip the AEO/GEO checks G18-G35")
+    ap.add_argument("--indexnow-key", help="IndexNow key (G28), if its file name cannot be discovered")
+    ap.add_argument("--ar-phrases", help="comma list of Arabic query phrases that must appear in the /ar/ headings (G35)")
+    ap.add_argument("--project-name", help="exact project name for G21/G24/G35 (default: og:site_name or the title before the colon)")
     ap.add_argument("--json", dest="json_out")
     ap.add_argument("--md", dest="md_out")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     au = audit_target(a.target, a.base, family=load_family(a.family), max_pages=a.max_pages, google_file=a.google_file,
-                      lang_pairs=a.lang_pairs, pages_repo=a.pages_repo, workflow=a.workflow, expect_title=a.expect_title)
+                      lang_pairs=a.lang_pairs, pages_repo=a.pages_repo, workflow=a.workflow, expect_title=a.expect_title,
+                      aeo=not a.no_aeo, indexnow_key=a.indexnow_key, project_name=a.project_name,
+                      ar_phrases=[x.strip() for x in (a.ar_phrases or "").split(",") if x.strip()])
     j = au.to_json()
     print(f"Search audit: {au.start}  ({len(au.pages)} page(s))")
-    print(f"{'code':<4} {'sev':<5} {'where':<34} finding")
+    print(f"{'code':<4} {'sev':<5} {'basis':<8} {'where':<34} finding")
     for f in au.findings:
-        print(f"{f['code']:<4} {f['sev']:<5} {au.short(f['url'])[:34]:<34} {f['msg']}")
+        print(f"{f['code']:<4} {f['sev']:<5} {f.get('basis', ''):<8} {au.short(f['url'])[:34]:<34} {f['msg']}")
     print("\nSearch Console checklist:")
     for x in au.checklist():
         print("  " + x if not x.startswith("    ") else x)
