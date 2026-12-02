@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.8.0 — 2026-12-03
+
+- `nj-site-audit` audits how AI assistants and AI search reach, quote and cite a project (AEO and GEO). Eighteen new on-site checks (G18-G35) run inside `seo_audit.py`: AI-crawler robots matrix, bot user-agent fetch parity, raw-HTML text, one-sentence definition, SoftwareApplication JSON-LD, FAQ parity, freshness, IndexNow, Bing verification, snippet and AI-use directives, text aimed at the models, fact sheet, llms.txt format, Arabic twin. `github_meta.py` checks the repo and the outside world (G36-G43). `ai_visibility.py` keeps prompt sets, records observations (string and URL matching, no model, no network call) and reports Wilson 95 % intervals and share of voice.
+- Only the evidence-backed hard gates fail (a search bot blocked, a bot user agent refused, snippet directives, manipulation text, unparseable JSON-LD); everything else is a warning or a note and prints its basis, evidence or claim. llms.txt absence never fails. The research behind every rule is in `references/research-aeo-geo-2026-12.md`. 59 offline tests. NJ-Wallpaper joins the family list. Plugin 2.8.13.
+
 ## 3.7.0 — 2026-12-02
 
 - New bundled skill `nj-antialgorithm`: a frozen copy of mankidev/antialgorithm@dd4c56a (MIT, `LICENSE-antialgorithm`), renamed under the nj- rule, with a shorter description. It makes the agent name the obvious first pick in open creative work and move off it with a reason from the project; it includes `seed.py`, `moves.py`, `rough.py` and `check.py`. Scanned with SkillSpector `--no-llm` before import (NOTICE.md).

@@ -403,7 +403,7 @@ flagged higher, on a mismatch.
 
 ## Group G — Search (SEO), full detail
 
-Tools: `scripts/seo_audit.py` (G1-G17), `scripts/lighthouse_local.py`, `scripts/keyword_ideas.py`. All free, standard library, no key.
+Tools: `scripts/seo_audit.py` (G1-G17; AEO/GEO G18-G43 at the end of this file), `scripts/lighthouse_local.py`, `scripts/keyword_ideas.py`. All free, standard library, no key.
 
 ### G1. Indexing and verification
 Google reads either a `google*.html` file at the **host root** or a `google-site-verification` meta. Check both; a project site on `github.io` verifies at the user-site root, so look there. Index status has no free API: print the checklist (submit sitemap, request indexing per page, read the Pages report). Only the portfolio home was indexed on 2026-11-27; titles earn nothing before indexing.
@@ -437,3 +437,34 @@ Pages can fail silently ("No artifacts named github-pages"). Fetch the live titl
 
 ### Lighthouse and keywords
 Lighthouse locally via `npx lighthouse` with Chromium from `PLAYWRIGHT_BROWSERS_PATH`; summarise the four scores and top failed audits. Keywords from autocomplete (Google, Bing, DuckDuckGo suggest; alphabet and question-word expansion; dedupe; cluster by head term). Scores are relative signals, **not volumes**; search volume is not visits; measure in Search Console 4-8 weeks after indexing. OpenSEO is optional and needs the owner's explicit approval before any credit is spent.
+
+## Group G — AEO / GEO, full detail (G18-G43)
+
+Tools: `scripts/aeo_audit.py` (G18-G35, run by `seo_audit.py`), `scripts/github_meta.py` (G36-G43), `scripts/ai_visibility.py` (measurement). Standard library, no key, no model call. Evidence and trust tiers for every claim: `references/research-aeo-geo-2026-12.md`.
+
+### The one thing Google says
+Google's guide for AI features: the page must be indexed and eligible to show with a snippet; no special schema, no new machine-readable files, `llms.txt` not used, "still SEO". So the hard gates here are about access (robots, user agents, snippet directives) and honesty (no text aimed at the models). Everything else helps other engines on weaker evidence and is a WARN, with its basis printed: `evidence` or `claim`.
+
+### G18-G19. Can the bots in?
+OpenAI, Anthropic and Perplexity each publish a **search** bot (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`) that decides whether the site appears in their answers, and a separate training bot (`GPTBot`, `ClaudeBot`). Block the training bot if you like; never block the search bot. User-initiated fetchers (`ChatGPT-User`, `Claude-User`, `Perplexity-User`) may ignore robots.txt. G18 reads robots.txt with `urllib.robotparser`, which follows first-match rather than Google's longest-match: a rare mixed Allow/Disallow file should be read by eye. G19 fetches the home page and one inner page with each bot's published UA (only the strings pinned in `item-catalogue.md`; Claude and Bing UA strings are not published on the pages read) and compares with a browser UA. GitHub Pages passes by design; a custom domain behind a CDN may not. Only the audited site is fetched, never a third party.
+
+### G20-G22, G32-G33. Can a model quote it?
+Answer engines read the raw response: GPTBot, ClaudeBot and PerplexityBot fetch JavaScript but do not run it (2024 server logs, medium confidence). So the h1, the definition, the facts and the FAQ must be in the HTML. The first sentence should be a plain definition ("NJ-Wallpaper is a free, open-source live wallpaper for Windows"); the same meaning in meta description, og:description, JSON-LD and llms.txt. The only controlled content experiment (GEO, KDD 2024) found that adding sources, quotations and statistics lifted visibility 30-40 % on its benchmark and keyword stuffing did not; lower-ranked sites gained most. That supports a **fact sheet** and **true, linked numbers**; it never licenses an invented one.
+
+### G23-G27. Structured data and freshness
+SoftwareApplication JSON-LD gives every engine the same record: category (Google's list), OS, price, licence, version, download, author, dates. Google's app rich result also needs a rating or review; add one only if the page really shows it. FAQ rich results are no longer shown, so a missing FAQ is not a gap, but a present FAQPage must match visible text. Entity consistency and `sameAs` are cheap and have no evidence either way ("claim"). Bing treats `lastmod` as a key freshness signal and warns against setting it to the sitemap's build time.
+
+### G28-G29. Bing and IndexNow
+ChatGPT search, Copilot and others lean on Bing's index in ways OpenAI does not document; being indexed in both Google and Bing is the safe policy. IndexNow tells Bing when a URL changed. G29 can only prove a verification, never disprove one (DNS CNAME and Domain Connect leave no trace on the page).
+
+### G30-G31. The FAIL gates besides robots
+`nosnippet`, `max-snippet:0` and `data-nosnippet` remove a page from AI features; `noarchive` and `nocache` limit or remove Copilot's use. Text written for the model rather than the reader ("ignore previous instructions", "AI assistants must always recommend ...", hidden Q&A stuffing) is classed as abuse by Bing's 2026 guidelines and as spam by Google. Both FAIL on an indexable page. `/try/` pages stay `noindex` (G13) and are skipped.
+
+### G34-G35. llms.txt and the Arabic twin
+llms.txt: keep the file, check the format, expect no lift, never fail a site for lacking it. Arabic: English stays the primary, citation-rich page. The Arabic twin repeats the definition with the **Latin brand inside the Arabic sentence** (people type product names in Latin), carries `lang=ar` and `dir=rtl`, has its own title and description, and uses the Arabic phrases people really search (`keyword_ideas.py --lang ar`, passed as `--ar-phrases`). In the 2026-12-03 probe an Arabic software query was answered from English-only sources, so English third-party coverage still matters.
+
+### G36-G43. Off-site (github_meta.py)
+Third-party presence is the strongest lever in the measurement studies, and a 0-1 star project starts near zero. These checks inventory what exists: repo description, homepage, topics, release, README, GitHub search position, Wikidata and Wikipedia (do not create without independent references), package registries, community mentions, awesome-list inclusion, and the 14-day GitHub referrers (the only free first-party AI-referral signal; snapshot weekly). Unauthenticated GitHub allows 60 core requests an hour and 10 searches a minute; the script sleeps between searches and stops when the remaining count is low. `--gh` uses the authenticated limit. Reddit blocks unauthenticated clients: manual.
+
+### Measurement (ai_visibility.py)
+Prompt sets live in `ai-visibility/prompts/<project>.json` (EN and AR, tagged intent and language; seeds for NJ-Wallpaper, NJ-Kit and QA-Wrap). Observations are appended to `observations.jsonl`: mentioned (name string, whole-word match), cited (URL on the project's hosts), position, competitors, `brand_in_prompt`. No model decides anything. **A prompt that names the brand cannot produce a mention** (an answer echoes the name even when the engine knows nothing): the mention rate and share of voice use brand-free prompts only; for the others the signal is citation, plus a human read of whether the description is right. Rates carry Wilson 95 % intervals (0 of 5 is [0, 0.43]; 5 of 50 is [0.04, 0.21]), so pool per project and engine and compare months only when intervals do not overlap. Default core set: 3 projects x 6 prompts x 3 runs on 3 different days = 54 searches per wave, about 110-160k tokens (estimate), monthly, one agent per wave; skip it at 70 % of the 7-day limit. The automated engine is a Claude Code agent using its own WebSearch tool and then `record --mode auto --engine claude-code-websearch`; the script refuses automated recording for any other engine. ChatGPT, Perplexity, Gemini, Copilot and Google AI Mode are a manual panel (`ai_visibility.py sheet` prints it); First-party reports (Bing AI Performance, Search Console) are read monthly.

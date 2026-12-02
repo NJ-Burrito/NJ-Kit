@@ -1,6 +1,6 @@
 ---
 name: nj-site-audit
-description: 'Pre-ship site audit: privacy exposure, hygiene (broken links, overflow, favicon, titles, 404, copyright year), policy claims versus third parties contacted, page-observable security, and Group G search (SEO): indexing, titles, descriptions, hreflang, structured data, sitemap, Lighthouse, free keyword ideas. Triggers: privacy policy, cookie consent, GDPR check, compliance audit, broken links, API keys exposed, security headers, client handover, SEO, keywords, search console, indexing, sitemap, hreflang, structured data, audit a site for search.'
+description: 'Pre-ship site audit: privacy exposure, hygiene, policy claims versus third parties, page-observable security, and Group G search: SEO (indexing, hreflang, structured data, sitemap, Lighthouse, keywords) plus AEO/GEO (AI search bots allowed, quotable pages, GitHub metadata, AI-visibility measurement). Triggers: privacy policy, cookie consent, GDPR check, compliance audit, broken links, API keys exposed, security headers, client handover, SEO, keywords, search console, indexing, sitemap, structured data, audit a site for search, AEO, GEO, AI search, AI visibility, llms.txt, get suggested by ChatGPT/Claude/Perplexity. Arabic: تدقيق الموقع، تحسين الظهور في محركات البحث، ظهور مشروعي في إجابات الذكاء الاصطناعي، اقتراح المشروع من ChatGPT وClaude، تحسين محركات الإجابة.'
 ---
 
 # The fine print
@@ -337,10 +337,10 @@ Full S1–S20 item table: `references/item-catalogue.md`.
 
 ---
 
-## Group G — Search (SEO): G1–G17
+## Group G — Search (SEO) G1–G17 and AI answers (AEO/GEO) G18–G43
 
 A fifth surface, kept apart from the legal and hygiene groups: it asks whether
-the site can be **found**, not whether it is lawful or finished. Nothing here is
+the site can be **found**, and whether AI assistants can quote and cite it, not whether it is lawful or finished. Nothing here is
 a legal matter. Everything runs free: standard-library scripts in `scripts/`, no
 API key, no paid tool.
 
@@ -350,8 +350,8 @@ about to ship and nobody has looked at how Google sees it.
 
 ### Workflow, in this order
 
-1. **Audit** — `python scripts/seo_audit.py <url-or-folder> --family qa-wrap,business-wrap,nj-kit,nj-whip,profile-wrap,nj-flush,nj-sort,story-wrap,portfolio --json out.json --md out.md`
-   (exit 0 `PASS`, exit 1 `FAIL (n findings)`; `--base URL` for a folder; `--google-file NAME`; `--pages-repo owner/repo`; `--expect-title "..."`).
+1. **Audit** — `python scripts/seo_audit.py <url-or-folder> --family qa-wrap,business-wrap,nj-kit,nj-whip,profile-wrap,nj-flush,nj-sort,story-wrap,nj-wallpaper,portfolio --json out.json --md out.md`
+   (exit 0 `PASS`, exit 1 `FAIL (n findings)`; `--base URL` for a folder; `--google-file NAME`; `--pages-repo owner/repo`; `--expect-title "..."`; AEO/GEO checks G18-G35 run by default: `--no-aeo`, `--indexnow-key K`, `--ar-phrases "a,b"`, `--project-name N`).
 2. **Lighthouse, locally** — `python scripts/lighthouse_local.py <url> [...]`. Never pay for it: OpenSEO charged about 130 credits per audit.
 3. **Keywords, free** — `python scripts/keyword_ideas.py --seed "..." --lang en --country us --depth 1` (Arabic: `--lang ar --country sa` or `jo`).
 4. **Fix at the source** — rule 6 below; then commit on the repo's own branch.
@@ -364,13 +364,59 @@ about to ship and nobody has looked at how Google sees it.
 2. **On-page gaps that mattered (G2–G9, G13, G15).** Title over 60; description outside 70–160 (Arabic ones truncated or duplicated from the English twin); og:image a square logo instead of a 1200x630 file (check it exists and its pixels); missing og:image:alt and twitter:image:alt; canonical missing or wrong; one h1 and ordered headings; img alt and width/height; a GIF over 1 MB (use mp4/webm plus poster); a `/try/` page that should be `noindex`.
 3. **Structured data and hreflang (G5, G7).** hreflang en/ar/x-default must be reciprocal and self-referencing; JSON-LD must parse; ItemList/FAQPage `@id` must not repeat across languages; `Person.sameAs` lists every sibling site.
 4. **Technical files (G10–G12).** 404.html exists and a nonexistent path returns 404; `sitemap.xml` (or an index) lists every page, every URL returns 200; `robots.txt` does not block the site and names the sitemap; `llms.txt` links resolve.
-5. **The family (G14).** Every site of the family links to every sibling (QA-Wrap, Business-Wrap, NJ-Kit, NJ-Whip, Profile-Wrap, NJ-Flush, NJ-Sort, story-wrap, portfolio at `https://nj-burrito.github.io/`). The list is configurable: names, URLs, or a file.
+5. **The family (G14).** Every site of the family links to every sibling (QA-Wrap, Business-Wrap, NJ-Kit, NJ-Whip, Profile-Wrap, NJ-Flush, NJ-Sort, story-wrap, NJ-Wallpaper, portfolio at `https://nj-burrito.github.io/`). The list is configurable: names, URLs, or a file.
 6. **Generated pages (G16).** Some pages are written by a script (the portfolio's `ar/index.html` by a sync script; NJ-Kit and Business-Wrap by build scripts). **Find the generator or source and edit that, never the output**; a hand edit is overwritten on the next build.
 7. **Deploys fail silently (G17).** GitHub Pages can fail with "No artifacts named github-pages" after a merge. A merged change is not a live change: check the title over HTTP and the run conclusion.
 8. **Keywords without paid data.** Autocomplete is a relative signal, **not a search volume**. One primary phrase per page. Title formula `Brand: primary phrase, qualifier`, 60 characters at most. Description 155 at most, opening with the visitor's own problem wording ("Desktop icons keep moving?"). Search volume is not visits; low-competition niche phrases beat big head terms for a small site. Measure in Search Console 4–8 weeks after indexing.
 9. **Do not use paid SEO tools by default.** Never spend OpenSEO (or any) credits without the owner's explicit approval; OpenSEO stays optional and off the default path.
 
-Item tables: `references/item-catalogue.md` (Group G); prose: `references/checks.md`; report block: `references/report-template.md` (section ٣د). Proof that each check fails on a bad sample: `python scripts/test_seo.py`.
+Item tables: `references/item-catalogue.md` (Group G); prose: `references/checks.md`; report block: `references/report-template.md` (sections ٣د and ٣هـ). Proof that each check fails on a bad sample: `python scripts/test_seo.py` (offline).
+
+### AEO / GEO: G18-G43 and the manual M1-M10
+
+**What it is for.** Whether ChatGPT, Claude, Perplexity, Copilot and Google's AI features can reach, quote and cite a project, and whether anyone can measure it. Source of every rule and number: `references/research-aeo-geo-2026-12.md` (dated 2026-12-03; read it before changing a severity).
+
+**When to run it:** the owner says AEO, GEO, AI search, AI visibility, "will ChatGPT/Claude suggest my project", llms.txt, or asks how AI assistants describe a project; and once after any new project site ships.
+
+**Workflow, in this order**
+1. `seo_audit.py <site>` (G18-G35 run inside it). Hard gates first: G18 (search bot blocked in robots.txt), G19 (bot user-agent refused), G30 (snippet / AI-use directives), G31 (text aimed at AI models).
+2. `python scripts/github_meta.py owner/repo --site URL --brand NAME --want-topics ... --queries "q1;q2"` (G36-G43; unauthenticated GitHub API, `gh api` for traffic).
+3. Fix at the source (rule 6 above), then re-run; G18/G19 are only proven on the live host.
+4. Measure: `python scripts/ai_visibility.py init`, then a wave of `record` calls, then `report` (monthly, never daily).
+5. Hand the owner the manual M-list (below) for the parts that need his accounts.
+
+**Severity, exactly.** FAIL only for the evidence-backed hard gates: search/retrieval bots blocked (`OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot, Googlebot`), a bot UA refused or served under half the page, `nosnippet / max-snippet:0 / noarchive / nocache / data-nosnippet` on an indexable page, AI-manipulation text, unparseable JSON-LD (G7). Everything else is WARN or INFO. Training bots (`GPTBot, ClaudeBot, Google-Extended`) are the owner's policy and never fail. **llms.txt absence never fails** (Google ignores it; no study shows a citation lift).
+
+**Evidence vs claim.** Every AEO finding carries `basis`: `evidence` = a vendor document or a measurement; `claim` = hygiene or an untested belief (entity consistency, `sameAs`, awesome-list inclusion, question headings, FAQ). Say which in the report. Google's own guidance: be indexed and snippet-eligible, no special schema, `llms.txt` not used, "still SEO". Everything beyond that is for other engines on weaker evidence.
+
+**Rules learned**
+1. **Crawler access is the one hard gate.** Allow the search bots; the training switch is separate. ChatGPT-User and Perplexity-User may ignore robots.txt.
+2. **Never invent a number, rating or review** to chase GEO. The only controlled study (KDD 2024) found citations, quotations and statistics helped; every figure must be true and linked. A rating in JSON-LD must be visible on the page.
+3. **Third-party presence beats the project's own site**, and a 0-1 star project is structurally disadvantaged. Listings, listicles, community posts and package registries are the lever; on-page edits are necessary, not sufficient.
+4. **English is the primary, citation-rich page; the Arabic twin sits on top.** An Arabic query was answered from English-only sources in the 2026-12-03 probe. Keep the Latin brand inside the Arabic sentence.
+5. **Do not create Wikidata or Wikipedia items** without independent references (notability), and do not add FAQ markup for rich results (Google stopped showing them).
+6. **Repeat across days.** Re-running one prompt straight away returned the same links in the same order; immediate repeats are not independent samples.
+
+**Limits to state in every report**
+- AI answers are non-deterministic; one answer proves nothing; report rates with Wilson 95 % intervals and call a change only when the intervals do not overlap.
+- The automated engine is Claude Code's WebSearch tool (a US-only proxy), not what a claude.ai user sees; it says nothing about ChatGPT, Perplexity or Google. Those are a manual panel.
+- Personalisation, location and memory shift answers; engines and index sources change without notice; keep dates on every row.
+- A prompt that names the brand cannot prove a mention (the answer echoes it): the mention rate and share of voice use brand-free prompts only; navigational prompts are read by hand.
+- First-party reports (Bing AI Performance, Search Console) count citations, not rank.
+- An on-site pass is not a visibility result.
+- Claude models only for any call these tools make; `ai_visibility.py` makes no network call at all.
+
+**Manual M1-M10 (needs the owner's accounts, a human decision or a blocked API)**
+- M1 Search Console: verify each site, submit sitemaps, read the Generative AI report.
+- M2 Bing Webmaster Tools: verify, import from GSC, read AI Performance (best free source of real citation data).
+- M3 IndexNow: submit changed URLs after each deploy (needs the key and a deploy hook).
+- M4 Listings: AlternativeTo, Product Hunt, SourceForge, winget/Scoop/Chocolatey, Chrome Web Store; honest descriptions only.
+- M5 Awesome-list PRs, and a Show HN or Reddit post per project when there is a real story; no spam.
+- M6 Third-party content: a truthful comparison page, a short YouTube demo, a dev.to or Medium write-up linking the repo.
+- M7 Wikidata/Wikipedia, only after independent coverage exists.
+- M8 Social preview image, repo About sidebar, pinned repos, profile README (UI only).
+- M9 Reddit presence checks (the API answers 403).
+- M10 Product-name decision for Arabic (Latin and Arabic spelling used consistently).
 
 ## The report
 
@@ -394,9 +440,10 @@ signal the report has about its own completeness.
 Open these on demand — each is verbatim content moved out of this file so the
 spine stays short. None of it changed; only the location did.
 
-- `scripts/seo_audit.py`, `scripts/lighthouse_local.py`, `scripts/keyword_ideas.py`, `scripts/test_seo.py` — Group G tooling (standard library only).
-- `references/item-catalogue.md` — the full A1–A7, D1–D8, L1–L10, S1–S20 and G1–G17
-  item tables (what to look for / how / done looks like). Open when actually
+- `scripts/seo_audit.py` (+ `scripts/aeo_audit.py`, G18-G35), `scripts/github_meta.py` (G36-G43), `scripts/ai_visibility.py` (init, record, report, sheet), `scripts/lighthouse_local.py`, `scripts/keyword_ideas.py`, `scripts/test_seo.py` — Group G tooling (standard library only).
+- `references/research-aeo-geo-2026-12.md` — the sourced checkpoint behind G18-G43 (evidence table, trust tiers, open questions). Open before changing a severity.
+- `references/item-catalogue.md` — the full A1–A7, D1–D8, L1–L10, S1–S20, G1–G17 and
+  G18–G43 / M1–M10 item tables (what to look for / how / done looks like). Open when actually
   running a check on a specific item.
 - `references/checks.md` — the full "in a browser / with tool 18" prose behind
   the Group A and Group D tables. Open alongside item-catalogue.md.

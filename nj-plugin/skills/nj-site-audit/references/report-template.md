@@ -233,7 +233,7 @@ delegated in section ٥.
 
 ## ٣د — البحث (SEO) · Search, Group G
 
-Source: `scripts/seo_audit.py --md` (paste its table), `scripts/lighthouse_local.py`, `scripts/keyword_ideas.py`. Nothing here is a legal matter.
+Source: `scripts/seo_audit.py --md` (paste its table; the AEO/GEO rows G18-G35 go in ٣هـ), `scripts/lighthouse_local.py`, `scripts/keyword_ideas.py`. Nothing here is a legal matter.
 
 | الرمز · Code | الفحص · Check | النتيجة · Result | الأدلة · Evidence |
 | --- | --- | --- | --- |
@@ -249,6 +249,27 @@ Source: `scripts/seo_audit.py --md` (paste its table), `scripts/lighthouse_local
 **Lighthouse (محلي · local):** performance / accessibility / best-practices / SEO scores and the top failed audits, per URL.
 **الكلمات المفتاحية · Keywords:** primary phrase per page, noting that autocomplete scores are relative signals, not search volumes.
 **قائمة Search Console · Checklist:** submit the sitemap, request indexing per page, measure after 4-8 weeks (owner action).
+
+## ٣هـ — ظهور المشروع في إجابات الذكاء الاصطناعي · AI answers (AEO/GEO), Group G18-G43
+
+Source: `seo_audit.py --md` (the G18-G35 rows and the robots matrix), `github_meta.py --md` (G36-G43), `ai_visibility.py report` (when a wave exists). Nothing here is a legal matter. **Every row says its basis: evidence (vendor document or measurement) or claim (hygiene, untested).**
+
+| الرمز · Code | الفحص · Check | النتيجة · Result | الأساس · Basis | الأدلة · Evidence |
+| --- | --- | --- | --- | --- |
+| G18-G19 | وصول الزواحف · Search bots allowed, bot-UA parity (FAIL gates) | | evidence | |
+| G20-G22 | نص مقروء من HTML الخام · Raw-HTML text, definition, question headings | | claim / evidence | |
+| G23-G27 | البيانات المنظمة والحداثة · SoftwareApplication JSON-LD, names, Person graph, FAQ parity, freshness | | claim | |
+| G28-G29 | IndexNow وBing · Key file, Bing verification | | evidence | |
+| G30-G31 | تعليمات المقتطفات ونص موجّه للنماذج · Snippet directives, AI-manipulation text (FAIL gates) | | evidence | |
+| G32-G35 | ورقة الحقائق وllms.txt والتوأم العربي · Fact sheet, evidence, llms.txt, Arabic twin | | claim / evidence | |
+| G36-G37 | بيانات مستودع GitHub وREADME · Repo metadata, README | | claim | |
+| G38-G43 | البحث والتسجيل والإشارات · GitHub search, Wikidata, registries, mentions, awesome lists, referrers | | claim / evidence | |
+
+**Robots matrix (من `aeo.robots_matrix`):** one line per bot: allowed or BLOCKED n/N.
+**قياس الظهور · Visibility measurement:** per project and engine, n, mention rate and cite rate with Wilson 95 % intervals, median position, share of voice; first wave or monthly comparison. If no wave has run, say so: an on-site pass is not a visibility result.
+**المطلوب من نادر · Manual M1-M10:** list the ones still open (M1 Search Console, M2 Bing Webmaster AI Performance, M3 IndexNow, M4 listings, M5 awesome-list PRs, M6 third-party content, M7 Wikidata, M8 repo UI, M9 Reddit, M10 Arabic product name).
+
+**Limits to state (every report):** AI answers are non-deterministic and one answer proves nothing; the automated engine is Claude Code's WebSearch (US-only proxy), not ChatGPT, Perplexity or Google, which are a manual panel; personalisation, location and memory shift answers; engines change without notice (keep dates); first-party reports count citations, not rank; llms.txt has no demonstrated effect and its absence is never a failure; the GitHub API was unauthenticated unless stated.
 
 ## ٤ — إمكانية الوصول · Accessibility
 

@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.8.0
+
+Release: [v3.8.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.8.0).
+
+- 🔎 `nj-site-audit` now audits how AI assistants and AI search reach, quote and cite a project: crawler access, bot user agents, snippet directives, a plain definition, structured data, GitHub metadata, and a repeatable visibility measurement with confidence intervals. Evidence is kept apart from claims, and nothing is failed that Google or the engines do not actually require.
+
 ## 🆕 What's new in 3.7.0
 
 Release: [v3.7.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.7.0).
@@ -384,7 +390,7 @@ All 30 come with the plugin. The kit installer adds 21 more (51 in all). Every o
 | [nj-workflow-diagram](nj-plugin/skills/nj-workflow-diagram) | Draw or fix an SRS workflow figure «مخطط سير العمل» from evidence: one box per element the model walks, left-to-right, an «إجراء» decision after any multi-exit task |
 | [nj-writer](nj-plugin/skills/nj-writer) | Writes narration and script words: commercials, e-learning, walkthroughs, podcasts, event/recruitment/investor pieces, Arabic or English |
 | [nj-impact-copy](nj-plugin/skills/nj-impact-copy) | House style since 17 Sept 2026: impact-first, metric-driven copy for commercials, captions, brag docs, release notes |
-| [nj-site-audit](nj-plugin/skills/nj-site-audit) | Pre-ship site audit: privacy exposure, hygiene (broken links, overflow, favicon, titles, 404, copyright year), policy claims versus third parties contacted, page-observable security, and Group G search (SEO): indexing, titles, descriptions, hreflang, structured data, sitemap, Lighthouse, free keyword ideas |
+| [nj-site-audit](nj-plugin/skills/nj-site-audit) | Pre-ship site audit: privacy exposure, hygiene, policy claims versus third parties, page-observable security, and Group G search: SEO (indexing, hreflang, structured data, sitemap, Lighthouse, keywords) plus AEO/GEO (AI search bots allowed, quotable pages, GitHub metadata, AI-visibility measurement) |
 | [nj-chart](nj-plugin/skills/nj-chart) | Charts, dashboards and metric reports that read at a glance, in Arabic or English, light or dark, built on the Flint chart engine (MCP server `flint`) |
 
 **Audio, video and animation**

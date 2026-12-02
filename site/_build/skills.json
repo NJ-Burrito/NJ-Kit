@@ -2,7 +2,7 @@
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
   "version": "3.5.0",
-  "current": "3.7.0",
+  "current": "3.8.0",
   "skills": [
    "nj-anti-sabotage"
   ]
@@ -149,8 +149,8 @@
    "ar": "نصوص تبدأ بالأثر وتستند إلى الأرقام."
   },
   "nj-site-audit": {
-   "en": "Pre-ship site audit: privacy, hygiene, policy pages.",
-   "ar": "تدقيق الموقع قبل إطلاقه: الخصوصية، وسلامة الصفحات، وصفحات السياسات."
+   "en": "Pre-ship site audit: privacy, hygiene, policy pages, search, and how AI assistants cite you.",
+   "ar": "تدقيق الموقع قبل إطلاقه: الخصوصية، وسلامة الصفحات، وصفحات السياسات، والبحث، وظهورك في إجابات مساعدات الذكاء الاصطناعي."
   },
   "nj-voice-clean": {
    "en": "Master a voiceover to broadcast loudness with ffmpeg only.",
