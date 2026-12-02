@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.7.0 — 2026-12-02
+
+- New bundled skill `nj-antialgorithm`: a frozen copy of mankidev/antialgorithm@dd4c56a (MIT, `LICENSE-antialgorithm`), renamed under the nj- rule, with a shorter description. It makes the agent name the obvious first pick in open creative work and move off it with a reason from the project; it includes `seed.py`, `moves.py`, `rough.py` and `check.py`. Scanned with SkillSpector `--no-llm` before import (NOTICE.md).
+- `nj-method`: a routing row for open creative choices. Plugin 2.8.12.
+
 ## 3.6.8 — 2026-12-01
 
 - `nj-agent-halo`: the Lens Warden look (`d`: a thin role-colour line with a champagne hairline, a night-glass tab with the eye mark, the face and TYPE: name) is now the default; 11 crew colours, with a copper for the automator and its new face (`faces/automator.webp`); the self-test counts 11.

@@ -534,6 +534,12 @@
         "category": "design"
       },
       {
+        "skill": "nj-antialgorithm",
+        "from": "local",
+        "why": "Stops the safe, average first pick in open creative choices: names, ideas, story, slogans, visual style, layout, posters, UI (antialgorithm by mankidev, MIT; see its NOTICE.md).",
+        "category": "design"
+      },
+      {
         "skill": "nj-taste-frontend",
         "from": "local",
         "why": "Anti-slop frontend skill for company sites, landing pages, portfolios and redesigns: plain copy, one system, real photos and product UI, motion dealt per page, enforced by a checker and finish gate (tasteskill 2.5.1, MIT; see its NOTICE.md).",
@@ -875,6 +881,7 @@
         "nj-minimalist-ui",
         "nj-pinterest",
         "nj-premium-design",
+        "nj-antialgorithm",
         "nj-redesign",
         "nj-taste-frontend",
         "nj-ui-motion-laws"

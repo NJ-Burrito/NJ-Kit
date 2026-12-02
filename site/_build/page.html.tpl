@@ -593,7 +593,7 @@ footer a:hover{text-decoration:underline}
           <p class="note" data-l="en">Research, design and decks, plus third-party design and code skills. Among them:</p>
           <p class="note" data-l="ar">البحث والتصميم والعروض، إضافة إلى مهارات تصميم وشيفرة من أطراف خارجية. منها:</p>
           <ul class="chipset">
-            <li>nj-evidence</li><li>nj-knowledge-book</li><li>nj-qa-engineer</li><li>nj-roles</li><li>nj-researcher</li><li>nj-style-film</li><li>nj-multimedia</li><li>nj-motion-deck</li><li>nj-laya</li><li>nj-pinterest</li><li>nj-doc-verifier</li><li>nj-safe-delete</li><li>nj-brandkit</li><li>nj-taste-frontend</li><li>nj-premium-design</li><li>nj-minimalist-ui</li><li>nj-redesign</li><li>nj-hyperframes-studio</li><li>nj-video</li><li>nj-codebase-graph</li><li>nj-untangle-codebase</li>
+            <li>nj-evidence</li><li>nj-knowledge-book</li><li>nj-qa-engineer</li><li>nj-roles</li><li>nj-researcher</li><li>nj-style-film</li><li>nj-multimedia</li><li>nj-motion-deck</li><li>nj-laya</li><li>nj-pinterest</li><li>nj-doc-verifier</li><li>nj-safe-delete</li><li>nj-brandkit</li><li>nj-taste-frontend</li><li>nj-antialgorithm</li><li>nj-premium-design</li><li>nj-minimalist-ui</li><li>nj-redesign</li><li>nj-hyperframes-studio</li><li>nj-video</li><li>nj-codebase-graph</li><li>nj-untangle-codebase</li>
           </ul>
         </div>
         <p class="foot"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg><span data-l="en">Every skill ends with a script gate: PASS or FAIL.</span><span data-l="ar">كل مهارة تنتهي ببوابة فحص من سكربت: <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>.</span></p>
