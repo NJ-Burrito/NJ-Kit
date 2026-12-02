@@ -29,4 +29,5 @@
 - [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/): an on-screen whip that steers Claude Code
 - [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/): a free Windows RAM cleaner
 - [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/): keeps Windows desktop icons where you put them, even after File Explorer restarts
+- [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): a light live wallpaper for Windows, free and open source (MIT, Rust): your video or picture behind the icons, with a seasonal pet that only pretends (source: https://github.com/NJ-Burrito/NJ-Wallpaper)
 - [Story-Wrap](https://nj-burrito.github.io/story-wrap/): the Story-Wrap series site (source: https://github.com/NJ-Burrito/Story-Wrap)
