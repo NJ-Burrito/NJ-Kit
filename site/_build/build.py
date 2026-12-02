@@ -207,6 +207,36 @@ def build(lang: str) -> str:
     return html
 
 
+def build_404(base: str = BASE) -> str:
+    """site/404.html: one file GitHub Pages serves for every missing path, so every URL in it is absolute.
+    Its CSP is strict (no 'unsafe-inline'): the one inline script and the one style block are hashed."""
+    html = (SITE / "_build" / "404.html.tpl").read_text(encoding="utf-8").replace("{BASE}", base)
+    style = re.search(r"<style>(.*?)</style>", html, re.S).group(1)
+    sha = lambda t: "'sha256-" + base64.b64encode(hashlib.sha256(t.encode("utf-8")).digest()).decode() + "'"
+    policy = ("default-src 'none'; script-src " + " ".join(inline_script_hashes(html)) + "; style-src " + sha(style)
+              + "; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+    return html.replace("{CSP}", f'<meta http-equiv="Content-Security-Policy" content="{policy}">')
+
+
+def check_404(html: str) -> list[str]:
+    bad = []
+    if re.search(r"\{[A-Z]+\}", html):
+        bad.append("placeholder left")
+    if html.count("<h1") != 1:
+        bad.append("h1 count")
+    if re.search(r"<[a-z][^>]*\s(?:on[a-z]+|style)=", html, re.I):
+        bad.append("inline handler or style attribute (blocked by the CSP)")
+    if re.search(r"(?:href|src)=[\"'](?!https://|#)", html) or re.search(r"url\((?![\"']https://)", html):
+        bad.append("relative URL (the 404 is served at any depth)")
+    if re.search(r"https?://(?!(?:nj-burrito\.github\.io|github\.com)/)", html):
+        bad.append("third-party URL")
+    if "\u2014" in html or "Cairo" in html:
+        bad.append("em dash or Cairo")
+    if len(html.encode("utf-8")) > 30000:
+        bad.append("over 30 KB")
+    return bad
+
+
 def check(lang: str, html: str) -> list[str]:
     bad = []
     if re.search(r"\{(LANG|DIR|R|SELF|N_[A-Z]+|SKILLS_[A-Z]+)\}", html):
@@ -254,6 +284,11 @@ def main() -> int:
         status = "PASS" if not problems else "FAIL " + "; ".join(problems)
         print(f"{lang}: {out.relative_to(SITE)} {len(html.encode('utf-8'))} bytes {status}")
         fails += bool(problems)
+    html404 = build_404()
+    problems = check_404(html404)
+    (SITE / "404.html").write_text(html404, encoding="utf-8", newline="\n")
+    print(f"404.html {len(html404.encode('utf-8'))} bytes " + ("PASS" if not problems else "FAIL " + "; ".join(problems)))
+    fails += bool(problems)
     if "--check" in sys.argv:   # CI: the committed site must equal a fresh build
         stale = subprocess.run(["git", "diff", "--quiet", "--", "site"], cwd=ROOT).returncode
         print("site stale: run python site/_build/build.py and commit" if stale else "site is current")
