@@ -2,7 +2,7 @@
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
   "version": "3.5.0",
-  "current": "3.8.0",
+  "current": "3.9.0",
   "skills": [
    "nj-anti-sabotage"
   ]
@@ -217,7 +217,8 @@
    "nj-hyperframes-studio",
    "nj-video",
    "nj-codebase-graph",
-   "nj-untangle-codebase"
+   "nj-untangle-codebase",
+   "nj-rust"
   ]
  }
 }
