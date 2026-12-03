@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.10.1 — 2026-12-03
+
+- `nj-anti-sabotage`: the push hook also reads `sabotage-accept: RULE:path-glob=<reason>` from the push command, for a commit that is already published elsewhere and cannot take the reason in its message. Every other finding still blocks. Plugin 2.8.16.
+
 ## 3.10.0 — 2026-12-03
 
 - New skill `nj-drafter`: one shape per channel (email and reply, five-item result message, Jira Bug, Task and retest comment, Mattermost post safe for mixed Arabic and Latin text, HTML preview of Bugs) and `scripts/draft_check.py`, a PASS/FAIL gate for each with an offline self-test. It drafts only; it never sends, posts or files.

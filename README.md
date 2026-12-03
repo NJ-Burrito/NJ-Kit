@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.10.1
+
+Release: [v3.10.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.10.1).
+
+- 🛡️ `nj-anti-sabotage`: when you push to a second remote, the gate accepts a stated reason in the push command for a commit that is already published.
+
 ## 🆕 What's new in 3.10.0
 
 Release: [v3.10.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.10.0).
