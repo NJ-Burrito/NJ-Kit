@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.10.0 — 2026-12-03
+
+- New skill `nj-drafter`: one shape per channel (email and reply, five-item result message, Jira Bug, Task and retest comment, Mattermost post safe for mixed Arabic and Latin text, HTML preview of Bugs) and `scripts/draft_check.py`, a PASS/FAIL gate for each with an offline self-test. It drafts only; it never sends, posts or files.
+- `nj-method`: a routing row for drafting. Plugin 2.8.15.
+
 ## 3.9.0 — 2026-12-03
 
 - New bundled skill `nj-rust`: a frozen copy of the skill in erkamyaman/rust-anything@5d5d3fe (v5.1.1, used under MIT, `LICENSE-rust-anything`), renamed under the nj- rule, with a shorter description and a short install note. It ports code to Rust one unit at a time and calls a unit done only when it matches the original's recorded behaviour. The `rust-anything` command is installed separately. Scanned with SkillSpector `--no-llm` before import: LOW (NOTICE.md).

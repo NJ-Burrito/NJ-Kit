@@ -88,6 +88,7 @@ picking silently.
 | UI, design, theming | `frontend-design`, `ui-ux-pro-max`; check with the project's own deterministic gates (layout probe, contrast script, glyph coverage) and `nj-ui-guidelines` |
 | UI with no set direction | name the defaults to avoid (e.g. cream background, italic accent words, "01/02/03" labels, monospace labels, pill buttons) and extend the list from the first result; never just "avoid a generic look" |
 | Open creative choice left to the agent (name, idea, slogan, poster, visual style, layout), or "too generic / typical AI" | `nj-antialgorithm`: name the default first, move off it with a reason from the project; `seed.py` when the brief is thin, `moves.py` so the escape does not become the new habit. House rules win |
+| Email, reply, "a message to send", Jira Bug / Task / comment text, Mattermost post, HTML preview of Bugs | `nj-drafter`: one tested shape per channel; its `draft_check.py` passes before the draft is shown |
 | Captions, text cards, feature lists, pitch or summary copy | `nj-impact-copy` — bold anchor, separator, one true number |
 | A website before it ships | `nj-site-audit` |
 | SEO, keywords, indexing, search console, sitemap, hreflang, "audit a site for search" | `nj-site-audit` Group G (`scripts/seo_audit.py`, `lighthouse_local.py`, `keyword_ideas.py`); OpenSEO only when the owner explicitly asks |

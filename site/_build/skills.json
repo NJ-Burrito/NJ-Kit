@@ -2,7 +2,7 @@
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
   "version": "3.5.0",
-  "current": "3.9.0",
+  "current": "3.10.0",
   "skills": [
    "nj-anti-sabotage"
   ]
@@ -50,6 +50,7 @@
     "nj-workflow-diagram",
     "nj-writer",
     "nj-impact-copy",
+    "nj-drafter",
     "nj-site-audit",
     "nj-chart"
    ]
@@ -147,6 +148,10 @@
   "nj-impact-copy": {
    "en": "Impact-first, metric-driven copy.",
    "ar": "نصوص تبدأ بالأثر وتستند إلى الأرقام."
+  },
+  "nj-drafter": {
+   "en": "Drafts emails, Jira tickets and chat posts in one tested shape each.",
+   "ar": "يكتب مسودات البريد وتذاكر <bdi dir=\"ltr\">Jira</bdi> ورسائل المحادثة، لكلٍّ منها شكل مجرَّب."
   },
   "nj-site-audit": {
    "en": "Pre-ship site audit: privacy, hygiene, policy pages, search, and how AI assistants cite you.",
