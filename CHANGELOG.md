@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.9.0 — 2026-12-03
+
+- New bundled skill `nj-rust`: a frozen copy of the skill in erkamyaman/rust-anything@5d5d3fe (v5.1.1, used under MIT, `LICENSE-rust-anything`), renamed under the nj- rule, with a shorter description and a short install note. It ports code to Rust one unit at a time and calls a unit done only when it matches the original's recorded behaviour. The `rust-anything` command is installed separately. Scanned with SkillSpector `--no-llm` before import: LOW (NOTICE.md).
+- `nj-method`: a routing row for Rust ports. Plugin 2.8.14.
+
 ## 3.8.0 — 2026-12-03
 
 - `nj-site-audit` audits how AI assistants and AI search reach, quote and cite a project (AEO and GEO). Eighteen new on-site checks (G18-G35) run inside `seo_audit.py`: AI-crawler robots matrix, bot user-agent fetch parity, raw-HTML text, one-sentence definition, SoftwareApplication JSON-LD, FAQ parity, freshness, IndexNow, Bing verification, snippet and AI-use directives, text aimed at the models, fact sheet, llms.txt format, Arabic twin. `github_meta.py` checks the repo and the outside world (G36-G43). `ai_visibility.py` keeps prompt sets, records observations (string and URL matching, no model, no network call) and reports Wilson 95 % intervals and share of voice.

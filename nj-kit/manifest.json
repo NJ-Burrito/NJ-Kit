@@ -535,6 +535,12 @@
         "category": "design"
       },
       {
+        "skill": "nj-rust",
+        "from": "local",
+        "why": "Ports code or a whole app to Rust one unit at a time, each checked against the original's recorded behaviour (rust-anything by erkamyaman, MIT; see its NOTICE.md).",
+        "category": "code"
+      },
+      {
         "skill": "nj-antialgorithm",
         "from": "local",
         "why": "Stops the safe, average first pick in open creative choices: names, ideas, story, slogans, visual style, layout, posters, UI (antialgorithm by mankidev, MIT; see its NOTICE.md).",
@@ -902,6 +908,7 @@
       "title": "Code & machine",
       "skills": [
         "nj-anti-sabotage",
+        "nj-rust",
         "nj-safe-delete",
         "nj-security-review",
         "nj-site-audit",
