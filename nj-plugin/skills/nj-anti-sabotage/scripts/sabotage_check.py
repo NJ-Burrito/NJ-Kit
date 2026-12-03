@@ -851,13 +851,15 @@ def hook_decision(cmd: str, cwd: str = ".", run_git: bool = True) -> str | None:
         up = subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "-q", "@{u}"], capture_output=True)
         # no upstream (a new branch): every commit that is on no remote yet
         findings = per_commit(repo, "@{u}..HEAD" if up.returncode == 0 else "HEAD --not --remotes")
+        # a commit already published on another remote cannot take the reason in its message: the push states it
+        apply_accepts(findings, message_accepts(cmd))
     bad = [f for f in findings if f.reason is None]
     if not bad:
         return None
     lines = [f"{f.rule} {f.path}:{f.line} {f.text}" for f in bad[:12]]
     return ("sabotage gate FAIL, " + f"{len(bad)} open:\n" + "\n".join(lines)
             + "\nFix it, or state the reason: `sabotage-ok: <reason>` on the added line, or "
-              "`sabotage-accept: RULE:path-glob=<reason>` in the commit message.")
+              "`sabotage-accept: RULE:path-glob=<reason>` in the commit message (in the push command for a commit already published).")
 
 
 def run_hook() -> int:
