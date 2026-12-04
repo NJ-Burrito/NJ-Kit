@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.10.2
+
+Release: [v3.10.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.10.2).
+
+- 📝 `nj-handoff`: an untracked handoff file is copied to a dated file before it is overwritten, so nothing is lost.
+
 ## 🆕 What's new in 3.10.1
 
 Release: [v3.10.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.10.1).

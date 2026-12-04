@@ -33,7 +33,8 @@ Goals: what we are working toward. Current state: of the code, with the gate
 counts. Files in flight: what is actively being edited. Changed: this session's
 edits. Failed attempts: everything tried that failed, stated as facts about what
 does not work. Next step: the single action the next session takes first.
-Overwrite the file at each handoff; never append. Also in `~/.claude/CLAUDE.md`
+Overwrite the file at each handoff; never append. First run `git ls-files handoff*.md`: an untracked
+handoff has no history, so copy the old one to `<name>-<date>.md` before overwriting. Also in `~/.claude/CLAUDE.md`
 and the nj-kit manifest `house_style.handoff`.
 
 ## When to reach for it
