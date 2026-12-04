@@ -215,12 +215,15 @@ def selftest():
     assert tts_fails(1, lv, "مِلَفُّ بِي دِي إِفْ الْآنَ") == [], tts_fails(1, lv, "مِلَفُّ بِي دِي إِفْ الْآنَ")
     assert any("words" in x for x in tts_fails(1, lv, "مِلَفُّ بِي دِي إِفْ الْآنَ جِدًّا"))
     assert any("words" in x for x in tts_fails(1, "ملف الآن", "مِلَفُّ جِدًّا الْآنَ"))
-    # registered Latin brand (the owner 2026-11-10): kept Latin in tts_text passes; unregistered Latin still fails
-    qb = [["QA Wrap", "QA-Wrap"]]
-    assert tts_fails(1, "احصل على QA-Wrap.", "اِحْصُلْ عَلَى QA Wrap.", qb) == [], tts_fails(1, "احصل على QA-Wrap.", "اِحْصُلْ عَلَى QA Wrap.", qb)
-    assert any("words" in x for x in tts_fails(1, "احصل على QA-Wrap.", "اِحْصُلْ عَلَى QA Wrap.")), "no registry: still fails"
-    assert any("words" in x for x in tts_fails(1, lv, "مِلَفُّ PDF الْآنَ", qb)), "unregistered Latin still fails"
-    assert any("words" in x for x in tts_fails(1, "احصل على QA-Wrap الآن", "اِحْصُلْ عَلَى QA Wrap", qb)), "missing Arabic word still fails"
+    # A registered brand may stay Latin in tts_text, including when it uses a different alias.
+    brands = [forms for key, forms in reg["latin_brands"].items() if not key.startswith("_")]
+    forms = brands[0]
+    brand_vis = f"احصل على {forms[-1]}"
+    brand_tts = f"اِحْصُلْ عَلَى {forms[0]}"
+    assert tts_fails(1, brand_vis + ".", brand_tts + ".", brands) == []
+    assert any("words" in x for x in tts_fails(1, brand_vis + ".", brand_tts + ".")), "no registry: still fails"
+    assert any("words" in x for x in tts_fails(1, lv, "مِلَفُّ PDF الْآنَ", brands)), "unregistered Latin still fails"
+    assert any("words" in x for x in tts_fails(1, brand_vis + " الآن", brand_tts, brands)), "missing Arabic word still fails"
     # --text-only: no seconds/tempo needed; text faults still fail; audio faults are not looked at
     to = lambda **k: check({"lines": [{k2: v for k2, v in dict(ar(), **k).items() if k2 not in ("seconds", "tempo")}]}, text_only=True)  # noqa: E731
     assert to() == [], to()
