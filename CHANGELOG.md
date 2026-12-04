@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.10.2 — 2026-12-04
+
+- `nj-handoff`: before overwriting a handoff, check that git tracks it; an untracked one is copied to a dated file first, because it has no history to recover from. Plugin 2.8.17.
+
 ## 3.10.1 — 2026-12-03
 
 - `nj-anti-sabotage`: the push hook also reads `sabotage-accept: RULE:path-glob=<reason>` from the push command, for a commit that is already published elsewhere and cannot take the reason in its message. Every other finding still blocks. Plugin 2.8.16.
