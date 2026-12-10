@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.12.0 — 2026-12-10
+
+- `nj-ui-motion-laws`: 44 laws become 55. L45 to L55 are control choice by option count (a segmented control up to about 5 options), persistent field labels, contrast for controls (WCAG 1.4.3 and 1.4.11), shadow only on what floats, metric-card anatomy, the submenu safe triangle, an unusable control that says why, state that survives navigation, close versus back, exits shorter than entrances, and goal-gradient progress. L9, L10, L13, L14, L15, L17, L21, L23, L25, L32, L33, L34, L35, L40, L42, L43 and L44 get sharper checks (loader by job, the product of choices, press-and-hold for irreversible actions, side navigation by size, a pre-prompt before a one-shot permission prompt). A table-row exception to L35 and the settled tensions are written down, and each number is marked as a standard or a creator's own. Plugin 2.8.20.
+
 ## 3.11.0 — 2026-12-10
 
 - `nj-ui-motion-laws`: 26 laws become 44. L27 to L44 come from UX reels and Nielsen's usability heuristics (plain words, undo, error prevention and recovery, recognition over recall, shortcuts, minimalism, help; the Gestalt laws of closure, figure-ground, connectedness and proximity; banner blindness; Parkinson's law; navigation patterns by job, scan patterns, a restrained palette and type scale, the operating system's keyboard, permission and notification screens). L14, L15, L17, L19 and L24 get sharper checks. Plugin 2.8.19.
