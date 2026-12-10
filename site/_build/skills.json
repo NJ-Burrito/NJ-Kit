@@ -1,10 +1,10 @@
 {
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
-  "version": "3.5.0",
-  "current": "3.12.0",
+  "version": "3.13.0",
+  "current": "3.13.0",
   "skills": [
-   "nj-anti-sabotage"
+   "nj-metabypass"
   ]
  },
  "groups": [
@@ -52,7 +52,8 @@
     "nj-impact-copy",
     "nj-drafter",
     "nj-site-audit",
-    "nj-chart"
+    "nj-chart",
+    "nj-metabypass"
    ]
   },
   {
@@ -152,6 +153,10 @@
   "nj-drafter": {
    "en": "Drafts emails, Jira tickets and chat posts in one tested shape each.",
    "ar": "يكتب مسودات البريد وتذاكر <bdi dir=\"ltr\">Jira</bdi> ورسائل المحادثة، لكلٍّ منها شكل مجرَّب."
+  },
+  "nj-metabypass": {
+   "en": "Read Instagram or Facebook behind a login through your own demo account, in your own Chrome, with real mouse and keyboard at a human pace.",
+   "ar": "اقرأ إنستغرام أو فيسبوك خلف تسجيل الدخول عبر حسابك التجريبي، في متصفح كروم الخاص بك، بفأرة ولوحة مفاتيح حقيقيتين وبوتيرة بشرية."
   },
   "nj-site-audit": {
    "en": "Pre-ship site audit: privacy, hygiene, policy pages, search, and how AI assistants cite you.",

@@ -22,4 +22,5 @@ Proportionality is part of the method: a one-line question gets a one-line answe
 - On Windows set `PYTHONUTF8=1` so Arabic text does not crash scripts.
 - Python packages through `uv`, not `pip`.
 - Never put credentials in a repository. Do not push, publish, post or send anything outward without being asked.
+- Fewer round-trips, same safety: batch related read-only commands in one shell call, send independent calls together, use Read, Grep and Glob over `cat`, `grep` and `find`, and never route a command around a guard hook to save time.
 - Report once at the end: what was done, what was not, and where the files are.
