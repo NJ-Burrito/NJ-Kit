@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.10.3 — 2026-12-10
+
+- `nj-agent-halo`: the crew table grows to 14 characters (security, maintainer and a silver window for any other agent), new window colours and ink faces, and the faces are embedded in `halo.js`, so a copy needs no faces folder. Plugin 2.8.18.
+
 ## 3.10.2 — 2026-12-04
 
 - `nj-handoff`: before overwriting a handoff, check that git tracks it; an untracked one is copied to a dated file first, because it has no history to recover from. Plugin 2.8.17.
