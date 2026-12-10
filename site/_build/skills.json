@@ -2,7 +2,7 @@
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
   "version": "3.5.0",
-  "current": "3.10.3",
+  "current": "3.11.0",
   "skills": [
    "nj-anti-sabotage"
   ]
@@ -192,8 +192,8 @@
    "ar": "ارفع مستوى الرسوم المتحركة والرسومات والشاشات: طاقم لكل قطعة في نسخة عمل خاصة به، ومعيار جودة مكتوب، وعارض خارج الشاشة ليرى كل طاقم إطاراته، ثم فحص واحد من القائد لكل نسخة."
   },
   "nj-ui-motion-laws": {
-   "en": "The 26 laws of UI motion and UX, each with a rule, a before and after, and a check; motion_lint.py fails slow, linear or unguarded CSS motion.",
-   "ar": "ستة وعشرون قانونًا لحركة الواجهة وتجربة المستخدم، لكل قانون قاعدة ومثال قبل وبعد وفحص؛ ويُفشل motion_lint.py الحركة البطيئة أو الخطية أو التي تتجاهل تقليل الحركة."
+   "en": "The 44 laws of UI motion and UX, each with a rule, a before and after, and a check; motion_lint.py fails slow, linear or unguarded CSS motion.",
+   "ar": "أربعة وأربعون قانونًا لحركة الواجهة وتجربة المستخدم، لكل قانون قاعدة ومثال قبل وبعد وفحص؛ ويُفشل motion_lint.py الحركة البطيئة أو الخطية أو التي تتجاهل تقليل الحركة."
   }
  },
  "bundled": {

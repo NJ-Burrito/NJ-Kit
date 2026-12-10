@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.11.0 — 2026-12-10
+
+- `nj-ui-motion-laws`: 26 laws become 44. L27 to L44 come from UX reels and Nielsen's usability heuristics (plain words, undo, error prevention and recovery, recognition over recall, shortcuts, minimalism, help; the Gestalt laws of closure, figure-ground, connectedness and proximity; banner blindness; Parkinson's law; navigation patterns by job, scan patterns, a restrained palette and type scale, the operating system's keyboard, permission and notification screens). L14, L15, L17, L19 and L24 get sharper checks. Plugin 2.8.19.
+
 ## 3.10.3 — 2026-12-10
 
 - `nj-agent-halo`: the crew table grows to 14 characters (security, maintainer and a silver window for any other agent), new window colours and ink faces, and the faces are embedded in `halo.js`, so a copy needs no faces folder. Plugin 2.8.18.

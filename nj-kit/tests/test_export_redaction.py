@@ -114,10 +114,10 @@ class MemoryDefault(unittest.TestCase):
 
 class PublicExclusion(unittest.TestCase):
     def test_employee_only_skills_never_bundled(self):
-        self.assertEqual(ex.PUBLIC_EXCLUDED, {"nj-qa", "nj-rank"})
+        self.assertEqual(ex.PUBLIC_EXCLUDED, {"nj-qa", "nj-rank", "nj-metabypass"})
         with tempfile.TemporaryDirectory() as td:
             src, dst = Path(td) / "plugin", Path(td) / "bundled"
-            for n in ("nj-qa", "nj-rank", "nj-qa-pipeline"):
+            for n in ("nj-qa", "nj-rank", "nj-metabypass", "nj-qa-pipeline"):
                 (src / "skills" / n).mkdir(parents=True)
                 (src / "skills" / n / "SKILL.md").write_text("x", encoding="utf-8")
             (src / ".claude-plugin").mkdir()

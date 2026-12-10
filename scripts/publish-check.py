@@ -75,7 +75,7 @@ VENDORED_SKIPS = {"nj-kit/bundled/nj-taste-frontend/": {"long-digits", "phone", 
 
 # Employee-only skills (owner rule 2026-11-10/11): never a skill folder here, never in a skill list.
 # Stored split so this file does not match itself when read by other scanners.
-EXCLUDED_SKILLS = ("nj-" + "qa", "nj-" + "rank")
+EXCLUDED_SKILLS = ("nj-" + "qa", "nj-" + "rank", "nj-" + "metabypass")
 EXCLUDED_LISTED = re.compile(r'"(?:\./skills/)?(?:' + "|".join(EXCLUDED_SKILLS) + r')"')
 MAX_BYTES = 2 * 1024 * 1024
 # Reviewed by a person: the project's own banner artwork, not a recording or a screenshot of a system.
@@ -190,6 +190,7 @@ def selftest() -> int:
                             ("nj-kit/bundled/" + EXCLUDED_SKILLS[1] + "/x.py", "", "employee-only-skill-folder"),
                             (".claude-plugin/marketplace.json", '"./skills/' + EXCLUDED_SKILLS[1] + '",', "employee-only-skill-listed"),
                             ("site/_build/skills.json", '"' + EXCLUDED_SKILLS[0] + '"', "employee-only-skill-listed"),
+                            ("nj-plugin/skills/" + EXCLUDED_SKILLS[2] + "/SKILL.md", "", "employee-only-skill-folder"),
                             ("nj-plugin/skills/" + EXCLUDED_SKILLS[0] + "-pipeline/SKILL.md", "", None),
                             (".claude-plugin/marketplace.json", '"./skills/' + EXCLUDED_SKILLS[0] + '-pipeline",', None)):
         if excluded_skill(rel, text) != want:
