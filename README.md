@@ -9,14 +9,14 @@
 
 # NJ-Kit: Claude Code skills that end in PASS or FAIL
 
-### ✅ One working method and 54 skills for Claude Code. Every skill ends in a script that checks the work.
+### ✅ One working method and 55 skills for Claude Code. Every skill ends in a script that checks the work.
 
 **NJ-Kit by [Nader Alzghoul](https://nj-burrito.github.io/) (NJ-Burrito)**: free, open-source Claude Code skills and plugin, in Arabic and English. [Website](https://nj-burrito.github.io/NJ-Kit/) · [LinkedIn](https://www.linkedin.com/in/nader-alzghoul)
 
 [![Website](https://img.shields.io/badge/website-nj--burrito.github.io%2FNJ--Kit-c2ea4e?labelColor=0e1311)](https://nj-burrito.github.io/NJ-Kit/)
 [![CI](https://github.com/NJ-Burrito/NJ-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/NJ-Burrito/NJ-Kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c2ea4e?labelColor=0e1311)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-54-c2ea4e?labelColor=0e1311)](#whats-inside)
+[![Skills](https://img.shields.io/badge/skills-55-c2ea4e?labelColor=0e1311)](#whats-inside)
 
 <details>
 <summary>🏷️ More badges</summary>
@@ -31,7 +31,7 @@
 </div>
 
 > ### ⚡ In 10 seconds
-> 🧠 **What:** a free method and 54 skills for Claude Code.\
+> 🧠 **What:** a free method and 55 skills for Claude Code.\
 > ✅ **Why:** a script prints **PASS** or **FAIL**. No "should work".\
 > 🚀 **Start:** paste 2 lines into Claude Code. [Go ↓](#plugin)\
 > 🌐 **Website:** [nj-burrito.github.io/NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [بالعربية](https://nj-burrito.github.io/NJ-Kit/ar/)
@@ -48,8 +48,8 @@
 
 | You want… | Take this | Time |
 |---|---|---|
-| 🧩 Claude Code, fastest | [Plugin ↓](#plugin) · 31 skills | ⏱️ 1 min |
-| 🧰 All 54 on a new machine | [Kit installer ↓](#kit) | ⏱️ 5 min |
+| 🧩 Claude Code, fastest | [Plugin ↓](#plugin) · 32 skills | ⏱️ 1 min |
+| 🧰 All 55 on a new machine | [Kit installer ↓](#kit) | ⏱️ 5 min |
 | 📂 Another agent that reads `SKILL.md` | [Copy one skill ↓](#whats-inside) | ⏱️ 1 folder |
 | 🔤 The typeface | [NJ-Font ↓](#nj-font) (coming soon) | ⏱️ soon |
 
@@ -85,7 +85,7 @@ All free. 👆 Pick one and skip the rest.
 /plugin install nj-kit@nj-kit
 ```
 
-**2.** Say: **"use nj-method"** ✅ Done. You have 31 skills.
+**2.** Say: **"use nj-method"** ✅ Done. You have 32 skills.
 
 ---
 
@@ -123,6 +123,13 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 ---
 
 <a id="new"></a>
+
+## 🆕 What's new in 3.13.0
+
+Release: [v3.13.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.13.0).
+
+- 🕵️ New skill `nj-metabypass`: reads Instagram or Facebook pages behind a login through your own demo account without getting it suspended. It drives your own Chrome profile with the real OS mouse and keyboard at a human pace (curved moves, uneven key timing, fixed typos), one agent at a time behind a lock, read only, and stops at the first checkpoint. Credentials stay in your own `~/.claude/secrets/instagram.json`, never in a file. `human.py --selftest` gates it.
+- 🧭 `nj-method` step 4 gains «Fewer round-trips, same safety»: batch read-only commands in one shell call, send independent calls together, prefer the dedicated tools, read only what is needed, never route commands around the guard hooks, start servers in the background with their output redirected.
 
 ## 🆕 What's new in 3.12.0
 
@@ -391,12 +398,12 @@ Also: `scripts/publish-check.py`, the gate every release now passes before it is
 
 <a id="whats-inside"></a>
 
-## 📦 31 Claude Code skills · tap a row to open
+## 📦 32 Claude Code skills · tap a row to open
 
-All 31 come with the plugin. The kit installer adds 23 more (54 in all). Every one ends in a PASS or FAIL gate.
+All 32 come with the plugin. The kit installer adds 23 more (55 in all). Every one ends in a PASS or FAIL gate.
 
 <details open>
-<summary>🧩 <b>In the plugin</b> · 31 skills · generated from each <code>SKILL.md</code></summary>
+<summary>🧩 <b>In the plugin</b> · 32 skills · generated from each <code>SKILL.md</code></summary>
 
 <!-- skills:start -->
 
@@ -437,6 +444,7 @@ All 31 come with the plugin. The kit installer adds 23 more (54 in all). Every o
 | [nj-drafter](nj-plugin/skills/nj-drafter) | Drafts messages the way Nader writes them: emails, test-result messages, Jira Bugs, Tasks and comments, Mattermost posts, HTML Bug preview |
 | [nj-site-audit](nj-plugin/skills/nj-site-audit) | Pre-ship site audit: privacy exposure, hygiene, policy claims versus third parties, page-observable security, and Group G search: SEO (indexing, hreflang, structured data, sitemap, Lighthouse, keywords) plus AEO/GEO (AI search bots allowed, quotable pages, GitHub metadata, AI-visibility measurement) |
 | [nj-chart](nj-plugin/skills/nj-chart) | Charts, dashboards and metric reports that read at a glance, in Arabic or English, light or dark, built on the Flint chart engine (MCP server `flint`) |
+| [nj-metabypass](nj-plugin/skills/nj-metabypass) | Reads Instagram or Facebook through the owner's own demo account the way a person would, so the account is not suspended |
 
 **Audio, video and animation**
 
@@ -480,7 +488,7 @@ You can combine them. NJ-Kit skills are plain `SKILL.md` folders, so they work n
 
 | Project | What it is | Reach for it when |
 |---|---|---|
-| ✅ **NJ-Kit** | A working method and 54 skills. Every skill ends in a PASS or FAIL script. Arabic and English | You want the agent to prove a task is done |
+| ✅ **NJ-Kit** | A working method and 55 skills. Every skill ends in a PASS or FAIL script. Arabic and English | You want the agent to prove a task is done |
 | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic's public repository for Agent Skills | You want the skills Anthropic publishes itself |
 | [obra/superpowers](https://github.com/obra/superpowers) | An agentic skills framework and software development methodology | You want a software development methodology built from skills |
 | [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | A hand-picked list of Claude Code resources: skills, agents, plugins, tools | You want to browse what exists |
@@ -556,7 +564,7 @@ Get-ChildItem NJ-Font\ttf\*.ttf | ForEach-Object {
 
 <details><summary>🧠 What is NJ-Kit?</summary>
 
-A free, open-source Claude Code plugin: one working method and 54 skills. Every skill ends in a script gate that prints PASS or FAIL. MIT licence, by Nader Alzghoul.
+A free, open-source Claude Code plugin: one working method and 55 skills. Every skill ends in a script gate that prints PASS or FAIL. MIT licence, by Nader Alzghoul.
 </details>
 
 <details><summary>📂 What are Claude Code skills?</summary>
@@ -713,9 +721,9 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <div dir="rtl" lang="ar">
 
-**NJ-Kit** منهج عمل مجاني و54 مهارة لـ Claude Code. تنتهي كل مهارة بسكربت يفحص النتيجة ويطبع PASS أو FAIL، فتعني «تم» أن فحصًا جرى فعلًا.
+**NJ-Kit** منهج عمل مجاني و55 مهارة لـ Claude Code. تنتهي كل مهارة بسكربت يفحص النتيجة ويطبع PASS أو FAIL، فتعني «تم» أن فحصًا جرى فعلًا.
 
-- 🚀 **ابدأ:** الصق السطرين في Claude Code، فتحصل على 31 مهارة في نحو دقيقة. [السطران ↑](#plugin)
+- 🚀 **ابدأ:** الصق السطرين في Claude Code، فتحصل على 32 مهارة في نحو دقيقة. [السطران ↑](#plugin)
 - 🧰 **الحزمة كاملة:** يضيف مثبّت الحزمة الـ19 الباقية. [المثبّت ↑](#kit)
 - 📂 **أي وكيل:** يقرأ ملفات `SKILL.md`؟ انسخ مجلد مهارة واحدة، بلا مثبّت.
 - 🌍 **العربية والإنجليزية** بالمستوى نفسه، مع دعم الكتابة من اليمين إلى اليسار ومدقق لغوي للنص العربي.

@@ -289,12 +289,11 @@ WHY = {
 # derives them; `manifest.json` → `project_skills` is the hand-maintained record
 # of where each one lives and why it exists, and `install.py` links them.
 # Added 2026-09-06 (project-tests).
-# Employee-only and owner-only skills (owner rule 2026-11-10/11; published by mistake in 2.3.0, removed in 3.4.0;
-# nj-metabypass added 2026-12-10, a personal-account skill that is never public).
+# Employee-only skills (owner rule 2026-11-10/11; published by mistake in 2.3.0, removed in 3.4.0).
 # They never go into this repo: `collect()` skips them and `bundle_plugin()` drops them from the plugin
 # copy, so a future export cannot re-add them. `scripts/publish-check.py` fails if any of these names
 # appears as a skill folder or in a skill list.
-PUBLIC_EXCLUDED = {"nj-qa", "nj-rank", "nj-metabypass"}
+PUBLIC_EXCLUDED = {"nj-qa", "nj-rank"}
 
 PROJECT_SKILLS = {
     # ACME (<your-project>/.claude/skills), 2026-09-16 -- the five

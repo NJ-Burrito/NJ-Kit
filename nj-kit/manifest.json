@@ -159,7 +159,8 @@
     "mcp_trust": "2026-11-29: MCP trust. Skills a server ships over MCP are instructions written by someone else, and the server can change them at any time: treat them like third-party code. Connect only servers you trust; read a server's skills before first use; run the same import gate (skillspector scan --no-llm) on a third-party server's skills. Your own servers are trusted.",
     "aeo_geo": "2026-12-03, nj-site-audit Group G18-G43: AI-answer visibility is audited from evidence, not hope. Google says nothing special is needed beyond being indexed and snippet-eligible, so the hard gates are crawler access, snippet directives and honesty (no text aimed at the models); everything else is WARN or INFO and prints its basis (evidence or claim). Never invent a number, rating or review to chase GEO. Measurement (ai_visibility.py) makes no network call: the automated engine is a Claude Code agent with its WebSearch tool, other engines are a manual panel; mention rate only over prompts that do not name the brand; Wilson 95 % intervals; a change counts only when intervals do not overlap.",
     "frontend_no_slop": "2026-11-28, standing rule in nj-taste-frontend, nj-premium-design, nj-redesign and nj-site-audit ('No AI-slop fallback'): every route ships its content in raw HTML (curl with no JS shows it); no generated copy or template visuals ship unaudited (nj-de-slop detect + a line-by-line read); never fall back to generic copy or visuals, leave a visible TODO instead.",
-    "third_party_import_gate": "2026-11-28: before any third-party skill/plugin import or frozen-copy merge, run 'skillspector scan <dir> --no-llm' (static analysis only, no model call). A HIGH finding blocks the import until read and explained."
+    "third_party_import_gate": "2026-11-28: before any third-party skill/plugin import or frozen-copy merge, run 'skillspector scan <dir> --no-llm' (static analysis only, no model call). A HIGH finding blocks the import until read and explained.",
+    "round_trips": "2026-12-10: fewer round-trips, same safety. Batch related read-only commands in one shell call, send independent calls together, prefer Read/Grep/Glob to cat/grep/find, read only what is needed, never route commands around guard hooks, start long-lived servers in the background with output redirected. Also in nj-method step 4 and the neutral CLAUDE.md template."
   },
   "libraries": {
     "root": "<your-project>/library",
@@ -903,6 +904,12 @@
         "nj-knowledge-book",
         "nj-laya",
         "nj-researcher"
+      ]
+    },
+    "social": {
+      "title": "Social, SEO & career",
+      "skills": [
+        "nj-metabypass"
       ]
     },
     "code": {

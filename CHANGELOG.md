@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.13.0 — 2026-12-10
+
+- New skill `nj-metabypass`: reads Instagram or Facebook pages behind a login through your own demo account at a human pace, so the account is not suspended. Your own Chrome profile, real OS mouse and keyboard (curved eased moves, 2 px jitter, uneven key timing, typos fixed with backspace), one agent at a time behind a lock, read only, and a stop at any checkpoint or captcha. Credentials stay in `~/.claude/secrets/instagram.json`. `human.py --selftest` covers the path, the typos and the lock.
+- `nj-method`: «Fewer round-trips, same safety» in step 4: batch read-only commands in one shell call, send independent calls together, prefer the dedicated tools, read only what is needed, never route commands around the guard hooks, and start long-lived servers in the background with their output redirected.
+- The public export and `publish-check.py` no longer refuse `nj-metabypass`; they still refuse `nj-qa` and `nj-rank`. Plugin 2.8.21.
+
 ## 3.12.0 — 2026-12-10
 
 - `nj-ui-motion-laws`: 44 laws become 55. L45 to L55 are control choice by option count (a segmented control up to about 5 options), persistent field labels, contrast for controls (WCAG 1.4.3 and 1.4.11), shadow only on what floats, metric-card anatomy, the submenu safe triangle, an unusable control that says why, state that survives navigation, close versus back, exits shorter than entrances, and goal-gradient progress. L9, L10, L13, L14, L15, L17, L21, L23, L25, L32, L33, L34, L35, L40, L42, L43 and L44 get sharper checks (loader by job, the product of choices, press-and-hold for irreversible actions, side navigation by size, a pre-prompt before a one-shot permission prompt). A table-row exception to L35 and the settled tensions are written down, and each number is marked as a standard or a creator's own. Plugin 2.8.20.

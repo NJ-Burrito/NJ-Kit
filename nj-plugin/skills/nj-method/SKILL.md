@@ -129,6 +129,21 @@ loop with the missing items named ("3 of 5 done, still missing: d.ts, e.ts");
 it never ends as "done". Same for subagents and workflows: the caller checks the
 count, not the summary.
 
+**Fewer round-trips, same safety** (2026-12-10). Most "half the tokens" claims
+from shell-acceleration tools come from batching, and batching needs no new
+tool. Every call costs a model turn, a process start and the guard hooks.
+- **Chain related read-only commands in one shell call.** Use `a && b && c`, or
+  `echo ---` between parts whose failures don't matter. Run a gate (test, build,
+  check) on its own line and read its exit code; never pipe it into a ship step.
+- **Send independent calls together** in one message (Read, Grep, Glob, shell).
+- **Prefer the dedicated tools** (Read, Grep, Glob) to shelling out for `cat`, `grep` or `find`.
+- **Read only what's needed:** grep first, then a targeted read with offset and limit.
+- **Never route commands around the guard hooks** to save time. An MCP shell
+  (fastsh and the like) whose commands skip the PreToolUse sabotage gate is
+  refused, whatever it saves.
+- **Start long-lived servers in the background** with their output redirected to a
+  file, so an orphaned pipe cannot stall the call.
+
 ## 5. Review against the request, not against the work
 
 Re-read what was asked and check each item off. Say plainly what was not done
