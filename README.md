@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.11.0
+
+Release: [v3.11.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.11.0).
+
+- 🎞️ `nj-ui-motion-laws`: 18 new laws (L27 to L44) from UX reels and Nielsen's usability heuristics (plain words, undo, error prevention and recovery, recognition over recall, shortcuts, minimalism, help; the Gestalt laws of closure, figure-ground, connectedness and proximity; banner blindness; Parkinson's law; navigation patterns, scan patterns, a restrained palette, the operating system's own screens), and sharper checks for L14, L15, L17, L19 and L24.
+
 ## 🆕 What's new in 3.10.3
 
 Release: [v3.10.3 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.10.3).
@@ -437,7 +443,7 @@ All 31 come with the plugin. The kit installer adds 23 more (54 in all). Every o
 | [nj-director](nj-plugin/skills/nj-director) | Film direction (not agent delegation — see nj-delegate for that) |
 | [nj-animation-direction](nj-plugin/skills/nj-animation-direction) | Direct animation before anyone animates it: beat sheet with pressure arithmetic, blocking in numbers, shot list with character-acting briefs (objective, action, obstacle, thinking beat, end state), a gated animatic built from stills and scratch sound, review checklists, then hand-off rules for GSAP/HyperFrames, Rive state machines, Theatre.js and Remotion |
 | [nj-art-crew](nj-plugin/skills/nj-art-crew) | Raise animations, illustrations and screens to a high visual bar by launching one design crew per piece |
-| [nj-ui-motion-laws](nj-plugin/skills/nj-ui-motion-laws) | The 26 laws of UI motion and UX (Disney's animation principles applied to interfaces, plus Fitts, Hick, Miller, Doherty, Postel, Jakob, Von Restorff, peak-end, origin awareness, staggering, rubber banding, interruptible motion and frequency of use) as build rules with numbers, a before/after for each, and motion_lint.py that fails slow, linear or unguarded CSS motion |
+| [nj-ui-motion-laws](nj-plugin/skills/nj-ui-motion-laws) | The 44 laws of UI motion and UX (Disney's animation principles applied to interfaces, plus Fitts, Hick, Miller, Doherty, Postel, Jakob, Von Restorff, peak-end, origin awareness, staggering, rubber banding, interruptible motion, frequency of use, the Gestalt laws, banner blindness, Parkinson's law and Nielsen's usability heuristics) as build rules with numbers, a before/after for each, and motion_lint.py that fails slow, linear or unguarded CSS motion |
 
 <!-- skills:end -->
 
