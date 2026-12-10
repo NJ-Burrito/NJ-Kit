@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.10.3
+
+Release: [v3.10.3 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.10.3).
+
+- 🎨 `nj-agent-halo`: 14 crew characters with new window colours and ink faces; the faces live inside `halo.js`, so a copy needs no folder.
+
 ## 🆕 What's new in 3.10.2
 
 Release: [v3.10.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.10.2).
