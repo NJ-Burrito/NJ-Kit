@@ -1,0 +1,50 @@
+name: Bug report
+description: A skill did the wrong thing
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A skill did the wrong thing. Fill in all four fields so we can reproduce it.
+        For security vulnerabilities, follow SECURITY.md and report privately instead.
+  - type: input
+    id: skill-name
+    attributes:
+      label: Skill name
+      description: Which skill was involved?
+      placeholder: e.g. nj-security-review
+    validations:
+      required: true
+  - type: input
+    id: what-you-ran
+    attributes:
+      label: What you ran
+      description: The command or request you gave the skill.
+      placeholder: e.g. /nj-security-review on my project
+    validations:
+      required: true
+  - type: input
+    id: gate-line
+    attributes:
+      label: PASS/FAIL line you got
+      description: Paste the exact PASS or FAIL line the gate printed.
+      placeholder: e.g. TAKE-QUALITY  FAIL  1.9 s of hiss after the last word
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      description: Your operating system and version.
+      placeholder: e.g. Windows 11, macOS 14, Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: What should the skill have done?
+    validations:
+      required: false
