@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.14.0 — 2026-12-14
+
+- New skill `nj-usermanual`: the method for narrated bilingual user-manual videos and PDFs driven by one flow definition: ten steps, 14 pointer and highlight rules, one-take voice in a registered style, tashkeel in the TTS input only, machine-checked masking, adjustments without a full rebuild. `scripts/narration_gate.py` (PASS/FAIL, `--selftest`) checks visible text carries no tashkeel, the TTS text is fully diacritised, and the pace sits in the band. Public, client-free copy of a private pipeline. Plugin 2.8.22.
+
 ## 3.13.0 — 2026-12-10
 
 - New skill `nj-metabypass`: reads Instagram or Facebook pages behind a login through your own demo account at a human pace, so the account is not suspended. Your own Chrome profile, real OS mouse and keyboard (curved eased moves, 2 px jitter, uneven key timing, typos fixed with backspace), one agent at a time behind a lock, read only, and a stop at any checkpoint or captcha. Credentials stay in `~/.claude/secrets/instagram.json`. `human.py --selftest` covers the path, the typos and the lock.
