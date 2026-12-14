@@ -1,13 +1,13 @@
 ---
 name: nj-usermanual
-description: Build narrated, bilingual (Arabic/English) user-manual videos and PDFs from one flow definition that drives the real web app, with a live pointer and highlight synced to the narration, one-take TTS in a registered voice style, and masking checked by machine. Use for a user manual, staff manual, walkthrough or training video of a web portal; narration for a screen recording; cursor, pointer or highlight sync; a leaked value in a frame; fixing a manual's PDF or video without re-recording. Arabic: دليل المستخدم، فيديو الشرح، التعليق الصوتي، المؤشر، التظليل، إخفاء البيانات.
+description: The method and a gate for narrated, bilingual (Arabic/English) user-manual videos and PDFs made from one flow definition that drives the real web app (bring your own recording engine), with a live pointer and highlight synced to the narration, one-take TTS in a registered voice style, and masking checked by machine. Use for a user manual, staff manual, walkthrough or training video of a web portal; narration for a screen recording; cursor, pointer or highlight sync; a leaked value in a frame; fixing a manual's PDF or video without re-recording. Arabic: دليل المستخدم، فيديو الشرح، التعليق الصوتي، المؤشر، التظليل، إخفاء البيانات.
 ---
 
 # nj-usermanual
 
 One flow definition drives the browser, the stills, the narration, the video and the PDF, so a manual can never
-describe something the automation did not do. This is the public, client-free method. The engine that runs it is
-project code; this skill is the method, the rules and a gate.
+describe something the automation did not do. This is the public, client-free method: the rules, the order of work
+and one gate. It ships no recording engine; that is project code you write for your own app.
 
 ## The ten steps
 

@@ -202,8 +202,8 @@
    "ar": "خمسة وخمسون قانونًا لحركة الواجهة وتجربة المستخدم، لكل قانون قاعدة ومثال قبل وبعد وفحص؛ ويُفشل motion_lint.py الحركة البطيئة أو الخطية أو التي تتجاهل تقليل الحركة."
   },
   "nj-usermanual": {
-   "en": "Narrated bilingual user-manual videos and PDFs from one flow that drives the real app, with a live pointer and highlight synced to the voice.",
-   "ar": "أدلة مستخدم ثنائية اللغة، فيديو مع تعليق صوتي وملف PDF، من مسار واحد يقود التطبيق الحقيقي، بمؤشر وتظليل حيّين متزامنين مع الصوت."
+   "en": "The method and a gate for narrated bilingual user-manual videos and PDFs: one flow drives the real app, with a live pointer and highlight synced to the voice.",
+   "ar": "المنهج وبوابة فحص لأدلة المستخدم ثنائية اللغة، فيديو مع تعليق صوتي وملف PDF: مسار واحد يقود التطبيق الحقيقي، بمؤشر وتظليل حيّين متزامنين مع الصوت."
   }
  },
  "bundled": {

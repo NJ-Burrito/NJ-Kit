@@ -2,7 +2,7 @@
 
 ## 3.14.0 — 2026-12-14
 
-- New skill `nj-usermanual`: the method for narrated bilingual user-manual videos and PDFs driven by one flow definition: ten steps, 14 pointer and highlight rules, one-take voice in a registered style, tashkeel in the TTS input only, machine-checked masking, adjustments without a full rebuild. `scripts/narration_gate.py` (PASS/FAIL, `--selftest`) checks visible text carries no tashkeel, the TTS text is fully diacritised, and the pace sits in the band. Public, client-free copy of a private pipeline. Plugin 2.8.22.
+- New skill `nj-usermanual`: the method and a gate (no recording engine) for narrated bilingual user-manual videos and PDFs driven by one flow definition: ten steps, 14 pointer and highlight rules, one-take voice in a registered style, tashkeel in the TTS input only, machine-checked masking, adjustments without a full rebuild. `scripts/narration_gate.py` (PASS/FAIL, `--selftest`) checks visible text carries no tashkeel, the TTS text is fully diacritised, and the pace sits in the band. Public, client-free copy of a private pipeline. Plugin 2.8.22.
 
 ## 3.13.0 — 2026-12-10
 
