@@ -1,10 +1,10 @@
 {
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
-  "version": "3.13.0",
-  "current": "3.13.0",
+  "version": "3.14.0",
+  "current": "3.14.0",
   "skills": [
-   "nj-metabypass"
+   "nj-usermanual"
   ]
  },
  "groups": [
@@ -69,7 +69,8 @@
     "nj-director",
     "nj-animation-direction",
     "nj-art-crew",
-    "nj-ui-motion-laws"
+    "nj-ui-motion-laws",
+    "nj-usermanual"
    ]
   }
  ],
@@ -199,6 +200,10 @@
   "nj-ui-motion-laws": {
    "en": "The 55 laws of UI motion and UX, each with a rule, a before and after, and a check; motion_lint.py fails slow, linear or unguarded CSS motion.",
    "ar": "خمسة وخمسون قانونًا لحركة الواجهة وتجربة المستخدم، لكل قانون قاعدة ومثال قبل وبعد وفحص؛ ويُفشل motion_lint.py الحركة البطيئة أو الخطية أو التي تتجاهل تقليل الحركة."
+  },
+  "nj-usermanual": {
+   "en": "The method and a gate for narrated bilingual user-manual videos and PDFs: one flow drives the real app, with a live pointer and highlight synced to the voice.",
+   "ar": "المنهج وبوابة فحص لأدلة المستخدم ثنائية اللغة، فيديو مع تعليق صوتي وملف PDF: مسار واحد يقود التطبيق الحقيقي، بمؤشر وتظليل حيّين متزامنين مع الصوت."
   }
  },
  "bundled": {
