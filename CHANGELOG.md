@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.15.1 — 2026-12-15
+
+- `nj-usermanual`: token discipline (one service at a time, one dry run per language, stop on the same failure twice, read logs instead of re-running, one harvest, fresh agents per service, a token budget per agent). Plugin 2.8.24.
+
 ## 3.15.0 — 2026-12-15
 
 - `nj-usermanual`: a crew method (leader, harvester, requirements analyst, advisor, one recorder per language, PDF builder; agents sleep until triggered, do one task and report), pointer and highlight rules P15 to P22 checked on the finished recording, and one voice tempo per edition (the smallest factor that reaches the band's lower edge, with a ceiling). Plugin 2.8.23.

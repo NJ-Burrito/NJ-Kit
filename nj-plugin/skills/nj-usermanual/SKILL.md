@@ -40,6 +40,11 @@ The app wins for what is on screen; the requirements document fills what the app
 one is woken by its leader (or the owner), does one task, reports and stops; a complication stops it and goes up,
 and it continues only when told. "Continue" resumes the same agent, it is not a fresh spawn.
 
+Token discipline: one service at a time (parallel services overload the machine and timing gates fail at random);
+one dry run per language, and the same failure twice means stop and ask; on a failure read the log, never re-run
+to see; small briefs of paths, one harvest feeding everyone, fresh agents for each service, a token budget per
+agent, and logs to files with one completion notice instead of polling.
+
 ## Pointer and highlight rules (the "video bible")
 
 | # | Rule |
