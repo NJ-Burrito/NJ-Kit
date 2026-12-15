@@ -25,6 +25,21 @@ and one gate. It ships no recording engine; that is project code you write for y
 Adjustments are never a full rebuild: rebuild offline from the recording you have, or re-record only the affected
 steps and splice them in. Every real recording is preceded by a dry run of the same pipeline version.
 
+## Who does what (one service at a time)
+
+| Role | Does |
+|---|---|
+| Leader (strongest model) | decides what is narrated and in what order, writes the script and the step design (ring scope, cursor behaviour, step number), authors and freezes the flow, voices once, compiles and delivers |
+| Harvester | harvests the service card and the application screens in both languages, interactively: opens every list, toggles every choice to reveal conditional sections, notes every control in DOM order; files nothing |
+| Requirements analyst | reads the service's requirements document: purpose, fields and conditions, outputs (type, count, for approval / rejection / none), version dates, every point where it and the app disagree |
+| Advisor | reviews the script and step design before any voice is paid for |
+| Recorders (one per language, in parallel) | dry run, real run, acceptance check, gates on the frozen flow; they edit nothing |
+| PDF builder | builds the PDFs from the recording's own numbered stills, never a second walk |
+
+The app wins for what is on screen; the requirements document fills what the app does not show. Agents sleep: each
+one is woken by its leader (or the owner), does one task, reports and stops; a complication stops it and goes up,
+and it continues only when told. "Continue" resumes the same agent, it is not a fresh spawn.
+
 ## Pointer and highlight rules (the "video bible")
 
 | # | Rule |
@@ -43,6 +58,17 @@ steps and splice them in. Every real recording is preceded by a dry run of the s
 | P12 | Scroll, cursor and clicks move at a steady slow pace; no mouse wheel |
 | P13 | 1920x1080 everywhere; masks live in the page (DOM/CSS), never on the video |
 | P14 | The picture ends with its narrated action: no silent static tail |
+| P15 | The ring holds exactly what the line talks about: a section's title/legend and every control in it, a table with its header row; it never crosses text |
+| P16 | Section first, then focus: ring the whole section while it is introduced, then move to its parts |
+| P17 | Every highlight carries its step number, in the video and in the PDF still of the same step (all or none) |
+| P18 | No teleport: every cursor move, including line to line, is a smooth glide tied to the words |
+| P19 | Choices: the cursor visits each radio option as it is named; a dropdown is opened and its options are pointed at (all when 6 or fewer, else 3 and "others"), never the placeholder |
+| P20 | Prefilled read-only sections: ring the section, the cursor rests on its title, the narration names the fields in 2-3 words each |
+| P21 | After a button that loads a new page, the next line waits until the page has loaded |
+| P22 | Narration follows the form in DOM order; every actionable control is narrated or explicitly excluded |
+
+The pointer and ring rules are checked on the finished recording, not only on fixtures: the rules above were all
+broken once by a recording whose fixture gates passed.
 
 Each rule should map to one code symbol, one gate and one self-test, and the gate runs before every recording.
 
@@ -51,7 +77,7 @@ Each rule should map to one code symbol, one gate and one self-test, and the gat
 - One TTS model and one registered voice style for manuals (warm, calm, unhurried, step by step). The style's direction is read from one styles file, never typed by hand.
 - Each line is voiced once: no re-voice, no best-of-N, no second model judging the first. A person checks by ear.
 - Arabic: full diacritics (tashkeel) on every word in the TTS input only; visible text (PDF, captions, screen) never carries them.
-- Pace: Arabic about 115 words a minute (110-120), English 150. A list-heavy service gets a measured speed-up (cap 1.7x), not a text rewrite.
+- Pace: Arabic about 115 words a minute (110-120), English 150 (145-155), gauged on the whole edition. ONE speed-up factor per edition, the smallest that reaches the band's lower edge, with a ceiling (about 1.5x total for Arabic): per-line speed-ups up to 1.7x sounded rushed next to unhurried lines. An edition the ceiling leaves under band gets a written exception and a listening check; the band is never widened.
 
 ## Masking and test data
 

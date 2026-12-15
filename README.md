@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.15.0
+
+Release: [v3.15.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.15.0).
+
+- 🎬 `nj-usermanual` gains a crew method: a leader, a harvester, a requirements analyst, an advisor, one recorder per language and a PDF builder, each with one job. Agents sleep until their leader wakes them, do one task, report and stop. Eight new pointer and highlight rules (P15 to P22: the ring holds exactly what the line talks about, section first then focus, a step number on every highlight, no teleporting cursor, choices visited one by one, prefilled sections, wait for a page to load, narrate in DOM order) are checked on the finished recording, not only on fixtures. The voice tempo is one factor per edition, the smallest that reaches the band's lower edge, with a ceiling.
+
 ## 🆕 What's new in 3.14.0
 
 Release: [v3.14.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.14.0).
