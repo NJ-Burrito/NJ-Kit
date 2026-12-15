@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.15.0 — 2026-12-15
+
+- `nj-usermanual`: a crew method (leader, harvester, requirements analyst, advisor, one recorder per language, PDF builder; agents sleep until triggered, do one task and report), pointer and highlight rules P15 to P22 checked on the finished recording, and one voice tempo per edition (the smallest factor that reaches the band's lower edge, with a ceiling). Plugin 2.8.23.
+
 ## 3.14.0 — 2026-12-14
 
 - New skill `nj-usermanual`: the method and a gate (no recording engine) for narrated bilingual user-manual videos and PDFs driven by one flow definition: ten steps, 14 pointer and highlight rules, one-take voice in a registered style, tashkeel in the TTS input only, machine-checked masking, adjustments without a full rebuild. `scripts/narration_gate.py` (PASS/FAIL, `--selftest`) checks visible text carries no tashkeel, the TTS text is fully diacritised, and the pace sits in the band. Public, client-free copy of a private pipeline. Plugin 2.8.22.
