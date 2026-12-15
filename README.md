@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.15.1
+
+Release: [v3.15.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.15.1).
+
+- 🎬 `nj-usermanual`: token discipline (one service at a time, one dry run per language, stop on the same failure twice, read logs instead of re-running, one harvest, fresh agents per service, a token budget per agent).
+
 ## 🆕 What's new in 3.15.0
 
 Release: [v3.15.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.15.0).
