@@ -497,7 +497,8 @@ def apply_hooks(check_only: bool) -> None:
                 say(True, f"{event}: already installed")
                 continue
             if not check_only:
-                groups.append({"hooks": [{"type": "command", "command": cmd}]})
+                groups.append({"hooks": [{"type": "command", "command": cmd,
+                                          **({"async": True} if item.get("async") else {})}]})
                 changed = True
             say(None if check_only else True, f"{event}: {'would add' if check_only else 'added'} — {item.get('why', '')[:70]}")
     if changed:
