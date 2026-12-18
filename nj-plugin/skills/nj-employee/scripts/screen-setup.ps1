@@ -12,7 +12,6 @@ if (-not (Test-Path $key)) {
   New-Item -ItemType Directory -Force (Split-Path $key) | Out-Null
   [IO.File]::WriteAllText($key, [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).ToLower())
 }
-[Environment]::SetEnvironmentVariable('NJ_EMPLOYEE_SCREEN_KEY', [IO.File]::ReadAllText($key), 'User')
 ssh $pc "if not exist $far mkdir $far"
 scp -q $key "${pc}:/$($far -replace '\\','/')/key.txt"
 if ($LASTEXITCODE) { throw 'could not copy the key' }
@@ -32,6 +31,6 @@ for ($i = 0; $i -lt 20 -and -not (Get-NetTCPConnection -LocalPort $Port -State L
 # 3. Claude Code's side; the key itself stays out of the file
 $m = "$Project\.mcp.json"
 $j = if (Test-Path $m) { Get-Content $m -Raw | ConvertFrom-Json -AsHashtable } else { @{ mcpServers = @{} } }
-$j.mcpServers['desk'] = [ordered]@{ type = 'http'; url = "http://127.0.0.1:$Port/mcp"; headers = @{ Authorization = 'Bearer ${NJ_EMPLOYEE_SCREEN_KEY}' } }
+$j.mcpServers['desk'] = [ordered]@{ type = 'http'; url = "http://127.0.0.1:$Port/mcp"; headersHelper = "pwsh -NoProfile -File `"$($PSScriptRoot -replace '\\','/')/screen-key.ps1`"" }
 $j | ConvertTo-Json -Depth 8 | Set-Content $m -Encoding utf8NoBOM
-"tunnel up: $([bool](Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)) | wrote $m | restart VS Code and approve the 'desk' server"
+"tunnel up: $([bool](Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)) | wrote $m | open a new Claude Code session there and approve the 'desk' server"

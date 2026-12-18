@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.16.1
+
+Release: [v3.16.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.16.1).
+
+- 🔔 `nj-employee`: a popup on the PC (quit, save, uninstall) is reported the moment it appears, with its text, instead of being found after a timeout. Screen control now works in a new session without restarting the editor.
+
 ## 🆕 What's new in 3.16.0
 
 Release: [v3.16.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.16.0).

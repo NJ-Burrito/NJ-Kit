@@ -29,12 +29,15 @@ laptop: Claude Code -> "desk" MCP  -> SSH tunnel      -> PC: windows, mouse, key
 4. **Own the right window before you type or click.** Confirm the focused window, take the target's position
    from its own row in the snapshot, and stop if the owner moves the mouse. A remote-desktop window on the PC
    passes a wrong click on to another machine.
-5. **Clean at the end of every task:** `clean.ps1`. Temporary output goes to `<root>\.agent\out`, nowhere else.
-6. **Close only what you started.** Programs the owner has open are skipped and named, never closed.
-7. **Nothing that can cut the line without an automatic undo.** VPN clients, network drivers, firewall and SSH
+5. **Answer popups at once.** A `-Screen` job prints `POPUP: ...` the moment a question appears on the PC (quit? save? uninstall?).
+   Read it and deal with it before anything else: answer it when the request covers it, otherwise tell the owner.
+   Never wait for a timeout to find out. After a click or a key press of your own, look again.
+6. **Clean at the end of every task:** `clean.ps1`. Temporary output goes to `<root>\.agent\out`, nowhere else.
+7. **Close only what you started.** Programs the owner has open are skipped and named, never closed.
+8. **Nothing that can cut the line without an automatic undo.** VPN clients, network drivers, firewall and SSH
    settings: first register a task on the PC that puts things back after 5 minutes, then try.
    A second VPN client next to Tailscale cut SSH off the first time it was tried.
-8. Ask first: purchases, publishing, and loss that cannot be undone.
+9. Ask first: purchases, publishing, and loss that cannot be undone.
 
 ## Tools (`scripts/`, run from PowerShell 7 with `&`)
 
@@ -90,6 +93,8 @@ tunnel start by themselves.
 
 ## Known traps
 
+- Before an update run, leave out what installs a service or jumps a major version: it can start by itself afterwards (a tunnel agent did).
+- `SendKeys` goes to whatever window is in front. Compare `[Hand]::Fg()` with your window before every key.
 - `winget` and Explorer behave differently elevated and not elevated; Explorer ignores refresh messages from elevated programs.
 - Explorer keeps a folder's old icon until the folder's modified time changes.
 - Drawing apps ignore `SetCursorPos` while a button is down; `hand.ps1` sends real input events.

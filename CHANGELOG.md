@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.16.1 — 2026-12-19
+
+- `nj-employee`: popups are reported at once. A `-Screen` job prints `POPUP: ...` with the popup's text the moment a question (quit, save, uninstall) appears on the PC, instead of it being found after a timeout; new rule 5 and a self-test that opens a real popup.
+- `nj-employee`: the `desk` MCP server reads its key through a `headersHelper`, so a new session picks it up without an environment variable or an editor restart. Plugin 2.8.26.
+
 ## 3.16.0 — 2026-12-19
 
 - New skill `nj-employee`: one laptop with the Claude account, one Windows PC that does the work. `desk.ps1` runs a local script on the PC over SSH, or in its logged-in session for windows, mouse and the Recycle Bin, and removes its own files; `clean.ps1` and a daily sweep recycle the rest; `hand.ps1` moves the real mouse and stops when the person takes over; `fastget.ps1` copies large files encrypted through a temporary tunnel; `setup-pc.ps1` and `screen-setup.ps1` do the first-time setup; `selftest.ps1` checks all of it on the real PC. Plugin 2.8.25, 34 plugin skills.
