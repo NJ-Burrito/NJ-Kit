@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.16.2
+
+Release: [v3.16.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.16.2).
+
+- 🧰 `nj-employee` learned from its first long session: a safe updater that shows a plan first and leaves out what can break the PC, window helpers that work without taking the mouse, and the lessons written down.
+
 ## 🆕 What's new in 3.16.1
 
 Release: [v3.16.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.16.1).

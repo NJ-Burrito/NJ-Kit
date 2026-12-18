@@ -1,5 +1,6 @@
 # The real mouse on the primary screen. Use: & desk.ps1 job.ps1 -Screen -AsUser -With hand.ps1
 #   $h=[Hand]::All('- Paint')[0]; if(-not [Hand]::Take($h,$true,2000,45)){ 'busy'; exit 1 }
+#   [Hand]::Real($process.Id)   [Hand]::Picture($h,file)   [Hand]::Close($h)     no focus needed
 #   [Hand]::Click(x,y)   [Hand]::Line([int[]](x1,y1,x2,y2,...))   [Hand]::Shot(file)   [Hand]::Fg()   [Hand]::Title()
 # Throws 'you moved the mouse' the moment the person takes over. Check Fg() before every action.
 Add-Type -ReferencedAssemblies System.Drawing @"
@@ -28,6 +29,17 @@ public class Hand {
  // Real input events: Paint and other drawing apps ignore SetCursorPos while a button is down.
  static void To(int x,int y){ Check(); int w=GetSystemMetrics(0),t=GetSystemMetrics(1); mouse_event(0x8001,(int)((x*65536L+32768)/w),(int)((y*65536L+32768)/t),0,UIntPtr.Zero); lx=x; ly=y; }
  public static IntPtr Fg(){ return GetForegroundWindow(); }
+ [StructLayout(LayoutKind.Sequential)] struct RC { public int L,T,Rr,B; }
+ [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h,out RC r);
+ [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h,out uint p);
+ [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr h,IntPtr dc,uint f);
+ [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);
+ // The window a person would see: visible, titled and of real size. A program's first handle is often a hidden helper.
+ public static IntPtr Real(int pid){ IntPtr f=IntPtr.Zero; EnumWindows((h,l)=>{ uint p; GetWindowThreadProcessId(h,out p); RC r; if(p==pid&&IsWindowVisible(h)&&T(h).Length>0&&GetWindowRect(h,out r)&&r.Rr-r.L>250&&r.B-r.T>180){ f=h; return false; } return true; },IntPtr.Zero); return f; }
+ // A picture of one window even when something covers it. Takes no focus, so the person can keep working.
+ public static void Picture(IntPtr h,string file){ RC r; GetWindowRect(h,out r); using(var b=new Bitmap(r.Rr-r.L,r.B-r.T)){ using(var g=Graphics.FromImage(b)){ var d=g.GetHdc(); PrintWindow(h,d,2); g.ReleaseHdc(d); } b.Save(file); } }
+ // Asks a program to close, as its X button does. Killing it leaves "did not shut down properly" messages.
+ public static void Close(IntPtr h){ PostMessage(h,0x10,IntPtr.Zero,IntPtr.Zero); }
  public static IntPtr[] All(string end){ var r=new System.Collections.Generic.List<IntPtr>(); EnumWindows((h,l)=>{ if(IsWindowVisible(h)&&T(h).EndsWith(end)) r.Add(h); return true; },IntPtr.Zero); return r.ToArray(); }
  // Brings a window forward only after the person has been idle for a moment. False = they are busy, nothing was taken.
  public static bool Take(IntPtr h,bool maximize,int idleMs,int waitSec){ var end=DateTime.Now.AddSeconds(waitSec); while(DateTime.Now<end){ if(GetForegroundWindow()==h) return true; if(IdleMs()>idleMs) Front(h,maximize); Thread.Sleep(150); } return GetForegroundWindow()==h; }
