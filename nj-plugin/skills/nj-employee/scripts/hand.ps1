@@ -1,0 +1,41 @@
+# The real mouse on the primary screen. Use: & desk.ps1 job.ps1 -Screen -AsUser -With hand.ps1
+#   $h=[Hand]::All('- Paint')[0]; if(-not [Hand]::Take($h,$true,2000,45)){ 'busy'; exit 1 }
+#   [Hand]::Click(x,y)   [Hand]::Line([int[]](x1,y1,x2,y2,...))   [Hand]::Shot(file)   [Hand]::Fg()   [Hand]::Title()
+# Throws 'you moved the mouse' the moment the person takes over. Check Fg() before every action.
+Add-Type -ReferencedAssemblies System.Drawing @"
+using System; using System.Drawing; using System.Runtime.InteropServices; using System.Text; using System.Threading;
+public class Hand {
+ [StructLayout(LayoutKind.Sequential)] struct LII { public uint s; public uint t; }
+ [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref LII i);
+ [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+ [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+ [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h,int c);
+ [DllImport("user32.dll")] static extern bool MoveWindow(IntPtr h,int x,int y,int w,int t,bool r);
+ [DllImport("user32.dll")] static extern void keybd_event(byte k,byte s,uint f,UIntPtr e);
+ [DllImport("user32.dll")] static extern bool SetCursorPos(int x,int y);
+ [DllImport("user32.dll")] static extern bool GetCursorPos(out Point p);
+ [DllImport("user32.dll")] static extern void mouse_event(uint f,int x,int y,uint d,UIntPtr e);
+ [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder s,int n);
+ delegate bool EP(IntPtr h,IntPtr l); [DllImport("user32.dll")] static extern bool EnumWindows(EP p,IntPtr l); [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+ static string T(IntPtr h){ var s=new StringBuilder(300); GetWindowText(h,s,300); return s.ToString(); }
+ public static string Title(){ return T(GetForegroundWindow()); }
+ public static int IdleMs(){ var i=new LII(); i.s=8; GetLastInputInfo(ref i); return unchecked((int)((uint)Environment.TickCount-i.t)); }
+ public static IntPtr FindEnd(string end){ IntPtr f=IntPtr.Zero; EnumWindows((h,l)=>{ if(IsWindowVisible(h)&&T(h).EndsWith(end)){ f=h; return false; } return true; },IntPtr.Zero); return f; }
+ public static bool Front(IntPtr h,bool place){ if(place){ ShowWindow(h,9); MoveWindow(h,100,60,1400,850,true); ShowWindow(h,3); } keybd_event(0x12,0,0,UIntPtr.Zero); bool ok=SetForegroundWindow(h); keybd_event(0x12,0,2,UIntPtr.Zero); Thread.Sleep(500); return ok; }
+ static int lx=-1,ly; static void Check(){ Point c; GetCursorPos(out c); if(lx>=0&&(Math.Abs(c.X-lx)>30||Math.Abs(c.Y-ly)>30)) throw new Exception("you moved the mouse"); }
+ [DllImport("user32.dll")] static extern int GetSystemMetrics(int i);
+ // Real input events: Paint and other drawing apps ignore SetCursorPos while a button is down.
+ static void To(int x,int y){ Check(); int w=GetSystemMetrics(0),t=GetSystemMetrics(1); mouse_event(0x8001,(int)((x*65536L+32768)/w),(int)((y*65536L+32768)/t),0,UIntPtr.Zero); lx=x; ly=y; }
+ public static IntPtr Fg(){ return GetForegroundWindow(); }
+ public static IntPtr[] All(string end){ var r=new System.Collections.Generic.List<IntPtr>(); EnumWindows((h,l)=>{ if(IsWindowVisible(h)&&T(h).EndsWith(end)) r.Add(h); return true; },IntPtr.Zero); return r.ToArray(); }
+ // Brings a window forward only after the person has been idle for a moment. False = they are busy, nothing was taken.
+ public static bool Take(IntPtr h,bool maximize,int idleMs,int waitSec){ var end=DateTime.Now.AddSeconds(waitSec); while(DateTime.Now<end){ if(GetForegroundWindow()==h) return true; if(IdleMs()>idleMs) Front(h,maximize); Thread.Sleep(150); } return GetForegroundWindow()==h; }
+ public static void Reset(){ lx=-1; }
+ public static void Glide(int x,int y){ Point a; GetCursorPos(out a); double d=Math.Sqrt((x-a.X)*(x-a.X)+(y-a.Y)*(y-a.Y)); int n=Math.Max(1,(int)(d/48)); for(int i=1;i<=n;i++){ To(a.X+(x-a.X)*i/n,a.Y+(y-a.Y)*i/n); Thread.Sleep(5); } }
+ public static void Click(int x,int y){ Glide(x,y); Thread.Sleep(25); mouse_event(2,0,0,0,UIntPtr.Zero); Thread.Sleep(20); mouse_event(4,0,0,0,UIntPtr.Zero); Thread.Sleep(70); }
+ public static void Line(int[] p){ Glide(p[0],p[1]); Thread.Sleep(25); mouse_event(2,0,0,0,UIntPtr.Zero); try{ Thread.Sleep(25); for(int k=2;k<p.Length;k+=2) { Glide(p[k],p[k+1]); Thread.Sleep(12); } } finally { mouse_event(4,0,0,0,UIntPtr.Zero); Thread.Sleep(25); } }
+ public static void Shot(string f){ using(var b=new Bitmap(GetSystemMetrics(0),GetSystemMetrics(1))){ using(var g=Graphics.FromImage(b)) g.CopyFromScreen(Point.Empty,Point.Empty,b.Size); b.Save(f); } }
+}
+"@
+[void][Hand]::SetProcessDPIAware()

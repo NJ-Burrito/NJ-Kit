@@ -1,10 +1,10 @@
 {
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
-  "version": "3.14.0",
-  "current": "3.15.3",
+  "version": "3.16.0",
+  "current": "3.16.0",
   "skills": [
-   "nj-usermanual"
+   "nj-employee"
   ]
  },
  "groups": [
@@ -18,6 +18,7 @@
     "nj-delegate",
     "nj-agent-ops",
     "nj-supervise",
+    "nj-employee",
     "nj-handoff",
     "nj-learn",
     "nj-wrapup",
@@ -154,6 +155,10 @@
   "nj-drafter": {
    "en": "Drafts emails, Jira tickets and chat posts in one tested shape each.",
    "ar": "يكتب مسودات البريد وتذاكر <bdi dir=\"ltr\">Jira</bdi> ورسائل المحادثة، لكلٍّ منها شكل مجرَّب."
+  },
+  "nj-employee": {
+   "en": "Claude stays on your laptop and works on your other Windows PC like a remote employee: commands over SSH, real mouse, keyboard and screenshots, and it cleans up after every task.",
+   "ar": "يبقى كلود على حاسوبك المحمول ويعمل على جهازك الآخر كموظف عن بُعد: أوامر عبر <bdi dir=\"ltr\">SSH</bdi>، وفأرة ولوحة مفاتيح حقيقيتان، ولقطات شاشة، وتنظيف بعد كل مهمة."
   },
   "nj-metabypass": {
    "en": "Read Instagram or Facebook behind a login through your own demo account, in your own Chrome, with real mouse and keyboard at a human pace.",
