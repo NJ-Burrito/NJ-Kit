@@ -12,6 +12,7 @@ in the Recycle Bin with **Restore** available — moving a folder into
 `$Recycle.Bin` by hand does not, and produces something Explorer cannot restore.
 """
 import argparse
+import ctypes
 import os
 import shutil
 import subprocess
@@ -26,6 +27,16 @@ from pathlib import Path
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+
+def has_recycle_bin() -> bool:
+    """False in session 0 (SSH, services): there the shell deletes for good and still reports success.
+
+    Found 2026-12-19: over SSH five folders were destroyed while this script said "restorable".
+    """
+    session = ctypes.c_ulong()
+    ok = ctypes.windll.kernel32.ProcessIdToSessionId(os.getpid(), ctypes.byref(session))
+    return bool(ok) and session.value != 0
 
 
 def to_recycle_bin_windows(paths: list) -> tuple:
@@ -134,6 +145,10 @@ def main() -> int:
     if args.fallback_dir:
         moved, failed = to_fallback_dir(present, Path(args.fallback_dir))
         where = f"moved aside into {args.fallback_dir}"
+    elif sys.platform == "win32" and not has_recycle_bin():
+        print("REFUSED: no Recycle Bin in this session (SSH or a service); nothing was touched.\n"
+              "Run it in the logged-in desktop session, or pass --fallback-dir on the same drive.")
+        return 1
     elif sys.platform == "win32":
         moved, failed = to_recycle_bin_windows(present)
         where = "in the Recycle Bin — restorable from Explorer"

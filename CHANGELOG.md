@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.15.3 — 2026-12-19
+
+- `nj-safe-delete`: **data-loss fix.** Over SSH or from a Windows service there is no Recycle Bin; Windows deletes for good and reports success, and `trash.py` said "restorable". It now refuses there and touches nothing (use the logged-in session, or `--fallback-dir`). Tests in `nj-kit/tests/test_trash_no_bin.py`.
+
 ## 3.15.2 — 2026-12-18
 
 - `nj-kit`: the end-of-turn sync no longer holds up the chat. `export.py --if-changed` prunes skipped folders (`node_modules`, `.git`, `fonts`) and linked project skills instead of walking them; on a machine with a skill linked to a 286,000-file repo the check went from 97 s to 0.35 s, and edits in that repo no longer trigger a full export. Other linked skills are still followed.
