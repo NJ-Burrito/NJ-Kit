@@ -45,10 +45,11 @@ laptop: Claude Code -> "desk" MCP  -> SSH tunnel      -> PC: windows, mouse, key
 | --- | --- |
 | `desk.ps1 job.ps1` | Runs a local script on the PC over SSH. Exit code and Arabic output come back whole; the job cleans up after itself |
 | `desk.ps1 job.ps1 -Screen` | The same in the logged-in session, elevated. Add `-AsUser` for browsers, Explorer and apps installed for one user |
-| `desk.ps1 ... -With hand.ps1` | Adds the mouse library: `[Hand]::Take`, `Click`, `Line`, `Shot`, `Fg` |
+| `desk.ps1 ... -With hand.ps1` | Adds the mouse library: `[Hand]::Take`, `Click`, `Line`, `Shot`, `Fg`; and, without taking focus, `Real` (a program's true window), `Picture`, `Close` |
 | `desk.ps1 ... -Vars @{a='x'}` / `-Get` / `-To` | Passes values in / brings one result back |
 | `clean.ps1` | Recycles what finished jobs left on the PC. `-Local <folder>` also recycles laptop scratch. `-Install` adds a daily sweep on the PC |
 | `fastget.ps1 <from> <to>` | One large file or folder to the laptop through a temporary tunnel, encrypted and hash-checked |
+| `update-apps.ps1` | Updates installed programs: shows a plan first, leaves out what can break the PC or cut the line, skips what is open |
 | `folder-icon.ps1` | Gives a folder its own icon |
 | `desk.py` | Screen control when the `desk` MCP server is not loaded in this session |
 | `setup-pc.ps1`, `screen-setup.ps1` | First-time setup |
@@ -91,9 +92,23 @@ After three failures of the same step, stop and say what is blocking.
 The PC must be on and signed in for screen work. No window has to stay open: SSH, the screen server and the
 tunnel start by themselves.
 
+## Lessons from real sessions
+
+- **Finished is not working.** An installer's exit code 0 once left a game launcher that could not start. After an update or install,
+  open what matters and look at its window. "19 of 19 opened" was once 19 hidden helper windows: use `[Hand]::Real`, then open the picture.
+- **When the owner says something is broken or gone, start it.** Finding its files and registry entry proves nothing. Own the fault if
+  your run touched it, back up its records, then repair.
+- **Check a condition before sending the owner to do a step.** Sign-in pages, domains, passwords: confirm the step can succeed first.
+- **Measure before you promise.** Take the real path (laptop to PC), before and after, with nothing else running, and report no gain as no gain.
+- **Warn before you take the mouse** and say for how long. Wait until the owner is idle. If a job needs only a picture or a
+  save, do it without focus, so they can keep working.
+- **List the Recycle Bin before emptying it,** and empty it only on the owner's word.
+- **Close programs politely** (`[Hand]::Close`), or they greet the owner with "did not shut down properly".
+- **A restart the owner cannot do has a way around.** Ask what is really needed: a new chat tab, a reload, a helper script.
+- Report in a few plain lines: what is done, what is not, what the owner must do. Answer a question that arrives mid-task first.
+
 ## Known traps
 
-- Before an update run, leave out what installs a service or jumps a major version: it can start by itself afterwards (a tunnel agent did).
 - `SendKeys` goes to whatever window is in front. Compare `[Hand]::Fg()` with your window before every key.
 - `winget` and Explorer behave differently elevated and not elevated; Explorer ignores refresh messages from elevated programs.
 - Explorer keeps a folder's old icon until the folder's modified time changes.

@@ -16,6 +16,8 @@ try {
   $r = Run '"$name|$([Diagnostics.Process]::GetCurrentProcess().SessionId)"; exit 3' @{ Screen = $true; AsUser = $true; Vars = @{ name = "it's" } }
   Check 'screen job: runs in the logged-in session, values arrive' ($r.Out -match "^it's\|[1-9]") $r.Out
   Check 'screen job: exit code is the job''s own' ($r.Code -eq 3) $r.Code
+  $r = Run '$p=Start-Process charmap.exe -PassThru; $e=(Get-Date).AddSeconds(15); do{ Start-Sleep -Milliseconds 200; $h=[Hand]::Real($p.Id) } until($h -ne [IntPtr]::Zero -or (Get-Date) -gt $e); $f="$root\.agent\out\selftest-window.png"; New-Item -ItemType Directory -Force (Split-Path $f) | Out-Null; [Hand]::Picture($h,$f); $b=New-Object Drawing.Bitmap $f; $c=@{}; foreach($x in 1..20){ foreach($y in 1..20){ $c[$b.GetPixel([int]($b.Width*$x/21),[int]($b.Height*$y/21)).ToArgb()]=1 } }; $b.Dispose(); [Hand]::Close($h); "colours $($c.Count -gt 3) closed $($p.WaitForExit(6000))"; exit 0' @{ Screen = $true; AsUser = $true; With = 'hand.ps1' }
+  Check 'a covered window is photographed without focus, then closes politely' ($r.Out -match 'colours True closed True') $r.Out
   $r = Run '$null=(New-Object -ComObject WScript.Shell).Popup("really quit?",3,"nj-employee popup test",4); "answered"; exit 0' @{ Screen = $true; AsUser = $true }
   Check 'a popup is reported while it waits, with its text' ($r.Out -match "(?s)POPUP: 'nj-employee popup test'.*really quit\?.*answered") $r.Out
   $r = Run '$f=@(Get-ChildItem "$root\.agent\jobs" -File | Where-Object { $_.LastWriteTime -gt (Get-Date).AddSeconds(-90) -and $_.BaseName -ne [IO.Path]::GetFileNameWithoutExtension($PSCommandPath) }); "left $($f.Count)"; exit 0'

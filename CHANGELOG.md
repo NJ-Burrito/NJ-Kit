@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.16.2 — 2026-12-19
+
+- `nj-employee`: `update-apps.ps1` updates the PC's programs from a plan. It leaves out firmware, drivers, VPNs, game launchers and tunnel agents, skips what is open, and asks before a new major version.
+- `nj-employee`: `hand.ps1` finds a program's real window (`Real`), photographs a covered window without taking focus (`Picture`) and closes a program politely (`Close`), each covered by the live self-test.
+- `nj-employee`: a section of lessons from real sessions (finished is not working, start what the owner calls broken, measure before promising, warn before taking the mouse). Plugin 2.8.27.
+
 ## 3.16.1 — 2026-12-19
 
 - `nj-employee`: popups are reported at once. A `-Screen` job prints `POPUP: ...` with the popup's text the moment a question (quit, save, uninstall) appears on the PC, instead of it being found after a timeout; new rule 5 and a self-test that opens a real popup.
