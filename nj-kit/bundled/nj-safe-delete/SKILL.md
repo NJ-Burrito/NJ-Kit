@@ -43,6 +43,10 @@ Anything else: recycle bin.
 
 ## If the recycle bin is not available
 
+**Over SSH, or from a Windows service, there is no bin** (session 0): the shell
+deletes for good and still reports success. `trash.py` refuses there and touches
+nothing. Run it in the logged-in desktop session, or use `--fallback-dir`.
+
 Network drives, some containers and most CI machines have none. Then **move the
 path aside instead of deleting it** — a sibling `.trash/` directory with a
 timestamp — and say so, so the user knows where it went and that it still

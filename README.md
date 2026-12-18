@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.15.3
+
+Release: [v3.15.3 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.15.3).
+
+- 🗑️ `nj-safe-delete`, data-loss fix: over SSH or from a Windows service there is no Recycle Bin, and Windows deletes for good while reporting success. `trash.py` now refuses there and touches nothing.
+
 ## 🆕 What's new in 3.15.2
 
 Release: [v3.15.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.15.2).
