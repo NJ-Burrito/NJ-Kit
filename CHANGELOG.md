@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.15.2 — 2026-12-18
+
+- `nj-kit`: the end-of-turn sync no longer holds up the chat. `export.py --if-changed` prunes skipped folders (`node_modules`, `.git`, `fonts`) and linked project skills instead of walking them; on a machine with a skill linked to a 286,000-file repo the check went from 97 s to 0.35 s, and edits in that repo no longer trigger a full export. Other linked skills are still followed.
+- `nj-kit`: a hook marked `"async": true` is recorded in the manifest and installed the same way on a new machine. Tests in `nj-kit/tests/test_export_sync.py`.
+
 ## 3.15.1 — 2026-12-15
 
 - `nj-usermanual`: token discipline (one service at a time, one dry run per language, stop on the same failure twice, read logs instead of re-running, one harvest, fresh agents per service, a token budget per agent). Plugin 2.8.24.

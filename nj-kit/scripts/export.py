@@ -493,6 +493,7 @@ def live_hooks(previous: dict) -> dict:
                     "command": cmd,
                     "scope": "user",
                     "why": was.get(cmd, {}).get("why", "TODO: say what this hook is for"),
+                    **({"async": True} if hook.get("async") else {}),
                 })
         if rows:
             out[event] = rows
@@ -534,17 +535,20 @@ def newest_content(skills: Path, kit: Path) -> float:
     """
     newest = 0.0
     skip = {"node_modules", "__pycache__", ".git", "fonts"}
-    for path in skills.rglob("*"):
-        if not path.is_file() or path.suffix not in {".md", ".py", ".mjs", ".json", ".sh"}:
-            continue
+    # Skipped folders are pruned, never entered, and so are the project skills linked into
+    # this directory: one junction to a 286,000-file repo cost 97 s after each reply, and any
+    # file changed there forced a full export (2026-12-18). Other linked skills are followed.
+    for root, dirs, files in os.walk(skills, followlinks=True):
+        here = Path(root)
         # Everything this script writes must be excluded, or the run dirties its
         # own signal and the hook re-exports for ever: `bundled/` is its output
         # tree, and `manifest.json` is stamped on every write.
-        if (kit / "bundled") in path.parents or path == kit / "manifest.json":
-            continue
-        if skip & set(path.parts):
-            continue
-        newest = max(newest, path.stat().st_mtime)
+        dirs[:] = [d for d in dirs if d not in skip and here / d != kit / "bundled"
+                   and not (here == skills and d in PROJECT_SKILLS)]
+        for name in files:
+            path = here / name
+            if path.suffix in {".md", ".py", ".mjs", ".json", ".sh"} and path != kit / "manifest.json" and path.is_file():
+                newest = max(newest, path.stat().st_mtime)
     return round(newest, 3)
 
 

@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.15.2
+
+Release: [v3.15.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.15.2).
+
+- ⚡ `nj-kit`: the sync that runs after each reply no longer freezes the chat. The change check skips `node_modules` and linked project folders instead of walking them (97 s down to 0.35 s on the machine where it was found), and a hook set to run in the background stays in the background when the kit is installed on a new machine.
+
 ## 🆕 What's new in 3.15.1
 
 Release: [v3.15.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.15.1).
