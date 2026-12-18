@@ -16,6 +16,8 @@ try {
   $r = Run '"$name|$([Diagnostics.Process]::GetCurrentProcess().SessionId)"; exit 3' @{ Screen = $true; AsUser = $true; Vars = @{ name = "it's" } }
   Check 'screen job: runs in the logged-in session, values arrive' ($r.Out -match "^it's\|[1-9]") $r.Out
   Check 'screen job: exit code is the job''s own' ($r.Code -eq 3) $r.Code
+  $r = Run '$null=(New-Object -ComObject WScript.Shell).Popup("really quit?",3,"nj-employee popup test",4); "answered"; exit 0' @{ Screen = $true; AsUser = $true }
+  Check 'a popup is reported while it waits, with its text' ($r.Out -match "(?s)POPUP: 'nj-employee popup test'.*really quit\?.*answered") $r.Out
   $r = Run '$f=@(Get-ChildItem "$root\.agent\jobs" -File | Where-Object { $_.LastWriteTime -gt (Get-Date).AddSeconds(-90) -and $_.BaseName -ne [IO.Path]::GetFileNameWithoutExtension($PSCommandPath) }); "left $($f.Count)"; exit 0'
   Check 'finished jobs leave no files' ($r.Out -eq 'left 0') $r.Out
   # The trap this skill exists to avoid: over SSH a "recycled" file is gone for good.
