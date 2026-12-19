@@ -7,14 +7,14 @@
       "name": "graphify-package",
       "kind": "wheel",
       "what": "graphify Python package and per-platform skill files (third party; bundled/graphify keeps only skill.md)",
-      "url": "https://files.pythonhosted.org/packages/4b/7b/a014352968ab607b0589a7bb03676a52b2d45603b065ca1b93e9b5a81b07/graphifyy-0.9.70-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/9a/68/e0dc7d90c35e4a2f407408566d7b0c1e5634b92e41e6a810f05c2592e2a2/graphifyy-0.9.122-py3-none-any.whl",
       "upstream": "https://pypi.org/project/graphifyy/0.9.66/",
-      "version": "0.9.70",
-      "sha256": "6cb0f060b93778552511e8881c92700d7879a0023b89d69936c77cc9b42239da",
+      "version": "0.9.122",
+      "sha256": "c2de9aace8bfa46cde1d55d1cdcf2db3d5a4f0224e44e25459563e4b16c96876",
       "licence": "Apache-2.0 and MIT (upstream LICENSE files are inside the wheel)",
       "extract_prefix": "graphify/",
       "target": "nj-kit/bundled/graphify",
-      "needed_by": "graphify (the CLI itself installs with: uv tool install \"graphifyy[office]==0.9.70\"; 0.9.66 and older have GHSA-pcc4-rvhr-2pr8, fixed in 0.9.70)"
+      "needed_by": "graphify (the CLI itself installs with: uv tool install \"graphifyy[office]==0.9.122\"; 0.9.66 and older have GHSA-pcc4-rvhr-2pr8, fixed in 0.9.70)"
     },
     {
       "name": "researcher-sources-db",
