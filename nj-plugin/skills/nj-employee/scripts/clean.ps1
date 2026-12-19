@@ -1,8 +1,9 @@
 # End of every task: recycle what it left, on both machines.
 #   & clean.ps1                      the remote PC, everything the finished jobs left
+#   & clean.ps1 -OlderThanHours 3   while other agents still work there: their fresh files stay
 #   & clean.ps1 -Local <folder>      also recycle a scratch folder on this laptop
 #   & clean.ps1 -Install             once: the remote PC also sweeps itself every day, in case a task was cut short
-param([string[]]$Local, [switch]$Install)
+param([string[]]$Local, [switch]$Install, [double]$OlderThanHours = 0)
 $ErrorActionPreference = 'Stop'
 if ($Install) {
   $root = (Get-Content "$HOME\.claude\nj-employee.json" -Raw | ConvertFrom-Json).root
@@ -14,7 +15,7 @@ Register-ScheduledTask -TaskName 'nj-employee daily sweep' -Force -Principal (Ne
 "@)
   try { & "$PSScriptRoot\desk.ps1" $t } finally { [IO.File]::Delete($t) }
 }
-'remote PC: ' + ((& "$PSScriptRoot\desk.ps1" "$PSScriptRoot\sweep.ps1" -Screen -AsUser -Vars @{ OlderThanHours = 0 }) -join ' ')
+'remote PC: ' + ((& "$PSScriptRoot\desk.ps1" "$PSScriptRoot\sweep.ps1" -Screen -AsUser -Vars @{ OlderThanHours = $OlderThanHours }) -join ' ')
 $code = $LASTEXITCODE
 if ($Local) {
   $env:PYTHONUTF8 = '1'

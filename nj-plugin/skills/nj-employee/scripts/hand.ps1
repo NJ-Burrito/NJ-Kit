@@ -1,6 +1,8 @@
 # The real mouse on the primary screen. Use: & desk.ps1 job.ps1 -Screen -AsUser -With hand.ps1
 #   $h=[Hand]::All('- Paint')[0]; if(-not [Hand]::Take($h,$true,2000,45)){ 'busy'; exit 1 }
 #   [Hand]::Real($process.Id)   [Hand]::Picture($h,file)   [Hand]::Close($h)     no focus needed
+#   $h=Open-OwnWindow $exe $arguments '- Opera'       opens a window and returns it, or throws. Only ever move or use a window you got this way
+#   [Hand]::Windows()   [Hand]::Place($h,x,y,w,h)   [Hand]::Wheel(-3)   [Hand]::ShotAll(file)     every window / both screens (left screen = negative x)
 #   [Hand]::Click(x,y)   [Hand]::Line([int[]](x1,y1,x2,y2,...))   [Hand]::Shot(file)   [Hand]::Fg()   [Hand]::Title()
 # Throws 'you moved the mouse' the moment the person takes over. Check Fg() before every action.
 Add-Type -ReferencedAssemblies System.Drawing @"
@@ -43,6 +45,11 @@ public class Hand {
  public static IntPtr[] All(string end){ var r=new System.Collections.Generic.List<IntPtr>(); EnumWindows((h,l)=>{ if(IsWindowVisible(h)&&T(h).EndsWith(end)) r.Add(h); return true; },IntPtr.Zero); return r.ToArray(); }
  // Brings a window forward only after the person has been idle for a moment. False = they are busy, nothing was taken.
  public static bool Take(IntPtr h,bool maximize,int idleMs,int waitSec){ var end=DateTime.Now.AddSeconds(waitSec); while(DateTime.Now<end){ if(GetForegroundWindow()==h) return true; if(IdleMs()>idleMs) Front(h,maximize); Thread.Sleep(150); } return GetForegroundWindow()==h; }
+ // One line per visible titled window: handle, process, place, title.
+ public static string[] Windows(){ var o=new System.Collections.Generic.List<string>(); EnumWindows((h,l)=>{ if(IsWindowVisible(h)&&T(h).Length>0){ uint p; GetWindowThreadProcessId(h,out p); RC r; GetWindowRect(h,out r); o.Add(h+" pid "+p+" ["+r.L+","+r.T+","+r.Rr+","+r.B+"] "+T(h)); } return true; },IntPtr.Zero); return o.ToArray(); }
+ public static void Place(IntPtr h,int x,int y,int w,int t){ ShowWindow(h,9); MoveWindow(h,x,y,w,t,true); }
+ public static void Wheel(int notches){ Check(); for(int i=0;i<Math.Abs(notches);i++){ mouse_event(0x800,0,0,unchecked((uint)(notches>0?120:-120)),UIntPtr.Zero); Thread.Sleep(120); } }
+ public static void ShotAll(string f){ using(var b=new Bitmap(GetSystemMetrics(78),GetSystemMetrics(79))){ using(var g=Graphics.FromImage(b)) g.CopyFromScreen(new Point(GetSystemMetrics(76),GetSystemMetrics(77)),Point.Empty,b.Size); b.Save(f); } }
  public static void Reset(){ lx=-1; }
  public static void Glide(int x,int y){ Point a; GetCursorPos(out a); double d=Math.Sqrt((x-a.X)*(x-a.X)+(y-a.Y)*(y-a.Y)); int n=Math.Max(1,(int)(d/48)); for(int i=1;i<=n;i++){ To(a.X+(x-a.X)*i/n,a.Y+(y-a.Y)*i/n); Thread.Sleep(5); } }
  public static void Click(int x,int y){ Glide(x,y); Thread.Sleep(25); mouse_event(2,0,0,0,UIntPtr.Zero); Thread.Sleep(20); mouse_event(4,0,0,0,UIntPtr.Zero); Thread.Sleep(70); }
@@ -51,3 +58,12 @@ public class Hand {
 }
 "@
 [void][Hand]::SetProcessDPIAware()
+# A browser or an app that is already running may reuse the owner's window. Guessing which one is new once moved theirs.
+function Open-OwnWindow([string]$Exe, [string[]]$Arguments, [string]$TitleEnd, [int]$TimeoutSec = 20) {
+  $before = [Hand]::All($TitleEnd)
+  if ($Arguments) { Start-Process $Exe -ArgumentList $Arguments } else { Start-Process $Exe }
+  $end = (Get-Date).AddSeconds($TimeoutSec)
+  do { Start-Sleep -Milliseconds 200; $new = @([Hand]::All($TitleEnd) | Where-Object { $_ -notin $before }) } until ($new.Count -or (Get-Date) -gt $end)
+  if ($new.Count -ne 1) { throw "expected one new window ending in '$TitleEnd', found $($new.Count): touch nothing" }
+  $new[0]
+}

@@ -37,7 +37,9 @@ laptop: Claude Code -> "desk" MCP  -> SSH tunnel      -> PC: windows, mouse, key
 8. **Nothing that can cut the line without an automatic undo.** VPN clients, network drivers, firewall and SSH
    settings: first register a task on the PC that puts things back after 5 minutes, then try.
    A second VPN client next to Tailscale cut SSH off the first time it was tried.
-9. Ask first: purchases, publishing, and loss that cannot be undone.
+9. **Touch only a window you opened.** Get it from `Open-OwnWindow`, which refuses when it cannot tell. A running browser may put your
+   page in the owner's window, and "the one that looks new" was once theirs: it got moved and maximised.
+10. Ask first: purchases, publishing, and loss that cannot be undone.
 
 ## Tools (`scripts/`, run from PowerShell 7 with `&`)
 
@@ -47,7 +49,9 @@ laptop: Claude Code -> "desk" MCP  -> SSH tunnel      -> PC: windows, mouse, key
 | `desk.ps1 job.ps1 -Screen` | The same in the logged-in session, elevated. Add `-AsUser` for browsers, Explorer and apps installed for one user |
 | `desk.ps1 ... -With hand.ps1` | Adds the mouse library: `[Hand]::Take`, `Click`, `Line`, `Shot`, `Fg`; and, without taking focus, `Real` (a program's true window), `Picture`, `Close` |
 | `desk.ps1 ... -Vars @{a='x'}` / `-Get` / `-To` | Passes values in / brings one result back |
-| `clean.ps1` | Recycles what finished jobs left on the PC. `-Local <folder>` also recycles laptop scratch. `-Install` adds a daily sweep on the PC |
+| `desk.ps1 ... -With hand.ps1` (windows) | `Open-OwnWindow`, `[Hand]::Windows()`, `Place`, `Wheel`, `ShotAll` (both screens) |
+| `craft.py` | Client for the ArtCraft-suite apps (VectorCraft, EffectCraft, LoopCraft ...) started with `--control <port>`: every menu item is a command |
+| `clean.ps1` | Recycles what finished jobs left on the PC. `-OlderThanHours 3` while other agents still work there. `-Local <folder>` also recycles laptop scratch. `-Install` adds a daily sweep on the PC |
 | `fastget.ps1 <from> <to>` | One large file or folder to the laptop through a temporary tunnel, encrypted and hash-checked |
 | `update-apps.ps1` | Updates installed programs: shows a plan first, leaves out what can break the PC or cut the line, skips what is open |
 | `folder-icon.ps1` | Gives a folder its own icon |
@@ -58,8 +62,9 @@ laptop: Claude Code -> "desk" MCP  -> SSH tunnel      -> PC: windows, mouse, key
 ## Which hand to use
 
 1. **A command or an app's own script** (Blender Python, Godot, FFmpeg, Git, builds): always first. Cheapest and exact.
-2. **The `desk` MCP tools** for a few clicks in an app that has no scripting. About 1 to 3 seconds per action.
-3. **A job with `hand.ps1`** for many fast strokes or reactions (drawing, games): the loop has to run on the PC.
+2. **An app's control channel** (`craft.py`): exact like a script, and the owner sees it happen in the open window.
+3. **The `desk` MCP tools** for a few clicks in an app that has no scripting. About 1 to 3 seconds per action.
+4. **A job with `hand.ps1`** for many fast strokes or reactions (drawing, games): the loop has to run on the PC.
 
 Each SSH command opens a new connection, about 2 seconds through a relay. Put several steps in one job.
 Screenshots are the expensive part of a conversation: take one per decision, and crop it.
@@ -77,6 +82,29 @@ After three failures of the same step, stop and say what is blocking.
 - New Git repository on the PC: set `core.hooksPath` to the folder holding the commit check, because the
   laptop's own hook cannot see a repository on another machine.
 - Before a session ends, write the project's `handoff.md`. A fresh session per task costs far less than one long one.
+
+## Creative work the owner watches
+
+- **Build in a visible window from the first step**, piece by piece, with short pauses. A perfect result made in the background reads as
+  "you are not working". If a tool has no window, say so before starting and show its result in one that has.
+- **Change the open design in place.** Never close it and draw it again for a correction.
+- **Show early.** The first visible change comes within about a minute; read long manuals after that, not before.
+- **Keep the pieces separate** (one layer or part per moving thing), so the same file feeds the next app: drawing, animation, 3D.
+- **Check stills before a full render**: about 12 frames across the timeline in one sheet, opened and looked at.
+- **Check which processor really works.** EffectCraft drops to the CPU without a message when video memory runs out and stays there until
+  it is restarted: ask `render.backend` before, during and after. Layers at the output size, not larger, fixed it (6 GB card: 124 s to 56 s).
+- **Sound:** measure where each hit starts and compare it with the picture. A deep note's later waves look like a late hit, so compare with
+  the 50 ms before. Nobody can judge the sound by ear from here: say so.
+- **Sculta** (3D in Rust, no window) takes sRGB colours and converts them itself. Its preview shows colours wrongly: render the file in Blender.
+
+## Several agents on one PC
+
+- They do work in parallel, but share one mouse, one keyboard, one graphics card and one front window per screen. Give each its own app and
+  screen; only one uses the mouse; heavy GPU jobs take turns.
+- Tell each what the others use (apps, ports, files). **Only the main session runs `clean.ps1`**, after everyone has finished.
+- When the owner talks to you through a remote-view window on that PC, the same mouse and keyboard carry the chat. Wait for a pause, work, then
+  give the focus back.
+- A small job with an exact script is quicker done yourself than briefed to an agent.
 
 ## First-time setup
 
@@ -106,6 +134,7 @@ tunnel start by themselves.
 - **Close programs politely** (`[Hand]::Close`), or they greet the owner with "did not shut down properly".
 - **A restart the owner cannot do has a way around.** Ask what is really needed: a new chat tab, a reload, a helper script.
 - Report in a few plain lines: what is done, what is not, what the owner must do. Answer a question that arrives mid-task first.
+- **Say what is visible, not what is planned.** "You'll see it now" must be followed by a picture that shows it.
 
 ## Known traps
 
