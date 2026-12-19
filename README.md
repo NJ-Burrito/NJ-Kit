@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.16.3
+
+Release: [v3.16.3 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.16.3).
+
+- 🪟 `nj-employee` works where you can watch: it drives open creative apps through their control channel, only touches windows it opened itself, and knows how several agents share one PC.
+
 ## 🆕 What's new in 3.16.2
 
 Release: [v3.16.2 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.16.2).

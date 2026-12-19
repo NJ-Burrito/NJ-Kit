@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.16.3 — 2026-12-19
+
+- `nj-employee`: `Open-OwnWindow` returns only a window the job opened itself and refuses when it cannot tell, so the owner's windows are never moved by mistake. `hand.ps1` also lists all windows, places one, scrolls, and photographs both screens.
+- `nj-employee`: `craft.py` drives the open ArtCraft-suite apps (VectorCraft, EffectCraft, LoopCraft) through their control channel, with its own offline self-test.
+- `nj-employee`: `clean.ps1 -OlderThanHours` keeps the fresh files of other agents. New sections on creative work the owner watches and on several agents sharing one PC. Plugin 2.8.28.
+
 ## 3.16.2 — 2026-12-19
 
 - `nj-employee`: `update-apps.ps1` updates the PC's programs from a plan. It leaves out firmware, drivers, VPNs, game launchers and tunnel agents, skips what is open, and asks before a new major version.
