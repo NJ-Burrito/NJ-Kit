@@ -9,7 +9,7 @@
 
 # NJ-Kit: Claude Code skills that end in PASS or FAIL
 
-### ✅ One working method and 57 skills for Claude Code. Every skill ends in a script that checks the work.
+### ✅ One working method and 60 skills for Claude Code. Every skill ends in a script that checks the work.
 
 **NJ-Kit by [Nader Alzghoul](https://nj-burrito.github.io/) (NJ-Burrito)**: free, open-source Claude Code skills and plugin, in Arabic and English. [Website](https://nj-burrito.github.io/NJ-Kit/) · [LinkedIn](https://www.linkedin.com/in/nader-alzghoul)
 
@@ -31,7 +31,7 @@
 </div>
 
 > ### ⚡ In 10 seconds
-> 🧠 **What:** a free method and 57 skills for Claude Code.\
+> 🧠 **What:** a free method and 60 skills for Claude Code.\
 > ✅ **Why:** a script prints **PASS** or **FAIL**. No "should work".\
 > 🚀 **Start:** paste 2 lines into Claude Code. [Go ↓](#plugin)\
 > 🌐 **Website:** [nj-burrito.github.io/NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [بالعربية](https://nj-burrito.github.io/NJ-Kit/ar/)
@@ -48,8 +48,8 @@
 
 | You want… | Take this | Time |
 |---|---|---|
-| 🧩 Claude Code, fastest | [Plugin ↓](#plugin) · 34 skills | ⏱️ 1 min |
-| 🧰 All 56 on a new machine | [Kit installer ↓](#kit) | ⏱️ 5 min |
+| 🧩 Claude Code, fastest | [Plugin ↓](#plugin) · 37 skills | ⏱️ 1 min |
+| 🧰 All 60 on a new machine | [Kit installer ↓](#kit) | ⏱️ 5 min |
 | 📂 Another agent that reads `SKILL.md` | [Copy one skill ↓](#whats-inside) | ⏱️ 1 folder |
 | 🔤 The typeface | [NJ-Font ↓](#nj-font) (coming soon) | ⏱️ soon |
 
@@ -85,7 +85,7 @@ All free. 👆 Pick one and skip the rest.
 /plugin install nj-kit@nj-kit
 ```
 
-**2.** Say: **"use nj-method"** ✅ Done. You have 34 skills.
+**2.** Say: **"use nj-method"** ✅ Done. You have 37 skills.
 
 ---
 
@@ -123,6 +123,15 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 ---
 
 <a id="new"></a>
+
+## 🆕 What's new in 3.18.0
+
+Release: [v3.18.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.18.0).
+
+- 🖥️ New skill `nj-one-terminal`: many commands in one terminal and one call, with a short result each. Your guard hooks still check the whole batch first.
+- 🧭 New skill `nj-my-browser`: Claude works in your own open browser, signed in as you, and asks before it posts, sends or likes anything.
+- 🎮 New skill `nj-game-anything`: turns a topic, a process or a set of rules into a game people learn from.
+- 🧪 `nj-qa-pipeline` tests each rule by a believable mistake and judges how the system corrects it.
 
 ## 🆕 What's new in 3.17.0
 
@@ -460,12 +469,12 @@ Also: `scripts/publish-check.py`, the gate every release now passes before it is
 
 <a id="whats-inside"></a>
 
-## 📦 34 Claude Code skills · tap a row to open
+## 📦 37 Claude Code skills · tap a row to open
 
-All 34 come with the plugin. The kit installer adds 23 more (57 in all). Every one ends in a PASS or FAIL gate.
+All 37 come with the plugin. The kit installer adds 23 more (60 in all). Every one ends in a PASS or FAIL gate.
 
 <details open>
-<summary>🧩 <b>In the plugin</b> · 34 skills · generated from each <code>SKILL.md</code></summary>
+<summary>🧩 <b>In the plugin</b> · 37 skills · generated from each <code>SKILL.md</code></summary>
 
 <!-- skills:start -->
 
@@ -478,6 +487,9 @@ All 34 come with the plugin. The kit installer adds 23 more (57 in all). Every o
 | [nj-agent-ops](nj-plugin/skills/nj-agent-ops) | NJ Governance v4 (v3 briefs still accepted) transport under nj-delegate: telemetry refused at write time (relay.py), path claims that enforce single-writer, KPI audit via verify, results through files, one wake per batch, a low-effort interpreter spawned on a trigger |
 | [nj-supervise](nj-plugin/skills/nj-supervise) | How to brief a delegated worker and how to know it is actually working |
 | [nj-employee](nj-plugin/skills/nj-employee) | Works on the owner's other Windows PC like a remote employee: Claude stays signed in on the laptop only, the PC does the work over SSH and Tailscale, with real mouse, keyboard and screenshots |
+| [nj-one-terminal](nj-plugin/skills/nj-one-terminal) | Runs many shell commands in one terminal and one call instead of one process per command, and prints a short result for each, so a task costs fewer turns and tokens |
+| [nj-my-browser](nj-plugin/skills/nj-my-browser) | Works in the owner's own open Chrome or Edge, signed in as the owner, instead of a robot browser: reads the page, finds and presses controls, fills fields, scrolls like a reader |
+| [nj-game-anything](nj-plugin/skills/nj-game-anything) | Turns a subject, a procedure or a set of rules into a playable browser game people learn by playing, with the open-source Game-Anything toolkit (HKUDS, MIT) in its own folder |
 | [nj-handoff](nj-plugin/skills/nj-handoff) | Close a session by writing a handoff.md the next session reads first, instead of dragging degraded context through /compact |
 | [nj-learn](nj-plugin/skills/nj-learn) | Capture a lesson the moment work teaches one and write it where it will be read: the owning skill, CLAUDE.md, memory, or the nj-kit manifest |
 | [nj-wrapup](nj-plugin/skills/nj-wrapup) | Close a work session or a tested service end to end: discover what already exists, classify results through gates, file Bugs and Tasks with evidence (clean rows only, risky rows held), reconcile every count against Jira, register the work in nj-rank, and render the boss email (Arabic + English) and the QA-team message from the reconciled trace |
@@ -552,7 +564,7 @@ You can combine them. NJ-Kit skills are plain `SKILL.md` folders, so they work n
 
 | Project | What it is | Reach for it when |
 |---|---|---|
-| ✅ **NJ-Kit** | A working method and 57 skills. Every skill ends in a PASS or FAIL script. Arabic and English | You want the agent to prove a task is done |
+| ✅ **NJ-Kit** | A working method and 60 skills. Every skill ends in a PASS or FAIL script. Arabic and English | You want the agent to prove a task is done |
 | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic's public repository for Agent Skills | You want the skills Anthropic publishes itself |
 | [obra/superpowers](https://github.com/obra/superpowers) | An agentic skills framework and software development methodology | You want a software development methodology built from skills |
 | [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | A hand-picked list of Claude Code resources: skills, agents, plugins, tools | You want to browse what exists |
@@ -628,7 +640,7 @@ Get-ChildItem NJ-Font\ttf\*.ttf | ForEach-Object {
 
 <details><summary>🧠 What is NJ-Kit?</summary>
 
-A free, open-source Claude Code plugin: one working method and 57 skills. Every skill ends in a script gate that prints PASS or FAIL. MIT licence, by Nader Alzghoul.
+A free, open-source Claude Code plugin: one working method and 60 skills. Every skill ends in a script gate that prints PASS or FAIL. MIT licence, by Nader Alzghoul.
 </details>
 
 <details><summary>📂 What are Claude Code skills?</summary>

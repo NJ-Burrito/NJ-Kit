@@ -918,6 +918,9 @@
       "skills": [
         "nj-anti-sabotage",
         "nj-employee",
+        "nj-one-terminal",
+        "nj-my-browser",
+        "nj-game-anything",
         "nj-rust",
         "nj-safe-delete",
         "nj-security-review",

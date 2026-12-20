@@ -14,6 +14,7 @@ account for reading them. If Meta sees automation on it, it suspends the account
 only ever used the way a person uses it: in the owner's own Chrome, with the real mouse and keyboard, at a
 human pace.
 
+Other signed-in sites (LinkedIn, portals) are `nj-my-browser`'s job; this skill is for Meta only, with its stricter rules.
 Logged-out routes come first. Single reels and posts open without a login: use `yt-dlp` for those,
 and `/p/<id>/embed/captioned/` for an image post. Use this skill only for what is behind the wall.
 

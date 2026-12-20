@@ -73,6 +73,10 @@ Build and run id (`lib/build.ts`) sit on evidence, `run-meta.json` and `filed-re
 ## 3d. Model-change watch (Phase 4, 2026-10-12)
 After every Flowable export (`export.py`, `flowable_facts.py`, `diff.py`, then `watch.py`, in `project-tests/reference/flowable`), `CHANGES-since-last.md` lists each service whose BPMN changed, its suite folder and the command `npm run recheck -- --service "<card>"`. Recheck those services on staging before the next batch. A model with no suite folder is listed; the service has to be added first. Nothing is filed from the change list alone: a `broken` or `new` row goes through §3b review, and the §4a Bug-or-design check runs first. Live check (owner, 2026-11-19): the Flowable is also inspected live on staging and QA through the back-office page «متابعة الطلبات» (sidebar): its tracking button shows the process diagram of an in-progress request and the list shows each request's current task and assignee. Read only, never reassign or tick rows. It complements the export; differences between export, staging and QA are recorded. How: your project profile (not shipped).
 
+## 3e. Wrong on purpose (2026-12-20)
+For every rule on a screen under test, predict the correction, enter one believable mistake, and judge what the system says:
+`references/wrong-on-purpose.md`. Accepted, silent or unclear = a finding. Where the tester got stuck is a finding too.
+
 ## 4. Closing the batch
 1. `npm run jira:track`; `npm run sweep-chrome` (0 orphans of yours; peers' are named, not killed); `relay.py sweep` per project CLAUDE.md.
 2. Rebuild report PDFs + `reports/index.html`; ADHD pass over each output.

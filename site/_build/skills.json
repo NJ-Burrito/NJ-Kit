@@ -1,10 +1,12 @@
 {
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
-  "version": "3.16.0",
-  "current": "3.17.0",
+  "version": "3.18.0",
+  "current": "3.18.0",
   "skills": [
-   "nj-employee"
+   "nj-one-terminal",
+   "nj-my-browser",
+   "nj-game-anything"
   ]
  },
  "groups": [
@@ -19,6 +21,9 @@
     "nj-agent-ops",
     "nj-supervise",
     "nj-employee",
+    "nj-one-terminal",
+    "nj-my-browser",
+    "nj-game-anything",
     "nj-handoff",
     "nj-learn",
     "nj-wrapup",
@@ -155,6 +160,18 @@
   "nj-drafter": {
    "en": "Drafts emails, Jira tickets and chat posts in one tested shape each.",
    "ar": "يكتب مسودات البريد وتذاكر <bdi dir=\"ltr\">Jira</bdi> ورسائل المحادثة، لكلٍّ منها شكل مجرَّب."
+  },
+  "nj-one-terminal": {
+   "en": "Many commands in one terminal and one call, with a short result for each. Your guard hooks check the whole batch before anything runs.",
+   "ar": "أوامر كثيرة في طرفية واحدة وطلب واحد، مع نتيجة قصيرة لكل أمر. وتفحص حواجز الحماية الدفعة كلها قبل تنفيذ أي شيء."
+  },
+  "nj-my-browser": {
+   "en": "Claude reads and uses your own open browser, signed in as you, instead of a robot browser. It asks before it posts, sends or likes anything.",
+   "ar": "يقرأ كلود متصفحك المفتوح ويستخدمه بحسابك أنت بدل متصفح آلي، ويستأذنك قبل أن ينشر أو يرسل أو يتفاعل."
+  },
+  "nj-game-anything": {
+   "en": "Turns a topic, a process or a set of rules into a browser game people learn by playing, built on the open-source Game-Anything toolkit.",
+   "ar": "يحوّل موضوعاً أو إجراءً أو مجموعة قواعد إلى لعبة في المتصفح يتعلم منها الناس باللعب، مبنية على أداة <bdi dir=\"ltr\">Game-Anything</bdi> المفتوحة المصدر."
   },
   "nj-employee": {
    "en": "Claude stays on your laptop and works on your other Windows PC like a remote employee: commands over SSH, real mouse, keyboard and screenshots, and it cleans up after every task.",

@@ -102,6 +102,8 @@ picking silently.
 | Casting or engineering a TTS voice for a story or character | `nj-narration` (within the one-model voice rule) |
 | Judging sound you cannot hear: pick SFX/music, check a mix or sync | `nj-sound-judge` |
 | Untangle or restructure a whole codebase; dead code, needless links | `nj-untangle-codebase`, then `nj-refactor` for local cleanups |
+| Work in the owner's own signed-in browser, "as me", not the test browser (استخدم متصفحي، لينكدإن بحسابي) | `nj-my-browser`; Instagram and Facebook stay with `nj-metabypass` |
+| Turn a topic, process or rules into a game people learn from (حوّل الفكرة إلى لعبة) | `nj-game-anything`: the swap test first, then its own folder |
 | Port code or a whole app to Rust, or "would Rust help here?" | `nj-rust`: run `rust-anything analyze` first (it only reads); port a unit only when a profile shows the time is in our own code |
 | Product launch: competitors, personas, pricing, go-to-market, landing copy | `nj-competitors`, `nj-personas`, `nj-pricing`, `nj-go-to-market`, `nj-landing-copy` |
 | Which skill exists for a purpose | nj-kit `manifest.json` → `categories` (ten purpose groups) |
@@ -139,6 +141,8 @@ tool. Every call costs a model turn, a process start and the guard hooks.
 - **Send independent calls together** in one message (Read, Grep, Glob, shell).
 - **Prefer the dedicated tools** (Read, Grep, Glob) to shelling out for `cat`, `grep` or `find`.
 - **Read only what's needed:** grep first, then a targeted read with offset and limit.
+- **Three or more commands that do not depend on each other's output:** one batch through `nj-one-terminal`
+  (`one.py`), which shows the guard hooks the whole batch first and prints a short result per command.
 - **Never route commands around the guard hooks** to save time. An MCP shell
   (fastsh and the like) whose commands skip the PreToolUse sabotage gate is
   refused, whatever it saves.

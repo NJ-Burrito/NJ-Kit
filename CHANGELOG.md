@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.18.0 — 2026-12-20
+
+- New skill `nj-one-terminal`: many commands in one shell process and one tool call, a short result per command, full logs kept for a day. The whole batch is shown to your PreToolUse guard hooks first; one refusal, or a guard that breaks, and nothing runs.
+- New skill `nj-my-browser`: reads and uses the owner's own open Chrome or Edge through Windows accessibility. Controls that publish, send, pay, delete or connect are refused until the owner approves; a security check on the page stops it; it takes the keyboard only when the owner is idle.
+- New skill `nj-game-anything`: a subject, process or rule set becomes a learning game, with the Game-Anything toolkit (HKUDS, MIT) pinned and kept in its own folder.
+- `nj-qa-pipeline`: "wrong on purpose", a test method: predict the correction, enter one believable mistake, judge what the system says.
+- `nj-method` routes to the new skills. Plugin 2.10.0, 37 plugin skills, 60 in all.
+
 ## 3.17.0 — 2026-12-20
 
 - `nj-anti-sabotage`: a new test must earn its place (four questions, and a regression test is seen failing first); after two failed fixes, write down and test the premise they shared; checks before reporting a speed or size number. Ideas from gstack and pstack (both MIT), restated.
