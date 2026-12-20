@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.17.0 — 2026-12-20
+
+- `nj-anti-sabotage`: a new test must earn its place (four questions, and a regression test is seen failing first); after two failed fixes, write down and test the premise they shared; checks before reporting a speed or size number. Ideas from gstack and pstack (both MIT), restated.
+- `nj-animation-direction`: `kb/05-named-effects.md`, thirteen effects to direct by name with how to build them, their cost and their still, plus palette cycling with working code.
+- `nj-learn`: first ask whether a machine can enforce the lesson; a fixed pattern becomes a check, not prose. Idea from mattpocock/skills (MIT).
+- `nj-drafter`: when asking why something happens, offer an honest best guess and ask to be corrected.
+- `nj-brandkit`: a logo process for when the client chooses (noun list, rough sketches, black-and-white marks first, the wear test).
+- Removed a stray `SKILL.md.orig` from `nj-anti-sabotage`. Plugin 2.9.0.
+
 ## 3.16.3 — 2026-12-19
 
 - `nj-employee`: `Open-OwnWindow` returns only a window the job opened itself and refuses when it cannot tell, so the owner's windows are never moved by mistake. `hand.ps1` also lists all windows, places one, scrolls, and photographs both screens.

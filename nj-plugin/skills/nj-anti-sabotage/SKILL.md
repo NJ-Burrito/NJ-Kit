@@ -131,6 +131,12 @@ baseline.
 3. A test you cannot make pass stays failing and is reported failing. Skipping
    it, loosening it or deleting it to go green is a fake result.
 
+   **A new test must earn its place.** Answer four questions or extend an
+   existing test instead: what behaviour does it protect; what believable
+   change makes it fail; why does no current test catch that; does it need an
+   export or hook that no product code uses (if so, test at the real boundary)?
+   A regression test is seen failing, on its own assertion, before the fix.
+
 **Before you write a fallback, try/except or retry**
 4. Name the exact error you expect. Catch that one, and log or re-raise the
    rest. An empty catch needs a reason: a `best-effort: <why>` or `deliberate: <why>`
@@ -188,8 +194,18 @@ baseline.
 **After compaction, or a long session**
 17. Re-read the project's CLAUDE.md and handoff before the next edit; the
     rules are not in your context any more, only a summary of them.
-18. Two failed fixes for the same symptom: stop, write what was tried into
-    the handoff (`nj-handoff`), and start clean rather than pile on patches.
+18. Two failed fixes for the same symptom: stop and suspect what they shared.
+    Write the one sentence both fixes assumed, then make an observation that
+    would come out differently if it were false. Only then fix again. If the
+    premise holds and the fix still fails, write what was tried into the
+    handoff (`nj-handoff`) and start clean rather than pile on patches.
+
+**Before you report a speed or size number**
+19. Say what limits it, that the work really ran (count errors and outputs: a
+    rejected request is fast), and that both sides ran with the same settings
+    and data. Alternate the runs (A, B, A, B), at least 5 a side, and give the
+    median and the range. A gap inside the range is "no measurable difference".
+    One run is a ballpark, and is called one.
 
 ## What this is not
 

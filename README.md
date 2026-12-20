@@ -124,6 +124,14 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.17.0
+
+Release: [v3.17.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.17.0).
+
+- 🛡️ `nj-anti-sabotage` asks a new test to earn its place, attacks the premise after two failed fixes, and checks a speed number before you report it.
+- 🎬 `nj-animation-direction` knows thirteen effects by name, and how to animate pixel art by cycling its palette.
+- 🧠 `nj-learn` turns a repeated lesson into a check; `nj-brandkit` gains a logo process; `nj-drafter` asks with an honest guess.
+
 ## 🆕 What's new in 3.16.3
 
 Release: [v3.16.3 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.16.3).
