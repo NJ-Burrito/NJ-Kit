@@ -11,12 +11,12 @@ Multi-line commands: put a line `---` between commands. State carries over (cd, 
   --timeout 110       seconds, whole batch   --lines 40  lines shown per command (a failure shows twice that)
   --selftest
 
-Before anything runs, the whole batch goes through the PreToolUse hooks in the user's and the project's
-Claude Code settings that cover the Bash (or PowerShell) tool, exactly as if it had been typed there.
-One refusal, or a hook that cannot answer, and nothing runs (exit 2).
+Before anything runs, the whole batch goes through the PreToolUse hooks that cover the Bash (or PowerShell)
+tool in the user's and the project's Claude Code settings and in the enabled plugins, exactly as if it had been
+typed there, and is compared with the deny and ask permission rules. One refusal, or a hook that cannot answer, and nothing runs (exit 2).
 Exit 0 = every command succeeded; 1 = one failed; 124 = timeout.
 """
-import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, fnmatch, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 MARK = "\x1eONE"
@@ -31,22 +31,50 @@ def split(text):
     return [l for l in lines if l.strip() and not l.lstrip().startswith("#")]
 
 
-def hooks(tool, cwd):
-    """Every PreToolUse command hook that covers `tool`, from user, project and local settings."""
-    out = []
-    files = [Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude")) / "settings.json"]
+def load(f):
+    return json.loads(f.read_text(encoding="utf-8-sig")) if f.is_file() else {}
+
+
+def guards(tool, cwd):
+    """(PreToolUse command hooks that cover `tool`, deny and ask rules for it) from the user's, the project's
+    and the enabled plugins' settings."""
+    home = Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude"))
+    settings = [load(home / "settings.json")]
     for d in [Path(cwd), *Path(cwd).parents]:
         if d != Path.home() and (d / ".claude").is_dir():
-            files += [d / ".claude" / "settings.json", d / ".claude" / "settings.local.json"]
+            settings += [load(d / ".claude" / "settings.json"), load(d / ".claude" / "settings.local.json")]
             break
-    for f in files:
-        if not f.is_file():
+    sources, on, rules = [(s.get("hooks"), None) for s in settings], {}, []
+    for s in settings:
+        on.update(s.get("enabledPlugins") or {})
+        p = s.get("permissions") or {}
+        rules += [r for r in (p.get("deny") or []) + (p.get("ask") or []) if r.split("(")[0] == tool]
+    for name, installs in (load(home / "plugins" / "installed_plugins.json").get("plugins") or {}).items():
+        if not on.get(name):
             continue
-        for group in json.loads(f.read_text(encoding="utf-8-sig")).get("hooks", {}).get("PreToolUse", []):
+        for root in {i["installPath"] for i in (installs if isinstance(installs, list) else [installs])}:
+            named = load(Path(root, ".claude-plugin", "plugin.json")).get("hooks") or []
+            for h in ["hooks/hooks.json"] + (named if isinstance(named, list) else [named]):
+                d = h if isinstance(h, dict) else load(Path(root, h))
+                sources.append((d.get("hooks", d), root))
+    out = []
+    for events, root in sources:
+        for group in (events or {}).get("PreToolUse") or []:
             m = group.get("matcher") or "*"
             if m == "*" or re.fullmatch(m, tool):
-                out += [h for h in group.get("hooks", []) if h.get("type") == "command"]
-    return out
+                out += [{**h, "root": root} for h in group.get("hooks", []) if h.get("type") == "command"]
+    return [h for i, h in enumerate(out) if h not in out[:i]], rules
+
+
+def ruled_out(cmds, rules):
+    """The first deny or ask rule that fits a command or a part of one. Broad on purpose: a doubt refuses."""
+    parts = [p.strip() for c in cmds for p in [c, *re.split(r"&&|\|\||[;|&\n]", c)]]
+    for r in rules:
+        want = r[r.index("(") + 1:-1] if "(" in r else "*"
+        want = re.sub(r":\*$", "*", want)
+        if any(fnmatch.fnmatchcase(p, want) for p in parts):
+            return r
+    return None
 
 
 def bash():
@@ -65,8 +93,10 @@ def refused(script, tool, cwd, hook_list):
     """The first guard's reason to refuse, or None. A guard that crashes or hangs refuses."""
     call = json.dumps({"hook_event_name": "PreToolUse", "tool_name": tool, "cwd": str(cwd),
                        "tool_input": {"command": script}})
-    env = {**os.environ, "CLAUDE_PROJECT_DIR": str(cwd)}
     for h in hook_list:
+        env = {**os.environ, "CLAUDE_PROJECT_DIR": str(cwd)}
+        if h.get("root"):
+            env["CLAUDE_PLUGIN_ROOT"] = h["root"]
         try:
             r = subprocess.run([bash(), "-c", h["command"]], input=call, capture_output=True, text=True,
                                encoding="utf-8", errors="replace", cwd=cwd, env=env, timeout=h.get("timeout", 60))
@@ -107,7 +137,7 @@ def squeeze(text, limit, log):
 def run(cmds, shell, cwd, timeout, stop, limit):
     home = Path(tempfile.gettempdir()) / "nj-one-terminal"
     home.mkdir(exist_ok=True)
-    for old in home.iterdir():  # our own logs, kept one day
+    for old in home.iterdir():  # only this script's own logs, in its own folder, kept one day
         if time.time() - old.stat().st_mtime > 86400:
             shutil.rmtree(old, ignore_errors=True)
     d = Path(tempfile.mkdtemp(dir=home))
@@ -199,8 +229,19 @@ def selftest():
     os.makedirs(here + "/.claude", exist_ok=True)
     Path(here, ".claude/settings.json").write_text(json.dumps({"hooks": {"PreToolUse": [
         {"matcher": "Bash|Read", "hooks": [deny]}, {"matcher": "Write", "hooks": [ask]}]}}))
-    found = hooks("Bash", here)
-    assert deny in found and ask not in found, found
+    plug = Path(here, "plug"); (plug / "hooks").mkdir(parents=True)
+    Path(here, "plugins").mkdir()
+    rooted = {"type": "command", "command": 'cat >/dev/null; [ -n "$CLAUDE_PLUGIN_ROOT" ] && echo rooted >&2; exit 2'}
+    Path(plug, "hooks/hooks.json").write_text(json.dumps({"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [rooted]}]}}))
+    Path(here, "plugins/installed_plugins.json").write_text(json.dumps({"plugins": {"p@m": [{"installPath": str(plug)}], "off@m": []}}))
+    Path(here, "settings.json").write_text(json.dumps({"enabledPlugins": {"p@m": True}, "permissions": {"deny": ["Bash(curl:*)", "Read(x)"]}}))
+    was = os.environ.get("CLAUDE_CONFIG_DIR"); os.environ["CLAUDE_CONFIG_DIR"] = here
+    found, rules = guards("Bash", here)
+    os.environ.pop("CLAUDE_CONFIG_DIR") if was is None else os.environ.update(CLAUDE_CONFIG_DIR=was)
+    said = [h["command"] for h in found]
+    assert deny["command"] in said and rooted["command"] in said and ask["command"] not in said, found
+    assert refused("x", "Bash", here, [h for h in found if h["root"]]) == "rooted", "a plugin guard needs its root"
+    assert rules == ["Bash(curl:*)"] and ruled_out(["ls", "cd x && curl http://y"], rules) and not ruled_out(["ls curl"], rules)
     print("selftest PASS")
 
 
@@ -220,7 +261,9 @@ def main():
     if not cmds:
         sys.exit("one.py: no commands on stdin")
     tool = "PowerShell" if a.shell == "pwsh" else "Bash"
-    why = refused("\n".join(cmds), tool, cwd, hooks(tool, cwd))
+    hook_list, rules = guards(tool, cwd)
+    rule = ruled_out(cmds, rules)
+    why = f"the permission rule {rule} covers a command; run that one by itself" if rule else refused("\n".join(cmds), tool, cwd, hook_list)
     if why:
         print("REFUSED, nothing ran: " + why)
         return 2

@@ -39,11 +39,12 @@ not five, and close it at the end.
 
 ## Rules (hard)
 
-1. **Read freely, act only with a yes.** A control that posts, sends, likes, follows, connects, pays, saves or
-   deletes is refused (exit 2) until `--write`. Show the owner the exact text and target first, get a yes for
-   that one action, then use `--write` once. A standing yes for one kind of action is the owner's to give.
-   The refusal goes by the control's name; a vague name ("OK", "Done") that publishes needs the yes as well.
-2. **Never follow, connect or add people.** Prepare the list; the owner clicks.
+1. **Read freely, act only with a yes.** Without `--write`, `press` opens links and tabs and moves around the page
+   (more, next, close, search) and refuses every other control (exit 2). Show the owner the exact text and target
+   first, get a yes for that one action, then use `--write` once. A standing yes for one kind of action is the
+   owner's to give.
+2. **Never follow, connect, invite or add people.** The script refuses them even with `--write`. Prepare the list;
+   the owner clicks.
 3. **No disguise.** No fingerprint spoofing, no stealth plugin, no proxy, no solved captcha. A security check
    on the page stops the script (exit 3): stop, tell the owner, do not try another way in.
 4. **At a person's pace and size.** One tab at a time, pauses kept, about 30 minutes or 40 items in a
@@ -65,6 +66,6 @@ among them, and can restrict an account however careful the pace. It is the owne
 
 ## Gate
 
-`mybrowser.py --selftest`: writes are recognised in English and Arabic, ordinary names are not, security
-checks are found in labels and not in articles. Tried on 2026-12-20 on a trial page (the page saw
+`mybrowser.py --selftest`: unknown controls are refused, moving around is not, adding people is refused even with
+`--write`, security checks are found in labels and not in articles. Tried on 2026-12-20 on a trial page (the page saw
 `isTrusted` true and `navigator.webdriver` false) and read-only on tabs open in Chrome and Edge.

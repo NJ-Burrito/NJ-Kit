@@ -43,13 +43,13 @@ are folded, long output is cut in the middle, and the full text stays in a log f
 
 ## The guards stay
 
-The runner reads the PreToolUse hooks of the user's and the project's settings that cover the Bash (or
-PowerShell) tool and shows them the whole batch, as if it had been typed there. One refusal, a crash or a
-timeout in a guard, and **nothing** runs. It has no option to skip them, and none may be added.
-Settings that a plugin or an organisation manages are not read: if your guards live there, do not use it.
+The runner collects the PreToolUse hooks that cover the Bash (or PowerShell) tool from the user's settings, the
+project's settings and the enabled plugins, and shows them the whole batch as if it had been typed there. One
+refusal, a crash or a timeout in a guard, and **nothing** runs. A command that fits a `deny` or `ask` permission
+rule refuses the batch too. There is no option to skip any of this, and none may be added.
 
-Permission rules (`allow`, `deny`, `ask`) are not hooks and are not checked. Never put a command in a batch
-because it would be asked about or refused on its own.
+**Not read:** settings managed by an organisation, and hooks inside a skill's or an agent's own frontmatter. If your
+guards live there, do not use this skill. Never put a command in a batch because it would be refused on its own.
 
 ## When not to
 
@@ -60,7 +60,7 @@ because it would be asked about or refused on its own.
 
 ## Measured
 
-Eight small commands in a repo, three guard hooks, Windows 11, one run each (a ballpark): 7.6 s as eight
+Eight small commands in a repo, the guard hooks on, Windows 11, one run each (a ballpark): 7.6 s as eight
 calls, 3.5 s as one batch. The larger saving is the seven model turns that do not happen. The idea of one
 shell for many commands is from `fastsh` (QwinkleTee, MIT); no code was taken, and fastsh itself is not used
 because its commands would pass outside the guard hooks.
@@ -68,4 +68,4 @@ because its commands would pass outside the guard hooks.
 ## Gate
 
 `python scripts/one.py --selftest`: state carries over, failures counted, `--stop`, a command that ends the
-shell, cut and folded output, timeout, guards refusing by exit code and by JSON, a broken guard refusing.
+shell, cut and folded output, timeout, guards refusing by exit code and by JSON, a broken guard refusing, plugin guards, permission rules.

@@ -15,8 +15,9 @@ then the owner clicks it once. The screen is given back. The keyboard and the sc
   mybrowser.py scroll <title> [pages]               down, or up with a negative number
   mybrowser.py --selftest
 
-<title> is part of the tab's title. `press` refuses a control that publishes, sends, pays, deletes or connects,
-unless --write is given: give it only after the owner approved that exact action.
+<title> is part of the tab's title. `press` opens links and tabs and moves around (more, next, close, search). Any
+other control needs --write: give it only after the owner approved that exact action. Follow, connect and invite are
+refused even then.
 Every command stops with exit 3 when the page shows a security check. Only the owner answers those.
 """
 import random
@@ -24,20 +25,31 @@ import re
 import sys
 import time
 
-# Names that act on other people, money or data. Whole words, English and Arabic.
+# What `press` may do without --write: move around the page. Everything else waits for the owner's yes.
+SAFE = re.compile(r"^(show|see|view|load|read) (more|less|all|older|newer|previous|next|results?)\b|^…? ?(more|see more)$|"
+                  r"^(next|previous|back|close|search|expand|collapse|open menu|menu|filters?|all filters|sort by.*)$|^page \d+$|"
+                  r"^(المزيد|عرض المزيد|عرض الكل|التالي|السابق|رجوع|إغلاق|اغلاق|بحث|القائمة)$", re.I)
 WRITES = re.compile(
     r"\b(post|publish|send|submit|share|repost|comment|reply|like|react|follow|unfollow|connect|invite|accept|ignore|"
-    r"endorse|subscribe|unsubscribe|join|apply|buy|pay|order|checkout|delete|remove|block|report|clear|sign out|log out|"
-    r"withdraw|save|confirm|message)\b|"
-    r"(نشر|إرسال|ارسال|مشاركة|تعليق|رد|إعجاب|متابعة|حذف|شراء|دفع|اشتراك|تأكيد|حفظ|قبول|دعوة|مراسلة|رسالة|تواصل)", re.I)
+    r"endorse|subscribe|unsubscribe|join|apply|buy|pay|order|checkout|delete|remove|block|report|clear|sign out|log ?out|"
+    r"withdraw|save|confirm|message|vote|attend|add|download|install)\b|"
+    r"(نشر|إرسال|ارسال|مشاركة|تعليق|رد|إعجاب|أعجبني|متابعة|حذف|شراء|دفع|اشتراك|تأكيد|حفظ|قبول|دعوة|مراسلة|رسالة|تواصل|إضافة|خروج)", re.I)
+# Adding people is the owner's own click, always: --write does not open these.
+NEVER = re.compile(r"\b(follow|connect|invite|add (as )?(a )?(friend|contact|connection)|send (connection )?(request|invitation))\b|"
+                   r"(إضافة صديق|طلب صداقة|دعوة للتواصل)", re.I)
 CHECKS = re.compile(
     r"captcha|i'?m not a robot|verify (you are|you'?re) (a )?human|security (check|verification)|unusual activity|"
     r"suspicious (activity|login)|confirm (it'?s|that it'?s) you|temporarily restricted|try again later|"
     r"لست (برنامج )?روبوت|نشاط غير (معتاد|اعتيادي)|تحقق أمني", re.I)
 
 
-def is_write(name):
-    return bool(WRITES.search(name))
+def may_press(kind, name, write):
+    """None when the press is allowed, else the reason it is not."""
+    if NEVER.search(name):
+        return "adding or following people is the owner's own click; give the owner the list"
+    if write or SAFE.search(name.strip()) or (kind in ("HyperlinkControl", "TabItemControl") and not WRITES.search(name)):
+        return None
+    return "this may act for the owner. Show the owner what it will do, then repeat with --write"
 
 
 def security_check(names):
@@ -102,6 +114,8 @@ class Browser:
                 if front and i > 3 and docs:
                     front.SetActive()  # give the screen back
             time.sleep(.3)
+        if front:
+            front.SetActive()
         sys.exit("the page gave no accessible content. Ask the owner to click that tab once (a window that was never on screen has drawn nothing), then try again")
 
     def nodes(self, w, limit=6000):
@@ -161,8 +175,9 @@ def press(b, w, name, nth, write):
     if not hits or nth > len(hits) or (len(hits) > 1 and not nth):
         sys.exit(f"{len(hits)} controls are named {name!r}; " + ("choose one with --nth" if len(hits) > 1 else "look with `find`"))
     kind, name, c = hits[(nth or 1) - 1]
-    if is_write(name) and not write:
-        print(f"REFUSED: {name!r} acts for the owner. Show the owner what it will do, then repeat with --write.")
+    why = may_press(kind, name, write)
+    if why:
+        print(f"REFUSED {name!r}: {why}.")
         sys.exit(2)
     s = c.GetPattern(b.a.PatternId.ScrollItemPattern)
     if s:
@@ -229,10 +244,14 @@ def scroll(b, w, pages):
 
 
 def selftest():
-    for n in ["Post", "Send now", "Follow Jane Doe", "Like", "Delete for me", "إرسال", "Connect", "Save"]:
-        assert is_write(n), n
-    for n in ["Next", "Show more results", "Home", "Posted yesterday", "Search", "Likely answers", "المزيد"]:
-        assert not is_write(n), n
+    for n in ["Post", "Send now", "Like", "Celebrate", "Vote", "Attend", "Add", "Done", "OK", "أعجبني", "إرسال", "Save"]:
+        assert may_press("ButtonControl", n, False) and not may_press("ButtonControl", n, True), n
+    for n in ["Next", "Show more results", "Search", "Page 3", "المزيد", "Close"]:
+        assert not may_press("ButtonControl", n, False), n
+    for n in ["Follow Jane Doe", "Connect", "Invite Sam to connect", "Add friend", "إضافة صديق"]:
+        assert may_press("ButtonControl", n, True) and may_press("HyperlinkControl", n, True), n
+    assert not may_press("HyperlinkControl", "Home", False) and not may_press("TabItemControl", "People", False)
+    assert may_press("HyperlinkControl", "Log out", False) and may_press("HyperlinkControl", "Delete post", False)
     assert security_check(["Home", "Verify you are human"]) and security_check(["Confirm it's you"])
     assert not security_check(["Home", "How a captcha works: " + "x" * 200])
     rows = [("TextControl", "Hi", ""), ("TextControl", "Hi", ""), ("HyperlinkControl", "Docs", "https://x.y"),
