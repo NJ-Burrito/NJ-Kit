@@ -23,7 +23,6 @@
     "nj-employee",
     "nj-one-terminal",
     "nj-my-browser",
-    "nj-game-anything",
     "nj-handoff",
     "nj-learn",
     "nj-wrapup",
@@ -74,6 +73,7 @@
     "nj-music",
     "nj-director",
     "nj-animation-direction",
+    "nj-game-anything",
     "nj-art-crew",
     "nj-ui-motion-laws",
     "nj-usermanual"
@@ -166,8 +166,8 @@
    "ar": "أوامر كثيرة في طرفية واحدة وطلب واحد، مع نتيجة قصيرة لكل أمر. وتفحص حواجز الحماية الدفعة كلها قبل تنفيذ أي شيء."
   },
   "nj-my-browser": {
-   "en": "Claude reads and uses your own open browser, signed in as you, instead of a robot browser. It asks before it posts, sends or likes anything.",
-   "ar": "يقرأ كلود متصفحك المفتوح ويستخدمه بحسابك أنت بدل متصفح آلي، ويستأذنك قبل أن ينشر أو يرسل أو يتفاعل."
+   "en": "Claude reads and uses your own open browser, signed in as you, instead of a robot browser. It asks before it posts, sends or likes anything, and never follows or connects for you.",
+   "ar": "يقرأ كلود متصفحك المفتوح ويستخدمه بحسابك أنت بدل متصفح آلي، ويستأذنك قبل أن ينشر أو يرسل أو يتفاعل، ولا يتابع أحداً نيابةً عنك."
   },
   "nj-game-anything": {
    "en": "Turns a topic, a process or a set of rules into a browser game people learn by playing, built on the open-source Game-Anything toolkit.",

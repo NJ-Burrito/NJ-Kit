@@ -102,7 +102,7 @@ picking silently.
 | Casting or engineering a TTS voice for a story or character | `nj-narration` (within the one-model voice rule) |
 | Judging sound you cannot hear: pick SFX/music, check a mix or sync | `nj-sound-judge` |
 | Untangle or restructure a whole codebase; dead code, needless links | `nj-untangle-codebase`, then `nj-refactor` for local cleanups |
-| Work in the owner's own signed-in browser, "as me", not the test browser (استخدم متصفحي، لينكدإن بحسابي) | `nj-my-browser`; Instagram and Facebook stay with `nj-metabypass` |
+| Work in the owner's own signed-in browser, "as me", not the test browser (استخدم متصفحي، لينكدإن بحسابي) | `nj-my-browser` (Instagram there is read-only); harvesting Instagram or Facebook stays with `nj-metabypass` |
 | Turn a topic, process or rules into a game people learn from (حوّل الفكرة إلى لعبة) | `nj-game-anything`: the swap test first, then its own folder |
 | Port code or a whole app to Rust, or "would Rust help here?" | `nj-rust`: run `rust-anything analyze` first (it only reads); port a unit only when a profile shows the time is in our own code |
 | Product launch: competitors, personas, pricing, go-to-market, landing copy | `nj-competitors`, `nj-personas`, `nj-pricing`, `nj-go-to-market`, `nj-landing-copy` |

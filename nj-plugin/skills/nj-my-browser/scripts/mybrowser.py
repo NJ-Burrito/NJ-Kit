@@ -17,7 +17,7 @@ then the owner clicks it once. The screen is given back. The keyboard and the sc
 
 <title> is part of the tab's title. `press` opens links and tabs and moves around (more, next, close, search). Any
 other control needs --write: give it only after the owner approved that exact action. Follow, connect and invite are
-refused even then.
+refused even then. Instagram, Facebook and Threads are read-only whatever is given.
 Every command stops with exit 3 when the page shows a security check. Only the owner answers those.
 """
 import random
@@ -41,6 +41,12 @@ CHECKS = re.compile(
     r"captcha|i'?m not a robot|verify (you are|you'?re) (a )?human|security (check|verification)|unusual activity|"
     r"suspicious (activity|login)|confirm (it'?s|that it'?s) you|temporarily restricted|try again later|"
     r"لست (برنامج )?روبوت|نشاط غير (معتاد|اعتيادي)|تحقق أمني", re.I)
+
+
+def read_only(url):
+    """Meta restricts accounts quickly, so there the owner's account only reads. An unknown address counts too."""
+    host = re.sub(r"^\w+://", "", url.strip().lower()).split("/")[0].split(":")[0]
+    return not url.strip() or bool(re.search(r"(^|\.)(instagram|facebook|threads|messenger)\.(com|net)$", host))
 
 
 def may_press(kind, name, write):
@@ -136,6 +142,10 @@ class Browser:
             return out
         sys.exit("the page keeps changing; try again")
 
+    def url(self, w):
+        p = self.page(w).GetPattern(self.a.PatternId.ValuePattern)
+        return p.Value if p else ""
+
     def value(self, c, kind):
         if kind not in ("HyperlinkControl", "EditControl"):
             return ""
@@ -176,6 +186,8 @@ def press(b, w, name, nth, write):
         sys.exit(f"{len(hits)} controls are named {name!r}; " + ("choose one with --nth" if len(hits) > 1 else "look with `find`"))
     kind, name, c = hits[(nth or 1) - 1]
     why = may_press(kind, name, write)
+    if not why and write and may_press(kind, name, False) and read_only(b.url(w)):
+        why = "this site is read-only for the owner's account"
     if why:
         print(f"REFUSED {name!r}: {why}.")
         sys.exit(2)
@@ -194,6 +206,9 @@ def press(b, w, name, nth, write):
 
 
 def type_text(b, w, field, text, keys):
+    if read_only(b.url(w)) and not re.search(r"^(search|بحث)", field.strip(), re.I):
+        print("REFUSED: this site is read-only for the owner's account; only its search box may be filled.")
+        sys.exit(2)
     hits = b.named(w, field, ("EditControl", "ComboBoxControl", "DocumentControl", "GroupControl"))
     if len(hits) != 1:
         sys.exit(f"{len(hits)} fields are named {field!r}; look with `find`")
@@ -254,6 +269,8 @@ def selftest():
     assert may_press("HyperlinkControl", "Log out", False) and may_press("HyperlinkControl", "Delete post", False)
     assert security_check(["Home", "Verify you are human"]) and security_check(["Confirm it's you"])
     assert not security_check(["Home", "How a captcha works: " + "x" * 200])
+    assert read_only("https://www.instagram.com/reel/x/") and read_only("facebook.com/a") and read_only("")
+    assert not read_only("https://www.linkedin.com/feed/?u=instagram.com") and not read_only("file:///C:/x.html")
     rows = [("TextControl", "Hi", ""), ("TextControl", "Hi", ""), ("HyperlinkControl", "Docs", "https://x.y"),
             ("TextControl", "Docs", ""), ("ButtonControl", "Go", ""), ("EditControl", "Name", "Al"), ("TextControl", " ", "")]
     assert page_lines(rows, True) == ["Hi", "Docs -> https://x.y", "[Go]", "<Name: Al>"], page_lines(rows, True)
