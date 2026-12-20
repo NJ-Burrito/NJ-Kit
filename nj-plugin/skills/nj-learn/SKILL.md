@@ -44,6 +44,12 @@ Where a lesson goes decides whether it is ever seen again.
 | A toolchain decision — font, extractor, binary | **`nj-kit/manifest.json`** | travels to the next machine |
 | Nothing above fits | probably not a lesson yet | let it recur once |
 
+**First ask whether a machine can enforce it.** A fixed pattern (a banned call,
+a file in the wrong place, a missing flag) becomes a check: a lint rule, a hook,
+a test, a line in an existing gate. Look at the checks that already exist first:
+one that is there but not wired in is the real finding. Prose is for judgement
+calls only. Advice given twice and broken a third time is a check nobody wrote.
+
 **Prefer the narrowest home that will be read.** `CLAUDE.md` is loaded on every
 turn of every session, so a lesson that belongs to one craft costs everybody
 tokens for ever if it goes there. A skill's own file is almost always right.

@@ -106,6 +106,7 @@ Code sketches: `kb/03-rive-theatre.md` § Code sketches (built from the cited AP
 2. Beat map, shot grammar, animatic: `kb/02-animatics.md` § Rules, data shape, checklist.
 3. Rive or Theatre: `kb/03-rive-theatre.md` § Rules, then the sketches.
 4. Beat arithmetic, blocking numbers, failure codes, density ladder: `kb/04-existing-skills.md` § 11.
+5. A named effect to direct with (exploded view, particle portrait, ASCII, dither explosion …) or palette-cycled pixel art: `kb/05-named-effects.md`.
 
 ## House rules that apply here
 

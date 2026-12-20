@@ -26,6 +26,7 @@ Read only the page you need. A project's own rules (its ticket template, its peo
 - **Counts before detail.** «27 notes: 10 fixed, 11 not fixed, 6 not testable», then the list.
 - **State = icon + word**, never an icon or a colour alone.
 - **The ask stands on its own line**, at the end: what is needed, from whom.
+- **Asking why something happens? Give your honest best guess and ask to be corrected** ("I think the fee code is missing on this route; is that it?"). People correct a guess faster than they answer an open question. Never a guess you know is wrong.
 - **Plain and honest.** Say what was not done and why, in one line. No blame, no hype, no invented number.
 - **Names without titles.** Use the Arabic spelling the person uses.
 - **The reader's language.** Managers and design: English. Test results, developers and QA colleagues: Arabic. Screen names stay as the screen shows them, in «».

@@ -158,6 +158,20 @@ The logo should feel like it came from research and reduction.
 
 ---
 
+# LOGO PROCESS, WHEN THE CLIENT CHOOSES (NJ addition 2026-12-20)
+
+Source: Allan Peters' Golf Vibes process, https://www.instagram.com/reel/DgVJ3MehNB7/
+
+1. **Brand noun list.** Write down concrete things from the brand's world (golf: ball, flag, tree, driver, the letter G). The client adds to it, then cut it together to 10-15. These are the only building blocks.
+2. **Rough sketches, 50-100,** by combining two nouns at a time (G + ball, tree + flag). Keep them rough.
+3. **First round: marks only, in black and white.** No type, no colour, no mockups: they hide a weak idea. He shows 15; 3-5 is easier to choose from, and commenters on the reel preferred that.
+4. **Second round: the 3 chosen marks** get colour, type, the brand family and a pattern.
+5. **The "would you wear it" test:** put the mark on one real object (a hat, an app icon at 16 px) before calling it final.
+
+Skip to the board below only when the mark is already chosen.
+
+---
+
 # LOGO CONCEPT METHODS
 
 Use one or combine two maximum.
