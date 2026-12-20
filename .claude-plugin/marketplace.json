@@ -10,8 +10,8 @@
     {
       "name": "nj-kit",
       "source": "./nj-plugin",
-      "description": "A working method and 34 Claude Code skills that end in a script gate printing PASS or FAIL: delegation and agent ops, session handoff, QA and Jira, PDF and Arabic-English proofreading.",
-      "version": "3.17.0",
+      "description": "A working method and 37 Claude Code skills that end in a script gate printing PASS or FAIL: delegation and agent ops, session handoff, QA and Jira, PDF and Arabic-English proofreading.",
+      "version": "3.18.0",
       "strict": false,
       "skills": [
         "./skills/nj-agent-halo",
@@ -26,6 +26,7 @@
         "./skills/nj-director",
         "./skills/nj-drafter",
         "./skills/nj-employee",
+        "./skills/nj-game-anything",
         "./skills/nj-handoff",
         "./skills/nj-impact-copy",
         "./skills/nj-jira",
@@ -35,7 +36,9 @@
         "./skills/nj-metabypass",
         "./skills/nj-method",
         "./skills/nj-music",
+        "./skills/nj-my-browser",
         "./skills/nj-narration",
+        "./skills/nj-one-terminal",
         "./skills/nj-pdf-typography",
         "./skills/nj-proofread",
         "./skills/nj-qa-pipeline",

@@ -873,6 +873,7 @@
     "film": {
       "title": "Film & motion",
       "skills": [
+        "nj-game-anything",
         "nj-animation-direction",
         "nj-art-crew",
         "nj-director",
@@ -910,6 +911,7 @@
     "social": {
       "title": "Social, SEO & career",
       "skills": [
+        "nj-my-browser",
         "nj-metabypass"
       ]
     },
@@ -918,6 +920,7 @@
       "skills": [
         "nj-anti-sabotage",
         "nj-employee",
+        "nj-one-terminal",
         "nj-rust",
         "nj-safe-delete",
         "nj-security-review",
