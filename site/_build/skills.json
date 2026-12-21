@@ -1,12 +1,10 @@
 {
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
-  "version": "3.18.0",
-  "current": "3.18.0",
+  "version": "3.19.0",
+  "current": "3.19.0",
   "skills": [
-   "nj-one-terminal",
-   "nj-my-browser",
-   "nj-game-anything"
+   "nj-linkedin-reach"
   ]
  },
  "groups": [
@@ -56,6 +54,7 @@
     "nj-writer",
     "nj-impact-copy",
     "nj-drafter",
+    "nj-linkedin-reach",
     "nj-site-audit",
     "nj-chart",
     "nj-metabypass"
@@ -160,6 +159,10 @@
   "nj-drafter": {
    "en": "Drafts emails, Jira tickets and chat posts in one tested shape each.",
    "ar": "يكتب مسودات البريد وتذاكر <bdi dir=\"ltr\">Jira</bdi> ورسائل المحادثة، لكلٍّ منها شكل مجرَّب."
+  },
+  "nj-linkedin-reach": {
+   "en": "Rules for real comments and reach on LinkedIn, each tagged by how strong its evidence is, with a pre-publish check that flags only comment bait. Covers Arabic posts too.",
+   "ar": "قواعد للحصول على تعليقات وانتشار حقيقيين على <bdi dir=\"ltr\">LinkedIn</bdi>، كل قاعدة موسومة بقوة دليلها، مع فحص قبل النشر لا يرفع إلا علامة الطُّعم. وتشمل المنشورات العربية."
   },
   "nj-one-terminal": {
    "en": "Many commands in one terminal and one call, with a short result for each. Your guard hooks check the whole batch before anything runs.",

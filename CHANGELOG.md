@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.19.0 — 2026-12-21
+
+- New skill `nj-linkedin-reach`: rules for getting real comments and reach from strangers on LinkedIn, each tagged MEASURED, LINKEDIN OFFICIAL, CLAIMED or UNTESTED so a vendor claim is never read as a law. Cause-effect relations and where sources disagree, Arabic findings, eight small-account tests with a 48-hour check, and `reach_check.py`, a deterministic pre-publish checker whose verdict comes from one red flag only (comment, tag, save, repost or like bait). Built from a test on 259 own posts, 37 sources, public skill repos, AI content tools and a six-round review.
+- `nj-method` routes to it. Plugin 2.11.0, 38 plugin skills, 61 in all.
+
 ## 3.18.0 — 2026-12-20
 
 - New skill `nj-one-terminal`: many commands in one shell process and one tool call, a short result per command, full logs kept for a day. The whole batch is shown to your PreToolUse guard hooks first (settings and plugins) and compared with your deny and ask rules; one refusal, or a guard that breaks, and nothing runs.
