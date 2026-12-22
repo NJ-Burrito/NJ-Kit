@@ -1,5 +1,7 @@
 # Sizing, wrapping and payment placement
 
+Contents: One page, by proportion — not by carrying less · The chain wraps to reach a readable size — owner, 2026-09-15 · The straight shortcut that made it look impossible · Payment is not a desk.
+
 Open this when a figure will not fit one page, when deciding row count / wrapping, or placing the payment step. Referenced from SKILL.md.
 
 ## One page, by proportion — not by carrying less
@@ -99,3 +101,14 @@ the order, the owner wins. An observation beats a sentence carried over from
 another service; it does not beat the owner of the service telling you what
 their own service does.
 
+## The old «nothing is scaled down» rule
+
+There used to be another — «nothing is scaled down to fit», with a 7 pt floor
+and a rule that a figure which would not fit *carries less*. **Both are gone**,
+at the client's instruction, 2026-09-07: «better the diagram and make it more
+readable; you can change the sizes of the fonts and the bubbles, don't follow
+the size rule … size the figure as much as you want since we can zoom.» The
+drawing is a vector with whatever intrinsic size it needs, scaled onto one A4
+landscape page. Nothing is dropped from the chart to make it fit. What is
+searched is the **shape** of the drawing, not its content — see «One page, by
+proportion» above.

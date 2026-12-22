@@ -1,6 +1,6 @@
 ---
 name: nj-director
-description: 'Film direction (not agent delegation — see nj-delegate for that). Plans the PICTURE of a 30–90 s film: beat sheet whose durations sum, per-beat speech-vs-silence run by script, seek-safe camera plan, relative anchors, asserted end card. Triggers: direct this film, shooting treatment, beat sheet, storyboard, camera plan.'
+description: 'Directs the picture of a 30-90 s film: timed beat sheet, speech or silence per beat, camera plan, end card. Not agent delegation (nj-delegate). Use ONLY when the owner names nj-director.'
 ---
 
 # nj-director

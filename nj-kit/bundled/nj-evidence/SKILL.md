@@ -1,6 +1,6 @@
 ---
 name: nj-evidence
-description: Stand up or query a gated, script-verified knowledge base — a KB of facts plus a rules layer derived only from verified facts, each rule citing the entry ids it rests on. Use to build a fact database, verify a claim, check where a number came from, find rules for a project, decide if a source is independent enough to publish on, or set up fact-gating in a new repo. Triggers: build a fact database, verify this claim, where did this number come from, rules for this project, is this source good enough, set up the evidence gate, قاعدة معرفة, قاعدة حقائق, تحقق من المعلومة, من أين هذا الرقم, قواعد هذا المشروع. For a multi-page book or PDF on top of the KB, use nj-knowledge-book.
+description: 'Keeps a script-gated knowledge base of verified facts and cited rules. Use to verify a claim, trace a number, judge a source, set up fact-gating; whole books: nj-knowledge-book. قاعدة حقائق، تحقق من المعلومة، من أين هذا الرقم'
 ---
 
 # nj-evidence

@@ -1,0 +1,10 @@
+{
+  "name": "older",
+  "models": {"opus": "claude-opus-5", "sonnet": "claude-sonnet-5", "haiku": "claude-haiku-4-5", "advisor": "claude-fable-5-2"},
+  "pins": {"ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5", "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5", "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-4-5"},
+  "model_settings": {
+    "claude-opus-5": {"effortLevel": "high", "autoCompactWindow": 1000000},
+    "claude-sonnet-5": {"effortLevel": "high", "autoCompactWindow": 1000000}
+  },
+  "agent_effort": {"leader": "high", "sonnet": "high", "haiku": null}
+}

@@ -1,6 +1,6 @@
 ---
 name: nj-handoff
-description: 'Close a session by writing a handoff.md the next session reads first, instead of dragging degraded context through /compact. Triggers: hand off, before I close, context is getting long, resume tomorrow, wrap up the session, a fix failed three times.'
+description: 'Writes handoff.md to close a session so the next one reads it first, instead of /compact. Use for hand off, before I close, context getting long, resume tomorrow, a fix failed three times.'
 ---
 
 # Handing off a session

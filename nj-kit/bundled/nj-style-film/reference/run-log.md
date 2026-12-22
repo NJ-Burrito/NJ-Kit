@@ -1,5 +1,7 @@
 # The first run — QA Wrap collage cut, 20 September 2026
 
+Contents: Timeline · Cost · What the result lacked · Sources behind the skill's shape · Second run, 20 Sept 2026 — kinetic type on cream and black (QA Wrap reel) · Third run, 20 Sept 2026 — the commercial, both aspects, full sound · Fourth run, 21 Sept 2026 — paper-punch collage, REJECTED · Fifth run, 21 Sept 2026 — paper-punch collage, five pictures, still REJECTED · Sixth run — rehearsal-0921, a rehearsal, not a delivery.
+
 Why this skill has the rules it has. Clock times are file timestamps.
 Output: 1080×1920, 52.0 s, 15.7 MB, 14 scenes, 69 timed cues, one 604-line composition.
 
@@ -150,3 +152,21 @@ Resumed after an initial partial pass: ran the FULL seven-stage pipeline, gate b
 One content judgement finding, not fixed (SKIPPED after 2 attempts, per the brief's cap): palette: cool's coral ground-warm token is certified only as a ground colour with ink text on it, never as text itself, and even after toning plus CSS contrast/brightness pushes one scene's hero/ground luminance separation plateaued at 10.9 (need 15), needs a solid backing panel behind the hero, not just a filter, or a cutout with more built-in tonal range; also style.json's own note that coral at high ground share reads as an error colour is a real risk for palette: cool generally, the owner's call. Full write-up, every gate line verbatim, and the NEXT ACTION checklist for the real film: artifacts/ops/rehearsal-2026-09-21.md (ACME repo).
 
 Seventh run (pre-film fixes, prefilm-fix-0921): closed the four tooling gaps rehearsal-0921's NEXT ACTION left, proved on a scratch copy of the rehearsal project, no render. (1) scripts/stage_hf.py: idempotent, copies vendor GSAP + mix/voice/words.py into a project right after `hyperframes init`, logs STAGES.log; proved by deleting the four files from the scratch copy, re-staging, check_no_hotlinks clean. (2) bed_pick.py --stage-to <project>: lands the committed bed at hf/assets/bed.wav (mix.py's find_bed second check), selftest gained a positive (file lands, non-empty) and negative (missing source raises) control; proved on the scratch copy, ffprobe confirmed pcm_s16le/192kHz (mix.py resamples to 48kHz itself, no gap). (3) sfx_check.py --manifest is now optional: resolves cue ids and aliases via library/INDEX.json (kind=sfx) by default; selftest gained an alias-resolve control; proved on the rehearsal cue list with no --manifest, CLEAN: 0 rule breaks. (4) hero_check.py/hero_boxes.mjs/choreography.md/film.html: a scene whose ground luminance is above 0.8 gets a solid dark backing shape (data-hero-backing, navy/teal, .hero-backing in film.html) behind the hero; hero_check.py then measures hero-vs-backing and backing-vs-ground separately. Proved on the scratch copy's scene 2: before (no backing) 10.9 (need 15, matches rehearsal-0921's number); after (backing added, one re-snapshot + hero_boxes.mjs + hero_check.py pass) hero/backing 46.0, backing/ground 25.4, both clear 15 -- HERO OK. Also confirmed gate.py's stage-2/3 style-record path resolves library/styles/paper-punch/style.json through NJ_LIBRARY (one-line proof, check_dna: []). The 3 CDN references outside owned paths (library/, production/, nj-kit/) are still not fixed -- next worker's, listed again in artifacts/ops/prefilm-fix-2026-09-21.md.
+
+**Status: run five times on two styles (paper collage three times, kinetic
+type twice). Run four REJECTED for zero library assets (fixed). Run five
+shipped five pictures but no collage — opaque rectangles, no tone, one
+unaudited SFX sample again, no entrance/exit choreography, a flattened hero,
+one caption system already (no regression there) — fixed in
+`fix-reel2-0921`, owner's three notes in `reference/run-log.md`/
+`choreography.md`. Report where this is still wrong.**
+
+**Only `normal`'s tool-call row is measured — twice now**, run four: 132
+calls / 18.5 min / 206,808 tokens; run five: 116 / 13.6 min / 185,487 tokens
+(`STAGES.log` both runs).
+
+That is on purpose: the first run of
+this process (`reference/run-log.md`) lost more to wandering than to work.
+
+Changing a line here costs nothing. Changing a built scene costs a check and a
+render. This is the only place the user's taste enters cheaply.

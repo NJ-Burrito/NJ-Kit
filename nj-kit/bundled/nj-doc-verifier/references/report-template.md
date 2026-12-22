@@ -3,6 +3,14 @@
 The eight sections are the client's, in `method-ar.md`, and their order does not change. What this
 file adds is how a row is scored and how a row is written.
 
+## Contents
+
+- Severity
+- Confidence
+- The skeleton
+- Writing the rows
+- Delivering it
+
 ## Severity
 
 Rank by consequence if the document ships unchanged, not by how wrong it feels.
@@ -29,6 +37,8 @@ labelled honestly.
 audit loses its credibility, and it is the client's own rule as much as ours.
 
 ## The skeleton
+
+## The eight headings, bilingual
 
 ```markdown
 # تقرير تدقيق الوثيقة / Document verification report
@@ -85,3 +95,18 @@ Write the report in the language of the document, with technical identifiers lef
 as the system spells them. Lead the covering message with the count of blocking findings and the
 one that matters most; the recipient decides how much of the table to read, and should not have to
 find that out on page three.
+
+```markdown
+# تقرير تدقيق الوثيقة / Document verification report
+<document, version, date · system/build verified against · sources used and missing>
+
+## 1. الخلاصة / Summary
+## 2. المؤكَّد صحته / Confirmed correct
+## 3. خاطئ / Wrong
+| البند / Item | ما تقوله الوثيقة / What the document says | ما يقوله الدليل / What the evidence says |
+## 4. متناقض داخلياً / Internally contradictory
+## 5. غامض / Ambiguous
+## 6. ناقص / Missing
+## 7. ما ساء بالتحديث / Made worse by the update   (version comparison only)
+## 8. تحفّظات / Reservations
+```

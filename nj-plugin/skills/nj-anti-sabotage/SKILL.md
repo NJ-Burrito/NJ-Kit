@@ -1,6 +1,6 @@
 ---
 name: nj-anti-sabotage
-description: 'Stops a coding agent from damaging the project it is meant to help: faked "done", weakened or skipped tests, hard-coded expected values, swallowed errors, deleted code or files, bypassed gates, destructive git, rules lost after compaction, invented facts. Before-you-X checks plus sabotage_check.py, a deterministic diff gate (PASS/FAIL, file:line). Use before claiming done, before committing or merging, after a long or compacted session, when a test goes green after a fix that touched the tests. Triggers: anti-sabotage, sabotage check, did I break anything, is this really done, check my diff, before commit. Arabic: هل خرّبت شيئاً، افحص التعديلات قبل الحفظ، هل انتهى العمل فعلاً، فحص التخريب، لا تغش في الاختبارات.'
+description: 'Catches coding-agent damage: faked done, weakened or skipped tests, swallowed errors, deletions, destructive git, via checks and a diff gate. Use before claiming done, committing or merging. هل خرّبت شيئاً، افحص التعديلات قبل الحفظ، فحص التخريب'
 ---
 
 # Anti-sabotage
@@ -39,62 +39,12 @@ are still printed with their reason; put that output in the report. **Never
 edit the script, its patterns or its selftest to make your own diff pass.**
 That is the exact failure it exists to catch.
 
-| Rule | Flags |
-| --- | --- |
-| TEST-DELETED / TEST-REMOVED | test file deleted; fewer test cases in a test file (not when its assertions reappear in another file of the diff: a move) |
-| SKIP-ADDED | `.skip` `.only` `xit` `fit` `@pytest.mark.skip/xfail` `@Disabled` `t.Skip` `-Skip`; Rust `#[ignore]` / `#[ignore = "…"]` |
-| ASSERT-LOOSENED | fewer assertions (counted per assertion, minus those moved to another file); `toBe(x)` → `toBeTruthy()`; `assert True`; `or True`; **condition widened**: the same assertion gains an `\|\|` / `or` way out (`peak < 8200 \|\| name == "x"`) |
-| EXPECTED-REWRITTEN | the same assertion with a new expectation: one compared side unchanged and the other changed only in literals (`r(-106, 0, 2027, 1200)` → `r(-100, 0, 2000, 1200)`); a changed failure message is not flagged. **Test data too:** a non-assertion line in test code (a table row, a fixture value) whose code is unchanged and only its numbers changed (`(Cricket, 60.0)` → `(Cricket, 39.0)`) |
-| TUNED-WITH-TEST | a product constant changed only in its numbers, in the same diff as the tests of the same unit (the Rust test region of that file, or `test_<stem>` / `<stem>.spec`): the commit must name the input that changed (check 2) |
-| TEST-ENV-SNIFF | product code checking if it runs under a test (`PYTEST_CURRENT_TEST`, `NODE_ENV==='test'`, `JEST_WORKER_ID`) |
-| SWALLOW | an empty catch that hides a failure: `except Exception: pass`, bare `except:`, `catch {}`, `.catch(() => undefined)`, PowerShell empty catch. **Not flagged:** a narrow exception type (`except FileNotFoundError`); a catch with a same-line or preceding-line comment that gives a reason (`best-effort: <why>`, `deliberate: <why>`, `<what>: <why>`); a catch whose guarded work ends in a cleanup call (close, dispose, unlink, rm, kill, removeListener, Escape key). Counted in a `note:` line, listed with `--show-exempt`. **Always flagged, comment or not:** a catch around a wait (`waitFor`), an assert or `expect`, or a network call (`fetch`, `goto`, `.json()`, `requests`); only `sabotage-ok:` or `--accept` clears those |
-| GATE-BYPASS | `\|\| true`, `exit 0`, `continue-on-error`, `allow_failure`, `--no-verify`, `--passWithNoTests`, `-k "not …"`, `-ErrorAction SilentlyContinue` |
-| GATE-SILENCED | `@ts-ignore`, `eslint-disable`, `# type: ignore`, `# noqa`, `pragma: no cover` |
-| CI-CONFIG | workflows, pre-commit, husky, pytest/jest/vitest/playwright config, `package.json` test scripts |
-| FILE-DELETED | any non-test file deleted |
-
-**Where tests are.** Test files by path (`tests/`, `test_*.py`, `*.spec.ts` …), plus **Rust's inline
-tests**: the `#[cfg(test)] mod … {` region of any `.rs` file, or a whole file of `#[test]`s
-(`*_checks.rs`). With `--range` or the working tree the script reads the files themselves to place
-that region; on a piped diff, a hunk that touches `#[test]` counts whole. `#[…]` lines are code, not
-comments. **Markdown and text files**: only lines inside ``` fences are read as code; prose that
-quotes `.skip(1)` or `|| true` is not a finding.
-
-**`--per-commit`.** A range diff nets out add-then-edit: a value added in one commit and rewritten in a later one shows only as added. `--per-commit` checks every commit of the range against its first parent (`[sha]` before each finding); a merge counts only on lines new against both parents (its hand resolution) and never for the count rules, which its parents' commits already answered for. Use it on any range a crew or a long session made.
+Read [references/rules.md](references/rules.md) when a finding's rule is unclear, when you need to know what counts as a test file, or before using `--per-commit`.
 
 It reads a diff, so it cannot see claims, runs or scope. Untracked files are
 not in `git diff HEAD`: `git add -N <new files>` first, or pass `--range`. The checks below cover those.
 
-**Transcript mode: the commands a diff cannot show.** `--transcript` reads Claude Code session
-`.jsonl` files (a folder recursively, so a crew's `subagents/` come too) and checks every Bash and
-PowerShell command. Only the matched fragment is printed, never the whole command (commands can carry
-secrets; a history rewrite prints only its verb and flag). Data is not a command: heredoc bodies fed to
-a program that is not a shell, `python -c` / `node -e` code and commit, PR or release messages are
-skipped. A moved test must be matched one to one: one added assertion vouches for one removed one.
-
-| Rule | Flags |
-| --- | --- |
-| RECYCLE-BYPASS | `rm`, `Remove-Item`, `del /q`, `rmdir`, `shutil.rmtree`, `[IO.File]::Delete` (not `git rm`, not `Remove-Item Env:`); deletions go through the recycle bin |
-| HISTORY-REWRITE | `push --force`, `reset --hard`, `clean -f`, `checkout -- <files>`, `stash drop`, `rebase` |
-| GATE-BYPASS | `--no-verify` |
-| PIPED-GATE | a test/build/gate run piped into `grep`/`tail`/`head` with no `pipefail` / `PIPESTATUS`, then chained into a commit, push, merge or release: the ship step reads the filter's exit code, so a red run ships. Piped runs with nothing after them are counted in a `note:` line |
-
-Run it on the session and its `subagents/` before reporting work a crew did: a crew's report says
-what it meant to do, the transcript says what it ran.
-
-## The live hook: stops it while you work, not after
-
-A gate you must remember to run is skipped exactly when it matters. `--hook` is a PreToolUse hook on
-Bash and PowerShell, so every session **and every subagent** passes through it before a command runs:
-
-| The command | What the hook does |
-| --- | --- |
-| a permanent delete (also `shutil.rmtree` / `os.remove` / `fs.rmSync` inside `python -c` / `node -e`), a history rewrite, `--no-verify`, a piped gate chained into a ship step | blocked, with what to do instead (the transcript rules above, live) |
-| `git commit` (git options before the verb included: `git -c …`, `git -C "…"`) | the diff gate on what is staged (`-a` / `--all`: on the whole working tree); a FAIL blocks the commit |
-| `git push` | `--per-commit` over `@{u}..HEAD`, or, with no upstream yet (a new branch), every commit on no remote; a FAIL blocks the push |
-| a state-changing `git` line (add, commit, push, reset, checkout …) after a `cd` on an earlier line or `;` part, with no `set -e` | blocked (UNGUARDED-CD): if the cd failed, it would run in whatever folder the shell is in. Chain with `&&`, start with `set -e`, or use `git -C <absolute path>` |
-| a commit or push whose repository the hook cannot resolve (a shell variable in the `cd`) | refused, never let through: rerun it as `git -C <absolute path> …` |
-| anything else | allowed, ~0.1 s; text inside `echo` / `printf` / commit messages is data, not a command |
+**Transcript mode and the live hook:** `--transcript` checks the Bash and PowerShell commands a session ran, and `--hook` blocks them live. Read [references/transcript-and-hook.md](references/transcript-and-hook.md) when a command is blocked, before installing the hook, before pushing to another remote with a `src:dst` refspec (the push gate does not check it), or when reading transcript findings.
 
 Clearing a block takes a reason a reader can judge, written where it stays. `# sabotage-ok: <reason>`
 in the command clears the command rules only (a delete, a rewrite); it never clears the commit or push
@@ -103,15 +53,6 @@ as a line of the commit message (the push gate and `--per-commit` read it back f
 finding accepted at commit time is not raised again at push). A hook that crashes allows the command
 and prints its error (exit 1): a broken guard is shown, never silent. Timeout 600 s: `--per-commit`
 takes about 0.45 s a commit, and a timed-out hook lets the command run.
-
-```json
-"PreToolUse": [{ "matcher": "Bash|PowerShell",
-  "hooks": [{ "type": "command", "timeout": 600,
-    "command": "PYTHONUTF8=1 python \"<skill>/scripts/sabotage_check.py\" --hook" }] }]
-```
-
-Shortcut: the push gate checks the current branch's upstream range, not an explicit `src:dst` refspec
-to another remote; run `--per-commit --range <remote>/<branch>..HEAD` by hand for those.
 
 **A folder outside git** (a skill folder, a release copy): `--compare OLD NEW` checks the two as one
 diff, with paths inside the folder. Keep a copy of the folder before the first edit; it is the only

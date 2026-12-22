@@ -1,14 +1,6 @@
 ---
 name: nj-laya
-description: >
-  Decide whether a local, token-free classifier (Laya) applies before reaching for it — for
-  routing a free-text choice, triaging a Playwright/test failure, or picking a UI locator.
-  Use when: a classifier or router is being considered for local/CPU/zero-token use, Laya or
-  Jev come up by name, a Playwright test is failing and needs triage, an agent needs to pick
-  an element/locator from a page, or someone asks "can this run without tokens" or "محلي بدون
-  توكنز". Routes deterministic-first (regex/lookup/stored field) and permits Laya only inside
-  a narrow, evidence-tested envelope (English, ≤10 options, suggest-only, never an action).
-  Covers the PROJ Playwright harvest→script→run→triage loop as a worked example.
+description: 'Decides whether the local token-free Laya classifier fits: free-text routing, Playwright failure triage, locator picking. Suggest-only, never acts. Use when Laya, Jev or zero-token classifying comes up. محلي بدون توكنز'
 ---
 
 # nj-laya — deterministic first, Laya only inside ADOPT-NARROW

@@ -1,6 +1,6 @@
 ---
 name: nj-chart
-description: "Charts, dashboards and metric reports that read at a glance, in Arabic or English, light or dark, built on the Flint chart engine (MCP server `flint`). Use for any chart, graph, KPI row, trend, funnel, token or cost breakdown, run report, or dashboard page, including ones that must work offline in a local HTML tool. Triggers: chart, graph, plot, dashboard, metrics, KPI, trend, report with charts, رسم بياني، مخطط، لوحة مؤشرات، تقرير بالرسوم."
+description: 'Builds charts, KPI rows and dashboards on the Flint engine (MCP flint), Arabic or English, light or dark, offline too. Use for any chart, graph, plot, trend, metrics or run report. رسم بياني، مخطط، لوحة مؤشرات'
 ---
 
 # nj-chart

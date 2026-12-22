@@ -1,6 +1,6 @@
 ---
 name: nj-metabypass
-description: "Reads Instagram or Facebook through the owner's own demo account the way a person would, so the account is not suspended. It uses the owner's real Chrome (profile NJ-Meta-Demo) with real OS mouse and keyboard at a human pace, one agent at a time, read-only. Use for: harvest Instagram reels behind a login, read a hashtag feed, read a profile's posts. Triggers: MetabyPass, Instagram login wall, hashtag needs login. Arabic: إنستغرام بحسابي، اقرأ الهاشتاغ، حساب ميتا التجريبي."
+description: 'Reads Instagram or Facebook read-only through the owner''s demo account in real Chrome at human pace, one agent at a time. Use for a login wall, hashtag feed, profile posts, reels. إنستغرام بحسابي، اقرأ الهاشتاغ'
 metadata:
   category: "Social, SEO & career"
   author: Nader Alzghoul

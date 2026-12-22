@@ -1,6 +1,6 @@
 ---
 name: nj-devil
-description: 'Adversarial critique of a plan, design, architecture or vendor choice before it is acted on: ranked objections, the assumption each attacks, the cheapest settling test. Triggers: devil, devil''s advocate, poke holes in this, red team this, what could go wrong.'
+description: 'Critiques a plan, design, architecture or vendor choice before action: ranked objections, assumptions, cheapest tests. Use for devil, devil''s advocate, poke holes, red team this plan, what could go wrong.'
 ---
 
 # Argue the other side

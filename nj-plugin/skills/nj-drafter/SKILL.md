@@ -1,6 +1,6 @@
 ---
 name: nj-drafter
-description: "Drafts messages the way Nader writes them: emails, test-result messages, Jira Bugs, Tasks and comments, Mattermost posts, HTML Bug preview. Triggers: draft an email, write the ticket, Mattermost message. Arabic: اكتب إيميل، اكتب رسالة، اكتب تذكرة، معاينة البلاغات."
+description: 'Drafts messages the way the owner writes them: emails, test-result messages, Jira Bugs, Tasks and comments, Mattermost posts, HTML Bug preview. Triggers: draft an email, write the ticket, Mattermost message. Arabic: اكتب إيميل، اكتب رسالة، اكتب تذكرة، معاينة البلاغات.'
 ---
 
 # nj-drafter

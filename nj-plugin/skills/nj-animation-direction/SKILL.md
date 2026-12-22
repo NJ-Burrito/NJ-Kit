@@ -1,6 +1,6 @@
 ---
 name: nj-animation-direction
-description: 'Direct animation before anyone animates it: beat sheet with pressure arithmetic, blocking in numbers, shot list with character-acting briefs (objective, action, obstacle, thinking beat, end state), a gated animatic built from stills and scratch sound, review checklists, then hand-off rules for GSAP/HyperFrames, Rive state machines, Theatre.js and Remotion. Use for: direct this animation, shot list, character acting, animatic, story reel, beat map, blocking, lip-sync timing, Rive or Theatre.js direction, review a playblast. Arabic: إخراج الرسوم المتحركة، تمثيل الشخصية، أنيماتيك، لوحة القصة، قائمة اللقطات، توقيت المشاهد.'
+description: 'Directs an animation before it is animated: beat sheet, blocking, shot list, acting briefs, animatic, hand-off to GSAP, Rive or Remotion. Use for direct this animation, shot list, lip-sync timing. إخراج الرسوم المتحركة، أنيماتيك، لوحة القصة'
 ---
 
 # nj-animation-direction: direct first, animate second

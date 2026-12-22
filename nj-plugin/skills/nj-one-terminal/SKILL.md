@@ -1,6 +1,6 @@
 ---
 name: nj-one-terminal
-description: "Runs many shell commands in one terminal and one call instead of one process per command, and prints a short result for each, so a task costs fewer turns and tokens. Every guard hook still checks the whole batch before anything runs. Use for: three or more commands whose results do not change the next command, repo surveys, status checks, several tests or gates at once. Triggers: batch these commands, save tokens on commands, one terminal. Arabic: نفّذ الأوامر في طرفية واحدة، وفّر التوكنز، اجمع الأوامر."
+description: 'Runs shell commands that do not depend on each other in one call with a short result each, hooks still applied. Use for 3+ commands, repo surveys, several gates, save tokens. نفّذ الأوامر في طرفية واحدة، وفّر التوكنز'
 metadata:
   category: "Code & machine"
   author: Nader Alzghoul

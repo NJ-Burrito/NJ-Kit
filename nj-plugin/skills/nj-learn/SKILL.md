@@ -1,6 +1,6 @@
 ---
 name: nj-learn
-description: 'Capture a lesson the moment work teaches one and write it where it will be read: the owning skill, CLAUDE.md, memory, or the nj-kit manifest. Triggers: a surprise, a tool that lied, a non-obvious failure, a user correction, remember this.'
+description: 'Records a lesson where it will be read: the owning skill, CLAUDE.md, memory or the nj-kit manifest. Use on a surprise, a tool that lied, a non-obvious failure, a user correction, remember this.'
 ---
 
 # Learning from the work

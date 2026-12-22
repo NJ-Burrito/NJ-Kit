@@ -1,6 +1,6 @@
 ---
 name: nj-automation-suite
-description: 'Create an automation-tests folder (a portable, self-contained Playwright suite): layout, lib/paths.ts portability (env vars, auto-discovery, no absolute paths), HTML report + per-service Jira HTML, AI-RUN-NOTES.md, AGENT.md, PDFs (Thmanyah TrueType only), launchers, Docker image-only share, sweep-chrome, sign-in lock. Triggers: create an automation suite, scaffold test folder, make it portable, docker for the tests, report pdf. Arabic: أنشئ مجلد اختبارات آلية، اجعله قابلاً للنقل، تقرير HTML وPDF، Docker للاختبارات.'
+description: 'Scaffolds a portable, self-contained Playwright automation-tests folder: paths, HTML and PDF reports, launchers, Docker share. Use to create a new suite; an existing suite keeps its own skill. أنشئ مجلد اختبارات آلية، اجعله قابلاً للنقل'
 ---
 
 # nj-automation-suite: scaffold a suite like `Improvement Delivery/Automation Tests`

@@ -1,6 +1,6 @@
 ---
 name: nj-jira-to-automation
-description: 'Turn a Jira ticket (or a service''s open Bugs) into a runnable automation: analyse into notes, check each on the portal, write one standalone test per note (jiraCheck / jiraSkipped / noteEnv), mark filed-request notes blocked, resume on a ticket, run once. Triggers: automate this jira ticket, note to test, per-note test, jira-checks, bug to automation. Arabic: حوّل التذكرة إلى أتمتة، اختبار لكل ملاحظة، فحوص Jira، ملاحظة محجوبة.'
+description: 'Turns a Jira ticket or a service''s open Bugs into runnable per-note Playwright checks (jiraCheck, blocked notes, resume). Use for automate this ticket; filing and QA re-check are nj-jira. حوّل التذكرة إلى أتمتة، اختبار لكل ملاحظة'
 ---
 
 # nj-jira-to-automation: ticket -> notes -> checks -> one run

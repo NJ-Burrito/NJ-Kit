@@ -14,6 +14,8 @@ other document types.
 - [5. API reference](#5-api-reference)
 - [6. Release notes](#6-release-notes)
 - [7. The `[+]` standards checks, applied](#7-the--standards-checks-applied)
+- Document-type table (end of file)
+- [+] Checks the standards add (end of file)
 
 ---
 
@@ -215,3 +217,66 @@ Numbers are the sources in `references/sources.md`.
 | **Labels verbatim** [5] | Covered in the manual profile; it is the single most common manual defect |
 | **Run it once** [4] | Covered in the README profile; untested samples and stale screenshots are the two most common developer-doc defects |
 | **Version match** [6] | Auditing the v3.0 document against the build that shipped v3.2. Every finding in such a pass is unattributable — establish this before anything else |
+
+## Document-type table
+
+| Document type | Evidence sources, in order | The checks that find things |
+|---|---|---|
+| **SRS / requirements** | catalogue row → process model → message registry → live UI | The ten checks (§3 method-ar): every "optional" field vs the mandatory-field error codes; every value list vs the enum; every promised notification vs `notificationService.*`; every stated duration vs a timer; every output/certificate vs `OUTPUT_TYPE`/`CAN_PRINT_CERT`; every conditional requirement's condition; every role and action key matched literally; internal contradiction; template conformance; the missing |
+| **User / staff manual** | live UI → i18n & message registry → the model (permissions, who sees what) → catalogue | Walk every documented path in the running system and confirm it is reachable by the stated role; every field name, button label and menu item quoted **verbatim** from the UI, not paraphrased; every screenshot showing the current build (check for renamed labels, moved buttons, an old logo or theme); every prerequisite and permission actually required; every step producing the stated result; no step describing a screen that no longer exists |
+| **Training material / exercises** | live system (a real run) → the manual it teaches → the model | Every exercise reproducible end to end by the stated role on the stated environment; every "expected result" observed, not assumed; sample data that still exists; timings realistic; nothing that files a real request on a live deployment without saying so |
+| **Markdown docs / README** | the repo (code, configs, scripts) → CI workflow → the running app | Every command copy-pasted and run once; every flag and env var present in the code that parses it; every file path and link resolving; every version number current; the install steps working on a clean checkout; documented defaults matching the code's defaults |
+| **API reference** | the schema/spec (OpenAPI, GraphQL SDL, proto) → the handler code → a live call | Every endpoint, method and path present in the router; every parameter's name, type, required-ness and default matching the handler; every documented error code producible; every response field returned; auth scopes real; deprecations marked in both places |
+| **Release notes** | the commit/PR range and issue tracker → the diff → the deployed build | Every claimed change present in the diff; every breaking change flagged as such; nothing shipped that the notes omit; version and date matching the tag |
+
+## [+] Checks the standards add — apply after the type's own checks
+
+These come from `references/sources.md`; the bracketed number is the source.
+They are additions to the client's method, never replacements for it.
+
+**On each individual requirement or instruction**
+
+1. **Singular.** One thought per requirement. Split anything joined by "and/or"
+   or carrying two independent verbs under one "and" — «و/أو» in Arabic is the
+   same fault. A compound requirement cannot be tested or refused as a unit [2].
+2. **Verifiable.** Reject "user-friendly", "adequate", "reasonable", "fast",
+   «مناسب»، «سريع»، «سهل الاستخدام» unless a number and a tolerance are
+   attached. If you cannot name the test that would prove it, it is not a
+   requirement [1][2].
+3. **No escape clauses.** "where possible", "as appropriate", "including but
+   not limited to", «حسب الاقتضاء»، «ومنها على سبيل المثال» — each turns a
+   requirement into an opinion. Demand a closed list [2].
+4. **An owner in the subject.** Active voice, naming the entity that performs
+   the action. A passive requirement with no owner is a requirement nobody has
+   agreed to [2].
+5. **Bounded performance values.** Every number carries a range or tolerance,
+   not a bare point value and never an adjective [2].
+
+**On the set as a whole**
+
+6. **Score twice.** Once per requirement against the individual traits
+   (necessary, unambiguous, singular, verifiable, feasible, implementation-free),
+   once over the whole set against completeness, consistency and traceability.
+   A set can fail while every requirement in it passes [1].
+7. **Trace both ways.** Each requirement needs a backward link (the need or
+   source it came from) and a forward link (a test, a design element, a manual
+   step). Either link empty is an **orphan** — report it [3].
+8. **Widows.** Each screen, feature or manual step the document describes must
+   trace back to a requirement id. One that does not is undeclared scope [3].
+9. **Name the verification method.** For each claim of system behaviour, say
+   which method would prove it — test, demonstration, inspection, analysis. A
+   claim with no inferable verification path is a finding [6].
+
+**On manuals and procedures**
+
+10. **One action per numbered step**, with the location stated before the
+    action ("In the **Requests** tab, press **Submit**", never the reverse) [5].
+11. **UI labels verbatim**, in the UI's own capitalisation and wording, and
+    never used as a verb. Compare against the live screen or the i18n file,
+    not against memory [5].
+12. **[+] Docs-as-code: run it once.** Every command, snippet and endpoint in
+    a README or API doc is executed or called once before the doc is signed
+    off; every link is resolved; every screenshot is checked against the
+    current build. Untested samples and stale screenshots are the two most
+    common defects in developer documentation, and both are cheap to catch and
+    invisible to a reader who trusts the page [4].

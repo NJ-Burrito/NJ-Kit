@@ -1,6 +1,6 @@
 ---
 name: nj-agent-halo
-description: "Only windows opened by NJ-QA carry the halo, a coloured edge and the crew member's type at the top, so a person can tell them apart. No other window gets one. Use whenever an NJ-QA agent opens a headed browser through Playwright, a script or the Playwright MCP. Cosmetic: no effect on clicks, page text or screenshots."
+description: 'Marks NJ-QA browser windows, and no others, with a coloured halo and the crew member''s type. Use when an NJ-QA agent opens a headed browser. Cosmetic only.'
 ---
 
 # Agent halo: which agent owns this window

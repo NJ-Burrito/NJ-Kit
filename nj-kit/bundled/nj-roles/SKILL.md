@@ -1,6 +1,6 @@
 ---
 name: nj-roles
-description: 'A planning panel of five senior roles that read the same work and each answer from their own seat: Business Analyst, Senior QA Engineer, Product Owner / PM, Solution Architect, and UX / Arabic content reviewer. Use before planning or starting a task, a service, a set of Jira tickets or a requirement document, or in the planning phase of an NJ-QA run (director and leader), to get gaps, risks, acceptance criteria, test scope and Arabic wording issues before work begins. Triggers: act as a BA, business analyst, roles panel, review this as the team, planning phase, requirements review, acceptance criteria, محلل أعمال, راجع كفريق, مرحلة التخطيط, معايير القبول.'
+description: 'Runs a five-role planning panel (BA, QA, PO, architect, UX/Arabic) for gaps, risks, acceptance criteria and test scope. Use before a task, tickets or requirements. محلل أعمال، راجع كفريق، معايير القبول'
 category: method
 ---
 

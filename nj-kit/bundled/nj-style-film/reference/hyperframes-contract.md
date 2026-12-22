@@ -1,5 +1,7 @@
 # HyperFrames: what fails a first build
 
+Contents: Skeleton that passes · Errors hit, and the fix · GSAP patterns that are seek-safe · Commands, in the order they are used · Material, before the storyboard (devil #1g).
+
 Not the contract — that is `hyperframes-core`. This is the subset that actually
 cost a lint or a check on the first run, plus the patterns that passed.
 
@@ -99,3 +101,58 @@ npx hyperframes render --output ../film.mp4
 
 A lint ERROR switches the layout and contrast audits off: `0 samples` after a
 lint error means nothing ran, not that nothing is wrong.
+
+## Material, before the storyboard (devil #1g)
+
+`material_needs[]` non-empty: follow `%NJ_LIBRARY%/PROJECT-RESEARCH.md`, then
+`python %NJ_LIBRARY%/scripts/library.py find --cutout-only ...` (or plain
+`find` for non-cutouts) per need, and write the picks to the project's
+`ASSET-PLAN.md` — **needs a `visual_era:` header line and `plan-check`'s own
+`- scene: | id: | claim: | relevance: | reason:` shape**, and a separate
+`<project>/ASSETS.txt` (one manifest id per line, for `gate.py`'s
+`check_material`) — all three undocumented here before rehearsal-0921,
+detail in `reference/hyperframes-contract.md`. No candidate -> `PARKED.md`,
+never a silent DRAWN. Before the storyboard gate, run
+`python %NJ_LIBRARY%/scripts/library.py plan-check <project>/ASSET-PLAN.md --lang ar|en`
+and refuse to proceed on FAIL.
+
+- **A cut-out `material_needs[]` calls for is an image from
+  `%NJ_LIBRARY%/images/cutout/<category>/` with a record showing `has_alpha: true`
+  in `INDEX.json` (`library.py find --cutout-only`)** — not merely filed under
+  `cutout/`. DRAWN is the fallback only when the library has none,
+  named under `## Fallbacks used` (devil #1 — was the default, not a fallback).
+- An engine-tagged scene builds text via that engine's two-role font
+  registration (`brand/DESIGN.md` §2) — `templates/manim_scene.py`.
+- Loops (tables, fans, rings, counters) are built by deterministic JS at load.
+- A scene tagged `[engine: manim]` or `[engine: remotion]` is pre-rendered to an
+  alpha WebM, `ffprobe`d, copied into `hf/assets/` and placed as a video clip;
+  one render per tagged scene, outside the film's render budget. `[engine:
+  theatre]` loads `templates/theatre_scene.html` (core only, never studio) as
+  an in-page clip, driven from the GSAP timeline — no pre-render; the agent
+  writes the state JSON itself. `[engine: svg]` adds one read of
+  `hyperframes-keyframes` (not under `cheap`).
+
+If PROJECT.md names `style: <name>` and `<library>/styles/<name>/STYLE-DNA.md`
+exists (post-cutover: `%NJ_LIBRARY%/styles/<name>/`, or
+`<project>/<cutouts_dir>/styles/<name>/` — `production/styles/<name>/` is the
+pre-cutover path and is gone), copy it, skip `ref_sheets.py` — a wrong record
+is fixed there, versioned; built videos are not re-opened.
+
+The HyperFrames router's own rule is "BRIEF.md exists →
+ask no brief questions": this file is what stops it pulling you into its
+interview.
+
+- Entrances, exits and the hero follow the style record's `entrance_exit_map`
+  and `hero_treatment`; the style's demo is the reference for how they should
+  look. **Folding (unfold-in, fold-out, page-turn) is the `paper-punch`
+  signature by the owner's choice, 2026-09-21.**
+- Every clip and picture carries an `id` (the template and this SKILL.md
+  require it) — the entrance/exit gate only sees elements that carry one, and
+  `gate.py` reports (never silently passes) an element it could not check for
+  lack of an `id`.
+
+Ideas from @0xMovez's X article of 2026-10-01 (ideas only, no copied text).
+
+Director's brief skeleton (`hf/BRIEF.md` carries it, one line each): logline;
+the reference frames; tools and engines; beat sheet on the voice clock; the
+stage gates; deliverables, with the score table and the contact sheet named.

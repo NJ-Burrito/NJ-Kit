@@ -1,6 +1,6 @@
 ---
 name: nj-music
-description: 'Holds a bundled licence-cleared CC0 SFX library and music beds with cue presets, and sources from Openverse, Jamendo, Freesound, ccMixter, Wikimedia with licence, credit line and retrieval date per track. Triggers: get me music, background track, bed audio, موسيقى خلفية, sound effects too loud, sfx mix, bed by theme, موسيقى حسب الموضوع, مؤثرات صوتية.'
+description: 'Supplies licence-cleared music beds and CC0 SFX with cue presets and credit lines. Use for get me music, background track, sfx mix, bed by theme. موسيقى خلفية، مؤثرات صوتية'
 ---
 
 # nj-music

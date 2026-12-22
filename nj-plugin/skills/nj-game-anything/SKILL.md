@@ -1,6 +1,6 @@
 ---
 name: nj-game-anything
-description: "Turns a subject, a procedure or a set of rules into a playable browser game people learn by playing, with the open-source Game-Anything toolkit (HKUDS, MIT) in its own folder. Use for: make a learning game, gamify this topic, a training game for staff, a game that teaches a rule or process. Not for a game with no subject to teach. Arabic: حوّل الفكرة إلى لعبة، لعبة تعليمية، لعبة تدريب للموظفين."
+description: 'Turns a subject, procedure or rules into a playable browser learning game (Game-Anything toolkit). Use to gamify a topic or train staff; not for a game with no subject to teach. لعبة تعليمية، لعبة تدريب للموظفين'
 metadata:
   category: "Film & motion"
   author: Nader Alzghoul

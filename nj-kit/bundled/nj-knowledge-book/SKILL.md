@@ -1,6 +1,6 @@
 ---
 name: nj-knowledge-book
-description: Builds a sourced, gated knowledge book on one domain: research checkpoints, a verified fact DB (nj-evidence), numbered pages that cite only verified entries, practice banks that teach, rules of work, an optional Arabic twin and one PDF per language. Use when the deliverable is a multi-page book, study guide, certification-prep set, handbook or mentor path, even if the user only says "everything about X for a new engineer" or «دليل دراسة، كتاب معرفة، دليل للمبتدئ». Not for: a fact DB or one claim check with no pages (nj-evidence), one research note (nj-researcher), one document (doc-coauthoring), a PDF from existing HTML (nj-pdf-typography).
+description: 'Builds a sourced multi-page book, study guide or handbook with practice banks, one PDF per language. Use for everything about X; not for a fact DB alone (nj-evidence) or one note (nj-researcher). دليل دراسة، كتاب معرفة، دليل للمبتدئ'
 ---
 
 # nj-knowledge-book
