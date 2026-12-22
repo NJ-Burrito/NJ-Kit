@@ -1,6 +1,6 @@
 ---
 name: nj-impact-copy
-description: 'House style since 17 Sept 2026: impact-first, metric-driven copy for commercials, captions, brag docs, release notes. Every line is a bold anchor, a separator, then an outcome with one true number. Triggers: impact-first, metric-driven, scannable, brag style, make it commercial.'
+description: 'Writes impact-first, metric-driven copy: bold anchor, separator, outcome with one true number. Use for commercial captions, brag-style lines, release notes, scannable copy.'
 ---
 
 # Impact-first copy

@@ -1,16 +1,6 @@
 ---
 name: nj-researcher
-description: >
-  Research a subject BEFORE the plan step, and produce a sourced checkpoint file
-  the plan reads. Use when asked to research a topic, find sources or evidence,
-  check whether a source is reliable or trustworthy, fact-check a claim, gather
-  background, compare what the literature says, find the primary source behind a
-  number, add new sources on a topic, run a literature review, a systematic
-  review, or a citation check; and for the Arabic equivalents —
-  "ابحث عن", "ابحث لي في موضوع", "مصادر موثوقة", "هل هذا المصدر موثوق", "تحقق من
-  المعلومة", "دراسة/بحث عن". Also use before planning any deliverable whose
-  correctness depends on outside facts. Holds a 300+ source registry queried by a
-  script, never loaded into context.
+description: 'Researches a subject into a sourced checkpoint before planning. Use for find sources, fact-check, source reliability, literature review, primary source (standing fact DB: nj-evidence). ابحث عن، مصادر موثوقة، تحقق من المعلومة'
 ---
 
 # nj-researcher — research before the plan, cheaply

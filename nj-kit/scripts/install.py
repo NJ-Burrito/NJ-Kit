@@ -157,6 +157,11 @@ def _confirm_third_party(todo: list, target: Path) -> bool:
 
 def install_skills(target: Path, check_only: bool) -> None:
     target.mkdir(parents=True, exist_ok=True)
+    # The model-version switch travels with the skills it serves.
+    versions = target / "nj-kit" / "versions"
+    if not check_only and versions.resolve() != (KIT / "versions").resolve():
+        shutil.copytree(KIT / "versions", versions, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("__pycache__", "_originals"))
     ours = MANIFEST["skills"]["ours"]
     third = MANIFEST["skills"]["third_party"]
 

@@ -1,6 +1,6 @@
 ---
 name: nj-narration
-description: 'Cast and engineer a TTS voice for any story: casting brief from the character, licensed sources, signal-only rubric, top 3 for the ear; direction sheet, pronunciation lexicon, reference prep, commissioned-talent consent; engine, caps, one take; edge clean, mastering chain, loudness, gates, healing. Triggers: voice casting, narrator, TTS voice quality, direction sheet, pronunciation lexicon, tashkeel, sound engineering, noise or clicks at start or end of lines, Arabic MSA narration, describing or harvesting source voices, emotion variants, اختيار صوت الراوي.'
+description: 'Casts and engineers a TTS voice: casting brief, licensed sources, lexicon, direction sheet, mastering, gates. Use for voice casting and TTS quality (script words: nj-writer; recorded audio: nj-voice-clean). اختيار صوت الراوي، tashkeel'
 ---
 
 # NJ-Narration

@@ -1,0 +1,11 @@
+{
+  "name": "5.6",
+  "models": {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6", "haiku": "claude-haiku-5-5", "advisor": "claude-fable-5-2"},
+  "pins": {},
+  "min_claude_code": "2.1.354",
+  "model_settings": {
+    "claude-opus-5-6": {"effortLevel": "medium", "autoCompactWindow": 1000000},
+    "claude-sonnet-5-6": {"effortLevel": "medium", "autoCompactWindow": 1000000}
+  },
+  "agent_effort": {"leader": "medium", "sonnet": "medium", "haiku": "medium"}
+}

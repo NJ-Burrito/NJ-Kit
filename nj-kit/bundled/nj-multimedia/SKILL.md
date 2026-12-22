@@ -1,6 +1,6 @@
 ---
 name: nj-multimedia
-description: 'NJ-MULTIMEDIA: produce a commercial, launch film, brand film or promo video the way an agency does it: a creative crew and a marketing crew in parallel, a director who merges them into one storyboard, one owner approval on proposal plus keyframe boards, then sound and motion crews in parallel, machine gates, one render per deliverable, and a release kit. Motion graphics only (no screenshots), story before features, every claim sourced. Use for any commercial, promo, ad, launch video, product film, brand film, teaser, reel or explainer made to sell, including when the user says "make it like that video", "the last commercial was boring / static / only screenshots", "I want something alive", "make a crew/agency for the video", or in Arabic: إعلان، فيديو تسويقي، فيديو ترويجي، فيلم إعلاني، كوميرشال، فريق ملتيميديا. Not for user manuals or tutorials of a single task (a manual pipeline, nj-style-film).'
+description: 'Produces commercials, launch and promo films agency-style: crews, one storyboard, owner approval, motion and sound. Use for any video made to sell; not for manuals or task tutorials (nj-usermanual, nj-style-film). إعلان، فيديو ترويجي، كوميرشال'
 ---
 
 # NJ-MULTIMEDIA: a crew that makes commercials
@@ -68,56 +68,9 @@ production round plus a month of parity fixes. One composition must serve
 every aspect (layout variables, never a crop) and every language (RTL
 mirroring, an Arabic line map in the script).
 
-### 1 · Research: two crews in parallel
+### 1 and 2 · Research, then direction
 
-Launch both in one message. Use the briefs in `references/crew-briefs.md`:
-fill the `{…}` slots and paste them as written. Each crew plays several roles
-and writes one section per role.
-
-- **Creative crew** (creative director, motion designer, graphic designer,
-  sound designer) writes `creative/`. Before writing anything it breaks each
-  reference video down **measured**: cuts per second, an ease per object type,
-  colours sampled from frames, music BPM, and hit points with timestamps
-  (`watch` skill or ffmpeg frames). It then studies the owner's own work
-  (portfolio, sites, posts) for signature moves. Outputs: `style-dna.md`
-  (8–12 named techniques, each with its reference timestamp), `palette-type.md`
-  (tokens with contrast computed, the house type scale, the grid),
-  `visual-metaphors.md` (10+ drawn metaphors, each with beats and how to build
-  it) and `sound.md` (BPM, bar count, drop, resolve, SFX palette).
-- **Marketing crew** (strategist, copywriter, brand marketer, audience
-  researcher) writes `marketing/`: `positioning.md`, `story.md` (three acts),
-  `scripts.md` (three distinct options with a recommendation) and `cta.md`.
-  It also writes **`claims.md`**: every factual line that may be spoken or
-  shown, with its source (a file:line in the product repo, or a URL with the
-  date fetched). A claim with no source does not reach the script. The
-  reference run's strongest beat ("ASKED FOR SINCE 2008") came from a sourced
-  Jira ticket, and its weakest risks ("one press installs it", "always
-  recording") were caught here.
-
-### 2 · Direction, then the devil
-
-The **director** crew merges the two folders into `proposal/`:
-`PROPOSAL.md` (1–2 pages: concept name, why the old film failed if there was
-one, tone, key techniques with their reference timestamps, the storyboard
-table, a self-check against the brief), `storyboard.md` (per beat: elements,
-lead move, ease, depth, palette tokens, grid positions, hit points; the times
-sum exactly to the length) and `script.json` (format below). Every conflict
-the crews flagged is settled in writing with the line that replaces it.
-
-Then run **`nj-kit:nj-devil`** on the proposal (objections ranked by risk, each
-with its cheapest test) and write `proposal/DEVIL.md` with the director's
-answer to each objection. This replaces the owner's first round of notes. In
-the reference run, every note the owner gave after the render (a misaligned
-byline, "ree" instead of "free", a boxed logo, a stray mark in the logo) could
-have been caught here or in stage 5.
-
-**Fit gate, before any voice call:**
-`PYTHONUTF8=1 python <SKILL_DIR>/scripts/mm.py fit <project>/proposal/script.json`
-It checks every line's estimated spoken length against its window, using the
-language's target wpm (EN 150, AR 115) plus 0.4 s per internal full stop,
-and checks the whole film's pace. A FAIL is fixed in the words now, while that
-is free. In the reference run, line 1 was voiced too short for its window and
-had to be voiced again, which the one-take rule forbids.
+Read [references/planning.md](references/planning.md) before stage 1 or 2: the two parallel crews, `claims.md` (a claim with no source never reaches the script), the proposal, the `nj-devil` pass and the `mm.py fit` gate that must PASS before any voice call.
 
 ### 3 · Boards, the one owner stop
 
@@ -132,76 +85,9 @@ layout faults that a text-only proposal could not show.
 When the owner has delegated decisions ("you decide"), the director approves
 and writes the reason in `APPROVAL.md`. The gate accepts either.
 
-### 4 · Production: two crews in parallel
+### 4 to 7 · Production, review, render, release
 
-- **Sound crew** writes `audio/`. Narration manifest, then the nj-writer gates
-  (`narration_check.py`, `voice_style_gate.py`), then **one voice call per
-  line** (house voice, see the defaults below). The takes are then fitted
-  deterministically: pauses tightened, then atempo up to the cap, then a start
-  allowed to slide up to 0.15 s; never voiced again. Then the music bed (CC0
-  library first via `nj-kit:nj-music`, ffmpeg synthesis as the fallback, never
-  a music model), SFX on the storyboard's hit points, the mix at about −14 LUFS
-  with the bed about 12 dB under the voice. Outputs: `timing.json` (start and
-  end of each line, each SFX hit), `mix.wav`, `LICENCES.md`.
-- **Motion crew** writes `build/`, one HyperFrames composition for every
-  aspect and language (load `hyperframes`, `hyperframes-core`,
-  `hyperframes-animation`, `hyperframes-keyframes`, `hyperframes-creative`).
-  Each text and logo element that must sit on an axis carries
-  `data-axis="center"` (or `left:<px>` / `right:<px>`) so the frame check can
-  measure it. Captions are the spoken words, timed from `audio/timing.json`.
-  On-screen supers are separate short graphic words. Build first against the
-  storyboard times; once `timing.json` exists, sync to it.
-
-### 5 · Review (machine first, then eyes, one fix round)
-
-1. `npx hyperframes check` clean.
-2. `node <SKILL_DIR>/scripts/frame_probe.mjs <build>/index.html --times <every beat key time> --font Thmanyah --out review/frames`
-   Output: per-time PNGs, then FAIL on any element more than 1 px off its
-   axis, any rendered face that is not the house font (Chrome's real platform
-   fonts, not the CSS), Arabic on-screen text with tashkeel, tatweel, Persian
-   letters, Latin `, ; ?` next to Arabic or Arabic-Indic digits, and any page
-   error. It catches the fonts the CSS hides: the shipped English captions
-   rendered in a fallback face that nobody had checked.
-3. Snapshot strip every 2 s per aspect, with the contact sheet from
-   `mm.py sheet`. Look at the sheets against `references/review.md` §A–B
-   (static seconds, crowding, two hero accents, caption ghosting, frame 0 and
-   the last frame designed).
-4. The director writes `review/REVIEW.md`: PASS/FAIL per check with the frame
-   time, the rule and the fix. The builder fixes once, re-snapshotting only
-   the failed frames. `verdict: PASS` opens the render.
-
-When the film must match a reference cut (a rebuild or a re-language), compare
-with **foreground-weighted SSIM and side-by-side pair sheets**, never global
-SSIM alone. A dark ground scored 0.957 while sizes, timing and states differed.
-
-### 6 · Render
-
-One render per deliverable, then
-`PYTHONUTF8=1 python <SKILL_DIR>/scripts/mm.py probe out/<file>.mp4 --duration <s> --size 1920x1080 --lufs -14 [--pair out/<other-language>.mp4]`
-(duration ±1 frame, size, fps, audio present, loudness, and pair parity
-between language versions). A later fix to one beat re-renders that beat's
-frame range and re-encodes. It never triggers a full re-render. An
-audio-only change is a re-mux.
-
-### 7 · Release kit
-
-`release/`: a designed poster frame per deliverable (also used as the banner
-or thumbnail), an `.srt` per language from the captions, a post description
-that carries the source of every on-screen claim, and the files copied where
-the owner asked (site, desktop). Commit the source (`build/`, `proposal/`,
-`script.json`, `timing.json`, licences). Append one row to the project's
-`LESSONS.md`: what the owner changed, why, and the fix for next time.
-
-## script.json
-
-```json
-{ "length": 40.0, "lang": "en", "wpm": 150,
-  "silences": [[9.5, 10.0]],
-  "lines": [ { "id": "L01", "start": 0.4, "end": 2.1, "text": "Cannot reproduce. Closed.", "style": "story" } ] }
-```
-Arabic: `"lang": "ar", "wpm": 115`, with `text` plain (as shown on screen) and
-`tts` with full tashkeel (voice input only). Brand names stay Latin in both
-(`QA Wrap`), and are spoken as in English.
+Read [references/production.md](references/production.md) before stage 4: the sound and motion crews (one voice take per line, never voiced again), the review gates and the single fix round, the render probe, the release kit and the `script.json` format.
 
 ## House defaults (Nader's machine; change them in BRIEF.md § overrides)
 

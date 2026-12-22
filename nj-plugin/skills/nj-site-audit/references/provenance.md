@@ -49,3 +49,7 @@ with three of the reel's own ✗ marks silently dropped and one item reported as
 unreadable. Read from the frames. A list that arrives already-transcribed is a
 draft, not a source.
 
+## Where the list came from
+
+Four Instagram reels (Alex Yates ×3, `@murphmaxxing` ×1) become Groups A–C (reel 1, points 1–19), Group D (reel 2, **H**1–H20), Group E (reel 3, **L**1–L10), Group F (reel 4, **S**1–S20) — numbering prefixes are kept apart on purpose so a report row can never be traced to the wrong source. These are market signals, not specifications: every point is mapped to the standard it actually touches, or marked *convention, not a standard*. **Read reels from the video frames, never from a page scrape** — a web fetch of reel 2 dropped three of its ✗ marks and reordered the rest.
+Full provenance (authors, URLs, dates, transcripts, the frames-not-scrape lesson): `references/provenance.md`.

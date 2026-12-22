@@ -1,6 +1,6 @@
 ---
 name: nj-agent-ops
-description: 'NJ Governance v4 (v3 briefs still accepted) transport under nj-delegate: telemetry refused at write time (relay.py), path claims that enforce single-writer, KPI audit via verify, results through files, one wake per batch, a low-effort interpreter spawned on a trigger. Use for explicit agent-ops or script-mode requests.'
+description: 'NJ Governance v4 transport under nj-delegate (which owns roles and briefs): relay.py telemetry, single-writer path claims, KPI verify, file results, batch wakes. Use ONLY when the owner names agent-ops or script mode.'
 ---
 
 # nj-agent-ops — the machines under NJ Governance v3
@@ -88,135 +88,17 @@ script that refuses the violation.
   well before a rate limit. Asking is not killing: valuable work is never
   auto-terminated on an overrun.
 
-## 3. Choosing count and models
+## 3 and 4. Count, models, budgets and the interpreter
 
-1. Name the stages (from the request, or the interpreter's brief, §4).
-2. Ask first whether any agent is needed; then take the smallest count with a
-   measurable benefit, within the active cap.
-3. Run `nj-delegate` §3 per stage and paste its budget line verbatim:
-   `Tier: <tier> because <reasoning type>; effort: <level>; budget: uncached input ≤ <N>, output ≤ <M>, model calls ≤ <K>, files/context read ≤ <F>; tool_calls ≤ <T> (runaway cap only).`
-   Derived class budgets: FRONTIER ≤ 150k uncached input, STANDARD ≤ 65k,
-   ECONOMY ≤ 12k. The tier → runtime map is
-   `../nj-delegate/reference/runtime-map.md`, not part of the brief's policy.
-4. **FRONTIER is the Lead's call (owner, 2026-09-17).** The Lead may dispatch a
-   FRONTIER worker whenever the stage needs one; no fixed cap. The
-   routing test is unchanged: writing to a written spec is not FRONTIER, nor is a
-   review (scoring is STANDARD; FRONTIER reads only the disputed cells as its own
-   short run), nor is authoring, Arabic included.
-5. Measured (`<project>/artifacts/ops/model-routing-audit-2026-09-16.md`;
-   the owner: *lowest-cost tier that is good enough + effort*): on 2026-09-15,
-   **14 of 22 FRONTIER runs — 61 % of FRONTIER spend, 28 % of the whole day —
-   were scoring, verification, authoring or apply-a-known-rule stages a lower
-   tier would have done**, at the same rework and partial rates. Those per-run
-   tokens are estimated from tool calls, not counter-measured, and are labelled
-   so wherever quoted.
-6. **Budget check after every batch:** any run over 1.5× its class budget gets a
-   one-line *cause* note in the ledger (context too wide / duplicate reads /
-   environment rework / capability); the next same-class brief is tightened.
-   Three long runs in one class means the class was wrong. A tier is raised only
-   when capability was the cause.
-7. Launch every independent stage **in one message, before waiting on any**;
-   the Lead is then SUPERVISORY-IDLE. Every worker, builders and editors
-   included, is dispatched with `run_in_background: true` — `Agent` calls in that one
-   message, one wake per batch; completion is the trigger, nobody polls (owner,
-   2026-10-11, supersedes 2026-09-29; `../nj-delegate/reference/runtime-map.md` § Waiting
-   and § Claude Code mechanics). Then run `relay.py digest <run-id>` once and inspect only the
-   smallest extra gate/diff evidence risk requires.
-
-## 4. The interpreter — called on a trigger
-
-One ECONOMY interpreter per session, spawned the first time a message from
-The owner is long, mixes Arabic and English, or changes a brief already running,
-then kept alive via `SendMessage` — never respawned per message, never polled,
-never run on agent notifications, wake-ups, hook output or the Lead's own
-turns. It sits between the owner and the Lead: it turns that message into a brief.
-Measured cost when it ran on every message: ≈45k tokens/message (2026-09-16).
-
-- **Low effort by design:** read the message once, write the brief, stop. No
-  advice, no execution.
-- Jobs: (a) translate and summarise the raw message into
-  `templates/interpreter-brief.md` (DELIVERABLE / LANGUAGE(S) / AUDIENCE /
-  DONE-WHEN / CONSTRAINTS / UNCERTAINTIES-TO-CONFIRM / EXPLICIT-DO-NOTS,
-  ≤ 120 words); (b) compress a worker digest when asked.
-- It writes only `<project>/.agent-ops/briefs/<run-id>.md`.
-- **Any other standing per-stage helper call** is held to the same test: keep it
-  only where evidence shows a quality, cost or reliability gain; otherwise make
-  it conditional on a named trigger, and record the decision in the ledger note.
-
-Fallback: if `SendMessage` fails, spawn one fresh interpreter and continue — one
-respawn, not a retry loop.
+Read [references/counts-and-interpreter.md](references/counts-and-interpreter.md) before choosing the worker count or a model, writing a budget line, dispatching a batch, or spawning the interpreter.
 
 ## 5. Measurement and adjustment
 
-After each batch the director appends one row per run to
-`<project>/.agent-ops/ledger.md` via `relay.py ledger`. **The row is the
-measurement schema** — every field nullable, nothing invented:
-
-| field | note |
-|---|---|
-| `runtime` | the provider/model runtime id actually used (not the tier) |
-| `tier` | DETERMINISTIC / FREE-LOCAL / ECONOMY / STANDARD / FRONTIER |
-| `effort` | low / medium / high actually used (`ledger --effort`); `relay.py route` groups by it, blank = high |
-| `task-class`, `role` | what the stage was, and director/worker/interpreter |
-| `cached-in`, `uncached-in`, `output`, `reasoning` | token counters |
-| `model-calls`, `tool-calls`, `workers`, `retries` | counts |
-| `duration` | minutes |
-| `exec-status`, `verify-status`, `final-status` | **three separate fields** |
-| `defects`, `escalations` | found, and tier escalations used |
-| `cost`, `basis` | `basis` is `actual` or `estimated` — **never mixed** |
-| `lead-defects` | briefs whose `[V]` claim a worker disproved (`nj-delegate` §0.2) |
-
-**Validation happens at write time, not at analysis time** `[GATE: relay.py]`. `ledger`
-refuses — and does not write — a row whose `tier` is outside the tier set, whose
-`exec-status` is empty or not one of ok/partial/failed, whose numeric fields are not
-integers, or whose `--cost` arrives without `--basis`. The rejection names the field.
-
-**Two honest blanks, and no third option.** `NOT_MEASURED` means the worker could not measure
-it; `NOT_VISIBLE` means the runtime hides it. Both are legal in non-numeric fields only. **An
-estimate may never occupy a numeric field** — it goes in the note, labelled. A v2 worker
-reported *~120–140* tool calls against a true 213; that row is worse than a blank, because a
-blank is honest and a guess is evidence.
+After each batch the director writes ledger and batch rows. Read [references/measurement.md](references/measurement.md) before writing a row or changing tier routing.
 
 **`relay.py verify <project>`** audits the whole corpus: one line per invalid row (row number,
 field, why), then the KPI block from `nj-delegate` §0.15, exiting non-zero on any invalid row
 or breached trigger. **A task is not complete until its rows pass it.**
-
-**Batch row — calibration telemetry (v2).** One row per task, appended to
-`<project>/.agent-ops/batches.md` by `relay.py batch <project> <run-id> …`. The
-run-id is the TASK_ID; any flag not passed is written `NOT_VISIBLE` — never
-guessed.
-
-| group | fields |
-|---|---|
-| identity | `task-class`, `governance-version` (default `nj-governance-v4`) |
-| Lead | `lead-runtime`, `lead-tier`, `lead-effort` |
-| workers | `worker-count`, `peak-concurrent` — per worker (`runtime`, `tier`, `role`, tokens, retries, duration) is the ledger row above; `effort`, `ownership_scope`, `start_time`, `end_time`, `delegations` ride in the result JSON |
-| wakes | `lead-wakeups`, `wake-reasons` (§0.4 names), `invalid-status-wakeups`, `model-polls`, `lead-passes-while-active` |
-| parallelism | `parallelism-considered` y/n, `parallelism-used` y/n, `parallelism-reason`, `serial-deps` |
-| topology | `w2w-delegations` (expected 0), `nested-spawns` (illegal nested spawns, expected 0; `batch --spawns "sonnet>haiku@2,…"` computes it and a legal Sonnet→Haiku helper is not counted) |
-| v3 additions | `lead-defects`, `wake-ratio` (= lead-wakeups / worker-count, 2 dp, `NOT_VISIBLE` if either input is missing), `cascade-attempts`, `cascade-escalations`, `false-challenges` (a challenge the source did not support — counted so the challenge path cannot be gamed in one direction), `estimate-min` and `estimate-tokens` (the prediction made **before** the task ran, scored against the actual by `relay.py verify`; absent means no forecast was recorded, never zero) |
-| quality | `model-passes`, `verification-result`, `review-findings`, `escalations`, `duration-min`, `note` |
-
-What this runtime shows today: the `Agent` result gives `subagent_tokens`,
-`tool_uses` and `duration_ms` per worker (a total — cached / uncached / output /
-reasoning split is `NOT_VISIBLE`); the Lead's own token counters are
-`NOT_VISIBLE` from inside the session; wake counts and topology are counted by
-the Lead from its own turns and the workers' `delegations` field.
-
-- **Optimisations are proved, not asserted** (nj-delegate §12): baseline of the
-  same task class in this ledger; accept only if cost, context, frontier
-  attention, duplicate work or model calls fall **without** correctness,
-  testing, review, evidence or safety falling. Total input tokens alone is not
-  the metric.
-- An agent that needed rework **twice for the same cause** → write the lesson
-  through `nj-learn` into the skill that owns the subject, and update the brief
-  template.
-- Revise tier routing from the ledger: promote a class that keeps failing for
-  *capability*, demote one that never needed the tier. Rework rate for
-  environment-sensitive workflows is read on its own, never mixed with reasoning
-  failures.
-- `relay.py stale` finds result files older than 7 days — sweep them via
-  `nj-safe-delete` so a run-id's digest never mixes stale and current results.
 
 ## 6. Errors: two questions, then skip and mark
 

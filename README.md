@@ -124,6 +124,13 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.20.0
+
+Release: [v3.20.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.20.0).
+
+- 🔀 Works on Claude Opus and Sonnet 5.6, 5.5 and older. One command picks the generation: `python nj-kit/versions/switch.py use 5.6` (or `5.5`, `older`).
+- 🪶 Most skills load far fewer tokens: all public SKILL.md files together went from about 216,000 to about 129,000 tokens, and all descriptions from 27,840 to 13,600 characters (measured with `nj-kit/scripts/skill_budget.py`). Detail moved to reference files that are read only when needed.
+
 ## 🆕 What's new in 3.19.0
 
 Release: [v3.19.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.19.0).
@@ -327,7 +334,7 @@ Release: [v3.6.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3
 
 Release: [v3.5.3 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.5.3).
 
-- 🧭 **Subagent model per agent:** Opus orchestrates and picks Haiku 5.5 for mechanical, bounded work or Sonnet 5.5 for anything that needs judgement, passing `model` on every call. Default stays Sonnet; a failed Haiku gate moves once to Sonnet.
+- 🧭 **Subagent model per agent:** Opus orchestrates and picks Haiku for mechanical, bounded work or Sonnet for anything that needs judgement, passing `model` on every call. Default stays Sonnet; a failed Haiku gate moves once to Sonnet.
 
 ## 🆕 What's new in 3.5.2
 
@@ -488,59 +495,59 @@ All 38 come with the plugin. The kit installer adds 23 more (61 in all). Every o
 
 | Skill | What it does |
 |---|---|
-| [nj-method](nj-plugin/skills/nj-method) | Nader's default method for every request: analyse the ask, look up installed skills before improvising, plan with named checkpoints, execute, review against what was asked |
-| [nj-delegate](nj-plugin/skills/nj-delegate) | NJ Governance v4: the Lead (Opus) administers and decides, Sonnet leads build in their own worktrees, Haiku helpers do bounded mechanical work (depth 2, at most 20 agents counted, helpers required by the ITEMS rule) |
-| [nj-agent-ops](nj-plugin/skills/nj-agent-ops) | NJ Governance v4 (v3 briefs still accepted) transport under nj-delegate: telemetry refused at write time (relay.py), path claims that enforce single-writer, KPI audit via verify, results through files, one wake per batch, a low-effort interpreter spawned on a trigger |
-| [nj-supervise](nj-plugin/skills/nj-supervise) | How to brief a delegated worker and how to know it is actually working |
+| [nj-method](nj-plugin/skills/nj-method) | The owner's default method for every request: analyse, look up skills, plan with checkpoint files, execute, review |
+| [nj-delegate](nj-plugin/skills/nj-delegate) | NJ Governance v4 delegation: an Opus Lead decides, Sonnet leads build in worktrees, Haiku helpers do bounded work, under brief and telemetry rules |
+| [nj-agent-ops](nj-plugin/skills/nj-agent-ops) | NJ Governance v4 transport under nj-delegate (which owns roles and briefs): relay.py telemetry, single-writer path claims, KPI verify, file results, batch wakes |
+| [nj-supervise](nj-plugin/skills/nj-supervise) | Briefs delegated workers and detects parked, drifting or undercounting ones |
 | [nj-employee](nj-plugin/skills/nj-employee) | Works on the owner's other Windows PC like a remote employee: Claude stays signed in on the laptop only, the PC does the work over SSH and Tailscale, with real mouse, keyboard and screenshots |
-| [nj-one-terminal](nj-plugin/skills/nj-one-terminal) | Runs many shell commands in one terminal and one call instead of one process per command, and prints a short result for each, so a task costs fewer turns and tokens |
-| [nj-my-browser](nj-plugin/skills/nj-my-browser) | Works in the owner's own open Chrome or Edge, signed in as the owner, instead of a robot browser: reads the page, finds and presses controls, fills fields, scrolls like a reader |
-| [nj-handoff](nj-plugin/skills/nj-handoff) | Close a session by writing a handoff.md the next session reads first, instead of dragging degraded context through /compact |
-| [nj-learn](nj-plugin/skills/nj-learn) | Capture a lesson the moment work teaches one and write it where it will be read: the owning skill, CLAUDE.md, memory, or the nj-kit manifest |
-| [nj-wrapup](nj-plugin/skills/nj-wrapup) | Close a work session or a tested service end to end: discover what already exists, classify results through gates, file Bugs and Tasks with evidence (clean rows only, risky rows held), reconcile every count against Jira, register the work in nj-rank, and render the boss email (Arabic + English) and the QA-team message from the reconciled trace |
-| [nj-devil](nj-plugin/skills/nj-devil) | Adversarial critique of a plan, design, architecture or vendor choice before it is acted on: ranked objections, the assumption each attacks, the cheapest settling test |
-| [nj-security-review](nj-plugin/skills/nj-security-review) | Review third-party skills, plugins and MCP servers for prompt injection, concealment, permission bypass, self-installing hooks, credential access, exfiltration, obfuscation |
-| [nj-anti-sabotage](nj-plugin/skills/nj-anti-sabotage) | Stops a coding agent from damaging the project it is meant to help: faked "done", weakened or skipped tests, hard-coded expected values, swallowed errors, deleted code or files, bypassed gates, destructive git, rules lost after compaction, invented facts |
-| [nj-agent-halo](nj-plugin/skills/nj-agent-halo) | Only windows opened by NJ-QA carry the halo, a coloured edge and the crew member's type at the top, so a person can tell them apart |
+| [nj-one-terminal](nj-plugin/skills/nj-one-terminal) | Runs shell commands that do not depend on each other in one call with a short result each, hooks still applied |
+| [nj-my-browser](nj-plugin/skills/nj-my-browser) | Works in the owner's own open Chrome or Edge, signed in as them, not a robot browser |
+| [nj-handoff](nj-plugin/skills/nj-handoff) | Writes handoff.md to close a session so the next one reads it first, instead of /compact |
+| [nj-learn](nj-plugin/skills/nj-learn) | Records a lesson where it will be read: the owning skill, CLAUDE.md, memory or the nj-kit manifest |
+| [nj-wrapup](nj-plugin/skills/nj-wrapup) | Closes a session or tested service: files Bugs and Tasks with evidence, reconciles counts, registers in nj-rank, writes the boss email and QA-team message |
+| [nj-devil](nj-plugin/skills/nj-devil) | Critiques a plan, design, architecture or vendor choice before action: ranked objections, assumptions, cheapest tests |
+| [nj-security-review](nj-plugin/skills/nj-security-review) | Reviews third-party skills, plugins and MCP servers for injection, hidden hooks, credential access, exfiltration |
+| [nj-anti-sabotage](nj-plugin/skills/nj-anti-sabotage) | Catches coding-agent damage: faked done, weakened or skipped tests, swallowed errors, deletions, destructive git, via checks and a diff gate |
+| [nj-agent-halo](nj-plugin/skills/nj-agent-halo) | Marks NJ-QA browser windows, and no others, with a coloured halo and the crew member's type |
 
 **QA and Jira**
 
 | Skill | What it does |
 |---|---|
-| [nj-jira](nj-plugin/skills/nj-jira) | Open the owner's Jira, analyse a ticket into a report and an automation, file Bugs with evidence (screenshots, related Story, assignee), QA re-check our Bugs (verify -> comment + Done, or Re Opened) and keep the tracker |
-| [nj-jira-to-automation](nj-plugin/skills/nj-jira-to-automation) | Turn a Jira ticket (or a service's open Bugs) into a runnable automation: analyse into notes, check each on the portal, write one standalone test per note (jiraCheck / jiraSkipped / noteEnv), mark filed-request notes blocked, resume on a ticket, run once |
-| [nj-qa-pipeline](nj-plugin/skills/nj-qa-pipeline) | End-to-end QA pipeline that combines the Jira skills: Jira -> notes -> staging check -> acceptance report -> automation -> full route walks (one agent per service, extra agents per route share) -> Bug filing -> QA re-check -> tracker -> Docker + share + 7z |
-| [nj-automation-suite](nj-plugin/skills/nj-automation-suite) | Create an automation-tests folder (a portable, self-contained Playwright suite): layout, lib/paths.ts portability (env vars, auto-discovery, no absolute paths), HTML report + per-service Jira HTML, AI-RUN-NOTES.md, AGENT.md, PDFs (Thmanyah TrueType only), launchers, Docker image-only share, sweep-chrome, sign-in lock |
+| [nj-jira](nj-plugin/skills/nj-jira) | Works the owner's Jira: analyses tickets into reports, files Bugs with evidence, QA re-checks them, keeps the tracker |
+| [nj-jira-to-automation](nj-plugin/skills/nj-jira-to-automation) | Turns a Jira ticket or a service's open Bugs into runnable per-note Playwright checks (jiraCheck, blocked notes, resume) |
+| [nj-qa-pipeline](nj-plugin/skills/nj-qa-pipeline) | Runs a full plain-mode QA round: Jira notes, staging check, acceptance report, automation, route walks, Bugs, re-check, Docker share |
+| [nj-automation-suite](nj-plugin/skills/nj-automation-suite) | Scaffolds a portable, self-contained Playwright automation-tests folder: paths, HTML and PDF reports, launchers, Docker share |
 
 **Documents, charts and writing**
 
 | Skill | What it does |
 |---|---|
-| [nj-pdf-typography](nj-plugin/skills/nj-pdf-typography) | PDFs whose text stays real: selectable and searchable |
-| [nj-proofread](nj-plugin/skills/nj-proofread) | Proofread Arabic, English or bilingual text (SRS, official submissions, manuals, UI strings) |
+| [nj-pdf-typography](nj-plugin/skills/nj-pdf-typography) | Makes PDFs from HTML/CSS with real selectable text: embedded open fonts, headless Chrome, audit |
+| [nj-proofread](nj-plugin/skills/nj-proofread) | Proofread Arabic, English or bilingual text (SRS, ministry submissions, manuals, UI strings) |
 | [nj-workflow-diagram](nj-plugin/skills/nj-workflow-diagram) | Draw or fix an SRS workflow figure «مخطط سير العمل» from evidence: one box per element the model walks, left-to-right, an «إجراء» decision after any multi-exit task |
 | [nj-writer](nj-plugin/skills/nj-writer) | Writes narration and script words: commercials, e-learning, walkthroughs, podcasts, event/recruitment/investor pieces, Arabic or English |
-| [nj-impact-copy](nj-plugin/skills/nj-impact-copy) | House style since 17 Sept 2026: impact-first, metric-driven copy for commercials, captions, brag docs, release notes |
-| [nj-drafter](nj-plugin/skills/nj-drafter) | Drafts messages the way Nader writes them: emails, test-result messages, Jira Bugs, Tasks and comments, Mattermost posts, HTML Bug preview |
-| [nj-linkedin-reach](nj-plugin/skills/nj-linkedin-reach) | Evidence-tagged rules, cause-effect relations and a pre-publish checker for LinkedIn reach and real interaction: hooks, first line, endings, bait, comments from strangers, formats, Arabic posts |
-| [nj-site-audit](nj-plugin/skills/nj-site-audit) | Pre-ship site audit: privacy exposure, hygiene, policy claims versus third parties, page-observable security, and Group G search: SEO (indexing, hreflang, structured data, sitemap, Lighthouse, keywords) plus AEO/GEO (AI search bots allowed, quotable pages, GitHub metadata, AI-visibility measurement) |
-| [nj-chart](nj-plugin/skills/nj-chart) | Charts, dashboards and metric reports that read at a glance, in Arabic or English, light or dark, built on the Flint chart engine (MCP server `flint`) |
-| [nj-metabypass](nj-plugin/skills/nj-metabypass) | Reads Instagram or Facebook through the owner's own demo account the way a person would, so the account is not suspended |
+| [nj-impact-copy](nj-plugin/skills/nj-impact-copy) | Writes impact-first, metric-driven copy: bold anchor, separator, outcome with one true number |
+| [nj-drafter](nj-plugin/skills/nj-drafter) | Drafts messages the way the owner writes them: emails, test-result messages, Jira Bugs, Tasks and comments, Mattermost posts, HTML Bug preview |
+| [nj-linkedin-reach](nj-plugin/skills/nj-linkedin-reach) | Gives evidence-tagged LinkedIn reach rules and a pre-publish checker: hooks, endings, formats, Arabic posts |
+| [nj-site-audit](nj-plugin/skills/nj-site-audit) | Audits a site before shipping: privacy, exposed keys, headers, broken links, SEO and AI-search visibility |
+| [nj-chart](nj-plugin/skills/nj-chart) | Builds charts, KPI rows and dashboards on the Flint engine (MCP flint), Arabic or English, light or dark, offline too |
+| [nj-metabypass](nj-plugin/skills/nj-metabypass) | Reads Instagram or Facebook read-only through the owner's demo account in real Chrome at human pace, one agent at a time |
 
 **Audio, video and animation**
 
 | Skill | What it does |
 |---|---|
-| [nj-listen](nj-plugin/skills/nj-listen) | Give Claude ears: turn a meeting recording (audio or video, multitrack, minutes to hours) into who said what and when, locally, free and open source, no cloud |
+| [nj-listen](nj-plugin/skills/nj-listen) | Transcribes meeting recordings locally into who said what and when, built for Jordanian and Levantine Arabic mixed with English |
 | [nj-voice-clean](nj-plugin/skills/nj-voice-clean) | Clean and master spoken voice (voiceover, narration, podcast, reel) to broadcast loudness with ffmpeg only: the Premiere chain EQ, DeEsser, DeNoise, Compressor, Amplify, Limiter in one command |
-| [nj-narration](nj-plugin/skills/nj-narration) | Cast and engineer a TTS voice for any story: casting brief from the character, licensed sources, signal-only rubric, top 3 for the ear; direction sheet, pronunciation lexicon, reference prep, commissioned-talent consent; engine, caps, one take; edge clean, mastering chain, loudness, gates, healing |
-| [nj-music](nj-plugin/skills/nj-music) | Holds a bundled licence-cleared CC0 SFX library and music beds with cue presets, and sources from Openverse, Jamendo, Freesound, ccMixter, Wikimedia with licence, credit line and retrieval date per track |
-| [nj-director](nj-plugin/skills/nj-director) | Film direction (not agent delegation — see nj-delegate for that) |
-| [nj-animation-direction](nj-plugin/skills/nj-animation-direction) | Direct animation before anyone animates it: beat sheet with pressure arithmetic, blocking in numbers, shot list with character-acting briefs (objective, action, obstacle, thinking beat, end state), a gated animatic built from stills and scratch sound, review checklists, then hand-off rules for GSAP/HyperFrames, Rive state machines, Theatre.js and Remotion |
-| [nj-game-anything](nj-plugin/skills/nj-game-anything) | Turns a subject, a procedure or a set of rules into a playable browser game people learn by playing, with the open-source Game-Anything toolkit (HKUDS, MIT) in its own folder |
-| [nj-art-crew](nj-plugin/skills/nj-art-crew) | Raise animations, illustrations and screens to a high visual bar by launching one design crew per piece |
-| [nj-ui-motion-laws](nj-plugin/skills/nj-ui-motion-laws) | The 55 laws of UI motion and UX (Disney's animation principles applied to interfaces, plus Fitts, Hick, Miller, Doherty, Postel, Jakob, Von Restorff, peak-end, origin awareness, staggering, rubber banding, interruptible motion, frequency of use, the Gestalt laws of closure, figure-ground and connectedness, banner blindness, Parkinson's law, and Nielsen's usability heuristics: plain words, undo, error prevention and recovery, recognition over recall, shortcuts, minimalism, help; the Gestalt law of proximity, navigation patterns by job, scan patterns, a restrained palette and type scale, and the operating system's keyboard, permission and notification screens as part of the flow; control choice by option count, persistent field labels, contrast for controls, elevation only for what floats, metric-card anatomy, the submenu safe triangle, an unusable control that says why, state that survives navigation, close versus back, exits shorter than entrances, and goal-gradient progress) as build rules with numbers, a before/after for each, and motion_lint.py that fails slow, linear or unguarded CSS motion |
-| [nj-usermanual](nj-plugin/skills/nj-usermanual) | The method and a gate for narrated, bilingual (Arabic/English) user-manual videos and PDFs made from one flow definition that drives the real web app (bring your own recording engine), with a live pointer and highlight synced to the narration, one-take TTS in a registered voice style, and masking checked by machine |
+| [nj-narration](nj-plugin/skills/nj-narration) | Casts and engineers a TTS voice: casting brief, licensed sources, lexicon, direction sheet, mastering, gates |
+| [nj-music](nj-plugin/skills/nj-music) | Supplies licence-cleared music beds and CC0 SFX with cue presets and credit lines |
+| [nj-director](nj-plugin/skills/nj-director) | Directs the picture of a 30-90 s film: timed beat sheet, speech or silence per beat, camera plan, end card |
+| [nj-animation-direction](nj-plugin/skills/nj-animation-direction) | Directs an animation before it is animated: beat sheet, blocking, shot list, acting briefs, animatic, hand-off to GSAP, Rive or Remotion |
+| [nj-game-anything](nj-plugin/skills/nj-game-anything) | Turns a subject, procedure or rules into a playable browser learning game (Game-Anything toolkit) |
+| [nj-art-crew](nj-plugin/skills/nj-art-crew) | Raises animations, illustrations and screens to a high visual bar with one design crew per piece in its own worktree |
+| [nj-ui-motion-laws](nj-plugin/skills/nj-ui-motion-laws) | Applies 55 UI motion and UX laws as build rules with numbers, plus a CSS motion linter |
+| [nj-usermanual](nj-plugin/skills/nj-usermanual) | Gives the client-free method and gate for narrated Arabic/English user or staff manual videos and PDFs from one flow driving a web app |
 
 <!-- skills:end -->
 

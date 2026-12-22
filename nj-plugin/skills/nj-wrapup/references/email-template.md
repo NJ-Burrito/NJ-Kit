@@ -34,3 +34,7 @@ No trace, no Jira counts: `title{ar,en}, date, done[], outputs[], open[], needs[
 
 ## Reply in chat
 Verdict card (counts from the trace) -> held-row table -> paths. The two email texts are pasted in code blocks, one per language, because the owner forwards them as they are; the same texts are saved as `.txt` on the Desktop.
+
+## Step 8 of SKILL.md
+
+8. **Outputs and QA message** (when the walk produced outputs) `[HABIT]` + `render.py`: store per the outputs hook; each file gets one verdict word: print / print with the known defect (+ key) / do not print. Only final-stage outputs of requests filed in this session qualify; drafts, previews and other sessions' files never. The coworker's QA rule and who sends the message are in the profile.

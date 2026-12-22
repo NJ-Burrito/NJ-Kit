@@ -1,6 +1,6 @@
 ---
 name: nj-supervise
-description: How to brief a delegated worker and how to know it is actually working. Use whenever spawning subagents or teammates for a batch of units - audits, sweeps, per-service fixes, migrations, any fan-out. Covers the brief's mandatory clauses, the four checks that detect parking/drift/undercount, and the director's own estimate discipline. Triggers - delegate this, run workers on each X, fan out, how do I know the agent is working, worker KPI, the agent says running but nothing happens, my estimate slipped.
+description: 'Briefs delegated workers and detects parked, drifting or undercounting ones. Holds the brief clauses and checks; nj-delegate owns the governance roles. Use ONLY when the owner names nj-supervise.'
 ---
 
 # Supervising delegated workers

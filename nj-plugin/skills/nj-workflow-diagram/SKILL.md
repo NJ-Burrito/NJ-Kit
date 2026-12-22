@@ -16,18 +16,7 @@ every time, which is the only property that makes a diagram reviewable at all.
 A hand-tuned figure is out of date the moment the service changes and nobody
 can tell by looking.
 
-## Standard v5 summary (2026-09-15)
-
-Example (PROJ project; other projects substitute their own standard): the current figure rules for the 8 in-scope PROJ services are consolidated in
-`artifacts/srs/PROJ/srs-standard-v5.md` §3 — starts at «إرسال الطلب», compact
-style (box ≥ 21.5 mm), derived from the service's own Flowable model, one
-connected forward chain (no island/dangling/doubled edge), the solid black
-`#44433F` spine that never dashes even for an unwalked stage (unobserved is
-the box's tint/outline only), returns as their own lanes with one «إعادة
-تقديم الطلب» bubble, no invented boxes, every edge labelled, full-size row
-wrapping, and the legend line naming each class — with the gate that enforces
-each rule. Read that file's §3 for the one-page version; the sections below
-are the full evidence and history behind it.
+**Project standard:** read [references/project-standard.md](references/project-standard.md) before drawing a figure for one of the PROJ services; other projects substitute their own standard.
 
 ## The three rules that outrank everything
 
@@ -68,16 +57,7 @@ Every diagram bug this project has shipped was one of these being broken.
    the first he met as «a direct black arrow». The caption is «إعادة الإرسال» /
    «إتمام الطلب», read off the struck applicant row, never composed.
 
-There used to be another — «nothing is scaled down to fit», with a 7 pt floor
-and a rule that a figure which would not fit *carries less*. **Both are gone**,
-at the client's instruction, 2026-09-07: «better the diagram and make it more
-readable; you can change the sizes of the fonts and the bubbles, don't follow
-the size rule … size the figure as much as you want since we can zoom.» The
-drawing is a vector with whatever intrinsic size it needs, scaled onto one A4
-landscape page. Nothing is dropped from the chart to make it fit. What is
-searched is the **shape** of the drawing, not its content — see «One page, by
-proportion» below.
-
+Nothing is dropped from the chart to make it fit. Read [references/layout-sizing.md](references/layout-sizing.md) when a figure does not fit or a row wrap is being decided.
 
 ## References
 
@@ -142,32 +122,7 @@ spine stays short. None of it changed; only the location did.
    disposition (`not-a-stage`, reason «مرحلة سابقة لإرسال الطلب») so that
    «decided against» is still told apart from «went missing».
 
-2. Cut the chain into **grid rows**, balanced (25 over 4 is 7+6+6+6, never
-   7+7+7+4), every row running left → right; the wrap is an explicit arrow, not
-   a lettered ring.
-3. Columns are **shared by every grid row**, so the gaps between them are clear
-   vertical strips from the top of the drawing to the bottom.
-4. Terminators hang in a **band below** the chain; the applicant's rework task
-   and the endings it reaches sit in a **band above** it, each at the column its
-   own traffic averages out at.
-5. Between the bands and the line lie **channels** — horizontal corridors that
-   contain no shapes at all.
-6. Every horizontal run of every connector takes a **lane in a channel**; every
-   vertical run takes a **lane in a gutter**. A lane is granted only when
-   nothing on it already holds that extent.
-7. So a connector is: port → stub → channel lane → gutter lane → channel lane →
-   stub → port; adjacent stages on one grid row skip all of it and run straight.
-8. Geometry and routing settle **together** — the corridors decide how wide the
-   gutters are, which decides where the shapes stand, which decides the
-   corridors. Take the largest count seen; it converges in three passes.
-9. Two stubs can still land in one column, because a stub is anchored to its
-   shape and has no lane to choose. So the router **measures its own output**
-   for runs within 6 px of each other and pushes a port aside until there are
-   none.
-10. Labels last, against the finished drawing: the midpoints of the edge's own
-    segments, longest first, offset to either side; the first rectangle that
-    clears every shape, every caption and every **other** connector wins. A
-    caption may stand on its own line, with a knockout, and on nothing else.
+Items 2–10 (grid rows, bands, channels, lane routing and label placement) are in [references/layout-algorithm.md](references/layout-algorithm.md): read it before changing the layout or routing code.
 
 ## Build order
 
@@ -214,99 +169,16 @@ and they are not things a gate can ask: **can a reader follow the main path
 end to end; spot every return; tell a human task from a system one; tell a path
 somebody has walked from one only the model claims; and read every label.**
 
-`ledger-check.mjs` also prints the ledger as a table — element | Flowable |
-old SRS | walk | back office | disposition — which is the per-service audit to
-hand a reviewer.
-
-`flow-fidelity.mjs` gained a check for the **assignment step** on 2026-09-07.
-Every `serviceTask` is a node and was always counted; the round-robin
-assignment is not a node — the model states it as
-`flowable:assignee = ${…getAssigneeRoundRobin(…)}` on a userTask — so there was
-nothing for a node check to count, and the figure's synthetic `route-<task id>`
-box was checked by nobody. It now requires that box **and** the same step in
-chapter 3 and chapter 6, because a stage is not only a shape: «التوزيع الآلي»
-was on the sheet the whole time it was missing from chapter 6.
+Read [references/gates.md](references/gates.md) when a gate fails, before reading its crossing count (check it even when every gate is green), when you lint a standalone `flow.json`, or when a flow derived from an old SRS has an empty `onward`.
 
 **`--from 1`, not `--only 3`**, whenever a walk, a control dump or the caption
 dictionary has changed: the applicant rows, the verify gates and the desk
 subtitles are all decided in stage 2, and re-rendering checkpoint 3 keeps the
 old ones.
 
-The gate reads back the rectangle the generator declared for every shape and
-caption (`data-el` / `data-box`) and every connector's own path
-(`data-el="edge"` / `data-from` / `data-to` / `d`), and fails on:
-
-- **overlap** — two solid things sharing space;
-- **crossing** — a connector through a box, or through a caption that is not
-  its own;
-- **alongside** — two connectors **parallel within 6 px** for any distance worth
-  seeing. This is the fault the eye reads as one thick line, and the reason a
-  return stops being independent;
-- **outside** — anything drawn beyond the frame.
-
-It **counts, and does not fault, right-angle crossings**. A chart with skips and
-returns cannot be planar; a reader has followed a right-angled crossing since
-the first flowchart. What they cannot follow is two lines running together. If
-the count runs away — past about two per connector — the layout has gone wrong
-even though the gate is green, so read the number.
-
-`scripts/check-flow.mjs` still lints a standalone `flow.json` for structure: a
-branch pointing at a row that does not exist, a decision with no alternative
-answer, a duplicate node id, an end node with no tone, a node with no lane, an
-empty or `-` label, an untranslated action key, a label long enough to have been
-truncated.
-
-**An absent `onward` is an error; an empty one is a decision.** A flow derived
-from an old SRS with no walk behind it deliberately sets `onward: ''` — no
-screen has been seen, and captioning that edge «موافقة» would invent a button.
-That is correct, and the linter warns rather than fails, on the condition that
-an open question names the gap.
-
-
 ## Any other diagram (architecture, sequence, org chart, timeline)
 
-This skill builds one kind of figure. For every other kind there is no house
-builder, and these four checks are the floor (2026-09-20, adapted from
-cathrynlavery/diagram-design @ dc1ace4, MIT, `SKILL.md:143-160, 352-409, 445-475`;
-its fonts and palette are not imported — the project's tokens apply):
-
-- **Refuse the defaults by name**: dark background with cyan or purple glow,
-  drop shadows, three equal-width summary cards, identical boxes that erase
-  hierarchy.
-- **One grid.** Node widths, gaps, padding and radii all come from a 4 px grid;
-  a measurement off the grid is a fault, not a style.
-- **Complexity budget: 9 nodes, 12 arrows.** Above 9 nodes it is two diagrams.
-- **Remove test before shipping**: would a table or a paragraph do the job — then
-  do not draw; can a node, an arrow or a label be removed or two nodes merged
-  without losing meaning — then remove it; accent colour on at most 2 elements;
-  the legend covers every type used and nothing else; the `<svg>` carries
-  `role="img"` with a filled `<title>` (first child) and `<desc>`.
-
-### Mermaid for the other diagrams (since 2026-10-01)
-
-For an architecture, sequence, ER, state or timeline diagram **drawn from code**,
-write Mermaid text from the code and render it with `mmdc` (@mermaid-js/mermaid-cli
-12.0.0, MIT, global npm — run `mmdc --version` before briefing a build that needs it;
-it was missing on this laptop on 2026-10-15 and a build agent silently shipped the
-diagrams as code blocks; `npm i -g @mermaid-js/mermaid-cli@12.0.0` fixed it). The hand-built workflow figure above stays authoritative
-for the workflow figure: Mermaid does not replace it, and the four checks above still apply.
-
-(`$SKILL_DIR` = this skill's folder.)
-
-```
-mmdc -i d.mmd -o d.svg -c "$SKILL_DIR/mermaid/mermaid-config.json" -C "$SKILL_DIR/mermaid/mermaid.css" -b "#F3F8F9" -s 2
-```
-
-Config `mermaid/mermaid-config.json` carries the brand palette (from `brand/tokens.json`);
-`mermaid/mermaid.css` loads Thmanyah Sans via `local()` (installed font) or from `mermaid/fonts/` (copy `thmanyah-sans-Regular.w400.woff2` and `thmanyah-sans-Bold.w700.woff2` there, e.g. from ACME `brand/fonts/thmanyah/`; not shipped, licence). With neither, text falls back to sans-serif.
-Extension `.png` or `.pdf` gives those. The fonts are referenced, not embedded: do not
-paste an SVG that embeds them into anything public (licence: no redistribution).
-**Arabic caveat:** labels render joined and in Thmanyah, and an all-Arabic diagram
-works with `flowchart LR`, the only allowed direction (the owner 2026-11-02: every diagram runs from the top left to the bottom right, in any language). Mixed Latin and Arabic in one label follows the bidi
-algorithm, so check word order. Edge labels sit on the line, so `visual_gate`'s
-overlap check flags them: run it on the SVG wrapped in minimal HTML, and read overlap
-hits on edge labels as inherent, not a fault. Smoke outputs and notes:
-ACME `documentation/10-Instagram-Reels-Review/mermaid/mermaid.md`.
+Read [references/other-diagrams.md](references/other-diagrams.md) before drawing one. Every diagram runs left to right in any language (`flowchart LR` only).
 
 ## When someone says "the diagram is wrong"
 

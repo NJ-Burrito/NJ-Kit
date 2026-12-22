@@ -1,6 +1,6 @@
 ---
 name: nj-motion-deck
-description: 'Animated slide decks with Remotion: references → triage → style pick → devil rounds → build. One motion clip per slide in an autoplay PPTX, plus a real-text PDF twin, Arabic RTL and English. Triggers: animated slides, motion deck, Remotion slides, remake this deck beautifully, عرض تقديمي متحرك.'
+description: 'Builds animated slide decks in Remotion: autoplay PPTX with a motion clip per slide plus real-text PDF, Arabic or English. Use for motion deck, animated slides (standalone films: nj-multimedia). عرض تقديمي متحرك'
 ---
 
 # Motion decks with Remotion
@@ -13,11 +13,7 @@ and the line is gone. **The look for any deck comes from that deck's own
 components, palette or copy.** The reliability still comes from the gates in the
 build pipeline; most of what makes a deck "ugly" is skipping one of them.
 
-**Worked example (front stages + build):**
-`<your-project>\artifacts\research\kac-sentinel\v4\` (refs/, board/,
-devil/) and `delivery\kac-recurrence-map\deck-v4\` — read `v4/board/STYLE-DNA.md`
-and `v4/devil/devilB.md` before touching a new deck's storyboard; they show what a
-completed stage 2–6 pass looks like, not what to copy into the new deck.
+**Worked example:** read [references/worked-example.md](references/worked-example.md) before writing a new deck's storyboard.
 
 ## Stages 0–6: references to an approved storyboard
 
@@ -34,24 +30,7 @@ reads — do not carry a decision forward only in conversation.
 | 5 | Storyboard + styleframes | `board/STYLE-DNA.md` (the one page a builder reads before a slide) + `board/storyboard.md` (per-slide layout, text, motion, RTL) + 4 representative styleframe PNGs | STYLE-DNA cites `brand/tokens.json` for every colour/type value; styleframes pass `visual_gate.mjs` |
 | 6 | Approval | the owner reviews the storyboard + styleframes ("rehearse, then approve" — `~/.claude/CLAUDE.md`), **unless he has explicitly delegated approval for this run** (e.g. asked for a finished result overnight while asleep) — then a second devil round (`devil/devilB.md`) stands in as the approval proxy, scored against the brief's own gates (theme/graphics/animation/flow/pitch/evidence/Arabic), with a mandatory fix list | the owner's go, or devilB's `BUILD-WITH-FIXES` / `REWORK` verdict, on file before stage 1 of the build pipeline below starts |
 
-**Laya inside its envelope only.** Style-bucket triage is an 8-option classification
-over free-text descriptions — read `nj-laya/SKILL.md`'s decision table first. It is
-right at the edge of Laya's ADOPT-NARROW envelope (≤10 options); measured on kacs-v4
-(2026-09-25) it scored 0.40 on 15 hand-labelled refs, so it failed its own gate and
-the ECONOMY tier did the full triage. That is the expected outcome, not a bug to chase — run the
-Laya gate anyway each time, because a cheap check that fails fast is still cheaper
-than skipping straight to the ECONOMY model on faith. Never let Laya's raw bucket assignment reach
-a slide un-reviewed (nj-laya rule 2: suggest-only).
-
-**Pinterest.** Primary route is `nj-pinterest` — a headed Playwright browse on
-The owner's own signed-in profile, under his verbal, personal, non-transferable
-permission from Pinterest HQ ("verbal, nothing in writing"). `scripts/pinterest_search.py`
-+ `scripts/PINTEREST-SETUP.md` (the API route) still ship in this skill as the
-second path: the owner registers the Pinterest app and drops the token himself
-(`credentials/pinterest.env`, gitignored) — a worker or the Lead never creates the
-account either way. Without either route available, stage 0 falls back to free
-public sources; the API script exits 3 with that instruction rather than failing
-silently.
+**Laya and Pinterest:** read [references/sourcing.md](references/sourcing.md) before running stage 0 or 1. Never let Laya's raw bucket assignment reach a slide un-reviewed, and an agent or the session never creates the Pinterest account.
 
 ## The build pipeline (stage 7 on): checkpoints are files
 
@@ -117,29 +96,9 @@ Reusing a rejected deck's look was exactly how deck-v3 landed at −3/10.
    `kit-qa-example.tsx`), and give only `≤` an Arial fallback, where the project
    accepted that.
 
-## Traps already paid for: do not rediscover them
+## Traps already paid for
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| PowerPoint says "the file is corrupt" after you add autoplay | Hand-written `<p:timing>` with a `<p:video>` media node | Let PowerPoint write it: `scripts/postprocess-deck.ps1` (COM: MediaPlay effect "with previous" plus a fade transition). Never hand-edit timing XML. |
-| `addMedia() cover value lacks a base64 header` | pptxgenjs wants the poster as a data URI | `'data:image/png;base64,' + fs.readFileSync(png).toString('base64')` |
-| `remotion still --image-format=pdf` fails | Remotion 4.0.528 has no PDF still | Build the PDF twin from `templates/pdf/`: the same components render as plain DOM at their last frame (`FrameOverride`), Chrome prints them with `--print-to-pdf`, and the text stays real |
-| PDF pages are cropped or shifted | `@remotion/player`'s `<Thumbnail>` mis-scales in print | Don't use Thumbnail for print. Use `FrameOverride` with direct rendering. |
-| `useCurrentFrame() can only be called inside a composition` in the PDF | `AbsoluteFill` and `Img` in 4.0.5xx read the timeline | Use `Fill` (a plain div) and `Pic` (Img in video, img in PDF) from `theme.ts` |
-| pypdf returns scrambled Arabic | pypdf's bidi handling | Use poppler (`pdftotext`, `pdffonts`, `pdftoppm`) only. The winget copy is under `%LOCALAPPDATA%\Microsoft\WinGet\Packages\oschwartz10612.Poppler*` |
-| Wrong picture on a slide | A screenshot was cropped from the wrong file index | Read the image you crop, and name crops after what they show |
-| Arabic deck shows the wrong charts | The Arabic JSON carried different figure ids from the English one | Figure ids are layout, not words. Map them from the language whose headings they match, and log it. |
-| Clips fail to bundle halfway through a batch | `npm i` ran while the renders were running | Install everything before the batch starts |
-| LibreOffice and pdftoppm are missing, so there's no visual QA | Not installed on this machine | Export slides with PowerPoint itself: `Presentations.Open(...).Slides(i).Export(png)` |
-| Contrast fix values are wrong in a report | The ratio was guessed | Compute every ratio with `gates.py contrast`, and never write one from memory |
-| `laya_ask.mjs` runs but its `main()` never fires on Windows | `import.meta.url === 'file://' + argv[1]` never matches Windows path formatting (backslashes, missing leading slash) | Compare against `pathToFileURL(process.argv[1]).href` instead (fixed in `nj-laya/scripts/laya_ask.mjs`, kacs-v4 2026-09-25) |
-| A stale clip, rendered before a code fix, ships silently | The PPTX build reused `clips/<ID>.mp4` without checking it was built from the current source | Before building the PPTX, compare every clip's mtime against the newest file under `remotion/src` and re-render anything older. 4 stale clips shipped once on deck-v4. |
-| `visual_gate.mjs` looks clean past the first few slides | It stops counting at 5 overlap failures, so every slide after the first bad one is never checked | Run an uncapped overlap probe (`scripts/overlap_probe.mjs`) across every slide, or gate per slide instead of per batch |
-| The repo root `package.json` changes underneath a deck build | `npm install` run inside a scratch subfolder walked up and found the repo root instead | Install with `npm install --prefix <project folder>`. Never `git checkout` root files to "undo" it — that discards whatever else changed there since. |
-| A python process the deck build didn't start gets killed | `taskkill /IM python.exe` kills every python process on the machine, not just the one this build launched | Stop servers by the PID you recorded when you started them, never by image name |
-| A worker declines "build the whole deck" as too large | Nothing bounds the ask | Brief the build as checkpoints: CP1 scaffold + 2 slides + the full rehearsal chain (words→glyphs→scene→still→clip→PDF→PPTX end to end on 2 slides); CP2 core slides; CP3 backups + credits + all stills; a devil look at the CP3 stills; then the full render |
-| A STANDARD builder's visuals score 3–6/10 against the storyboard | Matching a storyboard's exact layout and motion under judgement, not just building it, is a FRONTIER-tier call | Escalate the visual fix pass to FRONTIER in writing (`CAPABILITY_LIMIT`), don't re-run the same tier hoping for a better roll |
-| The PDF twin's page count doesn't match the PPTX's clip count | The PDF prints one page per *slide*; the PPTX has one clip per *click step*, and some slides (S04-style) have several | Expected, not a bug — state both counts in the report so nobody "fixes" the mismatch |
+Read [references/traps.md](references/traps.md) before the first build step and whenever a build, render, PDF or PPTX step misbehaves. Three of them apply before you would think to look: never hand-edit PowerPoint timing XML, stop servers by the PID you recorded and never by image name, and install npm packages with `npm install --prefix <project folder>`.
 
 ## Commands
 
@@ -171,7 +130,7 @@ python <pptx skill>/scripts/office/validate.py out/deck_AR.pptx
 
 - Every gate line is in the report, quoted — including the stage 0/1 gates (refs row
   count, Laya accuracy, which classifier's buckets shipped).
-- The local HTTP server, headless Chrome and any PowerPoint COM instance you started are stopped (`relay.py sweep`).
+- The local HTTP server, headless Chrome and any PowerPoint COM instance you started are stopped.
 - Say which approved words were **not** touched, and which layout facts you changed (figure ids, axis direction).
 - Name the devil verdicts on file (devilA, devilB or the owner's own approval) and whether every mandatory edit was applied.
 - Name the output paths. An old deliverable is never overwritten; the new build goes into a new folder.

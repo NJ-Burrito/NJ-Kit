@@ -1,6 +1,6 @@
 ---
 name: nj-jira
-description: 'Open the owner''s Jira, analyse a ticket into a report and an automation, file Bugs with evidence (screenshots, related Story, assignee), QA re-check our Bugs (verify -> comment + Done, or Re Opened) and keep the tracker. Triggers: jira ticket, analyse this ticket, file a bug, post a jira bug, QA re-check, jira tracker, open bugs harvest, UAT notes email, UAT preview, file the notes'' bugs. Arabic: تذكرة جيرا، حلّل التذكرة، افتح بلاغ Bug، أعد فحص QA، تتبع التذاكر، حصاد البلاغات المفتوحة، ملاحظات جلسة قبول المستخدم.'
+description: 'Works the owner''s Jira: analyses tickets into reports, files Bugs with evidence, QA re-checks them, keeps the tracker. Use for ticket or bug work and UAT notes (per-note tests: nj-jira-to-automation). حلّل التذكرة، افتح بلاغ Bug، أعد فحص QA'
 ---
 
 # nj-jira: read, file, re-check, track
@@ -25,23 +25,13 @@ Default to REST for read/write, UI only for evidence pictures. If the suite has 
 
 **UAT notes email (client "ملاحظات جلسة قبول المستخدم") -> `references/uat-notes-standard.md` is the default (the owner 2026-10-22):** intake by screen, Tasks first, HTML preview, results, Bugs, close-out. Tools: `scripts/uat_preview.py` (data -> notes.md + preview.html + `bugs-<svc>.json`), `scripts/file_bugs.py`, `scripts/task.py`; all take `--dry-run` where they would call Jira. Do not improvise a second layout.
 
-## 2. Analyse a ticket (report + automation inputs)
-1. Fetch the ticket (`expand=renderedFields,changelog`): description, EVERY comment (date + author), EVERY attachment (images: read each one).
-2. Write `notes.md`: each distinct note `N1..Nn` = short title, verbatim Arabic line, source (`KEY · date · author`), what "fixed" looks like on screen, testable on staging yes/no and why (dropped / no-action notes are never "untestable": label `DROPPED` or `NO SYSTEM CHANGE` with ticket, comment id, author, date, quote; still check them; see nj-qa-pipeline §1b). Count before writing: none dropped, none merged silently. Conflicts table at the end.
-3. Check each note ONCE on the live portal (staging) -> `latest-ticket.json` (verdict `fixed | not-fixed | blocked | dropped | no-system-change | cannot-test`, evidence paths). Skill `nj-jira-to-automation` turns the notes into runnable checks.
-4. Report: verdict + chips first (`3 ❌ · 5 ✅ · 2 محجوب`), red first, one card per note, a «الخطوة التالية» line per card, evidence collapsed.
-
-## 3. Harvest rule (standard run, the owner/boss 2026-10-11)
-- Scope: **Bugs of the service only**, status **To Do / In Progress / In QA**, found by ONE JQL, **no link depth** (no root, no parent/child walk, no related-of-related). Done / Not Bug / Closed are not counted. **Our own filed Bugs count while they are open.**
-- Keep a hit only if it is about THIS service (card title, route, screen); list the excluded ones and why. Zero hits is a valid result: say so, write no checks.
-- JQL shape: `project = <KEY> AND issuetype = Bug AND status in ("To Do","In Progress","In QA") AND (summary ~ "\"t1\"" OR text ~ "\"t1\"" ...)` over the service's terms (Arabic title variants, route slug, request-type code).
-- Old deep harvests (depth 3, `root`/`keepKeys`) are retired: recycle their folders when re-harvesting.
+## 2. Analyse a ticket, and 3. Harvest
+Read [references/analyse-harvest.md](references/analyse-harvest.md) before analysing a ticket into notes, a report or automation inputs, and before any harvest of a service's open Bugs.
 
 ## 4. File a Bug (with evidence)
 **Description carries no metadata (owner, 2026-10-19):** no Priority, Severity, Labels, Assignee, related tickets or Environment/build lines, and no «Related» or «Severity / priority» section in a Bug body; they are Jira fields and links only (`references/bug-template.md`).
 
 **Environment is always set (the owner 2026-10-12):** one Bug per defect, checked on every environment; the Jira **Environment** field names where it fails (`QA + Staging`, `QA (Staging correct)`, …) and labels `env-qa` / `env-staging` match. Never leave it empty — an empty field reads as "QA only".
-Dedupe FIRST, in this order; stop at the first hit and record the reason:
 Dedupe FIRST, in this order; stop at the first hit and record the reason:
 0. the behaviour is listed in `references/<project>.md` § «Known not-a-bug / field behaviour» -> «ليست خللاً» (check the list; never file against a listed behaviour; never generalise a field behaviour from one field to another — verify each field on the live portal before filing a missing-verify/pledge Bug.)
 1. one of OUR Bugs covers it (tracker `tickets.json`) -> «مُبلَّغ سابقاً»
@@ -67,10 +57,9 @@ For each of OUR Bugs whose current status is In QA / Ready for QA / Resolved and
 - **not fixed / partial** -> Arabic comment (what is wrong, steps, expected vs actual) + screenshot, then Re Opened, assignee unchanged;
 - **blocked by data** -> comment only.
 Transition ids differ per workflow: GET `/transitions` first (your project profile (`references/<project>.md`, written by you, not shipped) lists this project's).
-
 ## 6. Tracker (end of EVERY Jira step)
 `npm run jira:track` refreshes `reports/jira-tracker/{index.html,tracker.md,latest.json}`, appends status changes to `history.jsonl`, grouped **directorate -> service**. The page the owner reads is the nj-rank combined preview (tab «Jira Bugs», `<NJ-Rank-root>\preview.html#bugs`), refreshed by `npm run jira:track`; the old `reports/jira-tracker/index.html` is kept only for the share copy. Never end a lookup, filing or re-check without it.
-**Not-a-bug rule (owner, 2026-10-22, permanent, in the generator):** a ticket whose status OR resolution matches not a bug / won't fix / rejected / invalid / works as designed / by design / «ليس خطأ» / «ليست مشكلة» / «مرفوض» renders sorted first with a thick red halo, the chip «🚫 ليس Bug», and a block with the transition author (changelog), date and their latest comment (`notBugOf` in `tools/jira-tracker/core.ts`; mirrored in `nj_rank.py`).
+**Not-a-bug rendering:** the tracker generator marks rejected tickets; read [references/analyse-harvest.md](references/analyse-harvest.md) before changing that rendering.
 
 ## ADHD output (every file this skill writes)
 Verdict + count chips first; red first; one idea per card; icon + word per state (never colour alone); detail collapsed; a «الخطوة التالية» per item; sticky TOC on long HTML; section tabs + page numbers in PDF; <= 70ch lines.

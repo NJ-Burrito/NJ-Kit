@@ -1,6 +1,6 @@
 ---
 name: nj-safe-delete
-description: 'Delete files and folders to the operating system''s recycle bin instead of destroying them, so anything removed can be restored. Use for every deletion: rm, Remove-Item, del, fs.rm, shutil.rmtree, cleanups, delete the stale artifacts, remove that folder.'
+description: 'Deletes files and folders to the recycle bin so they can be restored. Use for every deletion: rm, Remove-Item, del, fs.rm, shutil.rmtree, cleanups, remove that folder.'
 ---
 
 # Nothing is deleted permanently

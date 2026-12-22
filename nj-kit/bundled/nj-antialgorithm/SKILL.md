@@ -1,6 +1,6 @@
 ---
 name: nj-antialgorithm
-description: "Stops the safe, average first pick in open creative choices: names, ideas, story, slogans, visual style, layout, posters, UI. Not for code, bug fixes, choices the user made or fixed-form texts. Use on 'too generic', 'boring', 'typical AI', 'cliche'."
+description: 'Stops the safe, average first pick in open creative choices: names, ideas, slogans, visual style, layout. Use on too generic, boring, cliche; not for code, bug fixes, the user''s own choices or fixed-form texts.'
 ---
 
 # antialgorithm

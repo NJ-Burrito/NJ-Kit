@@ -1,5 +1,7 @@
 # Motion engines — which one draws a scene
 
+Contents: `[engine: svg]` — GSAP + SVG · `[engine: manim]` — Manim Community · `[engine: theatre]` — Theatre.js, in-page · `[engine: remotion]` — Remotion + Tailwind, pre-render.
+
 Source: a four-row table the owner brought on 2026-09-21 (Theatre.js, Remotion + Tailwind,
 GSAP + SVG, Manim). Each was judged against the standing rules: free besides Claude
 tokens, runs on the CPU-only laptop, fits the HyperFrames pipeline, costs no extra
@@ -201,3 +203,20 @@ one Arabic string `"قرار"` in the house Thmanyah Bold WOFF2, 2 s composition
 in HTML. Never the film's default template, never a port of the existing
 `templates/film.html`. Remotion Lambda / Cloud Run are cloud, paid, and out of
 scope — this is the local-render path only.
+
+**The engine is chosen here, per scene, and nowhere else.** No tag means HTML +
+GSAP. A scene whose `Visual Description` starts with `[engine: svg]` (logo intro,
+an icon that draws or morphs), `[engine: manim]` (a diagram that explains: nodes,
+flows, axes), `[engine: theatre]` (one hand-curved hero move), or `[engine:
+remotion]` (a data-driven template scene, many rows, same layout) is built the
+way `reference/motion-engines.md` says. Tag a
+scene only when the default would cost real hand-placing; most films need none
+of the four. Remotion's licence is confirmed for Acme's headcount —
+`reference/motion-engines.md` has the record; re-check if headcount changes.
+
+The engine pre-stage (when `engines:` is non-empty) is its own ledger row,
+`GO engines`, run before stage 0 and NOT counted against the numbers above.
+
+Once, before stage 0, for engines PROJECT.md § 10 names in `engines:` (fallback:
+none) — run each install line from `reference/motion-engines.md` Needs-on-PATH.
+Nothing installs after this (see Not in this process).

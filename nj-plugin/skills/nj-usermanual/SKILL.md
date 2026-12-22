@@ -1,6 +1,6 @@
 ---
 name: nj-usermanual
-description: The method and a gate for narrated, bilingual (Arabic/English) user-manual videos and PDFs made from one flow definition that drives the real web app (bring your own recording engine), with a live pointer and highlight synced to the narration, one-take TTS in a registered voice style, and masking checked by machine. Use for a user manual, staff manual, walkthrough or training video of a web portal; narration for a screen recording; cursor, pointer or highlight sync; a leaked value in a frame; fixing a manual's PDF or video without re-recording. Arabic: دليل المستخدم، فيديو الشرح، التعليق الصوتي، المؤشر، التظليل، إخفاء البيانات.
+description: 'Gives the client-free method and gate for narrated Arabic/English user or staff manual videos and PDFs from one flow driving a web app. Use for manuals, walkthroughs, pointer sync, masking. دليل المستخدم، فيديو الشرح، إخفاء البيانات'
 ---
 
 # nj-usermanual

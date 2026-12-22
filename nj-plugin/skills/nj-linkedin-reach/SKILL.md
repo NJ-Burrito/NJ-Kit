@@ -1,6 +1,6 @@
 ---
 name: nj-linkedin-reach
-description: "Evidence-tagged rules, cause-effect relations and a pre-publish checker for LinkedIn reach and real interaction: hooks, first line, endings, bait, comments from strangers, formats, Arabic posts. Use whenever the user asks how to get more reach, engagement or comments, why a post got no comments, what makes a post go viral, how to write a hook, whether to end on a question, how long a post should be, whether a post is safe to publish, or wants a draft reviewed before posting or a 48-hour result measured. Also use for small accounts and Arabic or mixed Arabic/English posts. Triggers: reach, engagement, viral, hook, why no comments, algorithm, comment bait, giveaway, pre-publish check, 48 h measure; Arabic: تفاعل، وصول، انتشار، هوك، ليش ما حدا علّق، خوارزمية لينكدإن، تعليقات، منشور، قبل النشر."
+description: 'Gives evidence-tagged LinkedIn reach rules and a pre-publish checker: hooks, endings, formats, Arabic posts. Use for why no comments (own analytics: nj-linkedin-audit), go viral, safe to publish, 48 h measure. تفاعل، ليش ما حدا علّق، خوارزمية لينكدإن'
 ---
 
 # nj-linkedin-reach

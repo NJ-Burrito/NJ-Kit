@@ -1,6 +1,6 @@
 ---
 name: nj-listen
-description: 'Give Claude ears: turn a meeting recording (audio or video, multitrack, minutes to hours) into who said what and when, locally, free and open source, no cloud. Built for Arabic dialects (Jordanian, Levantine) with MSA and English words mid-sentence, people talking over each other on one table mic. Speakers named from their self-introductions. Use for: transcribe a meeting, UAT or sprint recording, minutes from a recording, who said what, speaker names, voice notes to text. Arabic: فرّغ التسجيل، تفريغ اجتماع، تحويل الصوت إلى نص، من قال ماذا، محضر من تسجيل.'
+description: 'Transcribes meeting recordings locally into who said what and when, built for Jordanian and Levantine Arabic mixed with English. Use for minutes, speaker names, voice notes to text. فرّغ التسجيل، تفريغ اجتماع، من قال ماذا'
 ---
 
 # nj-listen

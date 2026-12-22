@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.20.0 — 2026-12-22
+
+- Model versions: `nj-kit/versions/` holds an overlay each for 5.6, 5.5 and older, with `switch.py use|status|check` (crew agent files `crew-*.md`, or `NJ_CREW_AGENTS`).
+- Skills restructured: rules and steps stay in SKILL.md, detail moved to reference files with a note on when to read each. All public SKILL.md files: about 216,000 to 129,000 tokens; descriptions 27,840 to 13,600 characters.
+- New `nj-kit/scripts/skill_budget.py` checks the size limits; `install.py` carries `versions/`.
+- Plugin 2.12.0.
+
 ## 3.19.0 — 2026-12-21
 
 - New skill `nj-linkedin-reach`: rules for getting real comments and reach from strangers on LinkedIn, each tagged MEASURED, LINKEDIN OFFICIAL, CLAIMED or UNTESTED so a vendor claim is never read as a law. Cause-effect relations and where sources disagree, Arabic findings, eight small-account tests with a 48-hour check, and `reach_check.py`, a deterministic pre-publish checker whose verdict comes from one red flag only (comment, tag, save, repost or like bait). Built from a test on 259 own posts, 37 sources, public skill repos, AI content tools and a six-round review.

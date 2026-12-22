@@ -1,6 +1,6 @@
 ---
 name: nj-art-crew
-description: 'Raise animations, illustrations and screens to a high visual bar by launching one design crew per piece. Each crew owns one piece in its own git worktree, works to a written quality bar taken from the best piece the owner already liked, keeps fixed constraints (timing cut to sound, size, performance), renders its own work off screen and reviews it up to 3 rounds; the lead merges, checks every variant once and fixes what is off. Includes brief_gate.py, which fails a crew brief with unfilled fields or two crews on one file. Use when the owner says: art crew, crew it, a crew on each one, make the animations better, high-quality assets, design it like the good one, the design looks bad. Arabic: طاقم تصميم، فريق لكل واحدة، حسّن الرسوم، جودة عالية مثل اللي عجبني.'
+description: 'Raises animations, illustrations and screens to a high visual bar with one design crew per piece in its own worktree. Use for art crew, a crew on each one, the design looks bad. طاقم تصميم، حسّن الرسوم'
 ---
 
 # nj-art-crew: one crew per piece, a bar to beat, eyes on every frame

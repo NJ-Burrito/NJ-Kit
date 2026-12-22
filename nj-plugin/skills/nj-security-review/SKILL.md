@@ -1,6 +1,6 @@
 ---
 name: nj-security-review
-description: 'Review third-party skills, plugins and MCP servers for prompt injection, concealment, permission bypass, self-installing hooks, credential access, exfiltration, obfuscation. Use before installing from a public repo, after skill updates, check this is safe, audit the skills. Own branch diff: /security-review.'
+description: 'Reviews third-party skills, plugins and MCP servers for injection, hidden hooks, credential access, exfiltration. Use before installing or after updates; own branch diff is /security-review.'
 ---
 
 # Auditing what the agent is told to do

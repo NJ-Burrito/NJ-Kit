@@ -74,18 +74,7 @@ Do not begin auditing before you know which sources exist and which are
 missing. List them, with paths, at the top of your notes; the report's
 reservations section is built from that list.
 
-For a client SRS specifically, that is: the service row in
-`service-catalogue.csv` (or a `request-types` call) giving `OUTPUT_TYPE`,
-`CAN_PRINT_CERT`, `FEES`, `SLA`, `CUSTOMER_TYPES`, `CHANNELS`, `WALK_IN`,
-`DEPT_CODE`, `ATTACHMENTS` with `(req)`/`(opt)`; the process model
-`<service>.bpmn20.xml`; `messages_ar.txt` for the owning microservice; and any
-earlier as-built documentation for the same or a sibling service. From the
-process model extract, specifically: `userTask` → stages and roles ·
-`candidateGroups`/`assignee` → role keys · `conditionExpression` → action keys
-· `serviceTask` + `expression` → real integrations and notifications ·
-`boundaryEvent` + timer → deadlines and escalation, with the config key name ·
-`executionListener` → terminal states · `endEvent` → the count and names of
-final paths. §2 of `references/method-ar.md` is the authority on this.
+For a worked list of sources (a PROJ SRS, and what to extract from its process model), read the example section near the end of `references/evidence-profiles.md` when building the list for such a project.
 
 ## The profile: one file per project, naming that project's evidence
 
@@ -113,16 +102,7 @@ PYTHONUTF8=1 python ~/.claude/skills/nj-doc-verifier/scripts/doc_scan.py "doc.pd
     --profile <project>/.claude/nj-doc-verifier.profile.json --out audit-out/
 ```
 
-It prints the declared ladder with each source FOUND or MISSING — the missing
-ones are section 8, not a silent gap — and writes `candidates.csv`: extraction
-distortion, identifier gaps and duplicates, dangling cross-references, repeated
-and near-duplicate list values, parenthesised numbers with no registry behind
-them, an inventory of every "optional" claim, every promise word with its count,
-untestable wording, requirement-shaped lines with no testable verb, and missing
-template columns. Two documents diff the revisions.
-
-PDFs go through poppler only, and Arabic is folded with `fold_ar.py`, so the
-scanner and the fidelity probe agree on what a broken extraction looks like.
+It prints each declared source as FOUND or MISSING (the missing ones go to section 8, never a silent gap) and writes `candidates.csv`; its checks are listed in `references/evidence-profiles.md`.
 
 **It emits candidates, not findings.** Every row is confirmed at the source or
 dropped. What it cannot do is the whole of the judgement pass: whether an
@@ -137,70 +117,15 @@ checks that apply to every type), which expands each check with one concrete
 worked example. The ten SRS checks are §3 of the client's method and are not
 paraphrased away here.
 
-| Document type | Evidence sources, in order | The checks that find things |
-|---|---|---|
-| **SRS / requirements** | catalogue row → process model → message registry → live UI | The ten checks (§3 method-ar): every "optional" field vs the mandatory-field error codes; every value list vs the enum; every promised notification vs `notificationService.*`; every stated duration vs a timer; every output/certificate vs `OUTPUT_TYPE`/`CAN_PRINT_CERT`; every conditional requirement's condition; every role and action key matched literally; internal contradiction; template conformance; the missing |
-| **User / staff manual** | live UI → i18n & message registry → the model (permissions, who sees what) → catalogue | Walk every documented path in the running system and confirm it is reachable by the stated role; every field name, button label and menu item quoted **verbatim** from the UI, not paraphrased; every screenshot showing the current build (check for renamed labels, moved buttons, an old logo or theme); every prerequisite and permission actually required; every step producing the stated result; no step describing a screen that no longer exists |
-| **Training material / exercises** | live system (a real run) → the manual it teaches → the model | Every exercise reproducible end to end by the stated role on the stated environment; every "expected result" observed, not assumed; sample data that still exists; timings realistic; nothing that files a real request on a live deployment without saying so |
-| **Markdown docs / README** | the repo (code, configs, scripts) → CI workflow → the running app | Every command copy-pasted and run once; every flag and env var present in the code that parses it; every file path and link resolving; every version number current; the install steps working on a clean checkout; documented defaults matching the code's defaults |
-| **API reference** | the schema/spec (OpenAPI, GraphQL SDL, proto) → the handler code → a live call | Every endpoint, method and path present in the router; every parameter's name, type, required-ness and default matching the handler; every documented error code producible; every response field returned; auth scopes real; deprecations marked in both places |
-| **Release notes** | the commit/PR range and issue tracker → the diff → the deployed build | Every claimed change present in the diff; every breaking change flagged as such; nothing shipped that the notes omit; version and date matching the tag |
+The table of document types, with each type's evidence sources and the checks that find things, is at the end of `references/checks-by-doctype.md`; read your type's row before step 3.
 
 Whatever the type, the shape of the work is identical: **claim → source →
 verdict → citation.** A finding without a citation is deleted before the report
 is written.
 
-## [+] Checks the standards add — apply after the type's own checks
+## [+] Checks the standards add
 
-These come from `references/sources.md`; the bracketed number is the source.
-They are additions to the client's method, never replacements for it.
-
-**On each individual requirement or instruction**
-
-1. **Singular.** One thought per requirement. Split anything joined by "and/or"
-   or carrying two independent verbs under one "and" — «و/أو» in Arabic is the
-   same fault. A compound requirement cannot be tested or refused as a unit [2].
-2. **Verifiable.** Reject "user-friendly", "adequate", "reasonable", "fast",
-   «مناسب»، «سريع»، «سهل الاستخدام» unless a number and a tolerance are
-   attached. If you cannot name the test that would prove it, it is not a
-   requirement [1][2].
-3. **No escape clauses.** "where possible", "as appropriate", "including but
-   not limited to", «حسب الاقتضاء»، «ومنها على سبيل المثال» — each turns a
-   requirement into an opinion. Demand a closed list [2].
-4. **An owner in the subject.** Active voice, naming the entity that performs
-   the action. A passive requirement with no owner is a requirement nobody has
-   agreed to [2].
-5. **Bounded performance values.** Every number carries a range or tolerance,
-   not a bare point value and never an adjective [2].
-
-**On the set as a whole**
-
-6. **Score twice.** Once per requirement against the individual traits
-   (necessary, unambiguous, singular, verifiable, feasible, implementation-free),
-   once over the whole set against completeness, consistency and traceability.
-   A set can fail while every requirement in it passes [1].
-7. **Trace both ways.** Each requirement needs a backward link (the need or
-   source it came from) and a forward link (a test, a design element, a manual
-   step). Either link empty is an **orphan** — report it [3].
-8. **Widows.** Each screen, feature or manual step the document describes must
-   trace back to a requirement id. One that does not is undeclared scope [3].
-9. **Name the verification method.** For each claim of system behaviour, say
-   which method would prove it — test, demonstration, inspection, analysis. A
-   claim with no inferable verification path is a finding [6].
-
-**On manuals and procedures**
-
-10. **One action per numbered step**, with the location stated before the
-    action ("In the **Requests** tab, press **Submit**", never the reverse) [5].
-11. **UI labels verbatim**, in the UI's own capitalisation and wording, and
-    never used as a verb. Compare against the live screen or the i18n file,
-    not against memory [5].
-12. **[+] Docs-as-code: run it once.** Every command, snippet and endpoint in
-    a README or API doc is executed or called once before the doc is signed
-    off; every link is resolved; every screenshot is checked against the
-    current build. Untested samples and stale screenshots are the two most
-    common defects in developer documentation, and both are cheap to catch and
-    invisible to a reader who trusts the page [4].
+After the type's own checks, apply the twelve `[+]` standards checks (singular, verifiable, no escape clauses, traced both ways, run every command once, and the rest): read the list at the end of `references/checks-by-doctype.md` before step 3.
 
 ## Arabic PDFs — read this before any grep
 
@@ -232,15 +157,7 @@ the version on the cover. Compare **identifier sets, not prose**:
 python scripts/id_diff.py "old.pdf" "new.pdf" --json diff.json
 ```
 
-It reports removed, added, numbering gaps and — the finding that matters —
-suspected **renumbering**, which breaks every traceability link into the
-document while each section still looks familiar. Renumbering without a mapping
-table is a defect in its own right, not a formatting change.
-
-"Disappeared" does not mean "deleted": search the new document for the text
-before reporting a removal. Then separate three things — **what was fixed,
-what remains, and what the update made worse.** The third is the most valuable
-list in the report and the one nobody else produces.
+Then read the end of `references/check-catalogue.md` before writing the comparison: search before reporting a removal, and separate what was fixed, what remains and what the update made worse.
 
 ## Strict rules
 
@@ -259,20 +176,7 @@ list in the report and the one nobody else produces.
 Keep the client's eight sections, in this order, bilingual headings. Parallel
 items go in tables, one or two lines each.
 
-```markdown
-# تقرير تدقيق الوثيقة / Document verification report
-<document, version, date · system/build verified against · sources used and missing>
-
-## 1. الخلاصة / Summary
-## 2. المؤكَّد صحته / Confirmed correct
-## 3. خاطئ / Wrong
-| البند / Item | ما تقوله الوثيقة / What the document says | ما يقوله الدليل / What the evidence says |
-## 4. متناقض داخلياً / Internally contradictory
-## 5. غامض / Ambiguous
-## 6. ناقص / Missing
-## 7. ما ساء بالتحديث / Made worse by the update   (version comparison only)
-## 8. تحفّظات / Reservations
-```
+The fill-in skeleton with the eight headings is in `references/report-template.md`; read it before writing the report.
 
 Write the report in the language of the document. Section 8 lists every source
 that was missing, every block boundary you were unsure of, and every finding
@@ -303,47 +207,9 @@ From §8 of the client's method, plus the additions:
       ways; every command in a manual or README run once; document version and
       system build confirmed to match
 
-## Running this under nj-delegate
+## Running it under nj-delegate
 
-One **Opus** worker — this is a judgement stage: reconciling evidence,
-deciding wrong versus unverified. Read `nj-delegate` §4 and §11 before briefing.
-
-- **Read-only.** The worker never edits the document it audits. Fixing what it
-  finds is a separate stage with a separate brief, after the client has seen
-  the report.
-- **The report is a file**, written by the worker to
-  `artifacts/verification/<doc>-<date>.md`, and it is the checkpoint — a
-  revision re-runs the write, not the audit.
-- **Tool-call ceiling in the brief**, and no browser unless the profile needs
-  the live UI (manual and training profiles do; SRS usually does not).
-- **The worker returns ≤150 words** on the fixed template:
-
-```
-FILES / GATES / ARTEFACTS / LEFTOVERS / DETAIL
-FILES    — the report path
-GATES    — extraction fidelity clean|corrupt; doc_scan candidates + missing tiers;
-           findings by section (3/4/5/6 counts)
-ARTEFACTS— the report, any diff.json
-LEFTOVERS— sources that were missing, findings left unverified
-DETAIL   — the report file; the director does not re-derive its numbers
-```
-
-## What is in this skill
-
-| Path | What it is |
-|---|---|
-| `references/method-ar.md` | The client's method, verbatim and unaltered. The core. Read first |
-| `references/checks-by-doctype.md` | The profile table expanded, one worked example per check |
-| `references/check-catalogue.md` | The cross-type check library (A–I): what to do, why it pays, how to write the finding |
-| `references/evidence-profiles.md` | The ladder per document type, and the `profile.json` schema key by key |
-| `references/extraction-traps.md` | Corruption signatures, DOCX/PPTX/XLSX/HTML traps, safe counting |
-| `references/report-template.md` | Severity and confidence scales, row-writing rules, the skeleton |
-| `references/worked-example.md` | One full pass end to end, and where its findings came from |
-| `references/sources.md` | The standards the `[+]` additions come from, with what each contributes |
-| `profile.example.json` | A filled generic profile to copy next to a project's documents |
-| `scripts/doc_scan.py` | The mechanical pass: ladder check, identifiers, lists, promises, template columns, revision diff |
-| `scripts/fold_ar.py` | Arabic folding for comparison; `--check-extraction file.pdf` proves a PDF is readable before you grep it |
-| `scripts/id_diff.py` | Identifier-set diff of two versions: removed, added, gaps, suspected renumbering |
+If delegated under `nj-delegate`, read `references/delegation.md` first. The audit is read-only in every case: never edit the document being audited.
 
 Run the scripts with `PYTHONUTF8=1` on Windows — cp1252 cannot print a single
 Arabic character, and the failure is a crash, not a degradation.

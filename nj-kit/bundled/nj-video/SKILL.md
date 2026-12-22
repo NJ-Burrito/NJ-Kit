@@ -1,11 +1,6 @@
 ---
 name: nj-video
-description: >
-  Author or edit a custom HyperFrames composition when no specialized workflow fits, or when
-  BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels,
-  montages, static loops, static title cards, footage remixes, and freeform builds. Use
-  motion-graphics instead for a short unnarrated motion-first unit, including an animated title.
-  Route fresh creation through hyperframes before using this skill.
+description: 'Authors custom HyperFrames compositions when no specialised workflow fits or BRIEF.md says flow: companion: long pieces, reels, montages, title cards. Use after nj-hyperframes; short unnarrated motion uses motion-graphics; selling films are nj-multimedia, reference-style nj-style-film.'
 ---
 
 # General video
@@ -20,8 +15,7 @@ A successful no-op means the skill is current. Surface an update failure instead
 
 ## 1. Apply cross-cutting source adapters
 
-- **Media:** For any audio, image, icon, logo, voice, grade, LUT, treatment/effect, caption, or media-operation need, load `/media-use` and follow `../media-use/references/resolve.md` (resolve, adopt, reuse) and `../media-use/references/setup-providers.md` (providers, auth). Vague footage feedback and named styles use `../media-use/references/media-treatments.md` before editing; do not improvise supported media effects with CSS/SVG/opacity. Before the first authenticated provider action, run `npx hyperframes auth status` and relay its output verbatim. If signed out, apply the gate in `../hyperframes/references/brief-contract.md`: collaborative waits for sign-in or an explicit offline choice; autonomous states the status and continues through an available offline provider. Surface a blocker when no offline provider can satisfy a required capability. Local adoption alone does not require an auth gate.
-- **Figma:** If any input is a `figma.com` URL, run `/figma` first. Build from its exported assets, tokens, components, or storyboard frames. Do not use raw Figma connector calls because they skip SVG sanitization, media provenance, and brand-token binding.
+Before any media need or `figma.com` input, read [references/media-and-edits.md](references/media-and-edits.md).
 
 These adapters do not change the workflow selected by `/hyperframes`.
 
@@ -29,12 +23,12 @@ These adapters do not change the workflow selected by `/hyperframes`.
 
 Apply the first matching row; do not evaluate lower state rows:
 
-| State                                                      | Action                                                                                                         |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Specific edit                                              | Make the edit, preserve existing project decisions, then rerun affected checks. Do not reopen discovery.       |
-| `BRIEF.md` exists                                          | Read it. If `workflow` names another workflow and `flow` is not `companion`, hand off. Ask no brief questions. |
-| No brief, but `hyperframes.json` or `STORYBOARD.md` exists | Resume from files and recorded preferences. Backfill `BRIEF.md` only from known facts.                         |
-| Fresh creation                                             | Run `/hyperframes` and its intent layer. Return here only for `workflow: nj-video` or `flow: companion`.  |
+| State | Action |
+| --- | --- |
+| Specific edit | Make the edit, preserve existing project decisions, then rerun affected checks. Do not reopen discovery. |
+| `BRIEF.md` exists | Read it. If `workflow` names another workflow and `flow` is not `companion`, hand off. Ask no brief questions. |
+| No brief, but `hyperframes.json` or `STORYBOARD.md` exists | Resume from files and recorded preferences. Backfill `BRIEF.md` only from known facts. |
+| Fresh creation | Run `/hyperframes` and its intent layer. Return here only for `workflow: nj-video` or `flow: companion`. |
 
 For a new project, choose a kebab-case directory name from the brief and scaffold before writing the brief:
 
@@ -42,58 +36,45 @@ For a new project, choose a kebab-case directory name from the brief and scaffol
 npx hyperframes init "videos/<project>" --non-interactive --example=blank --skill=general-video
 ```
 
-Then write `BRIEF.md` at the project root using `../hyperframes/references/brief-format.md`. In an existing project, the root is the directory containing `hyperframes.json`. Record only the confirmed preference-backed fields named by the brief format, using `node <MEDIA_DIR>/scripts/prefs.mjs record --hyperframes <PROJECT_ROOT>`; never record inferred defaults. Here `<MEDIA_DIR>` is the installed `/media-use` skill directory and `<PROJECT_ROOT>` is the directory containing `hyperframes.json`. If the intent layer adopted a recipe, apply it now with `node <MEDIA_DIR>/scripts/recipe.mjs use --hyperframes <PROJECT_ROOT> --name <name>` and do not ask again.
+Then write `BRIEF.md` at the project root using `../hyperframes/references/brief-format.md`. In an existing project, the root is the directory containing `hyperframes.json`.
+Before recording preferences or a recipe, read [references/media-and-edits.md](references/media-and-edits.md); never record inferred defaults.
 
 ## 3. Interpret the run shape
 
 Use only the canonical terms from `../hyperframes/references/brief-contract.md`:
 
-| Field          | Meaning                               | Effect                                                                              |
-| -------------- | ------------------------------------- | ----------------------------------------------------------------------------------- |
-| `flow`         | Who drives                            | `automation`: choose and execute the route. `companion`: co-create in conversation. |
-| `storyboard`   | Plan, sketch, and review before build | `yes`: run plan and sketch review (`storyboard.html`). `no`: build without it.      |
-| derived `mode` | How checkpoint gates behave           | Follow the brief contract. Never ask the user to name a mode.                       |
+| Field | Meaning | Effect |
+| --- | --- | --- |
+| `flow` | Who drives | `automation`: choose and execute the route. `companion`: co-create in conversation. |
+| `storyboard` | Plan, sketch, and review before build | `yes`: run plan and sketch review (`storyboard.html`). `no`: build without it. |
+| derived `mode` | How checkpoint gates behave | Follow the brief contract. Never ask the user to name a mode. |
 
 Do not invent synonyms for these states. An ongoing “just build it” signal is handled by the intent layer and arrives as `flow: automation`, `storyboard: no`.
 
 - For `flow: automation`, choose the route and state it in one line in the first progress update.
 - For a specific edit, make the edit without inventing a new route.
 
-For a hard cut, trim, splice, or reorder of existing footage, duplicate the same
-video source into multiple clip elements. On each copy, set the source range
-with `data-media-start` plus `data-duration`, then set authored placement/order
-with `data-start`. Separately authored audio follows the identical clip ranges
-and timing on matching `<audio>` elements. `/hyperframes-core` owns this temporal
-edit; use `/hyperframes-keyframes` only for visual-property animation such as
-zoom, punch, pan, crop, mask, or `clip-path` on an inner wrapper.
-Copy the full contracts from `../hyperframes-core/references/creator-editing-recipes.md`.
+Before cutting, splicing or reordering footage, read [references/media-and-edits.md](references/media-and-edits.md).
 
 ### Companion flow
 
-When `flow: companion`:
-
-- Read `BRIEF.md` and reconcile accepted `## Assets` and `## Customizations` with project artifacts. Complete accepted work that is still pending; leave completed work alone; do not offer an accepted capability again as if it were new.
-- **Arrive as the director, not the contractor.** A user who chose companion chose involvement and quality; the honest response is the best version you can design, not the smallest one you can defend. The first plan is the ceiling treatment: the story arc (borrow the nearest genre lens — menu § Genre lenses), the design spec, each scene's motion treatment cited by name (§ 5's plan discipline), the transitions, the audio identity — music and sound marks, or deliberate silence — the user's material placed, and a designed open and close. Say what each layer adds in one line; flag the expensive ones (render time, sign-in, billing) as you name them. The user trims a treatment down; they should never have to assemble one approval by approval.
-- **The ceiling belongs to the concept, not the toolbox.** Every layer must serve the brief's message — a treatment that would dress any video the same way is decoration. Craft rises to the ceiling; content never grows past what was asked (§ 6).
-- Between checkpoints, `../hyperframes/references/capability-menu.md` works two ways. As the trigger list: offer a relevant capability when the user mentions its input or the build reaches its need. As each pass's upgrade channel: a plan, sketch, or build checkpoint may carry one or two traced offers pointed at material the user is looking at ("scene 3's stat wants the count-up treatment"). Read it before offering; never dump the full catalog.
-- After the user accepts a capability, produce its artifact and record the decision in the matching `BRIEF.md` body section immediately. Rewrite a frontmatter field and record the confirmed preference only when the user explicitly changes it.
-- Keep the same storyboard, validation, final-preview, and render-approval gates. Companion changes who steers, not what quality requires.
+When `flow: companion`, read [references/companion.md](references/companion.md) before the first plan.
 
 ## 4. Load required knowledge before each stage
 
 These reads are mandatory when their condition matches:
 
-| Condition                                                                                                         | Read before acting                                                                                                                                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Any composition HTML or scene layout                                                                              | `/hyperframes-core`; use `references/determinism-rules.md` for its layout contract                                                                                                                                                     |
-| Any non-trivial creation or visual treatment                                                                      | `/hyperframes-creative` → `references/house-style.md` and `references/video-composition.md`                                                                                                                                            |
-| Any motion, animation, or scene transition                                                                        | `/hyperframes-animation`; follow its routing to the matching rules, adapters, blueprints, or transition references                                                                                                                     |
-| `storyboard: yes`                                                                                                 | `../hyperframes/references/storyboard-format.md` and `../hyperframes/references/review-loop.md`                                                                                                                                        |
-| Any media asset or operation, including narration, BGM, SFX, captions, grading, or transforms                     | `/media-use`; for framework playback and placement also read `/hyperframes-core` → `references/variables-and-media.md`                                                                                                                 |
-| Multi-scene assembly                                                                                              | `../hyperframes/references/production-loop.md`                                                                                                                                                                                         |
-| `flow: companion`, before the first plan                                                                          | `/hyperframes-creative` → `references/story-spine.md` and `references/house-style.md`; the nearest genre lens and the full `../hyperframes/references/capability-menu.md` — the ceiling treatment is designed from these, not recalled |
-| A companion capability offer, capture, beat grid, generative video, map, publishing, or cross-workflow capability | `../hyperframes/references/capability-menu.md`                                                                                                                                                                                         |
-| A design spec exists, before final approval                                                                       | `/hyperframes-creative` → `references/design-adherence.md`                                                                                                                                                                             |
+| Condition | Read before acting |
+| --- | --- |
+| Any composition HTML or scene layout | `/hyperframes-core`; use `references/determinism-rules.md` for its layout contract |
+| Any non-trivial creation or visual treatment | `/hyperframes-creative` → `references/house-style.md` and `references/video-composition.md` |
+| Any motion, animation, or scene transition | `/hyperframes-animation`; follow its routing to the matching rules, adapters, blueprints, or transition references |
+| `storyboard: yes` | `../hyperframes/references/storyboard-format.md` and `../hyperframes/references/review-loop.md` |
+| Any media asset or operation, including narration, BGM, SFX, captions, grading, or transforms | `/media-use`; for framework playback and placement also read `/hyperframes-core` → `references/variables-and-media.md` |
+| Multi-scene assembly | `../hyperframes/references/production-loop.md` |
+| `flow: companion`, before the first plan | `/hyperframes-creative` → `references/story-spine.md` and `references/house-style.md`; the nearest genre lens and the full `../hyperframes/references/capability-menu.md` — the ceiling treatment is designed from these, not recalled |
+| A companion capability offer, capture, beat grid, generative video, map, publishing, or cross-workflow capability | `../hyperframes/references/capability-menu.md` |
+| A design spec exists, before final approval | `/hyperframes-creative` → `references/design-adherence.md` |
 
 Do not replace these reads with recollection. Progressive disclosure saves context only when the matching reference is actually loaded.
 
@@ -106,13 +87,10 @@ Use this dependency order. Skip a stage only when its input is absent.
 3. **Resolve dependencies.** Install registry blocks before parallel work. Stage user assets, adopt existing media, and resolve only what the brief requires. Start audio early when its timings drive duration.
 4. **Build scenes.** For a short single-scene piece, implement the scene at its most visible moment before adding motion (the confirmed wireframe, when present, is that end state and must not be redrawn), then animate from its cited blueprint or rules — read the full recipe body (`/hyperframes-animation` → `blueprints/<id>.md`, `rules/<id>.md`) before writing motion.
 
-   **Dispatch pays for itself only at scale.** Authoring packets and warming fresh worker contexts costs real minutes and tokens: a film of up to ~6 short scenes builds FASTER inline, in this context, one scene after another (measured: 5 short scenes ≈ 9 min inline vs ≈ 21 min packetized). Fan out only when the plan exceeds that — more scenes, or individually heavy ones — and then give each worker **2–3 scenes**, not one, and spawn **all workers in a single wave** (a second wave nearly doubles the window). When dispatching:
+   Build inline by default. When the plan exceeds about 6 short scenes or has individually heavy ones, read [references/dispatch.md](references/dispatch.md) before spawning any worker.
 
-   `node <SKILL_DIR>/scripts/frame-packets.mjs --project "$PROJECT_DIR" --storyboard "$PROJECT_DIR/STORYBOARD.md"`
+5. **Merge motion sidecars.** Only after dispatched workers; follow [references/dispatch.md](references/dispatch.md).
 
-   The builder writes one bounded packet per scene under `.hyperframes/frame-packets/` (the scene's exact storyboard block + the blueprint body + every cited rule recipe, inlined) and `_role.md` (`../hyperframes/references/frame-worker-core.md` + this skill's `sub-agents/frame-worker.md`, concatenated verbatim — the complete worker role). Dispatch the workers — 2–3 scene packets each, all in one wave (`../hyperframes/references/subagent-dispatch.md`); each worker's prompt carries `_role.md` and its packets — paste them in full, or hand the file paths for the worker to read first (equivalent either way) — plus a dispatch context with `PROJECT_DIR`, its `frame_id`s, and canvas size. WAIT on every scene's `compositions/<frame_id>.html` + `compositions/<frame_id>.motion.json`. Workers read only their packets and the design truth file; they never open `STORYBOARD.md` or the skill documents. With no delegation channel, fall back serially: process one packet at a time in this context, still working from the packet alone.
-
-5. **Merge motion sidecars.** Collect the workers' `compositions/<frame_id>.motion.json` files and carry their durations and exit/entry vectors into assembly; where the doctrine chain (`/motion-doctrine`) is installed, translate them into the project ledger before stamping seams.
 6. **Assemble.** Mount scenes, media, transitions, captions, and audio using the production loop. Real voice duration overrides estimates. When a music bed plays under any voice track, carve the bed before verifying: `/hyperframes-audio` → `scripts/carve.mjs --comp index.html`. A volume duck alone does not finish the mix.
 7. **Verify.** Use `npx hyperframes lint` for fast feedback after the first HTML pass and structural changes. For the final gate, run `npx hyperframes check`; it reruns lint internally, so do not run a redundant standalone lint immediately before it. For sub-compositions, inspect midpoint snapshots. For multi-scene work, review the animation map.
 8. **Final approval.** Open the final Studio preview only after checks pass. Ask whether to render or revise. Render only after approval.
@@ -144,7 +122,7 @@ Timed elements use `class="clip"`; the root and relevant ancestors are sized; ea
 
 ### Borrow workflows safely
 
-When the piece resembles a shipped workflow, borrow its genre references as examples. First run `npx hyperframes skills update <workflow-name>`. Borrow its story shape and taste, not its private scripts, pipeline state, or directory contract. The generic build remains owned by this skill.
+When the piece resembles a shipped workflow, read [references/media-and-edits.md](references/media-and-edits.md) before borrowing from it.
 
 ## 7. Done
 

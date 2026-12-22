@@ -1,12 +1,6 @@
 ---
 name: nj-hyperframes-studio
-description: >
-  Use when building or editing a HyperFrames project that people open in
-  Studio: how the timeline should be laid out so it reads well (one caption
-  track, one element kind per track, every scene a sub-composition) and where
-  captions and key content may sit (safe zones). Don't use for how to perform an
-  individual edit (split, trim, retime, volume, copy, swap): that is
-  `creator-editing-recipes.md` in `/hyperframes-core`.
+description: 'Lays out HyperFrames projects to read well in Studio: tracks, captions, sub-compositions, safe zones. Use for Studio-facing structure; don''t use for individual edits like split or trim (nj-hyperframes-core).'
 ---
 
 # HyperFrames Studio conventions

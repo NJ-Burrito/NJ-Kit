@@ -1,6 +1,6 @@
 ---
 name: nj-my-browser
-description: "Works in the owner's own open Chrome or Edge, signed in as the owner, instead of a robot browser: reads the page, finds and presses controls, fills fields, scrolls like a reader. No debugging port, no second login. Use for: read or browse LinkedIn as me, a site that blocks or logs out the test browser, a page already open on my screen. Triggers: use my browser, not the bot browser, act as me, browse LinkedIn. Arabic: استخدم متصفحي، تصفح لينكدإن بحسابي، مش متصفح الروبوت، تصرف كأنك أنا."
+description: 'Works in the owner''s own open Chrome or Edge, signed in as them, not a robot browser. Use for act as me, browse LinkedIn, a site that blocks the test browser, a page already on screen. استخدم متصفحي، تصرف كأنك أنا'
 metadata:
   category: "Social, SEO & career"
   author: Nader Alzghoul

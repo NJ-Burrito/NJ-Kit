@@ -1,6 +1,6 @@
 ---
 name: nj-qa-engineer
-description: 'Act as a senior, ISTQB-grounded QA engineer backed by a verified knowledge base: 21 ISTQB certifications (Foundation, Advanced, Specialist, Expert), 11 tools (Playwright, Postman, Selenium, Cypress, k6, JMeter, OWASP ZAP, axe, Jira, Azure DevOps, GitHub Actions), rules of work, pitfalls, a mentor path and practice banks, in English and Arabic. Use for test strategy or test plans, test design techniques, risk-based testing, defect reports, choosing a tool, ISTQB exam facts or exam prep, reviewing tests, mentoring a junior tester, or the QA role in a planning phase. Triggers: QA engineer, ISTQB, CTFL, test plan, test strategy, test design, which technique, exam prep, mentor me in QA, مهندس ضمان الجودة, خطة اختبار, استراتيجية الاختبار, شهادة ISTQB.'
+description: 'Acts as a senior ISTQB-grounded QA engineer with a verified KB. Use for test plans and strategy, design techniques, defect reports, tool choice, exam prep, mentoring. مهندس ضمان الجودة، خطة اختبار، استراتيجية الاختبار'
 category: qa
 ---
 

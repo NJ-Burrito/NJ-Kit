@@ -1,6 +1,6 @@
 ---
 name: nj-pinterest
-description: 'Browse Pinterest as the owner, headed, on his own signed-in profile, to gather motion/design reference images and metadata under his verbal HQ permission (personal, non-transferable). Never for a published deliverable directly — every image needs its own licence via library.py intake. Triggers: Pinterest references, motion mood board, بنترست, مراجع بصرية.'
+description: 'Browses Pinterest headed on the owner''s signed-in profile for motion and design references, under his personal permission. Never for direct use in a deliverable (licence each image). بنترست، مراجع بصرية'
 ---
 
 # nj-pinterest — browsing Pinterest under a verbal, personal permission

@@ -10,6 +10,59 @@ path" is a finding. "Notifications seem over-stated" is not.
 
 ---
 
+## Contents
+
+- A. Claims about enforcement
+  - A1. Every "optional" — test it [ANY]
+  - A2. Every "mandatory" — test the converse [ANY]
+  - A3. Conditional obligations — check the condition is reachable [SPEC][SOP][API]
+- B. Enumerations and values
+  - B1. Every list — compare count and wording [ANY]
+  - B2. Numbers added in parentheses [ANY]
+  - B3. Duplicates and near-duplicates within one list [ANY]
+  - B4. Units on every quantity [ANY]
+- C. Promises
+  - C1. Notifications [SPEC][MANUAL][API]
+  - C2. Deadlines, timeouts and SLAs [SPEC][SOP][API]
+  - C3. Outputs, certificates and deliverables [SPEC][SOP]
+  - C4. Guarantees in user-facing text [MANUAL][TRAINING]
+- D. Structure and internal consistency
+  - D1. Internal contradiction [ANY]
+  - D2. Identifier hygiene [ANY]
+  - D3. Copy-paste residue [ANY]
+  - D4. Template conformance [SPEC][DATA]
+  - D5. Terminology drift [ANY]
+- E. Match to the executing artefact
+  - E1. Roles, action keys, statuses, labels — literal comparison [SPEC][API][MANUAL]
+  - E2. Screen and section inventories [SPEC][MANUAL]
+  - E3. Flow paths [SPEC][SOP]
+  - E4. Generalised wording over a specific mechanism [SPEC]
+- F. Ambiguity and testability
+  - F1. Vague quantifiers [ANY]
+  - F2. Requirements without a testable verb [SPEC][API][SOP]
+  - F3. Control type contradicting behaviour [SPEC][MANUAL]
+  - F4. Rules with no stated values [ANY]
+  - F5. Direction of data flow [SPEC][API]
+- G. Omissions
+  - G1. Mechanisms in the artefact absent from the document [SPEC][API][SOP]
+  - G2. Rules in the enforced-behaviour catalogue with no counterpart [SPEC][DATA]
+  - G3. Preconditions [ANY]
+  - G4. Declared attributes never carried into requirements [SPEC]
+  - G5. Failure and exception paths [MANUAL][SOP][TRAINING]
+- H. Comparing two revisions
+  - H1. Do not trust filenames or timestamps [ANY]
+  - H2. Check the version number moved [ANY]
+  - H3. Diff identifier sets, not prose [ANY]
+  - H4. "Disappeared" is not "deleted" [ANY]
+  - H5. Separate three kinds of change [ANY]
+- I. Audience-specific checks
+  - I1. Reachability [MANUAL][TRAINING]
+  - I2. Executable exercises [TRAINING]
+  - I3. Timing arithmetic [TRAINING]
+  - I4. Objective and assessment coverage, both directions [TRAINING]
+  - I5. Currency against the delivery date [MANUAL][TRAINING]
+  - I6. Examples executed, not read [API][MANUAL]
+
 ## A. Claims about enforcement
 
 ### A1. Every "optional" — test it [ANY]
@@ -239,3 +292,15 @@ screenshot needs a version.
 
 ### I6. Examples executed, not read [API][MANUAL]
 Every code sample, curl command and payload runs. Documentation examples rot silently.
+
+## Version comparison with `id_diff.py`
+
+It reports removed, added, numbering gaps and — the finding that matters —
+suspected **renumbering**, which breaks every traceability link into the
+document while each section still looks familiar. Renumbering without a mapping
+table is a defect in its own right, not a formatting change.
+
+"Disappeared" does not mean "deleted": search the new document for the text
+before reporting a removal. Then separate three things — **what was fixed,
+what remains, and what the update made worse.** The third is the most valuable
+list in the report and the one nobody else produces.

@@ -10,6 +10,12 @@ kept**.
 
 ---
 
+## Contents
+
+- How to build a ladder for an unfamiliar domain
+- Ladders by document type
+- profile.json — the schema
+
 ## How to build a ladder for an unfamiliar domain
 
 Ask, in this order:
@@ -139,3 +145,31 @@ Regexes are JSON strings, so backslashes are doubled: `"FR-\\d{1,4}"`.
 
 If you find yourself editing `SKILL.md` to add a project rule, it belongs in a profile instead, or
 the skill stops travelling.
+
+## Example: the source list for a PROJ SRS
+
+For a client SRS specifically, that is: the service row in
+`service-catalogue.csv` (or a `request-types` call) giving `OUTPUT_TYPE`,
+`CAN_PRINT_CERT`, `FEES`, `SLA`, `CUSTOMER_TYPES`, `CHANNELS`, `WALK_IN`,
+`DEPT_CODE`, `ATTACHMENTS` with `(req)`/`(opt)`; the process model
+`<service>.bpmn20.xml`; `messages_ar.txt` for the owning microservice; and any
+earlier as-built documentation for the same or a sibling service. From the
+process model extract, specifically: `userTask` → stages and roles ·
+`candidateGroups`/`assignee` → role keys · `conditionExpression` → action keys
+· `serviceTask` + `expression` → real integrations and notifications ·
+`boundaryEvent` + timer → deadlines and escalation, with the config key name ·
+`executionListener` → terminal states · `endEvent` → the count and names of
+final paths. §2 of `references/method-ar.md` is the authority on this.
+
+## What `doc_scan.py` reports
+
+It prints the declared ladder with each source FOUND or MISSING — the missing
+ones are section 8, not a silent gap — and writes `candidates.csv`: extraction
+distortion, identifier gaps and duplicates, dangling cross-references, repeated
+and near-duplicate list values, parenthesised numbers with no registry behind
+them, an inventory of every "optional" claim, every promise word with its count,
+untestable wording, requirement-shaped lines with no testable verb, and missing
+template columns. Two documents diff the revisions.
+
+PDFs go through poppler only, and Arabic is folded with `fold_ar.py`, so the
+scanner and the fidelity probe agree on what a broken extraction looks like.
