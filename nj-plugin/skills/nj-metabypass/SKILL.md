@@ -56,13 +56,14 @@ and `/p/<id>/embed/captioned/` for an image post. Use this skill only for what i
 ```bash
 H="uv run -q --with pyautogui --with pillow --with pyperclip --with psutil python -I <skill>/scripts/human.py"
 $H lock acquire
+$H take "Read the #ux reels on Instagram" 15   # the owner's card; stop when they take the mouse back (nj-takeover)
 $H open "https://www.instagram.com/explore/tags/ux/"
 $H wait 3 6; $H shot shot.png          # read shot.png, find the target in its pixels
 $H click 640 410; $H wait 2 4           # coords = screenshot pixels (scale is stored)
 $H key ctrl+l; $H key ctrl+c; $H clip   # the reel URL, read from the address bar
 $H key escape; $H scroll 3; $H wait 2 5
 # login form, only if asked:  click the field, type-secret username, click, type-secret password, key enter
-$H key ctrl+w; $H lock release
+$H key ctrl+w; $H give "8 reels read"; $H lock release
 ```
 
 Download each reel URL you collect with logged-out `yt-dlp`, and read its caption and frames. Do not

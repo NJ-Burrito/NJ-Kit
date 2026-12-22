@@ -4,7 +4,8 @@
 It sees the page through Windows accessibility, the way a screen reader does: no debugging port, no test browser,
 no injected script, no copied cookies. The tab must be the front tab of its window. The window may be
 covered; one that was never on screen is brought to the front for a moment, which does not always help:
-then the owner clicks it once. The screen is given back. The keyboard and the screen are taken only after the owner has been idle for 3 s.
+then the owner clicks it once. The screen is given back. Before the keyboard or the screen is taken, a card
+asks the owner (nj-takeover); it starts when they agree or do not answer, and stops the moment they move the mouse. --again asks once more, only after they stopped it and then said go on in the chat.
 
   mybrowser.py windows                              open browser windows and their front tab
   mybrowser.py read  <title> [--links] [--max 200]  the page as text (links with --links)
@@ -20,10 +21,14 @@ other control needs --write: give it only after the owner approved that exact ac
 refused even then. Instagram, Facebook and Threads are read-only whatever is given.
 Every command stops with exit 3 when the page shows a security check. Only the owner answers those.
 """
+import os
 import random
 import re
 import sys
 import time
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "nj-takeover", "scripts"))
+import takeover  # the card that asks for the mouse and keyboard; no taking them without it
 
 # What `press` may do without --write: move around the page. Everything else waits for the owner's yes.
 SAFE = re.compile(r"^(show|see|view|load|read) (more|less|all|older|newer|previous|next|results?)\b|^…? ?(more|see more)$|"
@@ -111,7 +116,7 @@ class Browser:
                 if docs:
                     return max(docs, key=lambda d: d.BoundingRectangle.width() * d.BoundingRectangle.height())
                 if i == 3:  # a window that was covered since it opened has drawn nothing yet: show it once
-                    wait_for_idle()
+                    takeover.ask("Bring one browser window to the front to read it", "Browser", 2)
                     front = self.a.GetForegroundControl()
                     w.SetActive()
             except self.COMError:
@@ -161,25 +166,6 @@ def pause(lo, hi):
     time.sleep(random.uniform(lo, hi))
 
 
-def idle_seconds():
-    import ctypes
-
-    class Last(ctypes.Structure):
-        _fields_ = [("cbSize", ctypes.c_uint), ("dwTime", ctypes.c_uint)]
-    last = Last(ctypes.sizeof(Last))
-    ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last))
-    return ((ctypes.windll.kernel32.GetTickCount() - last.dwTime) & 0xFFFFFFFF) / 1000
-
-
-def wait_for_idle(secs=3, patience=60):
-    """The owner is working on this machine: never take the screen or keyboard mid-word."""
-    end = time.time() + patience
-    while idle_seconds() < secs:
-        if time.time() > end:
-            sys.exit("the owner is using the keyboard or mouse; nothing was taken, try again later")
-        time.sleep(.2)
-
-
 def press(b, w, name, nth, write):
     hits = [h for h in b.named(w, name) if h[0] != "TextControl"]
     if not hits or nth > len(hits) or (len(hits) > 1 and not nth):
@@ -195,6 +181,8 @@ def press(b, w, name, nth, write):
     if s:
         s.ScrollIntoView()
     pause(.6, 1.8)
+    r = c.BoundingRectangle
+    takeover.mark((r.left + r.right) // 2, (r.top + r.bottom) // 2)  # shown only while a takeover is on
     for pattern, act in (("InvokePattern", "Invoke"), ("TogglePattern", "Toggle"),
                          ("SelectionItemPattern", "Select"), ("ExpandCollapsePattern", "Expand")):
         p = c.GetPattern(getattr(b.a.PatternId, pattern))
@@ -205,7 +193,7 @@ def press(b, w, name, nth, write):
     sys.exit(f"{name!r} cannot be pressed")
 
 
-def type_text(b, w, field, text, keys):
+def type_text(b, w, field, text, keys, again=False):
     if read_only(b.url(w)) and not re.search(r"^(search|بحث)", field.strip(), re.I):
         print("REFUSED: this site is read-only for the owner's account; only its search box may be filled.")
         sys.exit(2)
@@ -221,12 +209,13 @@ def type_text(b, w, field, text, keys):
             sys.exit(f"the field now holds {p.Value[:80]!r}, not the text; try --keys")
         print(f"filled {field!r} with {len(text)} characters; nothing was sent")
         return
-    wait_for_idle()
+    takeover.ask(f"Type {len(text)} characters into {field}. Nothing is sent.", re.sub(r" - (Google Chrome|.*Edge)\W*$", "", w.Name)[:60], 5, again)
     front = b.a.GetForegroundControl()
     w.SetActive()
     c.SetFocus()
     pause(.4, .9)
     for i, ch in enumerate(text):
+        takeover.check()
         # checked before every key: the owner may click somewhere else at any moment
         now = b.a.GetForegroundControl()
         if not now or now.NativeWindowHandle != w.NativeWindowHandle or not c.HasKeyboardFocus:
@@ -238,6 +227,7 @@ def type_text(b, w, field, text, keys):
         pause(.04, .16)
     if front:
         front.SetActive()
+    takeover.end(f"Typed {len(text)} characters into {field}. Nothing was sent.")
     print(f"typed {len(text)} characters into {field!r}; nothing was sent")
 
 
@@ -287,8 +277,8 @@ def main(v):
             i = v.index(f)
             opt[f] = int(v[i + 1])
             del v[i:i + 2]
-    links, write, keys = "--links" in v, "--write" in v, "--keys" in v
-    v = [x for x in v if x not in ("--links", "--write", "--keys")]
+    links, write, keys, again = "--links" in v, "--write" in v, "--keys" in v, "--again" in v
+    v = [x for x in v if x not in ("--links", "--write", "--keys", "--again")]
     need = {"windows": 1, "read": 2, "find": 3, "press": 3, "type": 4, "scroll": 2}
     if not v or len(v) < need.get(v[0], 99):
         sys.exit(__doc__)
@@ -307,7 +297,7 @@ def main(v):
     elif v[0] == "press":
         press(b, w, v[2], opt["--nth"], write)
     elif v[0] == "type":
-        type_text(b, w, v[2], v[3], keys)
+        type_text(b, w, v[2], v[3], keys, again)
     else:
         scroll(b, w, int(v[2]) if len(v) > 2 else 1)
 

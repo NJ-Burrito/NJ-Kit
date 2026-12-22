@@ -16,7 +16,7 @@ public class PopWatch {
  static string Text(IntPtr h) { var s = new StringBuilder(400); GetWindowText(h, s, 400); return s.ToString(); }
  static List<IntPtr> Now() {
   var r = new List<IntPtr>();
-  EnumWindows((h, l) => { R q; if (IsWindowVisible(h) && Text(h).Length > 0 && GetWindowRect(h, out q) && q.Rr - q.L > 100 && q.B - q.T > 50) r.Add(h); return true; }, IntPtr.Zero);
+  EnumWindows((h, l) => { R q; if (IsWindowVisible(h) && Text(h).Length > 0 && !Text(h).StartsWith("nj-takeover ") && GetWindowRect(h, out q) && q.Rr - q.L > 100 && q.B - q.T > 50) r.Add(h); return true; }, IntPtr.Zero);
   return r;
  }
  static string Describe(IntPtr h) {

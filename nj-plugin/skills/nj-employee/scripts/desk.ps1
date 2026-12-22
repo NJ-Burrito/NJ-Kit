@@ -23,12 +23,15 @@ if ($Screen) { $text += "`$popFile='$dir\$id.pop'`r`n" + [IO.File]::ReadAllText(
 foreach ($w in $With) { $text += [IO.File]::ReadAllText($(if (Test-Path $w) { (Resolve-Path $w).Path } else { "$PSScriptRoot\$w" })) + "`r`n" }
 $text += [IO.File]::ReadAllText((Resolve-Path $Script).Path)
 # UTF-8 with BOM, or Windows PowerShell 5.1 misreads Arabic.
-$tmp = Join-Path ([IO.Path]::GetTempPath()) "nj-employee-$id.ps1"
+$tmp = Join-Path ([IO.Path]::GetTempPath()) "$id.ps1"
+# A job that may move the mouse travels with the card that asks for it (nj-takeover); it lands in jobs\scripts.
+$also = if ($With -contains 'hand.ps1') { "$PSScriptRoot\..\..\nj-takeover\scripts" }
+if ($also -and -not (Test-Path "$also\takeover.ps1")) { throw "the nj-takeover skill is missing next to nj-employee: no mouse job without it" }
 [IO.File]::WriteAllText($tmp, $text, [Text.UTF8Encoding]::new($true))
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 try {
   ssh $pc "if not exist $dir mkdir $dir"
-  scp -q $tmp "${pc}:/$($job -replace '\\','/')"
+  scp -q -r $tmp @($also | Where-Object { $_ }) "${pc}:/$($dir -replace '\\','/')/"
   if ($LASTEXITCODE -ne 0) { throw "could not copy the job to $pc" }
 } finally { [IO.File]::Delete($tmp) }
 

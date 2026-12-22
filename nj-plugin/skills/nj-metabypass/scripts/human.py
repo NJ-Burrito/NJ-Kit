@@ -4,6 +4,9 @@ No Playwright, no CDP, no DevTools: the page only ever sees ordinary input event
 Coordinates given to move/click are in the last screenshot's pixels (shot stores its scale).
 
   human.py lock acquire|release|status
+  human.py take "what you will do" [minutes] [--again]   asks the owner with a card; every input needs it (nj-takeover).
+                                       --again only after they stopped it and then said go on
+  human.py give "what was done"                gives the mouse back
   human.py open <url>                  Chrome, profile "NJ-Meta-Demo", new window
   human.py shot <out.png> [--scale 0.6]
   human.py move X Y | click X Y [--double] | scroll N (neg = up) | key ctrl+l
@@ -13,6 +16,9 @@ Coordinates given to move/click are in the last screenshot's pixels (shot stores
 """
 import json, math, os, random, subprocess, sys, time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "nj-takeover" / "scripts"))
+import takeover  # the card that asks for the mouse and keyboard
 
 STATE = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "nj-metabypass"
 LOCK, SCALE_FILE = STATE / "lock.json", STATE / "scale.txt"
@@ -99,6 +105,7 @@ def human_move(pg, x, y, rnd):
     dur = min(1.4, 0.25 + dist / 1800) * rnd.uniform(0.85, 1.25)
     steps = max(8, int(dur * 60))
     for px, py in bezier_path(x0, y0, x, y, steps, rnd):
+        takeover.check()
         pg.moveTo(px, py)
         time.sleep(dur / steps)
     time.sleep(rnd.uniform(0.08, 0.3))
@@ -106,6 +113,7 @@ def human_move(pg, x, y, rnd):
 
 def type_seq(pg, seq, rnd):
     for k in seq:
+        takeover.check()
         pg.press("backspace") if k == "\b" else pg.write(k)
         time.sleep(rnd.uniform(0.07, 0.22) + (rnd.uniform(0.2, 0.6) if k == " " and rnd.random() < 0.15 else 0))
 
@@ -146,6 +154,12 @@ def main(a):
         return time.sleep(random.uniform(float(a[1]), float(a[2])))
     need_lock()
     rnd = random.Random()
+    if a[0] == "take":
+        return takeover.ask(a[1], "Chrome", int(a[2]) if len(a) > 2 and a[2].isdigit() else 15, "--again" in a)
+    if a[0] == "give":
+        return print(takeover.end(a[1] if len(a) > 1 else ""))
+    if a[0] in ("move", "click", "scroll", "key", "type", "type-secret"):
+        takeover.check()
     if a[0] == "open":
         import psutil
         free = psutil.virtual_memory().available / 2**30
@@ -157,7 +171,9 @@ def main(a):
     if a[0] == "shot":
         from PIL import ImageGrab
         scale = float(a[a.index("--scale") + 1]) if "--scale" in a else 0.6
+        takeover.veil(True)
         img = ImageGrab.grab(all_screens=False)
+        takeover.veil(False)
         img = img.resize((round(img.width * scale), round(img.height * scale)))
         img.save(a[1]); SCALE_FILE.write_text(str(scale))
         return print(f"{a[1]} {img.width}x{img.height} scale={scale}")
@@ -166,11 +182,13 @@ def main(a):
         human_move(pg, x + rnd.uniform(-2, 2), y + rnd.uniform(-2, 2), rnd)
         if a[0] == "click":
             for _ in range(2 if "--double" in a else 1):
+                takeover.check()
                 pg.mouseDown(); time.sleep(rnd.uniform(0.05, 0.13)); pg.mouseUp(); time.sleep(rnd.uniform(0.08, 0.16))
         return
     if a[0] == "scroll":
         n = int(a[1])
         for _ in range(abs(n)):
+            takeover.check()
             pg.scroll(-120 if n > 0 else 120); time.sleep(rnd.uniform(0.12, 0.45))
         return
     if a[0] == "key":
