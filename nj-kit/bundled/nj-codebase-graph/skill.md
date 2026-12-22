@@ -3,7 +3,7 @@ name: nj-codebase-graph
 description: 'Builds a queryable knowledge graph from code, docs, papers or media. Use for any question on a codebase''s architecture or file relationships, especially when graphify-out/ exists.'
 ---
 
-> NJ-Kit: only this file is in the repo. The graphify package and platform skill files are fetched with `python nj-kit/scripts/fetch_assets.py graphify-package` (sha256-checked, from PyPI).
+> NJ-Kit: this skill.md and the pipeline step files split out of it are in the repo. The graphify package and platform skill files are fetched with `python nj-kit/scripts/fetch_assets.py graphify-package` (sha256-checked, from PyPI).
 
 # /nj-codebase-graph
 

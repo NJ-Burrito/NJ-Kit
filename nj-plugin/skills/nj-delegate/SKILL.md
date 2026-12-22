@@ -56,6 +56,22 @@ memory files, trackers. The Lead's diff-and-gate review before a merge is the me
 
 **Clauses 0.11 to 0.22:** read [reference/verification-telemetry-git.md](reference/verification-telemetry-git.md) before retrying or escalating, recording telemetry, merging or pushing, handling a credential, or closing a batch.
 
+### 0.14 Telemetry is validated at write time [GATE: relay.py]
+
+*This clause exists because v2's ledger could not answer the question v2 promised it would:
+of 311 rows, 58 % had no status, 36 held a task class in the tier column, and `rework=y`
+appeared 3 times against 52 failed or partial runs.*
+
+- `relay.py ledger` **refuses** a row whose tier is outside the tier set, whose exec-status is
+  empty, or whose numeric fields are not integers. A rejected row is not written.
+- A number a worker cannot measure is written `NOT_MEASURED`; a number the runtime hides is
+  `NOT_VISIBLE`. **Estimates never occupy a numeric field** — they go in the note, labelled.
+  *(v2 measured: a worker reported "~120–140" tool calls against a true 213.)*
+- `relay.py batch` writes one calibration row per task, including `lead-defects` and the
+  wake ratio.
+- `relay.py verify` audits the whole corpus and exits non-zero on an invalid row. A task is
+  not complete until its rows pass it.
+
 ## 1. The Lead loop
 
 **Who leads:** the Lead runs at FRONTIER and decides; it dispatches Sonnet leads (STANDARD)

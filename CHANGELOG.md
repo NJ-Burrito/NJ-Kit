@@ -3,9 +3,9 @@
 ## 3.20.0 — 2026-12-22
 
 - Model versions: `nj-kit/versions/` holds an overlay each for 5.6, 5.5 and older, with `switch.py use|status|check` (crew agent files `crew-*.md`, or `NJ_CREW_AGENTS`).
-- Skills restructured: rules and steps stay in SKILL.md, detail moved to reference files with a note on when to read each. All public SKILL.md files: about 216,000 to 129,000 tokens; descriptions 27,840 to 13,600 characters.
+- Skills restructured: rules and steps stay in SKILL.md, detail moved to reference files with a note on when to read each. All public SKILL.md files: about 216,000 to 130,000 tokens; descriptions 27,840 to 13,600 characters.
 - New `nj-kit/scripts/skill_budget.py` checks the size limits; `install.py` carries `versions/`.
-- Plugin 2.12.0.
+- Plugin 2.12.0: 38 plugin skills, 61 in all (no new skill).
 
 ## 3.19.0 — 2026-12-21
 

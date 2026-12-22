@@ -56,22 +56,6 @@ ledger afterwards and checks uncached input, not calls; a brief that said 60 was
 199 calls and nothing intervened. While a worker runs, the cap is a [HABIT] kept by the
 worker's own count, and the stall bound (§0.5) is the only other brake.
 
-### 0.14 Telemetry is validated at write time [GATE: relay.py]
-
-*This clause exists because v2's ledger could not answer the question v2 promised it would:
-of 311 rows, 58 % had no status, 36 held a task class in the tier column, and `rework=y`
-appeared 3 times against 52 failed or partial runs.*
-
-- `relay.py ledger` **refuses** a row whose tier is outside the tier set, whose exec-status is
-  empty, or whose numeric fields are not integers. A rejected row is not written.
-- A number a worker cannot measure is written `NOT_MEASURED`; a number the runtime hides is
-  `NOT_VISIBLE`. **Estimates never occupy a numeric field** — they go in the note, labelled.
-  *(v2 measured: a worker reported "~120–140" tool calls against a true 213.)*
-- `relay.py batch` writes one calibration row per task, including `lead-defects` and the
-  wake ratio.
-- `relay.py verify` audits the whole corpus and exits non-zero on an invalid row. A task is
-  not complete until its rows pass it.
-
 **What these four gates do not reach.** They read artefacts, so they see a run only once it
 has a ledger row and a results directory: §0.7 and §0.12 key off the run-ids found in the ledger.
 A batch that writes no ledger row is invisible to them — which is why "every worker launch gets a

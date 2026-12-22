@@ -70,19 +70,16 @@ def main():
         path = os.path.join(HERE, "vo", "%02d.pcm" % b["n"])
         if not os.path.exists(path):
             print("voicing", b["n"])
-            # The model sometimes performs a line instead of reading it (a 12-word
-            # line came back 14 s long). A take far over its word count is redrawn.
+            # One take per line (hard rule, 2026-10-03): an over-long take is reported, never redrawn.
             limit = len(b["line"].split()) / (beats["wpm"] / 60) * 1.45 + 0.6
             # rehearsal-0921 (hole: NARRATION.md #6 said direction from the
             # script, voice.py still read a fixed constant): a beat's own
             # `direction` field, when beats.json carries one, replaces
             # DIRECTION so the writer's per-line direction is what is voiced.
             direction = b.get("direction")
-            for draw in range(4):
-                pcm = trim(speak(b["line"], token, direction))
-                if len(pcm) / 2 / SR <= limit:
-                    break
-                print("   take %.1f s is over %.1f s, drawing again" % (len(pcm) / 2 / SR, limit))
+            pcm = trim(speak(b["line"], token, direction))
+            if len(pcm) / 2 / SR > limit:
+                print("   WARN take %.1f s is over %.1f s: reword the line if it sounds performed" % (len(pcm) / 2 / SR, limit))
             with open(path, "wb") as fh:
                 fh.write(pcm)
             time.sleep(1.2)

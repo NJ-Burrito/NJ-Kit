@@ -96,6 +96,8 @@ Read [references/counts-and-interpreter.md](references/counts-and-interpreter.md
 
 After each batch the director writes ledger and batch rows. Read [references/measurement.md](references/measurement.md) before writing a row or changing tier routing.
 
+Batch row fields: `task-class`, `governance-version`, `lead-runtime`, `lead-tier`, `lead-effort`, `worker-count`, `peak-concurrent`, `lead-wakeups`, `wake-reasons`, `invalid-status-wakeups`, `model-polls`, `lead-passes-while-active`, `parallelism-considered`, `parallelism-used`, `parallelism-reason`, `serial-deps`, `w2w-delegations`, `nested-spawns`, `model-passes`, `verification-result`, `review-findings`, `escalations`, `lead-defects`, `false-challenges`, `estimate-min`, `estimate-tokens`, `wake-ratio`, `cascade-attempts`, `cascade-escalations`, `duration-min`, `note`.
+
 **`relay.py verify <project>`** audits the whole corpus: one line per invalid row (row number,
 field, why), then the KPI block from `nj-delegate` §0.15, exiting non-zero on any invalid row
 or breached trigger. **A task is not complete until its rows pass it.**

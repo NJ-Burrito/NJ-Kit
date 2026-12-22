@@ -129,7 +129,7 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 Release: [v3.20.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.20.0).
 
 - 🔀 Works on Claude Opus and Sonnet 5.6, 5.5 and older. One command picks the generation: `python nj-kit/versions/switch.py use 5.6` (or `5.5`, `older`).
-- 🪶 Most skills load far fewer tokens: all public SKILL.md files together went from about 216,000 to about 129,000 tokens, and all descriptions from 27,840 to 13,600 characters (measured with `nj-kit/scripts/skill_budget.py`). Detail moved to reference files that are read only when needed.
+- 🪶 Most skills load far fewer tokens: all public SKILL.md files together went from about 216,000 to about 130,000 tokens, and all descriptions from 27,840 to 13,600 characters (measured with `nj-kit/scripts/skill_budget.py`). Detail moved to reference files that are read only when needed.
 
 ## 🆕 What's new in 3.19.0
 

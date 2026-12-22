@@ -143,7 +143,9 @@ Read [reference/page-layout.md](reference/page-layout.md) before writing or chan
 - Check asset paths whenever a template moves or a new one is added.
 - Wrap each Latin or numeric run in `<bdi dir="ltr">`.
 
-A project with its own type scale keeps it in its own `references/<project>-house-rules.md` (not shipped); it is not a portable part of this skill. Read [reference/house-rules-example.md](reference/house-rules-example.md) when a client hands over a type scale, a page-size limit or figure rules: one anonymised example of each. Read [reference/plugin-notes.md](reference/plugin-notes.md) when a render or copy fault is not explained here or in the other reference files: earlier measurements (WeasyPrint, font-format licences, header and footer templates).
+A project with its own type scale keeps it in its own `references/<project>-house-rules.md` (not shipped); it is not a portable part of this skill. Read [reference/house-rules-example.md](reference/house-rules-example.md) when a client hands over a type scale, a page-size limit or figure rules: one anonymised example of each.
+
+**When copied Arabic is blank or reversed, a page turns to Type 3 outlines, brackets flip, or a block will not stay together,** read [reference/second-edition-2026-09.md](reference/second-edition-2026-09.md) (causes and measurements) and [reference/pagination.md](reference/pagination.md) (keeping blocks together, the two-print pass).
 
 ## Prove the chain still works
 
