@@ -71,7 +71,9 @@ BINARY_EXT = {".zip", ".7z", ".rar", ".tar", ".gz", ".mp4", ".webm", ".mov", ".m
 # Vendored third-party skill (MIT, Leonxlnx tasteskill 2.5.1), read by hand 2026-11-28: SVG path numbers, photo-page
 # URLs, hash constants, fake sample emails and CSS token names trip these four pattern rules; the private-term, host,
 # machine-path and key rules still apply to it. Exact folder only.
-VENDORED_SKIPS = {"nj-kit/bundled/nj-taste-frontend/": {"long-digits", "phone", "email", "secret-assignment"}}
+VENDORED_SKIPS = {"nj-kit/bundled/nj-taste-frontend/": {"long-digits", "phone", "email", "secret-assignment"},
+                  # MengTo/Skills (MIT), read by hand 2026-12-22: the seven hits are random-number and hash constants.
+                  "nj-kit/bundled/nj-design-recipes/": {"long-digits"}}
 
 # Employee-only skills (owner rule 2026-11-10/11): never a skill folder here, never in a skill list.
 # Stored split so this file does not match itself when read by other scanners.

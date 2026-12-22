@@ -2,7 +2,7 @@
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
   "version": "3.19.0",
-  "current": "3.20.0",
+  "current": "3.21.0",
   "skills": [
    "nj-linkedin-reach"
   ]
@@ -248,6 +248,7 @@
    "nj-pinterest",
    "nj-doc-verifier",
    "nj-safe-delete",
+   "nj-design-recipes",
    "nj-brandkit",
    "nj-taste-frontend",
    "nj-antialgorithm",

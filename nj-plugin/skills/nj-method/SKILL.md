@@ -87,6 +87,7 @@ picking silently.
 | Any chart, dashboard, KPI row or report with charts | `nj-chart` |
 | UI, design, theming | `frontend-design`, `ui-ux-pro-max`; check with the project's own deterministic gates (layout probe, contrast script, glyph coverage) and `nj-ui-guidelines` |
 | UI with no set direction | name the defaults to avoid (e.g. cream background, italic accent words, "01/02/03" labels, monospace labels, pill buttons) and extend the list from the first result; never just "avoid a generic look" |
+| A named effect, look or 3D scene (scroll story, glass, dither, particles, Three.js material, water, spot illustration), or "which recipe builds this" | `nj-design-recipes`: search its index, read one or two recipes, build in the project's own system; its slop recipes for "it looks AI-made" |
 | Open creative choice left to the agent (name, idea, slogan, poster, visual style, layout), or "too generic / typical AI" | `nj-antialgorithm`: name the default first, move off it with a reason from the project; `seed.py` when the brief is thin, `moves.py` so the escape does not become the new habit. House rules win |
 | Email, reply, "a message to send", Jira Bug / Task / comment text, Mattermost post, HTML preview of Bugs | `nj-drafter`: one tested shape per channel; its `draft_check.py` passes before the draft is shown |
 | Captions, text cards, feature lists, pitch or summary copy | `nj-impact-copy` — bold anchor, separator, one true number |
