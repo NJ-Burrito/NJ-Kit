@@ -64,7 +64,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [
     ("email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
 ]
 
-FORBIDDEN_NAMES = re.compile(r"(?:^|/)(?:credentials\.json|[^/]*\.local\.json|\.env(?:\.[^/]*)?|secrets/.*)$", re.I)
+FORBIDDEN_NAMES = re.compile(r"(?:^|/)(?:credentials\.json|[^/]*\.local\.json|\.env(?:\.[^/]*)?|secrets/.*|nj-plugin/skills/nj-takeover/scripts/(?:signature\.svg|settings\.json))$", re.I)
 FONT_EXT = {".ttf", ".otf", ".woff", ".woff2", ".eot", ".ttc"}
 BINARY_EXT = {".zip", ".7z", ".rar", ".tar", ".gz", ".mp4", ".webm", ".mov", ".mp3", ".wav", ".m4a",
               ".ogg", ".flac", ".pdf", ".docx", ".xlsx", ".pptx", ".exe", ".dll", ".sqlite"}

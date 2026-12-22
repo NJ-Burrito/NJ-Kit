@@ -4,7 +4,9 @@
 #   $h=Open-OwnWindow $exe $arguments '- Opera'       opens a window and returns it, or throws. Only ever move or use a window you got this way
 #   [Hand]::Windows()   [Hand]::Place($h,x,y,w,h)   [Hand]::Wheel(-3)   [Hand]::ShotAll(file)     every window / both screens (left screen = negative x)
 #   [Hand]::Click(x,y)   [Hand]::Line([int[]](x1,y1,x2,y2,...))   [Hand]::Shot(file)   [Hand]::Fg()   [Hand]::Title()
-# Throws 'you moved the mouse' the moment the person takes over. Check Fg() before every action.
+#   Request-Takeover 'Export the poster' 'Paint' 5     FIRST: asks the person with a card, or throws. Stop-Takeover 'what was done' gives it back
+#   [Hand]::Double(x,y)   [Hand]::Right(x,y)
+# Every input checks the permission first and throws the moment the person moves, clicks or types. Check Fg() before every action.
 Add-Type -ReferencedAssemblies System.Drawing @"
 using System; using System.Drawing; using System.Runtime.InteropServices; using System.Text; using System.Threading;
 public class Hand {
@@ -25,11 +27,16 @@ public class Hand {
  public static string Title(){ return T(GetForegroundWindow()); }
  public static int IdleMs(){ var i=new LII(); i.s=8; GetLastInputInfo(ref i); return unchecked((int)((uint)Environment.TickCount-i.t)); }
  public static IntPtr FindEnd(string end){ IntPtr f=IntPtr.Zero; EnumWindows((h,l)=>{ if(IsWindowVisible(h)&&T(h).EndsWith(end)){ f=h; return false; } return true; },IntPtr.Zero); return f; }
- public static bool Front(IntPtr h,bool place){ if(place){ ShowWindow(h,9); MoveWindow(h,100,60,1400,850,true); ShowWindow(h,3); } keybd_event(0x12,0,0,UIntPtr.Zero); bool ok=SetForegroundWindow(h); keybd_event(0x12,0,2,UIntPtr.Zero); Thread.Sleep(500); return ok; }
- static int lx=-1,ly; static void Check(){ Point c; GetCursorPos(out c); if(lx>=0&&(Math.Abs(c.X-lx)>30||Math.Abs(c.Y-ly)>30)) throw new Exception("you moved the mouse"); }
+ public static bool Front(IntPtr h,bool place){ Check(); if(place){ ShowWindow(h,9); MoveWindow(h,100,60,1400,850,true); ShowWindow(h,3); } keybd_event(0x12,0,0,Mark); bool ok=SetForegroundWindow(h); keybd_event(0x12,0,2,Mark); Thread.Sleep(500); return ok; }
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern IntPtr FindWindow(string c,string t); [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern uint RegisterWindowMessage(string s); [DllImport("user32.dll")] static extern IntPtr SendMessageTimeout(IntPtr h,uint m,IntPtr w,IntPtr l,uint f,uint t,out IntPtr r);
+ // The permission is a window the guard of nj-takeover renames in the moment the person takes over. Our own events carry a mark, so it can tell us apart.
+ static readonly UIntPtr Mark=(UIntPtr)0x4E4A; static IntPtr Live(){ return FindWindow(null,"nj-takeover live"); }
+ static void Check(){ if(Live()==IntPtr.Zero) throw new Exception("the owner has the mouse: Request-Takeover first; if they took it back, stop and wait for their word"); }
+ static void Veil(bool on){ IntPtr r,h=Live(); if(h!=IntPtr.Zero) SendMessageTimeout(h,RegisterWindowMessage("nj-takeover"),(IntPtr)(on?4:5),IntPtr.Zero,2,500,out r); }
+ static void Btn(uint f){ mouse_event(f,0,0,0,Mark); }
  [DllImport("user32.dll")] static extern int GetSystemMetrics(int i);
  // Real input events: Paint and other drawing apps ignore SetCursorPos while a button is down.
- static void To(int x,int y){ Check(); int w=GetSystemMetrics(0),t=GetSystemMetrics(1); mouse_event(0x8001,(int)((x*65536L+32768)/w),(int)((y*65536L+32768)/t),0,UIntPtr.Zero); lx=x; ly=y; }
+ static void To(int x,int y){ Check(); int w=GetSystemMetrics(0),t=GetSystemMetrics(1); mouse_event(0x8001,(int)((x*65536L+32768)/w),(int)((y*65536L+32768)/t),0,Mark); }
  public static IntPtr Fg(){ return GetForegroundWindow(); }
  [StructLayout(LayoutKind.Sequential)] struct RC { public int L,T,Rr,B; }
  [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h,out RC r);
@@ -43,21 +50,29 @@ public class Hand {
  // Asks a program to close, as its X button does. Killing it leaves "did not shut down properly" messages.
  public static void Close(IntPtr h){ PostMessage(h,0x10,IntPtr.Zero,IntPtr.Zero); }
  public static IntPtr[] All(string end){ var r=new System.Collections.Generic.List<IntPtr>(); EnumWindows((h,l)=>{ if(IsWindowVisible(h)&&T(h).EndsWith(end)) r.Add(h); return true; },IntPtr.Zero); return r.ToArray(); }
- // Brings a window forward only after the person has been idle for a moment. False = they are busy, nothing was taken.
- public static bool Take(IntPtr h,bool maximize,int idleMs,int waitSec){ var end=DateTime.Now.AddSeconds(waitSec); while(DateTime.Now<end){ if(GetForegroundWindow()==h) return true; if(IdleMs()>idleMs) Front(h,maximize); Thread.Sleep(150); } return GetForegroundWindow()==h; }
+ // Brings a window forward. The person agreed on the card, so idleness is no longer the test.
+ public static bool Take(IntPtr h,bool maximize,int idleMs,int waitSec){ var end=DateTime.Now.AddSeconds(waitSec); while(DateTime.Now<end){ Check(); if(GetForegroundWindow()==h) return true; Front(h,maximize); Thread.Sleep(150); } return GetForegroundWindow()==h; }
  // One line per visible titled window: handle, process, place, title.
  public static string[] Windows(){ var o=new System.Collections.Generic.List<string>(); EnumWindows((h,l)=>{ if(IsWindowVisible(h)&&T(h).Length>0){ uint p; GetWindowThreadProcessId(h,out p); RC r; GetWindowRect(h,out r); o.Add(h+" pid "+p+" ["+r.L+","+r.T+","+r.Rr+","+r.B+"] "+T(h)); } return true; },IntPtr.Zero); return o.ToArray(); }
  public static void Place(IntPtr h,int x,int y,int w,int t){ ShowWindow(h,9); MoveWindow(h,x,y,w,t,true); }
- public static void Wheel(int notches){ Check(); for(int i=0;i<Math.Abs(notches);i++){ mouse_event(0x800,0,0,unchecked((uint)(notches>0?120:-120)),UIntPtr.Zero); Thread.Sleep(120); } }
- public static void ShotAll(string f){ using(var b=new Bitmap(GetSystemMetrics(78),GetSystemMetrics(79))){ using(var g=Graphics.FromImage(b)) g.CopyFromScreen(new Point(GetSystemMetrics(76),GetSystemMetrics(77)),Point.Empty,b.Size); b.Save(f); } }
- public static void Reset(){ lx=-1; }
+ public static void Wheel(int notches){ Check(); for(int i=0;i<Math.Abs(notches);i++){ Check(); mouse_event(0x800,0,0,unchecked((uint)(notches>0?120:-120)),Mark); Thread.Sleep(120); } }
+ public static void ShotAll(string f){ Veil(true); try{ using(var b=new Bitmap(GetSystemMetrics(78),GetSystemMetrics(79))){ using(var g=Graphics.FromImage(b)) g.CopyFromScreen(new Point(GetSystemMetrics(76),GetSystemMetrics(77)),Point.Empty,b.Size); b.Save(f); } } finally { Veil(false); } }
  public static void Glide(int x,int y){ Point a; GetCursorPos(out a); double d=Math.Sqrt((x-a.X)*(x-a.X)+(y-a.Y)*(y-a.Y)); int n=Math.Max(1,(int)(d/48)); for(int i=1;i<=n;i++){ To(a.X+(x-a.X)*i/n,a.Y+(y-a.Y)*i/n); Thread.Sleep(5); } }
- public static void Click(int x,int y){ Glide(x,y); Thread.Sleep(25); mouse_event(2,0,0,0,UIntPtr.Zero); Thread.Sleep(20); mouse_event(4,0,0,0,UIntPtr.Zero); Thread.Sleep(70); }
- public static void Line(int[] p){ Glide(p[0],p[1]); Thread.Sleep(25); mouse_event(2,0,0,0,UIntPtr.Zero); try{ Thread.Sleep(25); for(int k=2;k<p.Length;k+=2) { Glide(p[k],p[k+1]); Thread.Sleep(12); } } finally { mouse_event(4,0,0,0,UIntPtr.Zero); Thread.Sleep(25); } }
- public static void Shot(string f){ using(var b=new Bitmap(GetSystemMetrics(0),GetSystemMetrics(1))){ using(var g=Graphics.FromImage(b)) g.CopyFromScreen(Point.Empty,Point.Empty,b.Size); b.Save(f); } }
+ public static void Click(int x,int y){ Glide(x,y); Thread.Sleep(25); Tap(2,4); Thread.Sleep(70); }
+ static void Tap(uint down,uint up){ Check(); Btn(down); Thread.Sleep(20); Btn(up); }
+ public static void Double(int x,int y){ Glide(x,y); Thread.Sleep(25); Tap(2,4); Thread.Sleep(60); Tap(2,4); Thread.Sleep(70); }
+ public static void Right(int x,int y){ Glide(x,y); Thread.Sleep(25); Tap(8,16); Thread.Sleep(70); }
+ public static void Line(int[] p){ Glide(p[0],p[1]); Thread.Sleep(25); Check(); Btn(2); try{ Thread.Sleep(25); for(int k=2;k<p.Length;k+=2) { Glide(p[k],p[k+1]); Thread.Sleep(12); } } finally { Btn(4); Thread.Sleep(25); } }
+ public static void Shot(string f){ Veil(true); try{ using(var b=new Bitmap(GetSystemMetrics(0),GetSystemMetrics(1))){ using(var g=Graphics.FromImage(b)) g.CopyFromScreen(Point.Empty,Point.Empty,b.Size); b.Save(f); } } finally { Veil(false); } }
 }
 "@
 [void][Hand]::SetProcessDPIAware()
+# One yes covers every job until the time is up, it is given back, or the person takes over. -Again only after they said go on.
+function Request-Takeover([Parameter(Mandatory)][string]$What, [string]$App = '', [int]$Minutes = 5, [switch]$Again, [switch]$Mcp) {
+  $said = & "$PSScriptRoot\scripts\takeover.ps1" -What $What -App $App -Minutes $Minutes -Again:$Again -Mcp:$Mcp
+  if ($LASTEXITCODE) { throw "not taken (exit $LASTEXITCODE): $said" }; $said
+}
+function Stop-Takeover([string]$Done = '') { & "$PSScriptRoot\scripts\takeover.ps1" -End -Done $Done }
 # A browser or an app that is already running may reuse the owner's window. Guessing which one is new once moved theirs.
 function Open-OwnWindow([string]$Exe, [string[]]$Arguments, [string]$TitleEnd, [int]$TimeoutSec = 20) {
   $before = [Hand]::All($TitleEnd)

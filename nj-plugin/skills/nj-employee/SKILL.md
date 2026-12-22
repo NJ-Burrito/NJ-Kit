@@ -27,7 +27,7 @@ laptop: Claude Code -> "desk" MCP  -> SSH tunnel      -> PC: windows, mouse, key
 3. **Look before you say done.** Anything the owner can see (icon, window, render) is checked in a
    screenshot that you open. Windows' own answer is not proof.
 4. **Own the right window before you type or click.** Confirm the focused window, take the target's position
-   from its own row in the snapshot, and stop if the owner moves the mouse. A remote-desktop window on the PC
+   from its own row in the snapshot. **Ask first with the takeover card** (`nj-takeover`: `Request-Takeover`), and stop when the owner takes it back. A remote-desktop window on the PC
    passes a wrong click on to another machine.
 5. **Answer popups at once.** A `-Screen` job prints `POPUP: ...` the moment a question appears on the PC (quit? save? uninstall?).
    Read it and deal with it before anything else: answer it when the request covers it, otherwise tell the owner.
@@ -47,7 +47,7 @@ laptop: Claude Code -> "desk" MCP  -> SSH tunnel      -> PC: windows, mouse, key
 | --- | --- |
 | `desk.ps1 job.ps1` | Runs a local script on the PC over SSH. Exit code and Arabic output come back whole; the job cleans up after itself |
 | `desk.ps1 job.ps1 -Screen` | The same in the logged-in session, elevated. Add `-AsUser` for browsers, Explorer and apps installed for one user |
-| `desk.ps1 ... -With hand.ps1` | Adds the mouse library: `[Hand]::Take`, `Click`, `Line`, `Shot`, `Fg`; and, without taking focus, `Real` (a program's true window), `Picture`, `Close` |
+| `desk.ps1 ... -With hand.ps1` | Adds the mouse library: `Request-Takeover` first, then `[Hand]::Take`, `Click`, `Double`, `Right`, `Line`, `Shot`, `Fg`, then `Stop-Takeover`; and, without taking focus, `Real` (a program's true window), `Picture`, `Close` |
 | `desk.ps1 ... -Vars @{a='x'}` / `-Get` / `-To` | Passes values in / brings one result back |
 | `desk.ps1 ... -With hand.ps1` (windows) | `Open-OwnWindow`, `[Hand]::Windows()`, `Place`, `Wheel`, `ShotAll` (both screens) |
 | `craft.py` | Client for the ArtCraft-suite apps (VectorCraft, EffectCraft, LoopCraft ...) started with `--control <port>`: every menu item is a command |
@@ -63,7 +63,7 @@ laptop: Claude Code -> "desk" MCP  -> SSH tunnel      -> PC: windows, mouse, key
 
 1. **A command or an app's own script** (Blender Python, Godot, FFmpeg, Git, builds): always first. Cheapest and exact.
 2. **An app's control channel** (`craft.py`): exact like a script, and the owner sees it happen in the open window.
-3. **The `desk` MCP tools** for a few clicks in an app that has no scripting. About 1 to 3 seconds per action.
+3. **The `desk` MCP tools** for a few clicks in an app that has no scripting, after `Request-Takeover ... -Mcp`. About 1 to 3 seconds per action.
 4. **A job with `hand.ps1`** for many fast strokes or reactions (drawing, games): the loop has to run on the PC.
 
 Each SSH command opens a new connection, about 2 seconds through a relay. Put several steps in one job.
@@ -128,7 +128,7 @@ tunnel start by themselves.
   your run touched it, back up its records, then repair.
 - **Check a condition before sending the owner to do a step.** Sign-in pages, domains, passwords: confirm the step can succeed first.
 - **Measure before you promise.** Take the real path (laptop to PC), before and after, with nothing else running, and report no gain as no gain.
-- **Warn before you take the mouse** and say for how long. Wait until the owner is idle. If a job needs only a picture or a
+- **The card warns before you take the mouse** and says for how long (`nj-takeover`). If a job needs only a picture or a
   save, do it without focus, so they can keep working.
 - **List the Recycle Bin before emptying it,** and empty it only on the owner's word.
 - **Close programs politely** (`[Hand]::Close`), or they greet the owner with "did not shut down properly".

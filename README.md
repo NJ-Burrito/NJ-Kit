@@ -48,7 +48,7 @@
 
 | You want… | Take this | Time |
 |---|---|---|
-| 🧩 Claude Code, fastest | [Plugin ↓](#plugin) · 38 skills | ⏱️ 1 min |
+| 🧩 Claude Code, fastest | [Plugin ↓](#plugin) · 39 skills | ⏱️ 1 min |
 | 🧰 All 62 on a new machine | [Kit installer ↓](#kit) | ⏱️ 5 min |
 | 📂 Another agent that reads `SKILL.md` | [Copy one skill ↓](#whats-inside) | ⏱️ 1 folder |
 | 🔤 The typeface | [NJ-Font ↓](#nj-font) (coming soon) | ⏱️ soon |
@@ -85,7 +85,7 @@ All free. 👆 Pick one and skip the rest.
 /plugin install nj-kit@nj-kit
 ```
 
-**2.** Say: **"use nj-method"** ✅ Done. You have 38 skills.
+**2.** Say: **"use nj-method"** ✅ Done. You have 39 skills.
 
 ---
 
@@ -123,6 +123,13 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 ---
 
 <a id="new"></a>
+
+## 🆕 What's new in 3.22.0
+
+Release: [v3.22.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.22.0).
+
+- 🖱️ New skill `nj-takeover`: before Claude uses your real mouse and keyboard, a card says what it will do and counts down, with Approve and Decline. A ring follows the pointer, with a different effect for click, double click and right click. Move the mouse and it stops at once.
+- `nj-employee`, `nj-my-browser` and `nj-metabypass` now ask through it.
 
 ## 🆕 What's new in 3.21.0
 
@@ -488,12 +495,12 @@ Also: `scripts/publish-check.py`, the gate every release now passes before it is
 
 <a id="whats-inside"></a>
 
-## 📦 38 Claude Code skills · tap a row to open
+## 📦 39 Claude Code skills · tap a row to open
 
-All 38 come with the plugin. The kit installer adds 24 more (62 in all). Every one ends in a PASS or FAIL gate.
+All 39 come with the plugin. The kit installer adds 24 more (63 in all). Every one ends in a PASS or FAIL gate.
 
 <details open>
-<summary>🧩 <b>In the plugin</b> · 38 skills · generated from each <code>SKILL.md</code></summary>
+<summary>🧩 <b>In the plugin</b> · 39 skills · generated from each <code>SKILL.md</code></summary>
 
 <!-- skills:start -->
 
@@ -507,6 +514,7 @@ All 38 come with the plugin. The kit installer adds 24 more (62 in all). Every o
 | [nj-supervise](nj-plugin/skills/nj-supervise) | Briefs delegated workers and detects parked, drifting or undercounting ones |
 | [nj-employee](nj-plugin/skills/nj-employee) | Works on the owner's other Windows PC like a remote employee: Claude stays signed in on the laptop only, the PC does the work over SSH and Tailscale, with real mouse, keyboard and screenshots |
 | [nj-one-terminal](nj-plugin/skills/nj-one-terminal) | Runs shell commands that do not depend on each other in one call with a short result each, hooks still applied |
+| [nj-takeover](nj-plugin/skills/nj-takeover) | Asks the owner with a timed card before Claude takes the real mouse, keyboard or screen, shows a signed pointer with click effects, and stops the moment they move the mouse |
 | [nj-my-browser](nj-plugin/skills/nj-my-browser) | Works in the owner's own open Chrome or Edge, signed in as them, not a robot browser |
 | [nj-handoff](nj-plugin/skills/nj-handoff) | Writes handoff.md to close a session so the next one reads it first, instead of /compact |
 | [nj-learn](nj-plugin/skills/nj-learn) | Records a lesson where it will be read: the owning skill, CLAUDE.md, memory or the nj-kit manifest |

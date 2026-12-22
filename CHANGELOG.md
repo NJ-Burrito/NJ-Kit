@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.22.0 — 2026-12-22
+
+- New skill `nj-takeover` (Windows): a card with a countdown, Approve and Decline before an agent uses the real mouse and keyboard; an amber ring that is also the clock of the takeover, with separate effects for left, double and right click; hardware input, or the owner's RustDesk, ends the permission in the same hook call and lets go of held keys and buttons. No answer means no; `settings.json` can turn that round. English and Arabic cards. `selftest.ps1`: 16 checks on the real desktop.
+- `nj-employee`: `hand.ps1` refuses every input without that permission, new `Double` and `Right`, own screenshots stay clean. `nj-my-browser` and `nj-metabypass` ask the same way; the old wait for an idle owner is gone.
+- Plugin 2.14.0: 39 plugin skills, 63 in all.
+
 ## 3.21.0 — 2026-12-22
 
 - New bundled skill `nj-design-recipes`: 190 design recipes by Meng To (MengTo/Skills@e822e1e, MIT) behind one short router skill with four indexes: 9 UI, 115 web design, 51 Three.js and 15 SVG illustration styles. The agent searches the index and reads only the one or two recipes it needs. Written without model names, so it works with Claude 5.6, 5.5 and older.
