@@ -542,6 +542,12 @@
         "category": "code"
       },
       {
+        "skill": "nj-design-recipes",
+        "from": "local",
+        "why": "190 design recipes by Meng To (MengTo/Skills, MIT) behind one router skill: scroll scenes, WebGL and Three.js effects, page styles, 3D materials, SVG illustration styles, slop audit; see its SOURCE.md.",
+        "category": "design"
+      },
+      {
         "skill": "nj-antialgorithm",
         "from": "local",
         "why": "Stops the safe, average first pick in open creative choices: names, ideas, story, slogans, visual style, layout, posters, UI (antialgorithm by mankidev, MIT; see its NOTICE.md).",
@@ -893,6 +899,7 @@
         "nj-pinterest",
         "nj-premium-design",
         "nj-antialgorithm",
+        "nj-design-recipes",
         "nj-redesign",
         "nj-taste-frontend",
         "nj-ui-motion-laws"

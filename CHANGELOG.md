@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.21.0 — 2026-12-22
+
+- New bundled skill `nj-design-recipes`: 190 design recipes by Meng To (MengTo/Skills@e822e1e, MIT) behind one short router skill with four indexes: 9 UI, 115 web design, 51 Three.js and 15 SVG illustration styles. The agent searches the index and reads only the one or two recipes it needs. Written without model names, so it works with Claude 5.6, 5.5 and older.
+- Left out: demos, pictures, fonts, files over 60 KB, and two recipes that only work with a paid image model. `scripts/recipes.py check` tests every link and index entry; `import` refreshes the copy.
+- `nj-method` routes to it. Plugin 2.13.0: 38 plugin skills, 62 in all.
+
 ## 3.20.0 — 2026-12-22
 
 - Model versions: `nj-kit/versions/` holds an overlay each for 5.6, 5.5 and older, with `switch.py use|status|check` (crew agent files `crew-*.md`, or `NJ_CREW_AGENTS`).
