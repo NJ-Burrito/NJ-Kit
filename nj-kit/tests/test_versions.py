@@ -1,5 +1,5 @@
 """The version switch: a round trip leaves the user's own choices alone. Runs in a temporary config folder."""
-import json, os, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 SW = Path(__file__).resolve().parents[1] / "versions" / "switch.py"
@@ -45,6 +45,11 @@ def test_round_trip():
         assert "effort: medium" in ag("crew-tester") and ag("other") == "---\nname: other\nmodel: opus\n---\n"
         (c / "agents" / "crew-tester.md").write_text("---\nname: crew-tester\nmodel: sonnet\n---\n", encoding="utf-8")
         assert run("check").returncode == 1
+
+
+class Versions(unittest.TestCase):
+    def test_switch(self):
+        test_round_trip()
 
 
 if __name__ == "__main__":
