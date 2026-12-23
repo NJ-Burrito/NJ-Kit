@@ -87,7 +87,7 @@ addEventListener("DOMContentLoaded",function(){document.getElementById("path").t
 </div>
 </header>
 <main class="wrap">
-<h1><span data-l="en">Page not found</span><span data-l="ar">الصفحة غير موجودة</span></h1>
+<h1><span data-l="en">This page didn't pass the gate.</span><span data-l="ar">هذه الصفحة لم تجتز البوابة.</span></h1>
 <p class="lede"><span data-l="en">No page exists at this path. On FAIL, make one fix, then run the gate again.</span><span data-l="ar">لا توجد صفحة في هذا المسار. عند الفشل يُجرى إصلاح واحد ثم يُعاد الفحص.</span></p>
 <figure class="run">
 <div class="bar"><b>page_exists.py</b><span class="exit" dir="ltr">exit 1</span></div>
