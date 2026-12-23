@@ -94,7 +94,7 @@ picking silently.
 | A website before it ships | `nj-site-audit` |
 | SEO, keywords, indexing, search console, sitemap, hreflang, "audit a site for search" | `nj-site-audit` Group G (`scripts/seo_audit.py`, `lighthouse_local.py`, `keyword_ideas.py`); OpenSEO only when the owner explicitly asks |
 | Social media (Instagram, X, YouTube, TikTok, Reddit…) | `agent-reach doctor`, then that channel; logged-out only, never its `transcribe`; Instagram = yt-dlp + local faster-whisper (`nj-kit` manifest `house_style.social_media`) |
-| Before any real mouse, keyboard or screen control of the owner's computer (استلام الفأرة) | `nj-takeover`: its card asks, its pointer shows, a move of the mouse stops it |
+| Before controlling the owner's real mouse, keyboard, windows or screen, with any tool or script (استلام الفأرة، تحكم بشاشتي) | `nj-takeover`, always and first: its card asks, its cursors show, a push of the mouse stops it. Never raw SendKeys, `SetCursorPos` or pyautogui without it |
 | Work on the owner's other PC: control its desktop, mouse or apps from the laptop (اشتغل على الكمبيوتر، تحكم بجهازي) | `nj-employee`: commands over SSH first, screen control only when an app has no scripting; `clean.ps1` ends every task |
 | Library docs | `context7` MCP — current, not remembered |
 | Directing animation: shot brief, character acting, animatic, beat timing, Rive / Theatre.js direction | `nj-animation-direction` |

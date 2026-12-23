@@ -1,6 +1,6 @@
 ---
 name: nj-takeover
-description: "Asks the owner with a timed card before Claude takes the real mouse, keyboard or screen, puts its own cursors and a frame on the screen, and stops when they push the mouse. Use before any real input. Arabic: استلام الفأرة، تحكم بشاشتي."
+description: "Required before Claude controls the owner's real mouse, keyboard, windows or screen (click, type, drag, move or focus a window, SendKeys, pyautogui): a timed card asks first and a push of the mouse stops it. Not for Playwright test browsers. Arabic: استلام الفأرة، تحكم بشاشتي."
 metadata:
   category: "Code & machine"
   author: Nader Alzghoul
@@ -11,6 +11,10 @@ metadata:
 
 One program between an agent and the owner's real mouse. `nj-employee`, `nj-my-browser` and `nj-metabypass` already go
 through it; any new script that sends real input must too.
+
+**When it applies:** any real click, key, drag or scroll, and moving, resizing or focusing a window the owner has open, from any tool:
+SendKeys, `SetCursorPos`, pyautogui, AutoHotkey, a desktop MCP tool. **When it does not:** commands, a Playwright browser with
+its own input, reading a page through accessibility, or simply opening a file, folder or link for the owner.
 
 ## What the owner sees
 
