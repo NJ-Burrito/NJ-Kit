@@ -1,0 +1,57 @@
+name: Skill request
+description: Suggest a new skill or a change to one
+title: "[Skill request]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a new skill or a change to one. Fill in all four fields so we can try it.
+        For security vulnerabilities, follow SECURITY.md and report privately instead.
+  - type: input
+    id: skill-name
+    attributes:
+      label: Skill name
+      description: The skill you want, or the skill you want changed?
+      placeholder: e.g. nj-pdf-review
+    validations:
+      required: true
+  - type: input
+    id: what-you-ran
+    attributes:
+      label: What you ran
+      description: What did you try, or what are you trying to do?
+      placeholder: e.g. /nj-pdf-review on a scanned PDF
+    validations:
+      required: true
+  - type: input
+    id: gate-line
+    attributes:
+      label: PASS/FAIL line you got
+      description: The PASS or FAIL line you got, or the gate line you want.
+      placeholder: e.g. PDF-QUALITY  FAIL  no text layer found
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      description: Your operating system and version.
+      placeholder: e.g. Windows 11, macOS 14, Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: The job the skill should do
+      description: Describe the job in one or two sentences.
+    validations:
+      required: false
+  - type: textarea
+    id: gate
+    attributes:
+      label: How you'd know it worked (the gate)
+      description: What should the gate print PASS for?
+    validations:
+      required: false
