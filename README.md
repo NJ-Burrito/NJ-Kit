@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.23.1
+
+Release: [v3.23.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.23.1).
+
+- 🖱️ Claude now knows that `nj-takeover` comes first: its description and the `nj-method` routing table say it is required before any control of your real mouse, keyboard, windows or screen, whatever tool does it.
+
 ## 🆕 What's new in 3.23.0
 
 Release: [v3.23.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.23.0).
@@ -523,7 +529,7 @@ All 39 come with the plugin. The kit installer adds 24 more (63 in all). Every o
 | [nj-supervise](nj-plugin/skills/nj-supervise) | Briefs delegated workers and detects parked, drifting or undercounting ones |
 | [nj-employee](nj-plugin/skills/nj-employee) | Works on the owner's other Windows PC like a remote employee: Claude stays signed in on the laptop only, the PC does the work over SSH and Tailscale, with real mouse, keyboard and screenshots |
 | [nj-one-terminal](nj-plugin/skills/nj-one-terminal) | Runs shell commands that do not depend on each other in one call with a short result each, hooks still applied |
-| [nj-takeover](nj-plugin/skills/nj-takeover) | Asks the owner with a timed card before Claude takes the real mouse, keyboard or screen, puts its own cursors and a frame on the screen, and stops when they push the mouse |
+| [nj-takeover](nj-plugin/skills/nj-takeover) | Required before Claude controls the owner's real mouse, keyboard, windows or screen (click, type, drag, move or focus a window, SendKeys, pyautogui): a timed card asks first and a push of the mouse stops it |
 | [nj-my-browser](nj-plugin/skills/nj-my-browser) | Works in the owner's own open Chrome or Edge, signed in as them, not a robot browser |
 | [nj-handoff](nj-plugin/skills/nj-handoff) | Writes handoff.md to close a session so the next one reads it first, instead of /compact |
 | [nj-learn](nj-plugin/skills/nj-learn) | Records a lesson where it will be read: the owning skill, CLAUDE.md, memory or the nj-kit manifest |

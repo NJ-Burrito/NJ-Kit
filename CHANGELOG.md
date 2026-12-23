@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.23.1 — 2026-12-23
+
+- `nj-takeover` is stated as required before any control of the owner's real mouse, keyboard, windows or screen, in its description and in the `nj-method` routing table. Its SKILL.md says when it applies and when it does not (commands, Playwright browsers, accessibility reads, opening a file or link). Text only: the scripts are those of 3.23.0, and its «not fully tested» note still stands.
+- Plugin 2.15.1.
+
 ## 3.23.0 — 2026-12-23
 
 - **Not fully tested:** this build compiles and passes the static checks. An earlier build passed all 21 self-test checks; the last changes (lighter card, one-step show and hide, smooth movement, click guard, instant cursor return) have not been through a full run. Run `nj-takeover/scripts/selftest.ps1` on your computer first.
