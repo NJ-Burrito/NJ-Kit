@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.23.0 — 2026-12-23
+
+- **Not fully tested:** this build compiles and passes the static checks. An earlier build passed all 21 self-test checks; the last changes (lighter card, one-step show and hide, smooth movement, click guard, instant cursor return) have not been through a full run. Run `nj-takeover/scripts/selftest.ps1` on your computer first.
+- `nj-takeover`: a drawing for every Windows cursor state, normal size, with a small sign for mouse, keyboard or screen; a frame round the screen whose line is the clock; new click marks and card. The amber ring and the tag are gone. The card waits 10 seconds.
+- Taking back needs a clear push (350 px in 0.4 s, or 900 px in 3 s); a click or a key still stops at once. While the owner's hand moves the mouse the agent waits, then checks its target again.
+- Lighter: compiled once per version, nothing follows the mouse in its own window, the card draws ten times a second, the mouse hook goes as soon as the owner has the mouse. If the helper is killed, a watcher puts the old cursors back.
+- The self-test asks with the real card before its first move.
+- **Changed behaviour:** `hand.ps1` refuses every click until the job names its window with `[Hand]::Only($h)` or `Front($h)`; `human.py` clicks only on Chrome (exit 14 otherwise).
+- Plugin 2.15.0: 39 plugin skills, 63 in all.
+
 ## 3.22.0 — 2026-12-22
 
 - New skill `nj-takeover` (Windows): a card with a countdown, Approve and Decline before an agent uses the real mouse and keyboard; an amber ring that is also the clock of the takeover, with separate effects for left, double and right click; hardware input, or the owner's RustDesk, ends the permission in the same hook call and lets go of held keys and buttons. No answer means no; `settings.json` can turn that round. English and Arabic cards. `selftest.ps1`: 16 checks on the real desktop.

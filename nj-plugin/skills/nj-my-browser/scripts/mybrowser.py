@@ -204,6 +204,7 @@ def type_text(b, w, field, text, keys, again=False):
     p = c.GetPattern(b.a.PatternId.ValuePattern)
     if p and not p.IsReadOnly and not keys:
         p.SetValue(text)
+        takeover.typing()  # shown only while a takeover is on
         pause(.5, 1)
         if p.Value.replace("\r\n", "\n").strip() != text.strip():
             sys.exit(f"the field now holds {p.Value[:80]!r}, not the text; try --keys")

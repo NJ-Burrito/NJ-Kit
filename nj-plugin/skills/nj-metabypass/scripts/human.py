@@ -105,7 +105,8 @@ def human_move(pg, x, y, rnd):
     dur = min(1.4, 0.25 + dist / 1800) * rnd.uniform(0.85, 1.25)
     steps = max(8, int(dur * 60))
     for px, py in bezier_path(x0, y0, x, y, steps, rnd):
-        takeover.check()
+        if takeover.check():
+            return human_move(pg, x, y, rnd)  # from where the owner left it, not a jump back
         pg.moveTo(px, py)
         time.sleep(dur / steps)
     time.sleep(rnd.uniform(0.08, 0.3))
@@ -179,10 +180,14 @@ def main(a):
         return print(f"{a[1]} {img.width}x{img.height} scale={scale}")
     if a[0] in ("move", "click"):
         x, y = to_screen(float(a[1]), float(a[2]))
-        human_move(pg, x + rnd.uniform(-2, 2), y + rnd.uniform(-2, 2), rnd)
+        x, y = round(x + rnd.uniform(-2, 2)), round(y + rnd.uniform(-2, 2))
+        human_move(pg, x, y, rnd)
         if a[0] == "click":
             for _ in range(2 if "--double" in a else 1):
                 takeover.check()
+                if math.dist(pg.position(), (x, y)) > 3:  # the owner bumped the mouse: never click beside the target
+                    human_move(pg, x, y, rnd); takeover.check()
+                takeover.under("chrome.exe")
                 pg.mouseDown(); time.sleep(rnd.uniform(0.05, 0.13)); pg.mouseUp(); time.sleep(rnd.uniform(0.08, 0.16))
         return
     if a[0] == "scroll":
