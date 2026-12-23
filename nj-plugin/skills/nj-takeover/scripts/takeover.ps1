@@ -17,7 +17,10 @@ $utf8 = New-Object Text.UTF8Encoding $false
 if ($Run) {   # the helper itself, always Windows PowerShell 5.1
   $q = [IO.File]::ReadAllText("$dir\ask-$Run.json") | ConvertFrom-Json; [IO.File]::Delete("$dir\ask-$Run.json")
   try {
-    Add-Type -Path "$PSScriptRoot\takeover.cs" -ReferencedAssemblies PresentationCore, PresentationFramework, WindowsBase, System.Xaml, System.Windows.Forms, System.Drawing, UIAutomationTypes, UIAutomationProvider
+    # Compiled once per version of the source, so a card costs no compiler.
+    $bin = "$env:LOCALAPPDATA\nj-takeover\bin"; $dll = "$bin\takeover-$((Get-FileHash "$PSScriptRoot\takeover.cs").Hash.Substring(0, 16)).dll"
+    if (-not (Test-Path $dll)) { New-Item -ItemType Directory -Force $bin | Out-Null; Add-Type -Path "$PSScriptRoot\takeover.cs" -OutputAssembly "$dll.$PID" -OutputType Library -ReferencedAssemblies PresentationCore, PresentationFramework, WindowsBase, System.Xaml, System.Windows.Forms, System.Drawing, UIAutomationTypes, UIAutomationProvider; try { [IO.File]::Move("$dll.$PID", $dll) } catch { if (-not (Test-Path $dll)) { throw } } }
+    Add-Type -Path $dll
     [Takeover]::Run($PSScriptRoot, $dir, $Run, $q.what, $q.app, [int]$q.minutes, [bool]$q.mcp, [double]$q.seconds, $q.noAnswer -eq 'yes')
   } catch { [IO.File]::WriteAllText("$dir\state.json", (@{ id = $Run; state = 'failed'; why = "$_"; pid = $PID; at = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') } | ConvertTo-Json -Compress), $utf8) }
   exit

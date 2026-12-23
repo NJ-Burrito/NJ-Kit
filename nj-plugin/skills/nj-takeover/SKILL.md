@@ -1,6 +1,6 @@
 ---
 name: nj-takeover
-description: "Asks the owner with a timed card before Claude takes the real mouse, keyboard or screen, shows a signed pointer with click effects, and stops the moment they move the mouse. Use before any real input. Arabic: استلام الفأرة، تحكم بشاشتي."
+description: "Asks the owner with a timed card before Claude takes the real mouse, keyboard or screen, puts its own cursors and a frame on the screen, and stops when they push the mouse. Use before any real input. Arabic: استلام الفأرة، تحكم بشاشتي."
 metadata:
   category: "Code & machine"
   author: Nader Alzghoul
@@ -15,14 +15,16 @@ through it; any new script that sends real input must too.
 ## What the owner sees
 
 1. **The card**, bottom right of the screen the pointer is on. It says what will happen, in which app and for how long,
-   with **Approve** and **Decline** (or Esc). The line fills, or your signature writes itself, while the time runs: 7 seconds, 12 when they
-   were typing. **No answer means no.** An owner who wants work to
+   with **Approve** and **Decline** (or Esc). The line fills, or your signature writes itself, while the time runs: 10 seconds. **No answer means no.** An owner who wants work to
    start while they are away writes `{"noAnswer":"yes"}` in `scripts/settings.json`; the card then says so. It never takes the keyboard focus, and it does not start in
    the middle of a word or a drag.
-2. **The pointer**: an amber ring that is also the clock of the takeover, with the signature and AGENT beside it.
-   Left click: a disc bursts out. Double click: two rings. Right click: four corners close in. Told apart by shape.
-3. **The way out**: a push of the mouse, a click, a scroll or any key. Permission ends in that same moment, held keys and
-   buttons are let go, and a card says the mouse is theirs. A small bump is forgiven.
+2. **The cursor and the frame**, all folded from the NJ mark: paper `#EFEAE0`, teal `#3D7F7A`, fold `#28534F`.
+   Windows' own cursors change for the time of the takeover: a normal-size arrow with the logo beside it, and a drawing for
+   every other state (link, text, busy, sizes, move, no entry, cross, help, pen). The small sign turns into a text bar while the agent types and
+   into a frame while it looks at the screen; which key is never shown. A thin frame runs round the screen in use, and the
+   paper line on it is the clock. Left click: one folded paper. Double click: two. Right click: a sheet with its corner turned.
+3. **The way out**: a push of the mouse, a click, a scroll or any key. Permission ends in that same moment, the old cursors come back, held keys and
+   buttons are let go, and a card says the mouse is theirs. A bump is forgiven: it takes a clear push (350 px in 0.4 s, or 900 px in 3 s).
 
 An Arabic `-What` gives an Arabic card. Windows' "animation effects: off" gives still marks.
 
@@ -47,7 +49,22 @@ Exit codes: 0 yes, 10 declined, 11 taken back, 12 could not ask (locked screen),
    approved or did not answer.
 4. **Never work around it**: no input from a script that skips the check, no larger limits, no hidden pointer.
 5. **Prefer not to need it.** Commands, an app's own scripting and accessibility presses leave the mouse alone.
-6. **Give it back as soon as the last input is done**, not when the answer is written.
+6. **Nothing moves before the card has been answered or has run out**, tests included. The permission opens only after the cursor
+   and the frame are on the screen.
+7. **Give it back as soon as the last input is done**, not when the answer is written.
+
+## Drawing rules
+
+- The logo is `Seg` in `takeover.cs`, copied from the NJ site. Never redraw or simplify it.
+- Keep it light. Nothing follows the mouse in a window of its own: it is always a frame late. No animation of the frame. Heavy work
+  is done while the card waits. Everything appears and leaves in one step. The self-test fails above 8 % of one core.
+- Two hands on one mouse: while the owner's hand moves it, "nj-hold" is on the permission window and every hand waits, then starts
+  again from where the pointer is and checks its target before a click. A new hand must do the same (`takeover.check()`, `Check()`).
+- Right before every press, look at the window under the pointer: `[Hand]::Only($h)` or `takeover.under("chrome.exe")`. Not the window the card
+  named: no click, stop and say so. Never take "it should be in front" for an answer.
+- Move smoothly: ease in and out, one step per screen refresh. Big jumps look like a slow computer.
+- A program with its own cursor (Paint, a game) keeps it; the frame and the card still show the takeover.
+- If the helper is killed, a small watcher puts the old cursors back.
 
 ## Limits
 
@@ -55,12 +72,18 @@ Exit codes: 0 yes, 10 declined, 11 taken back, 12 could not ask (locked screen),
   in `IsOwner` first.
 - The `desk` MCP server cannot ask by itself, so asking first is on you. When the owner takes over or the time ends, it is
   shut down: that cut is real. `-Mcp` starts it again at the next yes, and needs an elevated job.
-- `scripts/signature.svg` is optional: strokes as `<path data-len="..." stroke-width="..." d="...">` in writing order. Without it the card shows a line that fills and the pointer says AGENT.
+- `scripts/signature.svg` is optional: strokes as `<path data-len="..." stroke-width="..." d="...">` in writing order. Without it the card shows a line that fills.
+- The logo beside the cursor is NJ-Kit's. Put your own five shapes in `Seg` in `takeover.cs`.
 - A window with administrator rights in front hides input from a guard without them. The guard then stops the takeover by
   itself ("could not see the input"): ask from an elevated job (`-Screen` without `-AsUser`).
 - State and history: `%LOCALAPPDATA%\nj-takeover\state.json` and `log.txt`.
 
+## Not tested yet
+
+The build of 3.23.0 compiles and passes the static checks. An earlier build passed all 21 checks of the self-test; the last changes (lighter card,
+one-step show and hide, smooth movement, click guard, instant cursor return) have not been through a full run. Run `selftest.ps1` on your computer first.
+
 ## Gate
 
-`selftest.ps1` (16 checks, about a minute, moves the real mouse over its own blank window, refuses when somebody is using the
-computer). Run it after any change here. `-Pictures <folder>` saves the card and the click effects: look at them.
+`selftest.ps1` (21 checks, about a minute, moves the real mouse over its own blank window). It asks with the real card first and
+stops when the owner moves the mouse. Run it after any change here. `-Pictures <folder>` saves the card and the click effects: look at them.

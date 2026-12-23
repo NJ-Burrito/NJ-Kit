@@ -5,12 +5,17 @@
 import ctypes
 import subprocess
 import sys
+import time
 from ctypes import wintypes
 from pathlib import Path
 
 if sys.platform == "win32":  # elsewhere only the self-tests of its callers run
     U = ctypes.WinDLL("user32")
     U.FindWindowW.restype = wintypes.HWND
+    U.WindowFromPoint.argtypes, U.WindowFromPoint.restype = [wintypes.POINT], wintypes.HWND
+    U.GetAncestor.argtypes, U.GetAncestor.restype = [wintypes.HWND, wintypes.UINT], wintypes.HWND
+    U.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.c_void_p]
+    U.GetPropW.argtypes, U.GetPropW.restype = [wintypes.HWND, wintypes.LPCWSTR], wintypes.HANDLE
     U.SendMessageTimeoutW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM, wintypes.UINT,
                                       wintypes.UINT, ctypes.c_void_p]
 SCRIPT = str(Path(__file__).with_name("takeover.ps1"))
@@ -22,9 +27,15 @@ def live():
 
 
 def check():
+    """Before every input. Waits while the owner's hand is on the mouse; ends the program when they took it back."""
+    waited = False
+    while (h := live()) and U.GetPropW(h, "nj-hold"):
+        waited = True
+        time.sleep(.015)
     if not live():
         print("STOPPED: the owner has the mouse and keyboard. Do not ask again until they say go on.")
         sys.exit(11)
+    return waited  # True: the pointer is where the owner left it, start the move again from there
 
 
 def _run(*args):
@@ -60,6 +71,26 @@ def mark(x, y, kind=1):
 def veil(on):
     """Hides the pointer and the card while a screenshot is taken."""
     _send(4 if on else 5)
+
+
+def under(exe):
+    """Ends the program unless the window under the pointer belongs to exe. Right before every press: a click lands on whatever is in front."""
+    p = wintypes.POINT(); pid = wintypes.DWORD()
+    U.GetCursorPos(ctypes.byref(p))
+    U.GetWindowThreadProcessId(U.GetAncestor(U.WindowFromPoint(p), 2), ctypes.byref(pid))
+    k = ctypes.WinDLL("kernel32"); k.OpenProcess.restype = wintypes.HANDLE
+    k.QueryFullProcessImageNameW.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.c_void_p]; k.CloseHandle.argtypes = [wintypes.HANDLE]
+    h = k.OpenProcess(0x1000, False, pid.value); name = ctypes.create_unicode_buffer(1000); size = wintypes.DWORD(1000)
+    if h:
+        k.QueryFullProcessImageNameW(h, 0, name, ctypes.byref(size)); k.CloseHandle(h)
+    if Path(name.value).name.lower() != exe.lower():
+        print(f"NOT CLICKED: under the pointer is {Path(name.value).name or 'an unknown program'}, not {exe}")
+        sys.exit(14)
+
+
+def typing():
+    """Shows the keyboard form for text that is put in without key events."""
+    _send(6)
 
 
 def end(done=""):
