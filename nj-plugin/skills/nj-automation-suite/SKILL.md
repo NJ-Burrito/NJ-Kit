@@ -32,7 +32,7 @@ Reference implementation = the reference suite. COPY its files (do not re-type t
 
 ## Reports and PDFs (summary)
 - `reports/index.html`: directorate > service > request > stage, latest result kept per request, Arabic RTL, sticky TOC. Per-service Jira HTML `reports/jira/<service>.html` opens by itself after a run (`NO_OPEN` env stops it). `reports/AI-RUN-NOTES.md` is rewritten after every run (TL;DR verdict, failures with suggested class and the re-run command); `AGENT.md` per service via `tools/gen-agent-md.ts`.
-- PDFs: HTML -> headless real Chrome print, **NJ-Font TrueType cuts only** (Serif Text body, Serif Display headings), base64 `@font-face`; gates: every item in the PDF text, `pdffonts` shows only Thmanyah TrueType (no Type 3), Arabic extracts with poppler `pdftotext -enc UTF-8`. **Fonts are never shipped in a shared image, archive or share** (licence: no handing the files to others): exclude `assets/fonts/**` in `.dockerignore` and the 7z; containers mount them: `-v <fonts>:/fonts -e <P>_FONTS_DIR=/fonts`.
+- PDFs: HTML -> headless real Chrome print, **NJ-Font TrueType cuts only** (Serif Text body, Serif Display headings), base64 `@font-face`; gates: every item in the PDF text, `pdffonts` shows only NJ-Font TrueType (no Type 3), Arabic extracts with poppler `pdftotext -enc UTF-8`. **Fonts are never shipped in a shared image, archive or share** (licence: no handing the files to others): exclude `assets/fonts/**` in `.dockerignore` and the 7z; containers mount them: `-v <fonts>:/fonts -e <P>_FONTS_DIR=/fonts`.
 - HTML preview: after building a page, screenshot it headless (`reports/<pass>/index.png`) so the Lead looks at the picture, not the source.
 
 ## Docker (summary)
