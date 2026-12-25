@@ -30,4 +30,6 @@
 - [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/): a free Windows RAM cleaner
 - [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/): keeps Windows desktop icons where you put them, even after File Explorer restarts
 - [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): a light live wallpaper for Windows, free and open source (MIT, Rust): your video or picture behind the icons, with a seasonal pet that only pretends (source: https://github.com/NJ-Burrito/NJ-Wallpaper)
+- [Open Camera](https://nj-burrito.github.io/Open-Camera/): webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings (source: https://github.com/NJ-Burrito/Open-Camera)
+- [NJ-Font](https://nj-burrito.github.io/NJ-Font/): four free font families for Arabic and Latin, built from open fonts (source: https://github.com/NJ-Burrito/NJ-Font)
 - [Story-Wrap](https://nj-burrito.github.io/story-wrap/): the Story-Wrap series site (source: https://github.com/NJ-Burrito/Story-Wrap)
