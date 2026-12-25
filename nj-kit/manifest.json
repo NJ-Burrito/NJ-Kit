@@ -16,7 +16,7 @@
     }
   },
   "house_style": {
-    "font": "NJ-Font only, everywhere (owner, 2026-12-26): NJ Serif Display, NJ Serif Text, NJ Sans and NJ Mono (SIL OFL) are the only typefaces, in every project, deliverable and export.",
+    "font": "NJ-Font (owner, 2026-12-26): NJ Serif Display, NJ Serif Text, NJ Sans and NJ Mono (SIL OFL) are the house face for tools, sites and media.",
     "font_banned": "Cairo — never proposed, never a fallback, in any project (owner, 2026-09-18)",
     "font_weights": [
       300,
