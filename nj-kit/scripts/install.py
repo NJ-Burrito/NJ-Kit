@@ -535,7 +535,7 @@ def provision_pdf_typography(target: Path, check_only: bool) -> None:
 
     if check_only:
         faces = len(list(fonts.glob("licensed/NJ *.ttf")))
-        say(bool(faces), f"font vault: {faces} NJ-Font face(s)" + ("" if faces else " — would copy them in"))
+        say(bool(faces), f"font vault: {faces} NJ-Font face(s)" + ("" if faces else ": would copy them in"))
         say(have_pw, "playwright" + ("" if have_pw else " — would install into the skill"))
         return
 
