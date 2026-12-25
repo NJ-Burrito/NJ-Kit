@@ -770,9 +770,9 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
         </article>
         <article class="way">
           <div class="top"><h3><svg class="ic" aria-hidden="true"><use href="#i-type"/></svg><span dir="ltr">NJ-Font</span></h3></div>
-          <p data-l="en">A typeface by Nader Alzghoul, coming soon. The folder holds only a README until the font files are published.</p>
-          <p data-l="ar">خط من تصميم نادر الزغول، وهو قادم قريبًا. لا يضم المجلد سوى ملف <bdi dir="ltr">README</bdi> إلى أن تُنشر ملفات الخط.</p>
-          <a class="t-learn" href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/NJ-Font" rel="noopener"><span data-l="en">See the NJ-Font folder</span><span data-l="ar">افتح مجلد <bdi dir="ltr">NJ-Font</bdi></span><span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4l4 4"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8l-4 4"/></svg></span></a>
+          <p data-l="en">Four free font families for Arabic and Latin, built from open fonts.</p>
+          <p data-l="ar">أربع عائلات خطوط مجانية للعربية واللاتينية، مبنية من خطوط مفتوحة.</p>
+          <a class="t-learn" href="https://nj-burrito.github.io/NJ-Font/" rel="noopener"><span data-l="en">See NJ-Font</span><span data-l="ar">شاهد <bdi dir="ltr">NJ-Font</bdi></span><span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4l4 4"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8l-4 4"/></svg></span></a>
         </article>
       </div>
     </div>

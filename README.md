@@ -51,7 +51,7 @@
 | 🧩 Claude Code, fastest | [Plugin ↓](#plugin) · 39 skills | ⏱️ 1 min |
 | 🧰 All 63 on a new machine | [Kit installer ↓](#kit) | ⏱️ 5 min |
 | 📂 Another agent that reads `SKILL.md` | [Copy one skill ↓](#whats-inside) | ⏱️ 1 folder |
-| 🔤 The typeface | [NJ-Font ↓](#nj-font) (coming soon) | ⏱️ soon |
+| 🔤 The typeface | [NJ-Font ↓](#nj-font) | ⏱️ 1 min |
 
 All free. 👆 Pick one and skip the rest.
 
@@ -620,47 +620,12 @@ Descriptions from each project's own GitHub page, 24 Oct 2026.
 
 ## 🔤 NJ-Font
 
-A typeface by Nader Alzghoul. **Coming soon:** the font files are not published yet, so `NJ-Font/` holds only a README. The commands below are what will work once they land.
+Four free font families for Arabic and Latin, built from open fonts: Sans, Serif Text, Serif Display and Mono. NJ-Font has [its own site](https://nj-burrito.github.io/NJ-Font/) and [its own repository](https://github.com/NJ-Burrito/NJ-Font).
 
-<details>
-<summary>🍎 macOS / 🐧 Linux</summary>
-
-```bash
-git clone https://github.com/NJ-Burrito/NJ-Kit
-cd NJ-Kit
-cp NJ-Font/ttf/*.ttf ~/Library/Fonts/                                                  # macOS
-mkdir -p ~/.local/share/fonts && cp NJ-Font/ttf/*.ttf ~/.local/share/fonts/ && fc-cache -f   # Linux
-```
-
-</details>
-
-<details>
-<summary>🪟 Windows (no admin needed)</summary>
-
-```powershell
-git clone https://github.com/NJ-Burrito/NJ-Kit
-cd NJ-Kit
-$dir = "$env:LOCALAPPDATA\Microsoft\Windows\Fonts"; New-Item -ItemType Directory -Force $dir | Out-Null
-Get-ChildItem NJ-Font\ttf\*.ttf | ForEach-Object {
-  Copy-Item $_ $dir
-  New-ItemProperty "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts" -Name "$($_.BaseName) (TrueType)" -Value "$dir\$($_.Name)" -Force | Out-Null
-}
-```
-
-</details>
-
-<details>
-<summary>🌐 Web</summary>
-
-```css
-@font-face { font-family: "NJ-Font"; src: url("NJ-Font/woff2/NJ-Font-Regular.woff2") format("woff2"); font-display: swap; }
-```
-
-</details>
-
-- 📁 Fonts land in your user font folder.
-- 🔄 Restart open apps to see them.
-- 📖 More: [NJ-Font/README.md](NJ-Font/README.md)
+- 🪟 **Windows:** [download the zip](https://github.com/NJ-Burrito/NJ-Font/releases/latest), open `ttf`, select the files, right-click, **Install**.
+- 🍎 **macOS:** open the files in `ttf` with Font Book.
+- 🌐 **Web:** use the variable WOFF2 files from the zip.
+- ⚖️ **Licence:** SIL Open Font License 1.1.
 
 ---
 
