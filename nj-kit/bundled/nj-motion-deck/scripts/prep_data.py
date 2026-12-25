@@ -81,9 +81,9 @@ def main() -> int:
     from PIL import Image
     Image.open(KAC / "satdemo" / "map.png").convert("RGB").crop((207, 50, 955, 662)).save(PUB / "ndvi.png")
 
-    for f in ("thmanyahserifdisplay-Medium.otf", "thmanyahserifdisplay-Bold.otf", "thmanyahserifdisplay-Black.otf",
-              "thmanyahseriftext-Regular.otf", "thmanyahseriftext-Medium.otf", "thmanyahseriftext-Bold.otf"):
-        shutil.copyfile(REPO / "brand" / "fonts" / "thmanyah" / "otf" / f, PUB / "fonts" / f)
+    for f in ("NJSerifDisplay-Medium.ttf", "NJSerifDisplay-Bold.ttf",
+              "NJSerifText-Regular.ttf", "NJSerifText-Medium.ttf", "NJSerifText-Bold.ttf"):
+        shutil.copyfile(REPO / "brand" / "fonts" / "nj-font" / f, PUB / "fonts" / f)
 
     bad = [str(d) for s, d in pairs if sha(s) != sha(d)]
     print("WORDS_GATE", "FAIL " + ", ".join(bad) if bad else "OK: ar.json and en.json byte-identical to the approved sources")

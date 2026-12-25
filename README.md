@@ -764,7 +764,7 @@ This repo follows it too: `python scripts/publish-check.py` before every push, `
 - 📜 NJ-Kit is [MIT](LICENSE).
 - 📊 `nj-chart` drives [Flint](https://github.com/microsoft/flint-chart) by Microsoft Corporation (MIT). It adds rules and wiring and does not copy Flint's code.
 - 🎨 Bundled third-party skills and vendored libraries keep their own licences: [THIRD_PARTY.md](THIRD_PARTY.md).
-- 🔤 No font files ship here. Skills that name a typeface load it from your machine and fall back to a system font.
+- 🔤 The only font files here are [NJ-Font](#nj-font) (SIL OFL), each copy with its licence.
 
 ---
 
@@ -789,13 +789,13 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 | 🧪 [**QA Wrap**](https://nj-burrito.github.io/QA-Wrap/) | Test the page, get the bug report. [Source](https://github.com/NJ-Burrito/QA-Wrap) |
 | 📄 [**Business-Wrap**](https://nj-burrito.github.io/Business-Wrap/) | Evidence in, one document in two languages. [Source](https://github.com/NJ-Burrito/Business-Wrap) |
 | 🧾 [**Profile-Wrap**](https://nj-burrito.github.io/Profile-Wrap/) | Your LinkedIn on autopilot, you stay the boss. [Source](https://github.com/NJ-Burrito/Profile-Wrap) |
-| ⚡ [**NJ-Whip**](https://nj-burrito.github.io/NJ-Whip/) | An on-screen whip that steers Claude Code. [Source](https://github.com/NJ-Burrito/NJ-Whip) |
+| ⚡ [**NJ-Whip**](https://nj-burrito.github.io/NJ-Whip/) | An on-screen whip for Windows. [Source](https://github.com/NJ-Burrito/NJ-Whip) |
 | 🧹 [**NJ-Flush**](https://nj-burrito.github.io/NJ-Flush/) | A free Windows RAM cleaner. |
 | 🗂️ [**NJ-Sort**](https://nj-burrito.github.io/NJ-Sort/) | Keeps Windows desktop icons where you put them, even after File Explorer restarts. |
 | 🖼️ [**NJ-Wallpaper**](https://nj-burrito.github.io/NJ-Wallpaper/) | A light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet that only pretends. [Source](https://github.com/NJ-Burrito/NJ-Wallpaper) |
-| 🎩 [**Open Camera**](https://nj-burrito.github.io/Open-Camera/) | Webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings. [Source](https://github.com/NJ-Burrito/Open-Camera) |
+| 🎩 [**NJ-Camera**](https://nj-burrito.github.io/NJ-Camera/) | Webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings. [Source](https://github.com/NJ-Burrito/NJ-Camera) |
 | 🔤 [**NJ-Font**](https://nj-burrito.github.io/NJ-Font/) | Four free font families for Arabic and Latin, built from open fonts. [Source](https://github.com/NJ-Burrito/NJ-Font) |
-| 🎬 [**Story-Wrap**](https://nj-burrito.github.io/story-wrap/) | The series «مكتب المفقودات». [Source](https://github.com/NJ-Burrito/Story-Wrap) · [Instagram](https://www.instagram.com/nj.story.ar/) |
+| 🎬 [**Story-Wrap**](https://nj-burrito.github.io/story-wrap/) | Arabic animated story reels. [Source](https://github.com/NJ-Burrito/Story-Wrap) · [Instagram](https://www.instagram.com/nj.story.ar/) |
 | 🐙 [**GitHub**](https://github.com/NJ-Burrito) · 💼 [**LinkedIn**](https://www.linkedin.com/in/nader-alzghoul) · ✉️ [**Contact**](https://nj-burrito.github.io/#contact) | |
 | 🌐 **This kit's website** | [English](https://nj-burrito.github.io/NJ-Kit/) · [Arabic](https://nj-burrito.github.io/NJ-Kit/ar/) |
 
@@ -823,7 +823,7 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 - 🆕 **جديد في 3.0.0** ([الإصدار v3.0.0 على GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.0.0)): كل مهارة يحملها هذا المستودع صار اسمها `nj-<ما تفعله>` وتقع في مجموعة حسب الغرض، والجدول والموقع مجمّعان كذلك. **تغيير غير متوافق:** استعمل الأسماء الجديدة، مثل `devil` ← `nj-devil` و`session-handoff` ← `nj-handoff` و`pdf-typography` ← `nj-pdf-typography`. مهارة جديدة `nj-animation-direction` تُخرج الرسوم المتحركة قبل تحريكها: إيقاع المشاهد، والحركة على المسرح بالأرقام، وتمثيل الشخصيات، وأنيماتيك مضبوط ببوابة، ثم التسليم إلى GSAP أو Rive أو Theatre.js، على قاعدة معرفة من 312 مدخلًا. وتضيف الحزمة `nj-untangle-codebase` لإعادة هيكلة شيفرة متشابكة في تمريرة واحدة. تحتفظ مهارات الأطراف الخارجية التي يجلبها المثبّت بأسمائها الأصلية.
 - 🆕 **جديد في 2.4.0** ([الإصدار v2.4.0 على GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v2.4.0)): مهارة جديدة في الحزمة `nj-multimedia` لصناعة الإعلانات كما تصنعها وكالة: فريق إبداعي وفريق تسويق بالتوازي، ومخرج يجمع عملهما في لوحة قصة واحدة، وموافقة واحدة من المالك على المقترح ولوحات اللقطات، ثم فريقا الصوت والحركة، وبوابات آلية قبل التصيير.
 - 🆕 **جديد في 2.3.3** ([الإصدار v2.3.3 على GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v2.3.3)): بوابة الصوت في `nj-writer` تسمح لاسم منتج مسجّل في `latin_brands` أن يبقى بالأحرف اللاتينية في نص التعليق العربي فيُنطق كما هو بالإنجليزية. وفي 2.3.2 ([الإصدار v2.3.2 على GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v2.3.2)): قالب البلاغ في `nj-jira` يذكر الآن قاعدة أسماء ملفات الأدلة بالعربية، واختبار `nj-qa` الذاتي يغطي قواعد هذه الأسماء. وفي 2.3.1 ([الإصدار v2.3.1](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v2.3.1)): أسماء ملفات الأدلة بالعربية في `nj-qa` و`nj-jira`، وقائمة المهارات في الموقع تُولَّد من ملفات `SKILL.md`. وفي 2.3.0 ([الإصدار v2.3.0](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v2.3.0)): ‏`nj-chart` للرسوم البيانية ولوحات المؤشرات (على محرك Flint من Microsoft برخصة MIT)، و‏`nj-qa` لاختبار ملاحظات Jira بفريق من الوكلاء، و‏`agent-halo` لإطار ملوّن يميّز نافذة كل وكيل.
-- 🔐 **لا بيانات خاصة:** يمرّ كل إصدار على `scripts/publish-check.py` قبل النشر، فلا كلمات مرور ولا بيانات مشاريع ولا مسارات أجهزة ولا ملفات خطوط.
+- 🔐 **لا بيانات خاصة:** يمرّ كل إصدار على `scripts/publish-check.py` قبل النشر، فلا كلمات مرور ولا بيانات مشاريع ولا مسارات أجهزة، ولا ملفات خطوط غير <bdi dir="ltr">NJ-Font</bdi>.
 - 💸 **مجانية** ومفتوحة المصدر برخصة MIT، وغير تابعة لشركة Anthropic ولا معتمدة منها.
 - 🌐 **الموقع بالعربية:** [nj-burrito.github.io/NJ-Kit/ar](https://nj-burrito.github.io/NJ-Kit/ar/)
 

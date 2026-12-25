@@ -35,10 +35,9 @@ mmdc -i d.mmd -o d.svg -c "$SKILL_DIR/mermaid/mermaid-config.json" -C "$SKILL_DI
 ```
 
 Config `mermaid/mermaid-config.json` carries the brand palette (from `brand/tokens.json`);
-`mermaid/mermaid.css` loads Thmanyah Sans via `local()` (installed font) or from `mermaid/fonts/` (copy `thmanyah-sans-Regular.w400.woff2` and `thmanyah-sans-Bold.w700.woff2` there, e.g. from ACME `brand/fonts/thmanyah/`; not shipped, licence). With neither, text falls back to sans-serif.
-Extension `.png` or `.pdf` gives those. The fonts are referenced, not embedded: do not
-paste an SVG that embeds them into anything public (licence: no redistribution).
-**Arabic caveat:** labels render joined and in Thmanyah, and an all-Arabic diagram
+`mermaid/mermaid.css` loads NJ Sans via `local()` (installed font) or from `mermaid/fonts/` (shipped, SIL OFL). With neither, text falls back to sans-serif.
+Extension `.png` or `.pdf` gives those. The fonts are referenced, not embedded.
+**Arabic caveat:** labels render joined and in NJ Sans, and an all-Arabic diagram
 works with `flowchart LR`, the only allowed direction (the owner 2026-11-02: every diagram runs from the top left to the bottom right, in any language). Mixed Latin and Arabic in one label follows the bidi
 algorithm, so check word order. Edge labels sit on the line, so `visual_gate`'s
 overlap check flags them: run it on the SVG wrapped in minimal HTML, and read overlap

@@ -1,7 +1,7 @@
 {
   "theme": "base",
   "themeVariables": {
-    "fontFamily": "'Thmanyah Sans', sans-serif",
+    "fontFamily": "'NJ Sans', sans-serif",
     "fontSize": "16px",
     "background": "#F3F8F9",
     "primaryColor": "#FFFFFF",

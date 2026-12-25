@@ -95,7 +95,7 @@ Read [references/production.md](references/production.md) before stage 4: the so
 |---|---|
 | Voice | Kore, `google/gemini-3.1-flash-tts-preview` via OpenRouter, a style per line from nj-writer `voice-styles.json`, **one take per line**, no transcriber, judge or other model |
 | Pace | EN 150 wpm; AR 110–120 wpm; atempo fitting with a cap of 1.7×, no re-voice |
-| Type | Thmanyah only (Serif Display headlines, Sans/Serif Text body); Cairo banned; house sizes −2 |
+| Type | NJ-Font only (Serif Display headlines, Sans/Serif Text body); Cairo banned; house sizes −2 |
 | Ground | dark, never pure black; colour means a state (failure / user action / success) |
 | Captions | the spoken words exactly, at most two lines, ≥ 0.3 s per word, never straddling a beat change |
 | Truth | no real client data; neutral tiles for third-party logos; every number sourced in `claims.md` |

@@ -23,7 +23,7 @@
 ### 5 · Review (machine first, then eyes, one fix round)
 
 1. `npx hyperframes check` clean.
-2. `node <SKILL_DIR>/scripts/frame_probe.mjs <build>/index.html --times <every beat key time> --font Thmanyah --out review/frames`
+2. `node <SKILL_DIR>/scripts/frame_probe.mjs <build>/index.html --times <every beat key time> --font "NJ (Sans|Serif|Mono)" --out review/frames`
    Output: per-time PNGs, then FAIL on any element more than 1 px off its
    axis, any rendered face that is not the house font (Chrome's real platform
    fonts, not the CSS), Arabic on-screen text with tashkeel, tatweel, Persian

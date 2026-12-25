@@ -32,7 +32,7 @@ def main():
                                "-vf", "crop=1200:1125:0:290", os.path.join(stage, dst + ".png")])
     for name in AS_IS:
         shutil.copy(os.path.join(HERE, "captures", name + ".png"), stage)
-    for name in ("thmanyahsans-Bold.woff2", "thmanyahsans-Medium.woff2", "mark.svg"):
+    for name in ("NJSans-Bold.woff2", "NJSans-Medium.woff2", "mark.svg"):
         shutil.copy(os.path.join(BRAND, name), stage)
     for folder, (cls, w, h) in ASPECTS.items():
         assets = os.path.join(HERE, folder, "assets")

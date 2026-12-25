@@ -5,14 +5,13 @@
 Recorded in `manifest.json` so a fresh machine inherits the decisions, not just
 the files:
 
-- **Thamanya Serif (Thmanyah / ثمانية) is the house face** (owner, 18 Sept 2026),
-  weights 300–900. **The kit ships no font files.** Optional: point `NJ_HOUSE_FONT_SOURCE`
-  (export.py) or `NJ_HOUSE_FONT_DIR` (install.py) at a folder of cuts you are licensed
-  to use; `install.py` then installs them per-user, so every project and every renderer
-  finds `thmanyah serif display` / `thmanyah serif text` / `thmanyah sans` by name.
-  Without the variables the font steps are skipped and nothing fails. The publisher's
-  licence governs the files; never publish or redistribute them. No arrows, ticks, `≈` or emoji in the
-  face: draw them as SVG. **Cairo is banned**:
+- **NJ-Font is the house face** (owner, 2026-12-26): NJ Sans (200 to 900), NJ Serif
+  Text (300 to 700), NJ Serif Display (400 to 700), NJ Mono (200 to 700), SIL OFL.
+  The kit ships the cuts it uses in `fonts/nj-font/` with `OFL-NJ-Font.txt`;
+  `install.py` installs them per-user, so every project and every renderer finds
+  `NJ Serif Display` / `NJ Serif Text` / `NJ Sans` by name, and copies them into the
+  PDF font vault. NJ-Font has no box drawing or `✕`, and the serifs have no `↔` or
+  `⇒`: draw those as SVG. **Cairo is banned**:
   never proposed, never a fallback, in any project. Every Cairo mention further
   down this file (the workflow figure, PROJ PDFs, the film toolchain,
   `fetch-fonts.mjs Cairo`) is a dated record of how those pieces were built

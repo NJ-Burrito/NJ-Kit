@@ -44,7 +44,7 @@ nothing in Git Bash on this machine (`nj-proofread` has the detail).
 ## Diagrams
 
 Mermaid is translated per language: the Arabic `.mmd` holds Arabic labels and
-`flowchart RL`, rendered with `mmdc` and the Thmanyah config; Latin inside an
+`flowchart RL`, rendered with `mmdc` and the NJ-Font config; Latin inside an
 Arabic node is isolated like prose (`nj-pdf-typography` § Latin inside Arabic).
 Never reuse the English SVG in the Arabic book.
 

@@ -552,35 +552,6 @@ def newest_content(skills: Path, kit: Path) -> float:
     return round(newest, 3)
 
 
-# Optional. The kit ships no font files; set NJ_HOUSE_FONT_SOURCE to a folder you are licensed to use.
-HOUSE_FONT_SOURCE = Path(os.environ["NJ_HOUSE_FONT_SOURCE"]) if os.environ.get("NJ_HOUSE_FONT_SOURCE") else None
-
-
-def sync_house_fonts() -> list[str]:
-    """
-    Copy the house face from the folder named by NJ_HOUSE_FONT_SOURCE into `fonts/thmanyah/`.
-
-    Optional: when the variable is unset or the folder is missing, nothing is copied and the
-    kit copy (if any) is left untouched. Compared by sha256 so an updated cut replaces the
-    kit copy on the next export. Only copy fonts you are licensed to redistribute.
-    """
-    import hashlib
-    if HOUSE_FONT_SOURCE is None or not HOUSE_FONT_SOURCE.is_dir():
-        return []
-    dst = KIT / "fonts" / "thmanyah"
-    dst.mkdir(parents=True, exist_ok=True)
-    digest = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()
-    changed = []
-    for src in sorted(HOUSE_FONT_SOURCE.iterdir()):
-        if src.suffix.lower() not in {".otf", ".ttf", ".pdf"}:
-            continue
-        out = dst / src.name
-        if not out.exists() or digest(out) != digest(src):
-            shutil.copy2(src, out)
-            changed.append(src.name)
-    return changed
-
-
 # Credential-shaped values: a memory note that quotes one is skipped, not shipped.
 SECRET_RE = re.compile(
     r"(sk-or-v1-[A-Za-z0-9]{10,}|gsk_[A-Za-z0-9]{10,}|sk-ant-[A-Za-z0-9_-]{10,}"
@@ -796,9 +767,6 @@ def main() -> int:
     lines = [f"manifest.json: {n3} third-party skill(s) referenced, {len(copied)} bundled"]
 
     lines.extend(lines_extra)
-
-    for name in sync_house_fonts():
-        lines.append(f"  house font synced: {name}")
 
     if args.zip is not None:
         target = Path(args.zip) if args.zip else (Path.home() / "Desktop" / "nj-kit.zip")

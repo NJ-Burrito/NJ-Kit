@@ -84,11 +84,10 @@ means carrying these four rules yourself, none of them optional:
   the pieces to another font, and split runs are where extraction order goes
   wrong. Families with both scripts in one file (Readex Pro; FF Amman if bought)
   remove the problem entirely.
-- **Thmanyah has no arrows, maths signs or box drawing** (→ ≥ ≤ ≈ ² ₂ ─ │,
-  measured 2026-10-15 on a 384-page English technical report). Chrome silently
-  set them in Times New Roman and `check-pdf.py` failed on the system font.
-  Substitute in the HTML before rendering (› or "to", >=, <=, ~, `<sup>`/`<sub>`,
-  ASCII rules); never add a second family just for these.
+- **NJ-Font has no box drawing or `✕`, and the serifs have no `↔` or `⇒`.**
+  Chrome sets a missing sign in a system face and `check-pdf.py` fails on it.
+  Substitute in the HTML before rendering (ASCII rules, words or SVG); never add
+  a second family just for these.
 
 ## What is in here
 

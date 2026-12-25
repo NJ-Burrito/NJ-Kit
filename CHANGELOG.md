@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- NJ-Font (SIL OFL) is the house face, in place of Thmanyah: the website, the skills' templates and checks, and `install.py`. The kit now ships the cuts it uses in `nj-kit/fonts/nj-font/`. Open Camera is called NJ-Camera.
+
 ## 3.23.1 — 2026-12-23
 
 - `nj-takeover` is stated as required before any control of the owner's real mouse, keyboard, windows or screen, in its description and in the `nj-method` routing table. Its SKILL.md says when it applies and when it does not (commands, Playwright browsers, accessibility reads, opening a file or link). Text only: the scripts are those of 3.23.0, and its «not fully tested» note still stands.

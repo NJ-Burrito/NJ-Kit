@@ -103,7 +103,7 @@ writer.
 
 ## Building a document
 
-**Read [reference/rendering-and-vault.md](reference/rendering-and-vault.md) before writing a renderer by hand, or when a face does not load:** it gives the rules the renderer applies (`font-display: block`, asserting every family, `tagged: true`, `outline: true`, one family per line, the arrows and maths signs Thmanyah lacks).
+**Read [reference/rendering-and-vault.md](reference/rendering-and-vault.md) before writing a renderer by hand, or when a face does not load:** it gives the rules the renderer applies (`font-display: block`, asserting every family, `tagged: true`, `outline: true`, one family per line, the signs NJ-Font lacks).
 
 Use the renderer. It applies every rule below already, and each of them was a
 bug in this project before it was a line of code.

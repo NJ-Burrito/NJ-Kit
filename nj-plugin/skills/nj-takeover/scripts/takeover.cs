@@ -189,7 +189,7 @@ public static class Takeover {
   static readonly Brush Ground = B("#28534F"), Line = B("#5C8783"), Paper = B("#EFEAE0"), Muted = B("#D3D4C9"), Black = B("#16171B"), Teal = B("#3D7F7A"), Fold = B("#1F4340");
   static FontFamily Face(string name) {
     foreach (string d in new[] { Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + "\\Microsoft\\Windows\\Fonts\\", Environment.GetFolderPath(Environment.SpecialFolder.Fonts) + "\\" })
-      if (Directory.Exists(d) && Directory.GetFiles(d, "thmanyah*").Length > 0) return new FontFamily(new Uri(d), "./#" + name + ", Segoe UI");
+      if (Directory.Exists(d) && Directory.GetFiles(d, "NJS*").Length > 0) return new FontFamily(new Uri(d), "./#" + name + ", Segoe UI");
     return new FontFamily("Segoe UI");
   }
   // The mark of the owner and its folds, each drawn in a box of 100. The top left corner of the N is the exact point.
@@ -507,7 +507,7 @@ public static class Takeover {
     wait = seconds > 0 ? seconds : 10;
     var ready = new ManualResetEvent(false); var t = new Thread(Guard) { IsBackground = true, Priority = ThreadPriority.Highest }; t.SetApartmentState(ApartmentState.STA); ui = Dispatcher.CurrentDispatcher; t.Start(ready); ready.WaitOne();
     if (gate == IntPtr.Zero) { Say("failed", "the guard could not start"); return; }
-    Say("asking", ""); still = !SystemParameters.ClientAreaAnimation; display = Face("Thmanyah Serif Display"); text = Face("Thmanyah Serif Text"); sans = Face("Thmanyah Sans");
+    Say("asking", ""); still = !SystemParameters.ClientAreaAnimation; display = Face("NJ Serif Display"); text = Face("NJ Serif Text"); sans = Face("NJ Sans");
     PT p; GetCursorPos(out p); screen = System.Windows.Forms.Screen.FromPoint(new System.Drawing.Point(p.X, p.Y));
     ClearOld(); card = Glass(460, 460); card.Title = "nj-takeover card"; card.FlowDirection = FlowDirection.LeftToRight;
     face = new Framed { Background = Ground, BorderThickness = new Thickness(5), Padding = new Thickness(18, 14, 18, 14), Margin = new Thickness(14) };

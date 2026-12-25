@@ -27,7 +27,7 @@ The default for every client "UAT notes" email batch. A reference run keeps its 
 
 ## 3. Preview (HTML): super ADHD-friendly, RTL
 - **Dark mode, contrast >= 7:1, fonts +4: body 18px, nothing under 16px (the owner 2026-11-09, permanent for previews; overrides the -2 font rule here only).**
-- `dir="rtl"`, Thmanyah Serif, everything right-aligned incl. code/pre; Arabic labels (no English severity words: 🔴 يوقف الطلب / 🟠 رئيسي / ⚪ بسيط).
+- `dir="rtl"`, NJ Serif Text, everything right-aligned incl. code/pre; Arabic labels (no English severity words: 🔴 يوقف الطلب / 🟠 رئيسي / ⚪ بسيط).
 - One TAB per service (remembers last tab); each tab: 3 big score boxes ❌ تحتاج بلاغ · ⏳ لم تُفحص · ✅ مُصلَحة; one 👉 next-step line.
 - ⏳ section = a **4-column table**: # · 📍 الشاشة / المكتب · 📌 الملاحظة (المطلوب) · 🔍 ماذا تفحص بالضبط (numbered steps), in screen order.
 - ❌ cards: id + severity pill + 📍 screen, big defect line, ✅ المطلوب / ❌ الموجود, screenshots (thumbs) and recordings (inline `<video>`), Jira text collapsed behind «📋 نص البلاغ للنسخ إلى Jira» with copy buttons.

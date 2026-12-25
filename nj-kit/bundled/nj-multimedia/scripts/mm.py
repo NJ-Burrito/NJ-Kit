@@ -295,7 +295,7 @@ def selftest():
             assert g.returncode == 0, "frame_probe must pass the good fixture:\n" + g.stdout
             b = run(["node", str(fp), str(fx), "--times", "0,1.5", "--font", "Arial", "--hash", "bad", "--out", str(t / "fb")])
             assert b.returncode == 1 and "off 3px" in b.stdout and "tashkeel" in b.stdout, "frame_probe must catch axis + tashkeel:\n" + b.stdout
-            f = run(["node", str(fp), str(fx), "--times", "0", "--font", "Thmanyah", "--out", str(t / "ff")])
+            f = run(["node", str(fp), str(fx), "--times", "0", "--font", "NJ (Sans|Serif|Mono)", "--out", str(t / "ff")])
             assert f.returncode == 1 and "font not house" in f.stdout, "frame_probe must catch a non-house face:\n" + f.stdout
             print("frame_probe: good PASS, axis/tashkeel/font faults caught")
         print("SELFTEST PASS")

@@ -17,8 +17,7 @@ The owner, 2026-09-25, recorded in
 
 **Evidence status: verbal, nothing in writing.** No sender name, channel or date is
 on file — the owner typed the words into a session. Say "verbal, nothing in writing"
-every time this permission is cited, same pattern as the Thmanyah font grant
-(`nj-kit/fonts/thmanyah/NOTICE.md`). **Personal to the owner, not transferable** — it
+every time this permission is cited. **Personal to the owner, not transferable** — it
 covers a normal (headed) browser on his own signed-in personal Pinterest account,
 for his own work. It is not a licence anyone else can invoke, and it is not a
 licence on the images pinned by other people.

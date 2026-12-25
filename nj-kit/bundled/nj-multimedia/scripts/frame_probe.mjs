@@ -5,7 +5,7 @@
      - any rendered face whose family does not match --font (Chrome's real platform fonts via CDP, not the CSS),
      - Arabic on-screen text with tashkeel, tatweel, Persian letters, Latin , ; ? beside Arabic, or Arabic-Indic digits,
      - any page error.
-   node frame_probe.mjs <index.html> --times 0,1.5,10 [--font Thmanyah] [--tol 1] [--out dir] [--stage "#stage"] [--hash nograin]
+   node frame_probe.mjs <index.html> --times 0,1.5,10 [--font "NJ (Sans|Serif|Mono)"] [--tol 1] [--out dir] [--stage "#stage"] [--hash nograin]
    Playwright: resolved from PLAYWRIGHT_DIR, the current folder, or the composition's folder (npm i -D playwright).
    Exit 0 PASS, 1 FAIL. Writes <out>/report.json and t<sec>.png per time. Headless, throwaway profile, always closed. */
 import { createRequire } from "node:module";
@@ -17,10 +17,10 @@ import { pathToFileURL } from "node:url";
 const argv = process.argv.slice(2);
 const file = argv.find((a, i) => !a.startsWith("--") && !(argv[i - 1] || "").startsWith("--"));
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
-if (!file) { console.log("usage: node frame_probe.mjs <index.html> --times 0,1.5 [--font Thmanyah] [--tol 1] [--out dir]"); process.exit(1); }
+if (!file) { console.log("usage: node frame_probe.mjs <index.html> --times 0,1.5 [--font regex] [--tol 1] [--out dir]"); process.exit(1); }
 const html = path.resolve(file);
 const times = String(opt("--times", "0")).split(",").map(Number).filter((x) => !Number.isNaN(x));
-const fontRe = new RegExp(opt("--font", "Thmanyah"), "i");
+const fontRe = new RegExp(opt("--font", "NJ ?(Sans|Serif|Mono)"), "i");
 const tol = Number(opt("--tol", "1"));
 const out = path.resolve(opt("--out", path.join(path.dirname(html), "..", "review", "frames")));
 const stageSel = opt("--stage", "");

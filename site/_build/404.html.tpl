@@ -14,10 +14,9 @@
 <link rel="apple-touch-icon" href="{BASE}assets/icons/apple-touch-icon.png">
 <style>
 /* NJ-Kit 404: the page is one failed gate run, in the site's own tokens (index.html "gate readout"). Every URL is absolute: GitHub Pages serves this file for any missing path, at any depth. */
-@font-face{font-family:"Thmanyah Sans";font-style:normal;font-weight:400;font-display:swap;src:url("{BASE}assets/fonts/thmanyah-sans-400.woff2") format("woff2")}
-@font-face{font-family:"Thmanyah Sans";font-style:normal;font-weight:700;font-display:swap;src:url("{BASE}assets/fonts/thmanyah-sans-700.woff2") format("woff2")}
-@font-face{font-family:"Thmanyah Serif Display";font-style:normal;font-weight:700;font-display:swap;src:url("{BASE}assets/fonts/thmanyah-serif-display-700.woff2") format("woff2")}
-:root{--bg:#0e1311;--bg2:#121815;--raise:#1c2420;--line:rgba(214,232,222,.10);--line2:rgba(214,232,222,.20);--text:#e6ece8;--mute:#9aa7a0;--faint:#87948d;--acc:#c2ea4e;--acc-text:#c2ea4e;--on-acc:#0e1311;--fail:#e8705a;--r:4px;--ease:cubic-bezier(.22,1,.36,1);--sans:"Thmanyah Sans",system-ui,sans-serif;--display:"Thmanyah Serif Display","Thmanyah Sans",serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+@font-face{font-family:"NJ Sans";font-style:normal;font-weight:200 900;font-display:swap;src:url("{BASE}assets/fonts/nj-sans.woff2") format("woff2")}
+@font-face{font-family:"NJ Serif Display";font-style:normal;font-weight:400 700;font-display:swap;src:url("{BASE}assets/fonts/nj-serif-display.woff2") format("woff2")}
+:root{--bg:#0e1311;--bg2:#121815;--raise:#1c2420;--line:rgba(214,232,222,.10);--line2:rgba(214,232,222,.20);--text:#e6ece8;--mute:#9aa7a0;--faint:#87948d;--acc:#c2ea4e;--acc-text:#c2ea4e;--on-acc:#0e1311;--fail:#e8705a;--r:4px;--ease:cubic-bezier(.22,1,.36,1);--sans:"NJ Sans",system-ui,sans-serif;--display:"NJ Serif Display","NJ Sans",serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
 @media (prefers-color-scheme:light){:root{--bg:#eef1ea;--bg2:#e6eae1;--raise:#ffffff;--line:rgba(18,26,22,.10);--line2:rgba(18,26,22,.20);--text:#121a16;--mute:#4e5a54;--faint:#58635d;--acc-text:#476600;--fail:#b63d27}}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}

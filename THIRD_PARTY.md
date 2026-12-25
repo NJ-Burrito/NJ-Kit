@@ -14,7 +14,7 @@
 |---|---|---|
 | Flint by Microsoft Corporation (`flint-chart`, `flint-chart-mcp`) | `nj-plugin/skills/nj-chart` | MIT, https://github.com/microsoft/flint-chart |
 
-No font files are distributed in this repository.
+The only font files distributed in this repository are NJ-Font, under the SIL Open Font License 1.1 (`OFL-NJ-Font.txt` beside each copy).
 
 ## Skills by other authors (in `nj-kit/bundled`)
 

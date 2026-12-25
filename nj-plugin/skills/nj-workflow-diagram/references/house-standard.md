@@ -23,7 +23,7 @@ recommendation.** Cairo is banned house-wide for ACME and every other
 project (`~/.claude/CLAUDE.md`: "never propose it, never fall back to it, in
 any project or deliverable") — if this skill is ever pointed at a non-PROJ
 deliverable with no face of its own already set, the new document inherits
-Thmanyah, never Cairo. The measured Cairo-specific facts below (D25's weight
+NJ-Font, never Cairo. The measured Cairo-specific facts below (D25's weight
 range, the advance-width numbers under "Measure the face", the missing arrow
 glyphs in the failure catalogue) are about rendering *this* client's existing
 choice correctly, not an endorsement of the face itself.

@@ -15,10 +15,10 @@ Order of work, each step a gate:
   2. every page file must be in a part (nothing silently dropped); explicit entries keep their order, globs are sorted.
   3. mermaid fences -> mmdc -> inline SVG (so the book's faces apply); SVG ids are made unique per diagram.
   4. every page's HTML ids/hrefs get a per-page prefix (p1-, p2-, ...): no duplicate ids across the book.
-  5. one function swaps glyphs Thmanyah lacks (arrows, >=, box drawing) in ALL visible paths: pages, TOC, titles,
+  5. one function swaps symbols for plain stand-ins (arrows, >=, box drawing) in ALL visible paths: pages, TOC, titles,
      footer, SVG labels. check_report.py measures the gap with fontTools.
   6. print -> read each title's page from the PDF text (matched in heading ORDER, not by id) -> write the numbers
-     into the TOC -> print again; if the numbers moved, one more print, else FAIL. Fonts: Thmanyah only (hard-coded).
+     into the TOC -> print again; if the numbers moved, one more print, else FAIL. Fonts: NJ-Font only (hard-coded).
   7. renderPdf({outline:true}); a PDF without bookmarks is reported (older renderer ignores the option).
   8. banks (<practice>/*.md) print as a "Practice banks" part (opt out: banks.print=false); answer keys are a separate part
      after them. The cover prints the OLDEST `retrieved` date of the cited facts.
@@ -37,7 +37,7 @@ ROOT = cp.ROOT
 HOME = Path.home()
 RENDERER = HOME / ".claude" / "skills" / "nj-pdf-typography" / "scripts" / "render-pdf.mjs"
 REPAIR = HOME / ".claude" / "skills" / "nj-pdf-typography" / "scripts" / "repair-tounicode.py"
-FONTS = ["Thmanyah Serif Display", "Thmanyah Sans"]  # Thmanyah only, everywhere -- not configurable
+FONTS = ["NJ Serif Display", "NJ Sans"]  # NJ-Font only, everywhere -- not configurable
 MMDC_BLOCK = re.compile(r"```mermaid\n(.*?)```", re.S)
 
 GLYPH_STANDINS = [("→", "›"), ("≥", ">="), ("≤", "<="), ("≈", "~"), ("²", "<sup>2</sup>"), ("₂", "<sub>2</sub>"),
@@ -79,15 +79,15 @@ LABELS = {
 CSS = """
 @page { size: A4 portrait; }
 :root { --ink:#1d2a2e; --muted:#5d6b70; --accent:#0f5f6b; --line:#d5dee0; --tint:#F3F8F9; }
-body { font-family:'Thmanyah Sans', sans-serif; color:var(--ink); background:#fff; font-size:10pt; line-height:1.55; margin:0; text-align:start; }
-h1, h2, h3, h4 { font-family:'Thmanyah Serif Display', serif; color:var(--accent); line-height:1.3; }
+body { font-family:'NJ Sans', sans-serif; color:var(--ink); background:#fff; font-size:10pt; line-height:1.55; margin:0; text-align:start; }
+h1, h2, h3, h4 { font-family:'NJ Serif Display', serif; color:var(--accent); line-height:1.3; }
 h1 { font-size:26pt; margin:0 0 10pt; } h2 { font-size:18pt; margin:0 0 8pt; } h3 { font-size:13pt; margin:14pt 0 5pt; } h4 { font-size:11pt; margin:10pt 0 4pt; }
 p, li { overflow-wrap:anywhere; }
 table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:8.5pt; margin:6pt 0 10pt; }
 th, td { overflow-wrap:anywhere; vertical-align:top; border-bottom:0.6pt solid var(--line); padding:3pt 4pt; text-align:start; }
 th { background:var(--tint); }
 pre { white-space:pre-wrap; word-break:break-word; background:var(--tint); padding:6pt; font-size:8pt; }
-code { font-family:'Thmanyah Sans', sans-serif; font-size:0.92em; overflow-wrap:anywhere; }
+code { font-family:'NJ Sans', sans-serif; font-size:0.92em; overflow-wrap:anywhere; }
 blockquote { margin:6pt 0; padding:4pt 8pt; background:var(--tint); border-inline-start:2.5pt solid var(--accent); }
 .diagram { margin:8pt 0; } .diagram svg { max-width:100% !important; height:auto !important; }
 .kb { color:#8a969a; font-size:7pt; }

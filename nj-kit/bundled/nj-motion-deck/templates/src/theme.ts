@@ -10,22 +10,21 @@ export const C = {
   paper: "#F3F8F9", ink: "#0B1F2A", mute: "#4D6270", white: "#FFFFFF",
 };
 
-// Thmanyah Serif only (DECISIONS.md, post-build 2026-09-24). Arial is the accepted fallback for "≤" only.
-export const DISPLAY = "'Thmanyah Serif Display', Arial, serif";
-export const TEXT = "'Thmanyah Serif Text', Arial, serif";
+// NJ Serif only. Arial stays behind it for any sign it lacks.
+export const DISPLAY = "'NJ Serif Display', Arial, serif";
+export const TEXT = "'NJ Serif Text', Arial, serif";
 
 export const FPS = 30;
 
 const faces: [string, string, string][] = [
-  ["Thmanyah Serif Display", "thmanyahserifdisplay-Medium.otf", "500"],
-  ["Thmanyah Serif Display", "thmanyahserifdisplay-Bold.otf", "700"],
-  ["Thmanyah Serif Display", "thmanyahserifdisplay-Black.otf", "900"],
-  ["Thmanyah Serif Text", "thmanyahseriftext-Regular.otf", "400"],
-  ["Thmanyah Serif Text", "thmanyahseriftext-Medium.otf", "500"],
-  ["Thmanyah Serif Text", "thmanyahseriftext-Bold.otf", "700"],
+  ["NJ Serif Display", "NJSerifDisplay-Medium.ttf", "500"],
+  ["NJ Serif Display", "NJSerifDisplay-Bold.ttf", "700"],
+  ["NJ Serif Text", "NJSerifText-Regular.ttf", "400"],
+  ["NJ Serif Text", "NJSerifText-Medium.ttf", "500"],
+  ["NJ Serif Text", "NJSerifText-Bold.ttf", "700"],
 ];
 if (typeof document !== "undefined") {
-  const h = delayRender("thmanyah");
+  const h = delayRender("nj-font");
   Promise.all(faces.map(([fam, file, w]) =>
     new FontFace(fam, `url(${staticFile("fonts/" + file)})`, { weight: w }).load().then((f) => document.fonts.add(f)),
   )).then(() => continueRender(h));

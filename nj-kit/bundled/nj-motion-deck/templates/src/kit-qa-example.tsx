@@ -16,16 +16,16 @@ export const GREY = "#F3F2F2";
 export const MUTE = "#6B6A69";
 export const OK = "#2E7D32";
 
-export const DISPLAY = "'Thmanyah Serif Display', serif";
-export const SANS = "'Thmanyah Sans', sans-serif";
+export const DISPLAY = "'NJ Serif Display', serif";
+export const SANS = "'NJ Sans', sans-serif";
 
 // House face, loaded from public/fonts so the render never depends on system lookup.
 const faces: [string, string, string][] = [
-  ["Thmanyah Serif Display", "thmanyahserifdisplay-Medium.otf", "500"],
-  ["Thmanyah Serif Display", "thmanyahserifdisplay-Bold.otf", "700"],
-  ["Thmanyah Sans", "thmanyahsans-Regular.otf", "400"],
-  ["Thmanyah Sans", "thmanyahsans-Medium.otf", "500"],
-  ["Thmanyah Sans", "thmanyahsans-Bold.otf", "700"],
+  ["NJ Serif Display", "NJSerifDisplay-Medium.ttf", "500"],
+  ["NJ Serif Display", "NJSerifDisplay-Bold.ttf", "700"],
+  ["NJ Sans", "NJSans-Regular.ttf", "400"],
+  ["NJ Sans", "NJSans-Medium.ttf", "500"],
+  ["NJ Sans", "NJSans-Bold.ttf", "700"],
 ];
 if (typeof document !== "undefined") {
   const handle = delayRender("fonts");

@@ -11,13 +11,13 @@ pymupdf / fontTools missing, or poppler missing) -- the last line then says INCO
              whose title still sits in the TOC fails); a twin must have exactly the source's page list
   words      pdftotext words / (source words + front-matter words + footer words) within 0.95-1.06
   svg        inline <svg> in the HTML == mermaid fences in the source pages (a book with none must have none)
-  fonts      every pdffonts row is Thmanyah (hard-coded and not overridable)
+  fonts      every pdffonts row is NJ-Font (hard-coded and not overridable)
   outline    PDF bookmarks >= parts + pages (pymupdf; SKIP if not importable)
   toc        every printed TOC number equals the page where that title really starts in the PDF (off-by-one fails)
   links      every href="#id" in the HTML has a target
   ids        no duplicate id attribute in the HTML
   rtl        --twin (ar): <html dir="rtl" lang="ar">; every inline SVG holds Arabic text, and an LTR book's SVGs hold none
-  glyphs     every visible codepoint is covered by a Thmanyah cmap (fontTools; SKIP if not importable)
+  glyphs     every visible codepoint is covered by an NJ-Font cmap (fontTools; SKIP if not importable)
   audit      audit/entries.md and audit/banks.md pass for the topics built (n, misses, 95 % upper bound printed)
   glance     (optional) each glance row's must_appear strings occur in its source page
 """
@@ -31,7 +31,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = cp.ROOT
 FONT_DIR = Path.home() / ".claude" / "skills" / "nj-pdf-typography" / "fonts" / "licensed"
-ALLOWED = ["thmanyah"]  # the house rule: Thmanyah only. Cairo/Arial/Times fall out because nothing else is allowed.
+ALLOWED = ["njsans", "njserif", "njmono"]  # the house rule: NJ-Font only. Cairo/Arial/Times fall out because nothing else is allowed.
 INVISIBLE = re.compile("[​-‏‪-‮⁦-⁩﻿︎️­]")
 
 
@@ -123,14 +123,14 @@ def verdict(lines):
 
 
 def glyph_gaps(visible_text):
-    """Codepoints in the text that no Thmanyah font covers -> (sorted list, error|None)."""
+    """Codepoints in the text that no NJ-Font face covers -> (sorted list, error|None)."""
     try:
         from fontTools.ttLib import TTFont
     except ImportError:
         return [], "fontTools not importable"
-    files = sorted(FONT_DIR.glob("Thmanyah*.ttf"))
+    files = sorted(FONT_DIR.glob("NJ*.ttf"))
     if not files:
-        return [], f"no Thmanyah fonts in {FONT_DIR}"
+        return [], f"no NJ-Font files in {FONT_DIR}"
     cov = set()
     for f in files:
         cov |= set(TTFont(str(f), lazy=True).getBestCmap())
@@ -215,7 +215,7 @@ def check(cfg, twin=False, root=None):
 
     # fonts
     nrows, bad = fonts_bad(run(["pdffonts", str(pdf)]))
-    emit("FAIL" if bad or not nrows else "ok", f"fonts: {nrows} pdffonts rows, non-Thmanyah: {bad or 'none'}")
+    emit("FAIL" if bad or not nrows else "ok", f"fonts: {nrows} pdffonts rows, non-NJ-Font: {bad or 'none'}")
 
     # outline
     n_parts = len(cfg["parts"]) + (1 if banks else 0) + (1 if banks else 0) + (1 if rules else 0)
@@ -252,7 +252,7 @@ def check(cfg, twin=False, root=None):
     if err:
         emit("SKIP", f"glyphs: {err}")
     else:
-        emit("FAIL" if gaps else "ok", f"glyphs: {'no codepoint outside the Thmanyah cmaps' if not gaps else 'not covered: ' + ' '.join(gaps[:12])}")
+        emit("FAIL" if gaps else "ok", f"glyphs: {'no codepoint outside the NJ-Font cmaps' if not gaps else 'not covered: ' + ' '.join(gaps[:12])}")
 
     a = au.summarize(root, topics=au.report_topics(cfg, pages_root))
     emit("ok" if a["ok"] else "FAIL", "audit: " + a["msg"])
@@ -272,19 +272,19 @@ def selftest():
     assert dup_ids('<p id="a"></p><p id="b"></p><div id="a"></div><style>#a{}</style>') == ["a"]
     assert dup_ids('<p id="a"></p><p id="p2-a"></p>') == []
     assert svg_texts('<svg><text>x</text></svg><p/><svg><text>ب</text></svg>')[1].strip() == "ب"
-    pdffonts = "name type\n----\nABCDEF+ThmanyahSans-Regular  CID TrueType\nABCDEF+ThmanyahSerifDisplay-Bold  CID TrueType\n"
+    pdffonts = "name type\n----\nABCDEF+NJSans-Regular  CID TrueType\nABCDEF+NJSerifDisplay-Bold  CID TrueType\n"
     assert fonts_bad(pdffonts) == (2, [])
     n, bad = fonts_bad(pdffonts + "ABCDEF+Times-Roman  Type 1\nAAAAAA+Arial-Bold  CID TrueType\n")
     assert n == 4 and len(bad) == 2, bad
     assert front_words('<section class="cover" data-front="1"><h1>a b</h1></section><section class="kb-page"><p>x y z</p></section>') == 2
-    gaps, err = glyph_gaps("plain text and an arrow → and ≥")
+    gaps, err = glyph_gaps("plain text and a box line ─ and ✕")
     if err is None:
-        assert any("2192" in g for g in gaps) and not any(c in "".join(gaps) for c in "plain"), gaps  # Thmanyah has no arrows
+        assert any("2500" in g for g in gaps) and not any(c in "".join(gaps) for c in "plain"), gaps  # NJ-Font has no box drawing
     else:
         print("SKIP selftest glyph cmaps:", err)
     assert 0.95 <= 1.0 <= 1.06 and not (0.95 <= 0.5 <= 1.06)
     # ---- round-3 breaks (F10)
-    n, bad = fonts_bad("name\n----\nABCDEF+Cairo-Regular  CID TrueType\nABCDEF+ThmanyahSans-Regular  CID TrueType\nAAAAAA+Arial-Bold  CID\n")
+    n, bad = fonts_bad("name\n----\nABCDEF+Cairo-Regular  CID TrueType\nABCDEF+NJSans-Regular  CID TrueType\nAAAAAA+Arial-Bold  CID\n")
     assert n == 3 and len(bad) == 2, "B10: Cairo/Arial must fail; there is no fonts_allowed to widen the list"
     assert "fonts_allowed" not in open(__file__, encoding="utf-8").read().split("def selftest")[0].split("def check(")[1], "fonts_allowed must not be read"
     assert verdict(["ok a", "SKIP outline: pymupdf not importable", "ok b"]) == ("INCOMPLETE 1 check(s) skipped -- install what the SKIP lines name; this is not a pass", 3), "B8: a SKIP printed PASS"

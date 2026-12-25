@@ -5,8 +5,8 @@ The two deterministic gates every motion deck runs before the expensive render.
     PYTHONUTF8=1 python gates.py contrast <fg-hex> <bg-hex> [<fg-hex> <bg-hex> ...]
 
 glyphs   : every character typed in the text files must exist in every font listed.
-           Exit 1 and name each missing character + codepoint. (Thmanyah has no arrows,
-           ticks, "≈", "≤", Latin Extended-A or emoji: draw them as SVG or name a fallback.)
+           Exit 1 and name each missing character + codepoint. (NJ-Font has no "✕"
+           or emoji: draw them as SVG or name a fallback.)
 contrast : WCAG 2 ratio for each pair. Exit 1 if any text pair is under 4.5:1.
            3:1 is allowed only for large text (≥ 24 px regular or ≥ 18.66 px bold) —
            pass --large to apply 3:1 instead.

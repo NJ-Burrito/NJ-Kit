@@ -90,11 +90,10 @@ Reusing a rejected deck's look was exactly how deck-v3 landed at −3/10.
    names for the actual audience's Arabic, calques — kacs-v4 devilB caught "يوم 2"
    instead of "يومين" and Egyptian month names for a Jordanian room; the pair is the
    unit, so an Arabic fix without its English counterpart is unfinished).
-9. **The house face comes from nj-kit** (`fonts/thmanyah/`). Load it with `FontFace`
+9. **The house face comes from nj-kit** (`fonts/nj-font/`). Load it with `FontFace`
    from `public/fonts` behind `delayRender`, so the render never falls back silently.
-   Thmanyah has no ≤ ≈ → ✓ ✕ or emoji: draw ticks and arrows as SVG (`Mark` in
-   `kit-qa-example.tsx`), and give only `≤` an Arial fallback, where the project
-   accepted that.
+   NJ-Font has no `✕` or emoji: draw ticks and crosses as SVG (`Mark` in
+   `kit-qa-example.tsx`).
 
 ## Traps already paid for
 

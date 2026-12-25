@@ -29,7 +29,7 @@ slot is not a question: use the fallback and note it under *Fallbacks used*.
 ## House (defaults from SKILL.md; write changes under overrides)
 - voice: Kore, google/gemini-3.1-flash-tts-preview via OpenRouter, one take per line
 - pace: en 150 wpm, ar 115 wpm, tempo cap 1.7
-- type: Thmanyah only, house sizes -2
+- type: NJ-Font only, house sizes -2
 - crew model: fallback: session model
 - overrides: fallback: none
 

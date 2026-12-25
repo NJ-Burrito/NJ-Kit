@@ -6,11 +6,11 @@ export const SceneComposition: React.FC<{title?: string}> = ({title}) => (
   <AbsoluteFill className="items-center justify-center bg-transparent">
     <style>{`
       @font-face {
-        font-family: 'Thmanyah';
-        src: url('./fonts/thmanyah-sans-Bold.w700.woff2') format('woff2');
+        font-family: 'NJ Sans';
+        src: url('./fonts/NJSans-Bold.woff2') format('woff2');
         font-weight: 700;
       }
     `}</style>
-    <h1 style={{fontFamily: "Thmanyah", fontSize: 96, color: "#fff"}}>{title}</h1>
+    <h1 style={{fontFamily: "NJ Sans", fontSize: 96, color: "#fff"}}>{title}</h1>
   </AbsoluteFill>
 );

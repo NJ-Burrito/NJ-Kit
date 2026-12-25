@@ -1,6 +1,6 @@
 // The PDF twin: the same Slide components, rendered at their final frame as live DOM
 // (FrameOverride at the last frame, no player), one 1920×1080 page each, printed by Chrome — so the PDF keeps
-// real, selectable Thmanyah text instead of pictures of text.
+// real, selectable NJ-Font text instead of pictures of text.
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { Slide, Deck } from "../src/Slide";

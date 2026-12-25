@@ -14,12 +14,11 @@ from manim import DOWN, LEFT, UP, Arrow, Circle, Create, FadeIn, MarkupText, Sce
 
 # Two roles, brand/DESIGN.md §2: display (Serif Display) for title/hero words,
 # body (Sans) for labels and numerals. Font files come straight from the repo
-# (brand/fonts/thmanyah/otf/*.otf, tracked since 2026-09-21) — no WOFF2 step;
-# Pango reads OTF directly. Personal grant to the owner: never copy these files
-# into anything published for others to reuse.
-REPO_FONTS = Path(os.environ.get("NJ_FONTS", Path.home() / "Desktop" / "ACME" / "brand" / "fonts" / "thmanyah" / "otf"))  # fixed repo path, not project-relative
-DISPLAY_FILE = REPO_FONTS / "thmanyahserifdisplay-Bold.otf"
-BODY_FILE = REPO_FONTS / "thmanyahsans-Medium.otf"
+# (brand/fonts/nj-font/*.ttf, NJ-Font, SIL OFL) — no WOFF2 step;
+# Pango reads TTF directly.
+REPO_FONTS = Path(os.environ.get("NJ_FONTS", Path.home() / "Desktop" / "ACME" / "brand" / "fonts" / "nj-font"))  # fixed repo path, not project-relative
+DISPLAY_FILE = REPO_FONTS / "NJSerifDisplay-Bold.ttf"
+BODY_FILE = REPO_FONTS / "NJSans-Medium.ttf"
 
 
 def family_name(path):
@@ -29,9 +28,9 @@ def family_name(path):
     tt = TTFont(str(path), lazy=True)
     names = {n.nameID: n.toUnicode() for n in tt["name"].names if n.nameID in (1, 2, 16)}
     tt.close()
-    # nameID 1 (font-specific family, e.g. "thmanyah sans Med") is what Pango's
+    # nameID 1 (font-specific family, e.g. "NJ Sans Medium") is what Pango's
     # registration keys weights apart by; nameID 16 (typographic family, e.g.
-    # "thmanyah sans") is shared across every weight and would ask Pango to
+    # "NJ Sans") is shared across every weight and would ask Pango to
     # pick one of several registered files itself — silently, per motion-engines.md.
     return names[1], names.get(2, "Regular")
 

@@ -57,11 +57,9 @@ stage uses — so the pre-stage's real cost (327 s / 70% of the gated run on
 reel 2) is a grep, not a guess.
 
 1. Copy `templates/manim_scene.py` to `<project>/manim/scene_<n>.py`, replace the body.
-   Font files load straight from `<repo>/brand/fonts/thmanyah/otf/*.otf` — tracked
-   in the repo since 2026-09-21 (the owner's personal grant from the typeface's
-   project manager, `brand/fonts/thmanyah/README.md`). **No WOFF2→TTF conversion
-   step**: Pango reads the OTF directly. The grant is personal to the owner — these
-   font files are never copied into anything published for others to reuse.
+   Font files load straight from `<repo>/brand/fonts/nj-font/*.ttf` (NJ-Font, SIL
+   OFL; the kit ships it in `fonts/nj-font/`). **No WOFF2→TTF conversion step**:
+   Pango reads the TTF directly.
 2. Render, one command per scene, duration equal to the scene window in CUES.md:
    ```bash
    PYTHONUTF8=1 manim render -qh -t --format webm --disable_caching scene_<n>.py Scene<n>

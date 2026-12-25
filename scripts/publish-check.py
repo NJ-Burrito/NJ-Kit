@@ -82,10 +82,13 @@ EXCLUDED_LISTED = re.compile(r'"(?:\./skills/)?(?:' + "|".join(EXCLUDED_SKILLS) 
 MAX_BYTES = 2 * 1024 * 1024
 # Reviewed by a person: the project's own banner artwork, not a recording or a screenshot of a system.
 REVIEWED_LARGE = {"docs/assets/banner.gif", "site/assets/banner.gif"}
-# Owner decision (Nader, 2026-11-28): the website self-hosts these three Thmanyah web fonts.
+# NJ-Font (SIL OFL, its licence beside each copy) is the house face and ships with the kit and the website.
 # Exact files only; any other font file anywhere still fails.
-ALLOWED_FONTS = {"site/assets/fonts/thmanyah-sans-400.woff2", "site/assets/fonts/thmanyah-sans-700.woff2",
-                 "site/assets/fonts/thmanyah-serif-display-700.woff2"}
+ALLOWED_FONTS = {"site/assets/fonts/nj-sans.woff2", "site/assets/fonts/nj-serif-display.woff2",
+                 "nj-plugin/skills/nj-workflow-diagram/mermaid/fonts/NJSans[wght].woff2",
+                 *(f"nj-kit/fonts/nj-font/{face}.ttf" for face in (
+                     "NJSans-Regular", "NJSans-Medium", "NJSans-Bold", "NJSerifText-Regular", "NJSerifText-Medium",
+                     "NJSerifText-Bold", "NJSerifDisplay-Medium", "NJSerifDisplay-Bold"))}
 
 
 def files() -> list[str]:

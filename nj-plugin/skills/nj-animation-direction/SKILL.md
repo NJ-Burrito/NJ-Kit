@@ -110,7 +110,7 @@ Code sketches: `kb/03-rive-theatre.md` § Code sketches (built from the cited AP
 
 ## House rules that apply here
 
-Thmanyah only on any text in frame; diagrams flow left to right; viewport-only
+NJ-Font only on any text in frame; diagrams flow left to right; viewport-only
 screenshots as evidence; narration through `nj-writer` / `nj-narration` with the
 one-model, one-take voice rule; credits for adapted ideas in `NOTICE.md`.
 

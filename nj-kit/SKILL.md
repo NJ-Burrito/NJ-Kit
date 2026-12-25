@@ -6,7 +6,7 @@ description: 'The owner''s portable toolkit: installs their skills, MCP servers,
 # The toolkit, portable
 
 One folder that reproduces this setup somewhere else. Drop it in, run one
-command, get the same behaviour: the same skills, the same MCP servers, Thmanyah,
+command, get the same behaviour: the same skills, the same MCP servers, NJ-Font,
 Arabic that survives extraction, and a typecheck that runs when a turn ends.
 
 ## Naming and groups (3.0.0)
@@ -51,7 +51,7 @@ the parts that make the kit worth having:
 
 | Re-syncs itself | Needs a person, every time |
 | --- | --- |
-| the skill roster | **`house_style`** — Thmanyah only, poppler-only extraction, the document rules |
+| the skill roster | **`house_style`** — NJ-Font only, poppler-only extraction, the document rules |
 | bundled copies + zip | **`tooling`** — a new binary a skill depends on |
 | MCP servers, from `~/.claude.json` | **every `why` note** — a new entry arrives marked `TODO:` |
 | Stop hooks, from user settings | **`KNOWN_SOURCES` in `export.py`** — see below |
@@ -153,7 +153,7 @@ Run `python scripts/install.py --check` first (it changes nothing), then `python
 
 ## House style
 
-`manifest.json` → `house_style` is the record a new machine inherits; the reasons and measurements are in [references/house-style.md](references/house-style.md). **Read its matching part before work on a film, a browser extension test, a workflow figure, a video transcript or the media library.** What always holds: Thmanyah only (Cairo is banned) and the kit ships no font files; PDF text is extracted with poppler's `pdftotext`, never pymupdf or pdfium; `PYTHONUTF8=1` on Windows; Python packages through `uv`.
+`manifest.json` → `house_style` is the record a new machine inherits; the reasons and measurements are in [references/house-style.md](references/house-style.md). **Read its matching part before work on a film, a browser extension test, a workflow figure, a video transcript or the media library.** What always holds: NJ-Font only (Cairo is banned), shipped in `fonts/nj-font/`; PDF text is extracted with poppler's `pdftotext`, never pymupdf or pdfium; `PYTHONUTF8=1` on Windows; Python packages through `uv`.
 
 ## Keeping the kit current
 

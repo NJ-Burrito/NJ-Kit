@@ -528,26 +528,18 @@ def provision_pdf_typography(target: Path, check_only: bool) -> None:
     skill = target / "nj-pdf-typography"
     if not skill.exists():
         return
-    print("\npdf-typography (fonts and renderer are not bundled — refilling)")
+    print("\npdf-typography (font vault and renderer)")
 
     fonts = skill / "fonts"
-    faces = len(list(fonts.glob("*/*.ttf"))) if fonts.exists() else 0
     have_pw = (skill / "node_modules" / "playwright").exists()
 
     if check_only:
-        say(bool(faces), f"font vault: {faces} face(s)" + ("" if faces else " — would fetch Cairo"))
+        faces = len(list(fonts.glob("licensed/NJ *.ttf")))
+        say(bool(faces), f"font vault: {faces} NJ-Font face(s)" + ("" if faces else " — would copy them in"))
         say(have_pw, "playwright" + ("" if have_pw else " — would install into the skill"))
         return
 
-    house = MANIFEST.get("house_style", {}).get("font", "Cairo")
-    if not faces:
-        run = subprocess.run(["node", str(skill / "scripts" / "fetch-fonts.mjs"), house],
-                             capture_output=True, text=True, encoding="utf-8", errors="replace")
-        got = len(list(fonts.glob("*/*.ttf"))) if fonts.exists() else 0
-        say(bool(got), f"font vault: {got} face(s) of {house}"
-                       + ("" if got else f" — {(run.stderr or '').strip()[:60]}"))
-    else:
-        say(True, f"font vault: {faces} face(s) already present")
+    say(True, f"font vault: {fill_font_vault(skill)} NJ-Font face(s)")
 
     if not have_pw:
         launcher = ["cmd", "/c", "npm"] if os.name == "nt" else ["npm"]
@@ -560,19 +552,30 @@ def provision_pdf_typography(target: Path, check_only: bool) -> None:
         say(True, "playwright already present")
 
 
+def fill_font_vault(skill: Path) -> int:
+    """Copy the kit's NJ-Font faces into a PDF skill's vault, named `<Family>-<weight>.ttf` as font-css.mjs reads them."""
+    vault = skill / "fonts" / "licensed"
+    vault.mkdir(parents=True, exist_ok=True)
+    family = {"NJSans": "NJ Sans", "NJSerifText": "NJ Serif Text", "NJSerifDisplay": "NJ Serif Display"}
+    weight = {"Regular": 400, "Medium": 500, "Bold": 700}
+    faces = sorted((KIT / "fonts" / "nj-font").glob("*.ttf"))
+    for face in faces:
+        name, style = face.stem.split("-")
+        shutil.copy2(face, vault / f"{family[name]}-{weight[style]}.ttf")
+    return len(faces)
+
+
 def install_house_fonts(check_only: bool) -> None:
     """
-    Install the house face (Thmanyah) for this user, so every project and every
-    renderer finds it by family name. Files come from the kit's fonts/thmanyah/;
+    Install the house face (NJ-Font, SIL OFL) for this user, so every project and every
+    renderer finds it by family name. Files come from the kit's fonts/nj-font/;
     a face already installed with the same size is left alone.
-    Optional: the kit ships no font files. Point NJ_HOUSE_FONT_DIR at a folder you are
-    licensed to use; without it this step is skipped. Installing it is never required.
     """
-    src = Path(os.environ["NJ_HOUSE_FONT_DIR"]) if os.environ.get("NJ_HOUSE_FONT_DIR") else KIT / "fonts" / "thmanyah"
-    faces = sorted(src.glob("*.otf")) + sorted(src.glob("*.ttf")) if src.exists() else []
+    src = KIT / "fonts" / "nj-font"
+    faces = sorted(src.glob("*.ttf"))
     print(f"\nhouse font ({len(faces)} face(s) in the kit)")
     if not faces:
-        say(None, "no house font files (optional, skipped); set NJ_HOUSE_FONT_DIR to install your own")
+        say(None, "no house font files in fonts/nj-font/ (skipped)")
         return
     if os.name == "nt":
         dest = Path(os.environ["LOCALAPPDATA"]) / "Microsoft" / "Windows" / "Fonts"
@@ -592,7 +595,7 @@ def install_house_fonts(check_only: bool) -> None:
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
                                 r"Software\Microsoft\Windows NT\CurrentVersion\Fonts", 0,
                                 winreg.KEY_SET_VALUE) as key:
-                winreg.SetValueEx(key, f"{f.stem} (OpenType)", 0, winreg.REG_SZ, str(dest / f.name))
+                winreg.SetValueEx(key, f"{f.stem} (TrueType)", 0, winreg.REG_SZ, str(dest / f.name))
     if todo and sys.platform.startswith("linux"):
         subprocess.run(["fc-cache", "-f"], capture_output=True)
     say(True, f"{len(faces)} face(s) installed" + (f" ({len(todo)} new or updated)" if todo else ", all current"))

@@ -67,7 +67,7 @@ picking silently.
 | Document, SRS, manual | `nj-doc-coauthoring` → `nj-pdf-typography` → `nj-proofread` |
 | Arabic anything | `nj-proofread` before delivery, always |
 | Workflow figure | `nj-workflow-diagram` |
-| Diagram from code (architecture, sequence, ER, state) | `nj-workflow-diagram` § Mermaid: write `.mmd` from the code, render with `mmdc` in Thmanyah and the brand palette |
+| Diagram from code (architecture, sequence, ER, state) | `nj-workflow-diagram` § Mermaid: write `.mmd` from the code, render with `mmdc` in NJ Sans and the brand palette |
 | Verifying a document against the built system | `nj-doc-verifier` |
 | Knowledge book, study guide, certification prep, handbook, mentor path (multi-page, sourced, PDF) | `nj-knowledge-book` (on `nj-evidence`; runs its own 5-POV devil council) |
 | Commercial, promo, launch or brand film, ad, teaser, reel made to sell (إعلان، فيديو تسويقي، كوميرشال) | `nj-multimedia`: creative ∥ marketing crews → director + `nj-devil` → one owner stop (proposal + keyframe boards) → sound ∥ motion → `mm.py` / `frame_probe.mjs` gates → render; builds on `hyperframes`, `nj-writer`, `nj-music`, `nj-impact-copy` |

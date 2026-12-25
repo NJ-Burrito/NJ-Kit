@@ -74,8 +74,8 @@ const COMMON = `
   .rim,.tab{position:fixed;pointer-events:none;box-sizing:border-box}
   .tab{display:flex;align-items:center;white-space:nowrap;max-width:92vw;height:28px;overflow:hidden}
   .face{flex:none;width:28px;height:28px;border-radius:50%;object-fit:cover;background:#1A0E33}
-  .type{font:700 15px/1 'Thmanyah Serif Display','Thmanyah Sans',serif;letter-spacing:.05em}
-  .who{font:400 12px/1 'Thmanyah Serif Text','Thmanyah Sans',serif;letter-spacing:.01em}
+  .type{font:700 15px/1 'NJ Serif Display','NJ Sans',serif;letter-spacing:.05em}
+  .who{font:400 12px/1 'NJ Serif Text','NJ Sans',serif;letter-spacing:.01em}
   .dot{flex:none;width:8px;height:8px;border-radius:50%}
   .k,.o,.f{display:none}
   @media (prefers-reduced-motion:reduce){.tab,.dot{animation:none!important}}`;
@@ -129,7 +129,7 @@ const STYLES = {
     .k{display:block;position:static;flex:none;width:20px;height:20px;background:${EYE(c)} center/contain no-repeat}
     .o,.f,.dot{display:none}
     .face{width:22px;height:22px;border-radius:0;background:none;box-shadow:none}
-    .type{font-family:'Thmanyah Sans','Thmanyah Serif Display',system-ui,sans-serif;font-size:14px;color:${c}} .who{font-family:'Thmanyah Sans','Thmanyah Serif Text',system-ui,sans-serif;font-weight:500;color:rgba(236,234,227,.86)}
+    .type{font-family:'NJ Sans','NJ Serif Display',system-ui,sans-serif;font-size:14px;color:${c}} .who{font-family:'NJ Sans','NJ Serif Text',system-ui,sans-serif;font-weight:500;color:rgba(236,234,227,.86)}
     @keyframes in{from{opacity:0;translate:-50% -8px}to{opacity:1;translate:-50% 0}}
     @media (prefers-reduced-transparency:reduce){.tab{background:#0F1A38;-webkit-backdrop-filter:none;backdrop-filter:none}}
     @media (prefers-contrast:more){.tab{background:#060B1B}.rim{box-shadow:inset 0 0 0 4px ${c}}}`,

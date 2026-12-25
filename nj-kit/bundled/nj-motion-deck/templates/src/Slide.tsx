@@ -65,7 +65,7 @@ const Heading: React.FC<{ s: string; f: number; dir: "rtl" | "ltr"; lang: Lang; 
 const Row: React.FC<{ label: string; value: string; i: number; f: number; dir: "rtl" | "ltr"; lang: Lang; at: number; compact?: boolean }> = ({ label, value, i, f, dir, lang, at, compact }) => (
   <div style={{ display: "flex", gap: 28, alignItems: "flex-start", background: C.white, borderRadius: 22,
     padding: compact ? "20px 28px" : "32px 42px", boxShadow: "0 14px 40px rgba(11,31,42,.08)", ...enter(f, at + i * 8, dir, true, 60) }}>
-    <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: compact ? 34 : 40, color: C.teal, lineHeight: 1, minWidth: 58, paddingTop: 6 }}>
+    <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: compact ? 34 : 40, color: C.teal, lineHeight: 1, minWidth: 58, paddingTop: 6 }}>
       {String(i + 1).padStart(2, "0")}
     </div>
     <div style={{ lineHeight: lh(lang) }}>
@@ -98,7 +98,7 @@ const TitleSlide: React.FC<Props> = ({ deck, lang }) => {
   return (
     <Fill style={{ background: C.navy, direction: dir, color: C.paper, padding: `0 ${PADX}px`, justifyContent: "center" }}>
       <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 30, color: C.lime, ...enter(f, 0, dir, true, 24) }}>Acme</div>
-      <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: lang === "ar" ? 128 : 116, lineHeight: 1.15, marginTop: 14, ...enter(f, 6, dir) }}>{deck.title}</div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: lang === "ar" ? 128 : 116, lineHeight: 1.15, marginTop: 14, ...enter(f, 6, dir) }}>{deck.title}</div>
       <div style={{ fontFamily: TEXT, fontSize: 40, marginTop: 26, color: "rgba(243,248,249,.85)", ...enter(f, 14, dir) }}>{deck.subtitle}</div>
       <div style={{ fontFamily: TEXT, fontSize: 30, marginTop: 12, color: "rgba(243,248,249,.62)", ...enter(f, 20, dir) }}><bdi>{deck.date}</bdi></div>
       <Canal f={f} at={10} dir={dir} y={820} />
@@ -112,7 +112,7 @@ const DividerSlide: React.FC<Props & { s: SlideData }> = ({ deck, index, s }) =>
   return (
     <Fill style={{ background: C.navy, direction: dir, color: C.paper, padding: `0 ${PADX}px`, justifyContent: "center" }}>
       <div style={{ width: 120, height: 8, borderRadius: 4, background: C.lime, ...enter(f, 0, dir, true, 40) }} />
-      <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 104, lineHeight: 1.25, marginTop: 34, ...enter(f, 6, dir) }}>{s.heading}</div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 104, lineHeight: 1.25, marginTop: 34, ...enter(f, 6, dir) }}>{s.heading}</div>
       <Canal f={f} at={14} dir={dir} y={800} opacity={0.55} />
       <Footer deck={deck} index={index} dark />
     </Fill>
@@ -138,7 +138,7 @@ const OpenerSlide: React.FC<Props & { s: SlideData }> = ({ deck, index, s, lang 
           <circle r={R} fill="none" stroke={C.lime} strokeWidth={26} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - p)} />
         </svg>
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
-          fontFamily: DISPLAY, fontWeight: 900, fontSize: 190, color: C.paper, direction: "ltr" }}>{Math.round(90 * p)}</div>
+          fontFamily: DISPLAY, fontWeight: 700, fontSize: 190, color: C.paper, direction: "ltr" }}>{Math.round(90 * p)}</div>
       </div>
       <Footer deck={deck} index={index} dark />
     </Fill>
@@ -158,7 +158,7 @@ const AskSlide: React.FC<Props & { s: SlideData }> = ({ deck, index, s, lang }) 
         {rows.slice(0, 2).map((r, i) => (
           <div key={i} style={{ flex: 1, background: C.navy2, borderRadius: 28, padding: "54px 56px", lineHeight: lh(lang),
             border: `2px solid ${i === 0 ? C.lime : "rgba(243,248,249,.18)"}`, ...enter(f, 20 + i * 10, dir, false, 50) }}>
-            <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 42, color: C.lime }}><Rich s={r.label} dark nums={false} strong={C.lime} /></div>
+            <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 42, color: C.lime }}><Rich s={r.label} dark nums={false} strong={C.lime} /></div>
             <div style={{ fontFamily: TEXT, fontSize: 34, marginTop: 20 }}><Rich s={r.value} dark /></div>
           </div>
         ))}

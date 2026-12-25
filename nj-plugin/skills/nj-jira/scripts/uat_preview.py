@@ -142,8 +142,8 @@ def jira_box(s, n, res, ref=None):
 
 CSS = """:root{color-scheme:dark;--bg:#12161c;--card:#1b212a;--raise:#262e39;--fg:#f4f6f8;--mute:#ccd3dc;--line:#566273;--red:#ffb0a6;--redbg:#431a15;--green:#9de8ba;--greenbg:#12331f;--amber:#ffd98a;--amberbg:#3d2c09}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.8 'Thmanyah Serif Text',serif;direction:rtl;text-align:right}
-h1,h2,h3,h4{font-family:'Thmanyah Serif Display',serif;margin:.3em 0}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.8 'NJ Serif Text',serif;direction:rtl;text-align:right}
+h1,h2,h3,h4{font-family:'NJ Serif Display',serif;margin:.3em 0}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:12px 16px}
 header h1{font-size:22px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -175,7 +175,7 @@ table.todo{width:100%;border-collapse:collapse;background:var(--card);font-size:
 .jira summary,.task summary{cursor:pointer;color:var(--mute);font-size:16px}
 .jira,.task{margin-top:8px}
 .task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
-pre{white-space:pre-wrap;direction:rtl;text-align:right;background:var(--raise);border-radius:8px;padding:10px;font:16px/1.7 'Thmanyah Serif Text',serif}
+pre{white-space:pre-wrap;direction:rtl;text-align:right;background:var(--raise);border-radius:8px;padding:10px;font:16px/1.7 'NJ Serif Text',serif}
 .sum{font-weight:700;font-size:16px}
 .cp{font:inherit;font-size:16px;border:1px solid var(--line);color:var(--fg);background:var(--raise);border-radius:8px;padding:2px 12px;cursor:pointer}
 ol{margin:0;padding-inline-start:20px}

@@ -22,13 +22,11 @@ import { tmpdir } from 'node:os';
 import { renderPdf } from './render-pdf.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-// Thmanyah Serif Text is the house face as of 2026-09-18 (Cairo is banned —
-// never proposed, never a fallback), so it is the default here. It is a
-// licensed drop-in, converted to TrueType outlines in fonts/licensed/ because
-// Chrome writes CFF glyphs as anonymous Type 3 procedures. If the copy check
-// reports scrambled words, that is the test working — read it, do not silence
-// it.
-const fonts = process.argv.slice(2).length ? process.argv.slice(2) : ['Thmanyah Serif Text'];
+// NJ Serif Text is the house face (Cairo is banned: never proposed, never a
+// fallback), so it is the default here, from fonts/licensed/ (install.py copies it
+// in). If the copy check reports scrambled words, that is the test working: read it,
+// do not silence it.
+const fonts = process.argv.slice(2).length ? process.argv.slice(2) : ['NJ Serif Text'];
 const out = join(tmpdir(), `pdf-typography-selftest-${Date.now()}.pdf`);
 
 // A sentence and a lead-in from the example, checked word by word after the
