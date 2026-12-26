@@ -1,8 +1,13 @@
 # Changelog
 
+## 3.24.1 — 2026-12-26
+
+- The skills' reference notes and this changelog no longer name the former house font. Text only.
+- Plugin 2.16.1.
+
 ## 3.24.0 — 2026-12-26
 
-- NJ-Font (SIL OFL) is the house face, in place of Thmanyah: the website, the skills' templates and checks, and `install.py`. The kit now ships the cuts it uses in `nj-kit/fonts/nj-font/`. Open Camera is called NJ-Camera.
+- NJ-Font (SIL OFL) is the house face, in place of the former house font: the website, the skills' templates and checks, and `install.py`. The kit now ships the cuts it uses in `nj-kit/fonts/nj-font/`. Open Camera is called NJ-Camera.
 - Plugin 2.16.0. No new skills: 39 plugin skills, 63 in all.
 
 ## 3.23.1 — 2026-12-23
@@ -351,7 +356,7 @@
 - Updated: `nj-jira` (UAT-notes standard and `uat_preview.py`, `file_bugs.py`, `task.py`, a small REST client), `nj-rank` (metrics tab, `team_metrics.py`, existing-task registration, not-a-bug rendering), `nj-delegate` (anti-slowness rules), `nj-method` routing rows, `nj-jira-to-automation` (evidence-bound four-layer checks), `pdf-typography`, `workflow-diagram` (left-to-right only), `bg-music`, `nj-writer`.
 - New release gate `scripts/publish-check.py` (with `--selftest`): fails on credentials, known secret formats, private project and people names (English and Arabic), private hosts and IPs, machine paths, long ID-like digit runs, font files and binary or large artefacts. It prints file, line and rule, never the value. CI runs it.
 - New `scripts/skill-table.py`: the README's plugin skill table is generated from each `SKILL.md` description; CI fails when it is stale.
-- Removed: every font file (the Thmanyah folder under `NJ-Font/` and the website's `site/fonts/`); the site now uses system fonts. Project names, paths, ticket serials and people's names left in earlier files were generalised to placeholders (`PROJ-123`, `ACME`, `<project-root>`).
+- Removed: every font file (the former house folder under `NJ-Font/` and the website's `site/fonts/`); the site now uses system fonts. Project names, paths, ticket serials and people's names left in earlier files were generalised to placeholders (`PROJ-123`, `ACME`, `<project-root>`).
 - Kept private (not published): per-project profiles (`references/<project>.md`), personal team data and the scheduled-task launcher of `nj-rank`, and the author's review hub for `nj-qa`.
 
 ## 2.2.0 — 2026-11-07

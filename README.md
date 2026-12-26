@@ -124,9 +124,9 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
-## 🆕 What's new in 3.24.0
+## 🆕 What's new in 3.24.1
 
-Release: [v3.24.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.24.0).
+Release: [v3.24.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.24.1). 3.24.1 is a text clean-up of 3.24.0.
 
 - 🔤 [NJ-Font](https://github.com/NJ-Burrito/NJ-Font), an open typeface for Arabic and English (SIL OFL), is now the house face in the website, the skills' templates and their checks. The kit ships the files it needs, and `install.py` installs them.
 - 📷 Open Camera is now called [NJ-Camera](https://github.com/NJ-Burrito/NJ-Camera).

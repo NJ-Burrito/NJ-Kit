@@ -77,7 +77,7 @@ reel 2) is a grep, not a guess.
   registration is asserted, use is judged by eye on the stage 5 sheet.
 
 - **`Text()` drops Arabic words silently.** `Text("قرار")` produced zero glyphs and
-  zero width with no error; `Text("بيانات")` was fine. Thmanyah shapes some letter
+  zero width with no error; `Text("بيانات")` was fine. The former house font shapes some letter
   pairs into one glyph and `Text` cannot reconcile the count. **Every string goes
   through `MarkupText`**, and the template's `word()` asserts width > 0 so a dropped
   word stops the render instead of shipping.
@@ -187,7 +187,7 @@ what the docs lead with). Documented limitation, not hit here: chunk-boundary
 flicker is possible because VP8/VP9 alpha can depend on previous frames.
 
 **Smoke test measured 2026-09-21** (`<tools>\engine-smoke\remotion-smoke\`,
-one Arabic string `"قرار"` in the house Thmanyah Bold WOFF2, 2 s composition,
+one Arabic string `"قرار"` in the former house font (Bold WOFF2), 2 s composition,
 1920×1080):
 - `npm install`: 267 packages, 37 s, `node_modules` size and the render's
   `ffprobe` line are in `artifacts/ops/film-engines-2026-09-21.md` (measured

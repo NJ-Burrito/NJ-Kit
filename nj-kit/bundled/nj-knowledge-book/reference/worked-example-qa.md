@@ -11,7 +11,7 @@ outputs on 2026-10-16.
 | KB | 1,049 verified, 2 draft, 7 retracted; 298 sources |
 | Rules of work | 80 in 8 packs, `rules.py check` 0 violations |
 | Code blocks | 100: 61 run-pass, 36 validated, 3 illustrative, 0 failing |
-| PDFs | 384 pp EN, 389 pp AR RTL, Thmanyah, check-pdf PASSED |
+| PDFs | 384 pp EN, 389 pp AR RTL, the former house font, check-pdf PASSED |
 | Arabic term map | 807 terms, 15 style rules; no official Arabic ISTQB glossary found |
 | Topology | Opus Lead → 6 Sonnet service leads → Haiku helpers; 5 translation leads |
 
