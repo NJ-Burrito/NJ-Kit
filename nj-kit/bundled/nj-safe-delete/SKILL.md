@@ -71,6 +71,12 @@ guessing: enumerate this user's handles and match the path (2026-10-16 it was
 PDFgear's `FileWatcher.exe`, which watches the folder of every PDF opened in
 PDFgear). Stop that process, then rename and recycle.
 
+## A link (junction or symlink)
+
+`trash.py` removes only the link and never what it points to, and prints the
+target so the link can be made again. Until 2026-12-26 it recycled the target
+folder. After changing the script, run `scripts/test_trash.py`.
+
 ## Say what you removed
 
 A deletion is reported like any other change: what was removed, how much of it,

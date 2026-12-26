@@ -15,6 +15,7 @@ import argparse
 import ctypes
 import os
 import shutil
+import stat
 import subprocess
 import sys
 from datetime import datetime
@@ -27,6 +28,33 @@ from pathlib import Path
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+
+def is_link(path: str) -> bool:
+    """A symlink or a junction. `os.path.islink` alone misses junctions on Windows."""
+    try:
+        info = os.lstat(path)
+    except OSError:
+        return False
+    return stat.S_ISLNK(info.st_mode) or getattr(info, "st_reparse_tag", 0) == getattr(
+        stat, "IO_REPARSE_TAG_MOUNT_POINT", -1)
+
+
+def remove_links(paths: list) -> tuple:
+    """Remove each link and never what it points to.
+
+    A link holds no data, so it does not go to the bin; its target is printed so it can be made again.
+    """
+    removed, failed = [], []
+    for p in paths:
+        try:
+            target = os.readlink(p)
+            is_dir_link = sys.platform == "win32" and os.lstat(p).st_file_attributes & stat.FILE_ATTRIBUTE_DIRECTORY
+            (os.rmdir if is_dir_link else os.unlink)(p)
+            removed.append(f"{p} (it pointed to {target})")
+        except OSError as err:
+            failed.append(f"{p} :: {err}")
+    return removed, failed
 
 
 def has_recycle_bin() -> bool:
@@ -51,7 +79,7 @@ def to_recycle_bin_windows(paths: list) -> tuple:
     # passed as arguments: `powershell -Command "..." -- a b` does not populate
     # $args the way it looks like it should, and the call silently deletes
     # nothing while reporting an exit code.
-    literal = ", ".join("'" + str(Path(p).resolve()).replace("'", "''") + "'" for p in paths)
+    literal = ", ".join("'" + os.path.abspath(p).replace("'", "''") + "'" for p in paths)
     script = (
         "Add-Type -AssemblyName Microsoft.VisualBasic; "
         f"$targets = @({literal}); "
@@ -133,12 +161,20 @@ def main() -> int:
     paths = [p.strip().strip("\r\n") for p in args.paths]
     paths = [p for p in paths if p]
 
-    present = [p for p in paths if Path(p).exists()]
-    absent = [p for p in paths if not Path(p).exists()]
+    # "link/" would reach through the link, and a broken link does not "exist": use the path itself.
+    paths = [p.rstrip("/\\") if is_link(p.rstrip("/\\")) else p for p in paths]
+    links = [p for p in paths if is_link(p)]
+    present = [p for p in paths if p not in links and os.path.lexists(p)]
+    absent = [p for p in paths if not os.path.lexists(p)]
     for p in absent:
         print(f"  · {p} — already gone")
+    unlinked, link_errors = remove_links(links)
+    for p in unlinked:
+        print(f"  ✓ link removed, its target untouched: {p}")
+    for f in link_errors:
+        print(f"  ✗ {f}")
     if not present:
-        return 0
+        return 1 if link_errors else 0
 
     sizes = {p: size_of(p) for p in present}
 
@@ -172,7 +208,7 @@ def main() -> int:
     for f in failed:
         print(f"  ✗ {f}")
     print(f"\n{len(moved)} item(s) {where}." if moved else "\nnothing moved.")
-    return 1 if failed else 0
+    return 1 if failed or link_errors else 0
 
 
 if __name__ == "__main__":

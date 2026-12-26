@@ -124,6 +124,13 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.25.1
+
+Release: [v3.25.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.25.1).
+
+- 🗑️ `nj-safe-delete` now removes only the link when you delete a junction or a symlink. Before, it sent the folder behind the link to the Recycle Bin.
+- 🔤 The banner, the hero and the share cards are redrawn in NJ-Font.
+
 ## 🆕 What's new in 3.25.0
 
 Release: [v3.25.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.25.0).
