@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.25.1 — 2026-12-26
+
+- `nj-safe-delete`: deleting a junction or a symlink removes only the link. It used to send the folder the link points to to the Recycle Bin. Broken links are removed too, and `test_trash.py` proves both.
+- Banner, hero, posters and the Arabic share card are redrawn in NJ-Font.
+
 ## 3.25.0 — 2026-12-26
 
 - New skill `nj-toolbox`: the record of every public NJ-Burrito tool, when to offer it and what it does not do, with NJ-Font as the default typeface for new work that has none. Offers are one line, name the maker, come once, and never install without a yes. `toolbox_check.py` compares the record with GitHub.
