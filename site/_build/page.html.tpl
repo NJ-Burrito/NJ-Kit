@@ -6,8 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0e1311" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#eef1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#dfe6e3">
 <title data-l="en">NJ-Kit: free Claude Code skills plugin by Nader Alzghoul</title>
 <title data-l="ar">NJ-Kit: مهارات وإضافة Claude Code (كلود كود) من نادر الزغول</title>
 <meta data-l="en" name="description" content="NJ-Kit by Nader Alzghoul (NJ-Burrito): a free Claude Code plugin: a working method and {N_ALL} skills, each ending in a PASS or FAIL script. MIT, Arabic and English.">
@@ -30,8 +29,8 @@
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:type" content="image/png">
-<meta data-l="en" property="og:image:alt" content="NJ-Kit: a working method for Claude Code. {N_ALL} skills, each ending in a PASS or FAIL gate.">
-<meta data-l="ar" property="og:image:alt" content="NJ-Kit: منهج عمل لـ Claude Code. {N_ALL} مهارة، تنتهي كل منها بفحص PASS أو FAIL.">
+<meta data-l="en" property="og:image:alt" content="NJ-Kit: Put it under water. An inner tube in a test basin, bubbles rising from one hole marked FAIL. {N_ALL} skills for Claude Code.">
+<meta data-l="ar" property="og:image:alt" content="NJ-Kit: ضعها تحت الماء. إطار داخلي في حوض فحص، وفقاعات تخرج من ثقب واحد تحته كلمة FAIL. {N_ALL} مهارة لـ Claude Code.">
 <meta data-l="en" property="og:locale" content="en_US">
 <meta data-l="en" property="og:locale:alternate" content="ar_JO">
 <meta data-l="ar" property="og:locale" content="ar_JO">
@@ -87,18 +86,18 @@
 <script>document.documentElement.classList.add("js")</script>
 <style>
 
-/* NJ-Kit identity: "gate readout". Cool ink neutrals, ONE accent (gate lime = PASS),
-   one radius scale: --r 4px for every surface and control (machined, never pill).
-   Theme follows the system (dark first). Fonts: NJ-Font, self-hosted in assets/fonts (font-src self), system stacks only as the last fallback.
-   Motion tokens: transitions.dev scale (durations, smooth-out ease, blur, distance). */
+/* NJ-Kit identity: "put it under water". Pale air above the line, pool teal below it, darker with every
+   section. Lime means PASS (the patch), coral means FAIL, nothing else borrows them. NJ-Font, self-hosted. */
 @font-face{font-family:"NJ Sans";font-style:normal;font-weight:200 900;font-display:swap;src:url("{R}assets/fonts/nj-sans.woff2") format("woff2")}
 @font-face{font-family:"NJ Serif Display";font-style:normal;font-weight:400 700;font-display:swap;src:url("{R}assets/fonts/nj-serif-display.woff2") format("woff2")}
 :root{
-  --bg:#0e1311; --bg2:#121815; --surface:#161d1a; --raise:#1c2420;
-  --line:rgba(214,232,222,.10); --line2:rgba(214,232,222,.20);
-  --text:#e6ece8; --mute:#9aa7a0; --faint:#87948d;
-  --acc:#c2ea4e; --acc-text:#c2ea4e; --on-acc:#0e1311; --fail:#e8705a;
-  --glow:rgba(194,234,78,.10); --img-edge:rgba(255,255,255,.1);
+  --bg:#03262b; --bg2:#032f35; --surface:#06383f; --raise:#0a464e;
+  --line:rgba(217,243,239,.14); --line2:rgba(217,243,239,.30);
+  --text:#eefaf7; --mute:#c3e0dc; --faint:#a3c8c4;
+  --acc:#c2ea4e; --acc-text:#c2ea4e; --on-acc:#0e1311; --fail:#ff9a82;
+  --glow:rgba(194,234,78,.10); --img-edge:rgba(255,255,255,.14);
+  --air:#dfe6e3; --ink:#0b2a2e;
+  color-scheme:dark;
   --r:4px;
   --duration-quick:150ms; --duration-fast:250ms; --duration-slow:400ms; --duration-very-slow:500ms;
   --ease-smooth-out:cubic-bezier(.22,1,.36,1); --ease:var(--ease-smooth-out);
@@ -108,18 +107,10 @@
   --wrap:1200px;
   interpolate-size:allow-keywords;
 }
-@media (prefers-color-scheme:light){
-  :root{
-    --bg:#eef1ea; --bg2:#e6eae1; --surface:#f8faf5; --raise:#ffffff;
-    --line:rgba(18,26,22,.10); --line2:rgba(18,26,22,.20);
-    --text:#121a16; --mute:#4e5a54; --faint:#58635d;
-    --acc-text:#476600; --fail:#b63d27; --glow:rgba(120,160,20,.12); --img-edge:rgba(0,0,0,.1);
-  }
-}
 /* the generation overlay (transitions.dev ui-generation) speaks in the page's own type */
 html:root:not(.x){--gen-font:var(--sans);--gen-surface:var(--bg)}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:rgba(194,234,78,.18);scrollbar-color:var(--line2) var(--bg);caret-color:var(--acc)}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:rgba(194,234,78,.18);scrollbar-color:var(--line2) var(--bg);caret-color:var(--acc)}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 html[lang=ar] body{line-height:1.8}
 ::selection{background:var(--acc);color:var(--on-acc)}
@@ -140,6 +131,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.12}
 html[lang=ar] h2{line-height:1.35}
 .lede{color:var(--mute);max-width:60ch;margin:14px 0 0}
 section{padding:clamp(56px,7.5vw,96px) 0;scroll-margin-top:64px}
+#top{padding-bottom:0}
 .n{font-variant-numeric:tabular-nums}
 .nb{white-space:nowrap}
 
@@ -168,57 +160,70 @@ section{padding:clamp(56px,7.5vw,96px) 0;scroll-margin-top:64px}
 @media (max-width:900px){.nav ul{display:none}}
 @media (max-width:420px){.nav .gh{display:none}}
 
-/* hero: what, why, start, all in the first screen */
-.hero{padding:clamp(32px,5vw,64px) 0 clamp(8px,2vw,24px)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:1.03;letter-spacing:-.035em}
-html[lang=ar] .hero h1{line-height:1.55;letter-spacing:0}
-.hero h1 em{font-style:normal;color:var(--acc-text)}
-.hero .lede{font-size:1.15rem;margin-top:20px;max-width:46ch}
-.start{margin-top:28px;max-width:560px}
+/* above the water: nav, headline and the closing call share one pale air */
+.nav,.hero,.final{--text:#0b2a2e;--mute:#274c51;--faint:#3d5f63;--line:rgba(11,42,46,.14);--line2:rgba(11,42,46,.34);--acc-text:#3c5a00;--fail:#a9341f;color:var(--text)}
+.nav{background:rgba(223,230,227,.94)}
+.nav :focus-visible,.hero :focus-visible,.final :focus-visible{outline-color:var(--ink)}
+.btn-acc{background:var(--text);color:var(--bg)}
+.hero .btn-acc,.final .btn-acc{color:var(--air)}
+@media (max-width:860px){.hero .btn-acc{background:#eefaf7;color:#0b2a2e}}
+
+.hero{background:var(--air);padding:22px 0 0;position:relative}
+.air{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,64px);align-items:end;position:relative;z-index:2}
+.air>div{min-width:0}
+.hero h1{font-weight:900;letter-spacing:-.025em}
+.hero h1 .big{display:block;font-size:clamp(2.6rem,4.8vw,4.6rem);line-height:1.05}
+html[lang=ar] .hero h1{letter-spacing:0}
+html[lang=ar] .hero h1 .big{line-height:1.3}
+.hero h1 .kw{display:block;font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:700;line-height:1.45;letter-spacing:0;margin-top:4px;color:var(--mute)}
+.hero h1 em{font-style:normal;color:var(--text)}
+.hero .lede{margin:0;font-size:1rem;line-height:1.55;color:var(--text)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+
+/* the basin: a wordless film, with the ring, the check, FAIL and PASS drawn by the page */
+.tank{margin:12px 0 0;position:relative;overflow:hidden;aspect-ratio:2/1;width:100%;background:#0b6772;container-type:inline-size}
+.tank::before{content:"";position:absolute;inset:0 0 auto;height:9%;background:linear-gradient(var(--air),transparent);z-index:1;pointer-events:none}
+.tank::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#07464e);z-index:1;pointer-events:none}
+.stage{position:absolute;left:0;top:-2.2vw;width:100%;aspect-ratio:16/9;direction:ltr}
+.stage video,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+html[dir=rtl] .stage video{transform:scaleX(-1)}
+.stage svg{pointer-events:none}
+.mk{position:absolute;left:29.5%;top:71%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%)}
+html[dir=rtl] .mk{left:70.5%}
+.mk svg{position:absolute;inset:0}
+.say{position:absolute;left:12.5%;top:58%;transform:translateX(-50%);z-index:2;margin:0;text-align:center;text-shadow:0 2px 14px rgba(2,26,30,.95);color:#fff;width:22%}
+html[dir=rtl] .say{left:87.5%}
+.say b{display:block;font-weight:900;font-size:7cqw;line-height:1}
+.say span{display:block;font-weight:700;font-size:max(.95rem,1.5cqw);line-height:1.4;margin-top:6px;text-wrap:balance}
+.say::before{content:"";position:absolute;inset:-18% -22%;z-index:-1;background:radial-gradient(closest-side,rgba(2,30,35,.82),rgba(2,30,35,.6) 60%,transparent)}
+.say.fail b{color:#ff9a82}.say.pass b{color:#c2ea4e}
+.say.pass,.mk .tick{opacity:0}
+.pause{position:absolute;z-index:3;inset-inline-end:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(3,38,43,.72);color:#fff;display:grid;place-items:center;cursor:pointer}
+.pause[hidden]{display:none}
+.pause svg{width:16px;height:16px;fill:currentColor}
+
+/* the basin floor under the film: the two lines */
+.floor{--text:#eefaf7;--mute:#c3e0dc;--faint:#a3c8c4;--line2:rgba(217,243,239,.30);--acc-text:#c2ea4e;color:var(--text);background:#07464e;padding:8px 0 40px;position:relative;z-index:2}
+.floor .wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px 48px;align-items:center}
+.floor :focus-visible{outline-color:var(--acc)}
+.start{min-width:0}
 .start .lbl{display:block;font-weight:700;margin:0 0 8px}
 .start .after{color:var(--mute);font-size:.95rem;margin:10px 0 0}
-.facts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--mute);font-size:.98rem}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--mute);font-size:1rem}
 .facts li{display:flex;align-items:center;gap:8px}
 .facts .ic{width:1.05em;height:1.05em;color:var(--acc-text)}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.loop{position:relative;width:100%;max-width:500px;justify-self:center;margin:0}
-.loop::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
-.loop svg{width:100%;height:auto;position:relative;overflow:visible}
-.ring{fill:none;stroke:var(--line2);stroke-width:1.5}
-.ring2{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 7}
-.disc{fill:var(--surface);stroke:var(--line2);stroke-width:1.5}
-.node use{color:var(--text);stroke-width:1.75}
-.node.gate .disc{stroke:var(--acc)}
-.lbl-svg{font:700 17px var(--sans);fill:var(--mute);text-anchor:middle}
-.pass{font:700 64px var(--display);fill:var(--acc-text);text-anchor:middle;letter-spacing:.04em}
-.pass-sub{font:400 16px var(--sans);fill:var(--mute);text-anchor:middle}
-.dot-halo{fill:var(--acc);opacity:.22}
-.orbit{transform-box:view-box;transform-origin:260px 260px}
-.center{transform-box:view-box;transform-origin:260px 262px}
-@media (prefers-reduced-motion:no-preference){
-  .orbit{animation:orbit 6s infinite cubic-bezier(.65,0,.35,1)}
-  .node .disc{animation:lit 6s infinite;animation-delay:var(--d)}
-  .node use{animation:litIcon 6s infinite;animation-delay:var(--d)}
-  .center{animation:stamp 6s infinite var(--ease)}
-}
-@media (prefers-reduced-motion:reduce){
-  .orbit{transform:rotate(240deg)}
-  .node.gate .disc{fill:var(--acc)}
-  .node.gate use{color:var(--on-acc)}
-}
-@keyframes orbit{0%{transform:rotate(0)}10%,16.667%{transform:rotate(60deg)}26.667%,33.333%{transform:rotate(120deg)}43.333%,50%{transform:rotate(180deg)}60%,66.667%{transform:rotate(240deg)}76.667%,83.333%{transform:rotate(300deg)}93.333%,100%{transform:rotate(360deg)}}
-@keyframes lit{0%,15%{fill:var(--acc);stroke:var(--acc)}22%,100%{fill:var(--surface);stroke:var(--line2)}}
-@keyframes litIcon{0%,15%{color:var(--on-acc)}22%,100%{color:var(--text)}}
-@keyframes stamp{0%,58%{opacity:0;transform:scale(.86)}62%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
-/* the loop runs twice, then rests on the gate (no endless motion) */
-.loop.rest .orbit,.loop.rest .node .disc,.loop.rest .node use,.loop.rest .center{animation:none}
-.loop.rest .orbit{transform:rotate(240deg)}
-.loop.rest .node.gate .disc{fill:var(--acc);stroke:var(--acc)}
-.loop.rest .node.gate use{color:var(--on-acc)}
-.hero .wrap>div{min-width:0}
-@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.loop{max-width:380px}}
-@media (max-width:560px){.loop{display:none}}
+@media (max-width:860px){
+  /* phone and tablet: headline, then the basin, then the words and buttons */
+  .hero{display:flex;flex-direction:column;padding-top:16px}
+  .air{display:contents}
+  .air>div{order:1;padding:0 clamp(20px,4vw,48px)}
+  .tank{order:2;aspect-ratio:4/3}
+  .air>div+div{order:3;background:#07464e;color:#eefaf7;padding-top:20px;padding-bottom:12px;--text:#eefaf7;--mute:#c3e0dc;--line2:rgba(217,243,239,.3);--bg:#03262b}
+  .air .lede{color:#eefaf7}
+  .floor{order:4}.floor .wrap{grid-template-columns:minmax(0,1fr)}
+  .stage{left:50%;top:0;height:100%;width:auto;transform:translateX(-52%)}html[dir=rtl] .stage{transform:translateX(-48%)}
+  .say,html[dir=rtl] .say{left:50%;top:auto;bottom:10px;width:92%}.say b{font-size:13cqw}.say span{margin-top:2px}.pause{bottom:auto;top:46%}}
+@media (max-width:480px){.tank{aspect-ratio:1/1}}
 
 /* command box + copy (icon swap: transitions.dev 09) */
 .cmd{position:relative;direction:ltr;text-align:left;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r)}
@@ -333,9 +338,9 @@ html[dir=rtl] .gets>div{padding:26px 0 26px 26px}
 /* learn-more hover: the chevron slides and its arms spread (transitions.dev 24) */
 .t-learn{display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--acc-text);font-weight:700;text-decoration:none;margin-top:auto}
 .t-learn:hover{text-decoration:underline}
-.t-learn-chevron{display:inline-flex;transition:transform 350ms var(--ease)}
+.t-learn-chevron{display:inline-flex;transition:transform var(--duration-fast) var(--ease)}
 .t-learn-chevron svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.t-learn-arm{transform-box:view-box;transform-origin:10px 8px;vector-effect:non-scaling-stroke;transition:transform 350ms var(--ease)}
+.t-learn-arm{transform-box:view-box;transform-origin:10px 8px;vector-effect:non-scaling-stroke;transition:transform var(--duration-fast) var(--ease)}
 .t-learn:hover .t-learn-chevron{transform:translateX(2px)}
 html[dir=rtl] .t-learn-chevron{transform:scaleX(-1)}
 html[dir=rtl] .t-learn:hover .t-learn-chevron{transform:scaleX(-1) translateX(2px)}
@@ -387,7 +392,7 @@ html[dir=rtl] .lk a:hover .ic{transform:scaleX(-1) translate(2px,-2px)}
 .shot figcaption{margin-top:10px;color:var(--mute);font-size:.95rem;line-height:1.5}
 @media (max-width:860px){.final .wrap{grid-template-columns:1fr}}
 
-footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--mute);font-size:.95rem}
+footer{padding:40px 0 56px;border-top:1px solid rgba(217,243,239,.14);color:var(--mute);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
 footer p{margin:0}
 footer .wrap{flex-direction:column}
@@ -401,6 +406,48 @@ footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--ac
   .pill,.tab,.t-icon-swap .t-icon,.t-learn-chevron,.t-learn-arm,.chev,.chip{transition:none!important}
   .faq details::details-content,.more-opts::details-content{transition:none!important;filter:none}
 }
+/* depth: one water column, darker section by section */
+#how{background:linear-gradient(#07464e,#063e46)}
+#try{background:linear-gradient(#063e46,#05363e)}
+#skills{background:linear-gradient(#05363e,#043038)}
+#narration{background:linear-gradient(#043038,#032b31)}
+#does{background:#032b31}
+#compare{background:linear-gradient(#032b31,#03262b)}
+#safe{background:#03262b}
+#get,#questions,#more{background:#021d21}
+#more{padding-bottom:clamp(72px,9vw,120px)}
+/* how: six depth marks down the side of the basin */
+@media (min-width:761px){
+  .run{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .run .bar,.run figcaption{grid-column:1/-1}
+  .run .chips{grid-row:2/span 1;flex-direction:column;flex-wrap:nowrap;justify-content:space-between;border-bottom:0;border-inline-end:1px solid var(--line);position:relative;min-width:230px}
+  .run .chip{position:relative;margin-inline-start:26px}
+  .run .chip::before{content:"";position:absolute;inset-inline-start:-26px;top:50%;width:18px;border-top:2px solid var(--line2)}
+}
+/* every skill row carries a small patch: it turns lime under the pointer */
+.skills li{position:relative;padding-inline-start:28px}
+.skills li::before{content:"";position:absolute;inset-inline-start:0;top:19px;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2);transition:background-color var(--duration-quick) var(--ease)}
+.skills li:hover::before{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 33.5l9.5 9.5L46.5 21' fill='none' stroke='%230e1311' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;border-color:var(--acc)}
+/* safety: four patches */
+.safe dl>div{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface)}
+.safe dt .ic{width:34px;height:34px;padding:7px;border-radius:9px;background:var(--acc);color:var(--on-acc)}
+/* try it: two words that look alike, one of them is a picture */
+.try{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.try figure{margin:0;border:1px solid var(--line2);border-radius:14px;background:var(--bg2);display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.try canvas,.try .word{width:100%;height:auto;align-self:center;justify-self:center}
+.try canvas{image-rendering:pixelated;aspect-ratio:12/5;cursor:text;touch-action:pan-y}
+.try .word{margin:0;text-align:center;font-weight:900;font-size:clamp(5rem,13vw,10rem);line-height:1.25;cursor:text;-webkit-user-select:all;user-select:all;width:auto}
+.try figcaption{display:flex;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);min-height:64px;color:var(--mute)}
+.try figcaption b{font-weight:900;font-size:1.6rem;min-width:3.2em;color:var(--faint)}
+html[lang=ar] .try .word{line-height:1.7}
+.try [data-r=fail] b{color:var(--fail)}.try [data-r=pass] b{color:var(--acc)}
+.try [data-r=pass]{color:var(--text)}
+.try-go{margin-top:18px}
+@media (max-width:700px){.try{grid-template-columns:1fr}}
+/* back up through the surface */
+.final{background:var(--air);position:relative}
+.final::before{content:"";position:absolute;inset:-1px 0 auto;height:28px;background:#021d21;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V14C200 26 160 2 120 14S40 26 0 14Z'/%3E%3C/svg%3E") 0 0/240px 28px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V14C200 26 160 2 120 14S40 26 0 14Z'/%3E%3C/svg%3E") 0 0/240px 28px repeat-x}
+footer{background:#021d21}
 </style>
 </head>
 <body>
@@ -470,12 +517,36 @@ footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--ac
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap">
+    <div class="wrap air">
       <div>
-        <h1 data-l="en"><span class="sr">NJ-Kit: </span>Claude Code skills that end in <em>PASS or&nbsp;FAIL.</em></h1>
-        <h1 data-l="ar"><span class="sr"><bdi dir="ltr">NJ-Kit</bdi>: </span>مهارات لـ <bdi dir="ltr">Claude Code</bdi> تنتهي كلٌّ منها بـ <em><bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi></em>.</h1>
+        <h1 data-l="en"><span class="big">Put it under water.</span> <span class="kw"><span class="sr">NJ-Kit: </span>Claude Code skills that end in <em>PASS or&nbsp;FAIL.</em></span></h1>
+        <h1 data-l="ar"><span class="big">ضعها تحت الماء.</span> <span class="kw"><span class="sr"><bdi dir="ltr">NJ-Kit</bdi>: </span>مهارات لـ <bdi dir="ltr">Claude Code</bdi> تنتهي كلٌّ منها بـ <em><bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi></em>.</span></h1>
+      </div>
+      <div>
         <p class="lede" data-l="en">NJ-Kit is a free working method and {N_ALL} skills for Claude Code. Every skill ends in a script that checks the result, so “done” means a check ran.</p>
         <p class="lede" data-l="ar"><bdi dir="ltr">NJ-Kit</bdi> منهج عمل مجاني و{N_ALL} مهارة لـ <bdi dir="ltr">Claude Code</bdi>. تنتهي كل مهارة بسكربت يفحص النتيجة، فتعني «تم» أن فحصًا جرى فعلًا.</p>
+        <div class="ctas">
+          <a class="btn btn-acc" href="#get"><span data-l="en">All install options</span><span data-l="ar">كل طرق التثبيت</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          <a class="btn btn-line" href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener"><span data-l="en">Source on GitHub</span><span data-l="ar">الشيفرة على <bdi dir="ltr">GitHub</bdi></span></a>
+        </div>
+      </div>
+    </div>
+    <figure class="tank">
+      <div class="stage">
+        <video muted playsinline preload="none" width="1280" height="720" poster="{R}assets/hero-poster.webp" aria-hidden="true" tabindex="-1">
+          <source src="{R}assets/hero.webm" type="video/webm"><source src="{R}assets/hero.mp4" type="video/mp4">
+        </video>
+        <span class="mk" aria-hidden="true"><svg class="ring-f" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#ff8a70" stroke-width="4"/></svg><svg class="tick" viewBox="0 0 64 64"><path d="M18 33.5l9.5 9.5L46.5 21" fill="none" stroke="#0e1311" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 13) scale(.6)"/></svg></span>
+      </div>
+      <p class="say fail" aria-hidden="true"><b>FAIL</b><span data-l="en">A FAIL names the file, the line, the rule.</span><span data-l="ar">يُسمّي الملف والسطر والقاعدة.</span></p>
+      <p class="say pass" aria-hidden="true"><b>PASS</b><span data-l="en">One fix, run again.</span><span data-l="ar">إصلاح واحد، ثم فحص من جديد.</span></p>
+      <button class="pause" type="button" hidden aria-label="Pause the film" data-play="Play the film" data-l="en"></button>
+      <button class="pause" type="button" hidden aria-label="أوقف الفيلم" data-play="شغّل الفيلم" data-l="ar"></button>
+      <figcaption class="sr" data-l="en">A bicycle inner tube is pushed under water in a test basin. Bubbles rise from one hole: FAIL. It is patched, goes under again, the water is still: PASS.</figcaption>
+      <figcaption class="sr" data-l="ar">إطار داخلي يُغمر في حوض فحص. تخرج الفقاعات من ثقب واحد: <bdi dir="ltr">FAIL</bdi>. يُرقَّع ويُغمر من جديد فيسكن الماء: <bdi dir="ltr">PASS</bdi>.</figcaption>
+    </figure>
+    <div class="floor">
+      <div class="wrap">
         <div class="start">
           <span class="lbl" data-l="en">Start: paste into Claude Code</span>
           <span class="lbl" data-l="ar">ابدأ: الصق في <bdi dir="ltr">Claude Code</bdi></span>
@@ -484,6 +555,7 @@ footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--ac
           <p class="after" data-l="en">{N_PLUGIN} skills in about a minute. The kit installer adds the other {N_KIT}.</p>
           <p class="after" data-l="ar">{N_PLUGIN} مهارة في نحو دقيقة، ويضيف مثبّت الحزمة الـ{N_KIT} الباقية.</p>
         </div>
+        <div>
         <ul class="facts" data-l="en">
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Free, MIT licence</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Arabic and English</li>
@@ -494,47 +566,8 @@ footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--ac
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>العربية والإنجليزية</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>أي وكيل يقرأ <code dir="ltr">SKILL.md</code></li>
         </ul>
-        <div class="ctas">
-          <a class="btn btn-acc" href="#get"><span data-l="en">All install options</span><span data-l="ar">كل طرق التثبيت</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
-          <a class="btn btn-line" href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener"><span data-l="en">Source on GitHub</span><span data-l="ar">الشيفرة على <bdi dir="ltr">GitHub</bdi></span></a>
         </div>
       </div>
-      <figure class="loop" aria-labelledby="loopcap">
-        <svg viewBox="0 0 520 530" role="img" aria-labelledby="loopcap">
-          <circle class="ring" cx="260" cy="260" r="180"/>
-          <circle class="ring2" cx="260" cy="260" r="112"/>
-          <g class="orbit"><circle class="dot-halo" cx="260" cy="80" r="44"/></g>
-          <g class="node" style="--d:-.4s"><circle class="disc" cx="260" cy="80" r="32"/><use href="#i-scan-eye" x="246" y="66" width="28" height="28"/></g>
-          <g class="node" style="--d:.6s"><circle class="disc" cx="415.9" cy="170" r="32"/><use href="#i-book-open" x="401.9" y="156" width="28" height="28"/></g>
-          <g class="node" style="--d:1.6s"><circle class="disc" cx="415.9" cy="350" r="32"/><use href="#i-list-checks" x="401.9" y="336" width="28" height="28"/></g>
-          <g class="node" style="--d:2.6s"><circle class="disc" cx="260" cy="440" r="32"/><use href="#i-terminal" x="246" y="426" width="28" height="28"/></g>
-          <g class="node gate" style="--d:3.6s"><circle class="disc" cx="104.1" cy="350" r="32"/><use href="#i-circle-check-big" x="90.1" y="336" width="28" height="28"/></g>
-          <g class="node" style="--d:4.6s"><circle class="disc" cx="104.1" cy="170" r="32"/><use href="#i-refresh-cw" x="90.1" y="156" width="28" height="28"/></g>
-          <g data-l="en">
-            <text class="lbl-svg" x="260" y="30">analyse</text>
-            <text class="lbl-svg" x="466" y="128">find the skill</text>
-            <text class="lbl-svg" x="466" y="404">plan</text>
-            <text class="lbl-svg" x="260" y="502">execute</text>
-            <text class="lbl-svg" x="54" y="404">gate</text>
-            <text class="lbl-svg" x="54" y="128">review</text>
-          </g>
-          <g data-l="ar">
-            <text class="lbl-svg" x="260" y="30">حلّل</text>
-            <text class="lbl-svg" x="466" y="128">ابحث عن المهارة</text>
-            <text class="lbl-svg" x="466" y="404">خطّط</text>
-            <text class="lbl-svg" x="260" y="502">نفّذ</text>
-            <text class="lbl-svg" x="54" y="404">افحص</text>
-            <text class="lbl-svg" x="54" y="128">راجع</text>
-          </g>
-          <g class="center">
-            <text class="pass" x="260" y="276">PASS</text>
-            <text class="pass-sub" x="260" y="306" data-l="en">from a script</text>
-            <text class="pass-sub" x="260" y="306" data-l="ar">من سكربت</text>
-          </g>
-        </svg>
-        <figcaption id="loopcap" class="sr" data-l="en">The method loop: analyse, find the skill, plan, execute, gate, review. The gate prints PASS or FAIL.</figcaption>
-        <figcaption id="loopcap" class="sr" data-l="ar">حلقة المنهج: حلّل، ابحث عن المهارة، خطّط، نفّذ، افحص، راجع. والفحص يطبع PASS أو FAIL.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -577,6 +610,30 @@ footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--ac
         <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg>اطلب</h3><p>اطلب العمل كما تفعل عادةً.</p></li>
         <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg>اقرأ النتيجة</h3><p><bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi> من سكربت، لا «يُفترض أن يعمل».</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="wrap">
+      <h2 data-l="en">Looks done. Now select it.</h2>
+      <h2 data-l="ar">تبدو «تمّ». حدّدها الآن.</h2>
+      <p class="lede" data-l="en">The two words look alike. One is a picture of a word, the other is text. Drag across each one, or press the button.</p>
+      <p class="lede" data-l="ar">الكلمتان متشابهتان: إحداهما صورة لكلمة، والأخرى نص. اسحب فوق كلٍّ منهما، أو اضغط الزر.</p>
+      <div class="try">
+        <figure>
+          <canvas width="120" height="50" role="img" data-l="en" aria-label="The word done, as a picture">done</canvas>
+          <canvas width="120" height="50" role="img" data-l="ar" aria-label="كلمة تمّ، على شكل صورة">تمّ</canvas>
+          <figcaption data-r="" id="r-pic"><b dir="ltr">?</b><span data-l="en" data-t="The gate: text is not selectable.">Not checked yet.</span><span data-l="ar" data-t="الفحص: النص غير قابل للتحديد.">لم يُفحص بعد.</span></figcaption>
+        </figure>
+        <figure>
+          <p class="word" id="word" data-l="en">done</p>
+          <p class="word" id="word" data-l="ar">تمّ</p>
+          <figcaption data-r="" id="r-text"><b dir="ltr">?</b><span data-l="en" data-t="The gate: text is selectable.">Not checked yet.</span><span data-l="ar" data-t="الفحص: النص قابل للتحديد.">لم يُفحص بعد.</span></figcaption>
+        </figure>
+      </div>
+      <button class="btn btn-line try-go" type="button"><span data-l="en">Select both</span><span data-l="ar">حدّد الكلمتين</span></button>
+      <p class="src" data-l="en">The same check NJ-Kit runs on a PDF: a picture of a document fails.</p>
+      <p class="src" data-l="ar">هو الفحص نفسه الذي تجريه <bdi dir="ltr">NJ-Kit</bdi> على ملف <bdi dir="ltr">PDF</bdi>: صورة المستند لا تنجح.</p>
     </div>
   </section>
 
@@ -651,7 +708,7 @@ NEXT     the top 3 voices go to your ear. You decide.</code></pre></div>
       <dl class="gets" data-l="en">
         <div><dt><span class="big" dir="ltr">PASS</span>Gates, not guesses</dt><dd>A skill can't say PASS unless the check ran.</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg>One method for every request</dt><dd>A tested skill first. Then a check against your request.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg>Arabic and English, both <span class="nb">first-class</span></dt><dd>Right-to-left included, with a proofreader for Arabic text.</dd></div>
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg><span>Arabic and English, both <span class="nb">first-class</span></span></dt><dd>Right-to-left included, with a proofreader for Arabic text.</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Agent teams with rules</dt><dd>A Lead decides, workers build, helpers do bounded work.</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-folder-tree"/></svg>Take one skill, or all of them</dt><dd>Copy one folder into <code dir="ltr">~/.claude/skills/</code> and it works on its own.</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-monitor-cog"/></svg>Not tied to one machine</dt><dd>Set the variables a skill names, or keep the defaults.</dd></div>
@@ -846,10 +903,10 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
         </div>
       </div>
       <figure class="shot">
-        <img data-l="en" src="{R}assets/banner-poster.webp" data-gif="{R}assets/banner.gif" alt="NJ-Kit banner, animated: the method loop analyse, find the skill, plan, execute, gate, review, ending on PASS." width="1280" height="640" loading="lazy" decoding="async">
-        <img data-l="ar" src="{R}assets/banner-poster.webp" data-gif="{R}assets/banner.gif" alt="شعار NJ-Kit متحرك: حلقة المنهج حلّل، ابحث عن المهارة، خطّط، نفّذ، افحص، راجع، وتنتهي بـ PASS." width="1280" height="640" loading="lazy" decoding="async">
-        <figcaption data-l="en">NJ-Kit in 6 seconds: {N_ALL} skills, every one ending in a PASS or FAIL gate.</figcaption>
-        <figcaption data-l="ar"><bdi dir="ltr">NJ-Kit</bdi> في 6 ثوانٍ: {N_ALL} مهارة، وكل واحدة تنتهي بفحص <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>.</figcaption>
+        <img data-l="en" src="{R}assets/banner-poster.webp" data-gif="{R}assets/banner.gif" alt="NJ-Kit, animated: an inner tube goes under water, bubbles show the hole and FAIL, it is patched, the water is still and it says PASS." width="1280" height="640" loading="lazy" decoding="async">
+        <img data-l="ar" src="{R}assets/banner-poster.webp" data-gif="{R}assets/banner.gif" alt="NJ-Kit متحركة: إطار داخلي يُغمر في الماء، فتدل الفقاعات على الثقب وتظهر FAIL، ثم يُرقَّع ويسكن الماء وتظهر PASS." width="1280" height="640" loading="lazy" decoding="async">
+        <figcaption data-l="en">NJ-Kit in 8 seconds: {N_ALL} skills, every one ending in a PASS or FAIL gate.</figcaption>
+        <figcaption data-l="ar"><bdi dir="ltr">NJ-Kit</bdi> في 8 ثوانٍ: {N_ALL} مهارة، وكل واحدة تنتهي بفحص <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>.</figcaption>
       </figure>
     </div>
   </section>
@@ -908,7 +965,42 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
   var gifs=[].slice.call(document.querySelectorAll("img[data-gif]"));
   if(!still&&IO){var gio=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.src=x.target.getAttribute("data-gif");gio.unobserve(x.target)}})},{rootMargin:"300px 0px"});gifs.forEach(function(i){gio.observe(i)})}
 
-  var loop=document.querySelector(".loop"); if(loop){setTimeout(function(){loop.classList.add("rest")},12000)}
+  /* the basin film: plays twice and rests on PASS; the ring, the check and the words follow its clock.
+     The times are the same as timeline() in docs/assets/src/water/scene.js */
+  (function(){
+    var v=document.querySelector(".tank video"); if(!v||still||!IO)return;
+    var q=function(s){return document.querySelector(".tank "+s)}, fail=q(".say.fail"), pass=q(".say.pass"), ring=q(".ring-f"), tick=q(".tick"), btn=q(".pause");
+    var ICON={on:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>',off:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z"/></svg>'};
+    var pauseLabel=btn.getAttribute("aria-label"), runs=0, stopped=false, raf=0;
+    function seg(t,a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)))}
+    function draw(){
+      var t=v.currentTime;
+      fail.style.opacity=seg(t,2.8,3.1)*(1-seg(t,4,4.2));
+      pass.style.opacity=seg(t,5.9,6.2)*(1-seg(t,7,7.3));
+      ring.style.opacity=seg(t,2.7,3)*(1-seg(t,3.9,4.1));
+      tick.style.opacity=seg(t,4.9,5.3)*(1-seg(t,7,7.3));
+      if(runs>=1&&t>=6.5){stopped=true;v.pause()}
+      raf=v.paused?0:requestAnimationFrame(draw);
+    }
+    function paint(){btn.innerHTML=v.paused?ICON.off:ICON.on;btn.setAttribute("aria-label",v.paused?btn.dataset.play:pauseLabel)}
+    v.addEventListener("play",function(){btn.hidden=false;paint();if(!raf)raf=requestAnimationFrame(draw)});
+    v.addEventListener("pause",paint);
+    v.addEventListener("ended",function(){runs++;v.play().catch(function(){})});
+    btn.addEventListener("click",function(){if(v.paused){if(stopped){stopped=false;runs=0;v.currentTime=0}v.play().catch(function(){})}else{stopped=true;v.pause()}});
+    new IntersectionObserver(function(en){if(stopped)return;if(en[0].isIntersecting)v.play().catch(function(){});else v.pause()},{threshold:.2}).observe(v);
+  })();
+
+  /* try it: the picture cannot be selected, the text can */
+  (function(){
+    var pic=document.querySelector(".try canvas"), word=document.getElementById("word"), go=document.querySelector(".try-go");
+    if(!pic||!word)return;
+    function draw(){var g=pic.getContext("2d");g.clearRect(0,0,120,50);g.fillStyle="#eefaf7";g.textAlign="center";g.textBaseline="alphabetic";g.font="900 34px 'NJ Sans', sans-serif";g.fillText(pic.textContent.trim(),60,32)}
+    draw(); if(document.fonts)document.fonts.load("900 40px 'NJ Sans'",pic.textContent).then(draw);
+    function set(id,r){var f=document.getElementById(id);if(f.dataset.r===r)return;f.dataset.r=r;f.querySelector("b").textContent=r.toUpperCase();var s=f.querySelector("span");s.textContent=s.dataset.t;var lv=document.getElementById("live");lv.textContent=r.toUpperCase()+". "+s.dataset.t}
+    pic.addEventListener("pointerdown",function(){set("r-pic","fail")});
+    document.addEventListener("selectionchange",function(){var s=getSelection();if(s&&!s.isCollapsed&&s.containsNode(word,true))set("r-text","pass")});
+    go.addEventListener("click",function(){var r=document.createRange();r.selectNodeContents(word);var s=getSelection();s.removeAllRanges();s.addRange(r);set("r-pic","fail");set("r-text","pass")});
+  })();
 
   if(still||!IO)return;
   /* heavy motion code loads only after the visitor starts moving through the page */
