@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 3.24.0 — 2026-12-26
 
 - NJ-Font (SIL OFL) is the house face, in place of Thmanyah: the website, the skills' templates and checks, and `install.py`. The kit now ships the cuts it uses in `nj-kit/fonts/nj-font/`. Open Camera is called NJ-Camera.
+- Plugin 2.16.0. No new skills: 39 plugin skills, 63 in all.
 
 ## 3.23.1 — 2026-12-23
 
