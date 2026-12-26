@@ -74,9 +74,9 @@ const server = http.createServer((q, r) => {
       await open(1280, 640, "&words=1&still=1&flat=1");
       const d = await shots("g", 10);
       gif(d, "png", 10, 880, out("docs/assets/banner.gif")); fs.copyFileSync(out("docs/assets/banner.gif"), out("site/assets/banner.gif"));
-      await open(1280, 720, "&still=1&flat=1");
-      const h = await frames("h", 10);
-      gif(h, "jpg", 10, 640, out("docs/assets/hero.gif")); fs.copyFileSync(out("docs/assets/hero.gif"), out("site/assets/hero.gif"));
+      await open(1280, 720, "&words=2&still=1&flat=1");
+      const h = await shots("h", 10);
+      gif(h, "png", 10, 640, out("docs/assets/hero.gif")); fs.copyFileSync(out("docs/assets/hero.gif"), out("site/assets/hero.gif"));
     }
   } finally {
     await browser.close(); server.close();

@@ -1,11 +1,11 @@
 /* One deterministic function, render(t), draws the 8 s loop from four plates that share one camera:
    kit-basin (empty), kit-dry (tube above the water), kit-leak (under water, one bubble stream), kit-pass (patched).
-   ?w=&h=  frame size      &words=1  live type on top (banner and share cards)
+   ?w=&h=  frame size      &words=1  live type on top (banner and share cards), &words=2  FAIL and PASS only
    &lang=ar mirrored scene  &mark=0  no ring and no check (the website draws those itself over its video)
    &still=1 no shimmer (GIFs compress far better)
    A plate that is missing from art/ is drawn here as a stand-in of the same name and size. */
 "use strict";
-const Q = new URLSearchParams(location.search), AR = Q.get("lang") === "ar", WORDS = Q.get("words") === "1",
+const Q = new URLSearchParams(location.search), AR = Q.get("lang") === "ar", WORDS = +Q.get("words") > 0,
   MARK = Q.get("mark") !== "0", STILL = Q.get("still") === "1", FLAT = Q.get("flat") === "1";
 const W = +Q.get("w") || 1280, H = +Q.get("h") || 720, D = 8, PW = 1600, PH = 900, TAU = Math.PI * 2;
 /* geometry of the plates, as fractions of the frame: waterline, hole, patch, and where the dry tube hangs */
@@ -191,7 +191,7 @@ const words = document.getElementById("words");
 const MARKSVG = '<svg viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="13" fill="#c2ea4e"/><path d="M18 33.5l9.5 9.5L46.5 21" fill="none" stroke="#0e1311" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function buildWords() {
   const L = n => "<bdi dir='ltr'>" + n + "</bdi>";
-  words.hidden = false; words.dir = AR ? "rtl" : "ltr"; document.documentElement.lang = AR ? "ar" : "en";
+  words.hidden = false; if (Q.get("words") === "2") words.className = "verdicts"; words.dir = AR ? "rtl" : "ltr"; document.documentElement.lang = AR ? "ar" : "en";
   words.innerHTML = '<div class="scrim"></div><div class="brand">' + MARKSVG + "NJ-Kit</div>" +
     (AR ? "<h1>ضعها تحت<br>الماء.</h1><p class='sub'>مهارات لـ " + L("Claude Code") + "<br>تنتهي كلٌّ منها بـ " + L("PASS") + " أو " + L("FAIL") + "</p>"
         : "<h1>Put it under<br>water.</h1><p class='sub'>Claude Code skills that end<br>in a script: PASS or FAIL.</p>") +
@@ -215,7 +215,9 @@ window.ready = (async () => {
   sprites(); leakQuiet = quiet();
   if (FLAT) {                                   /* GIFs: one basin all through, so only the tube changes from frame to frame */
     const on = (...layers) => { const c = mk(PW, PH), g = c.getContext("2d"); for (const l of layers) g.drawImage(l, 0, 0); return c; };
-    const column = mk(PW, PH); column.getContext("2d").drawImage(plates.leak, .22 * PW, .33 * PH, .13 * PW, .28 * PH, .22 * PW, .33 * PH, .13 * PW, .28 * PH);
+    const column = mk(PW, PH), cg = column.getContext("2d");        /* the stream alone, soft-edged, so no box shows */
+    cg.filter = "blur(14px)"; cg.fillStyle = "#000"; cg.beginPath(); cg.ellipse(G.hx * PW, .385 * PH, .045 * PW, .045 * PH, 0, 0, TAU); cg.rect((G.hx - .016) * PW, .39 * PH, .032 * PW, .25 * PH); cg.fill();
+    cg.filter = "none"; cg.globalCompositeOperation = "source-in"; cg.drawImage(plates.leak, 0, 0);
     leakQuiet = on(plates.basin, spr.leak);
     Object.assign(plates, { dry: on(plates.basin, spr.dry), leak: on(plates.basin, column, spr.leak), pass: on(plates.basin, spr.pass) });
   }

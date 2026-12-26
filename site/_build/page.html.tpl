@@ -198,6 +198,7 @@ html[dir=rtl] .say{left:87.5%}
 .say::before{content:"";position:absolute;inset:-18% -22%;z-index:-1;background:radial-gradient(closest-side,rgba(2,30,35,.82),rgba(2,30,35,.6) 60%,transparent)}
 .say.fail b{color:#ff9a82}.say.pass b{color:#c2ea4e}
 .say.pass,.mk .tick{opacity:0}
+.mk .tick{transform:translateY(7%)}
 .pause{position:absolute;z-index:3;inset-inline-end:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(3,38,43,.72);color:#fff;display:grid;place-items:center;cursor:pointer}
 .pause[hidden]{display:none}
 .pause svg{width:16px;height:16px;fill:currentColor}
@@ -973,12 +974,15 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
     var ICON={on:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>',off:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z"/></svg>'};
     var pauseLabel=btn.getAttribute("aria-label"), runs=0, stopped=false, raf=0;
     function seg(t,a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)))}
+    function ease(v){return v*v*(3-2*v)}
     function draw(){
       var t=v.currentTime;
       fail.style.opacity=seg(t,2.8,3.1)*(1-seg(t,4,4.2));
       pass.style.opacity=seg(t,5.9,6.2)*(1-seg(t,7,7.3));
       ring.style.opacity=seg(t,2.7,3)*(1-seg(t,3.9,4.1));
-      tick.style.opacity=seg(t,4.9,5.3)*(1-seg(t,7,7.3));
+      tick.style.opacity=seg(t,4.95,5.35)*(1-seg(t,7,7.25));
+      /* the tube is lifted to be patched: the check rides with it (0.13 of the frame = 81% of this box) */
+      tick.style.transform="translateY("+(7-81*ease(seg(t,4.05,4.65))*(1-ease(seg(t,5.15,5.8))))+"%)";
       if(runs>=1&&t>=6.5){stopped=true;v.pause()}
       raf=v.paused?0:requestAnimationFrame(draw);
     }
