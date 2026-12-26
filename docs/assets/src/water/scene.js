@@ -221,6 +221,6 @@ window.ready = (async () => {
   }
   if (WORDS) buildWords();
   await document.fonts.load("900 40px 'NJ Sans'", "PASS تم"); await document.fonts.ready;
-  if (WORDS) await Promise.all([...words.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+  if (WORDS) await Promise.all([...words.querySelectorAll("img")].map(i => i.decode()));
   render(3.6); return used;
 })();
