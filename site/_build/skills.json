@@ -1,10 +1,10 @@
 {
  "_doc": "Site skill list. Membership is checked against .claude-plugin/marketplace.json; a skill with no 'en' uses the first sentence of its SKILL.md. Arabic is required for every plugin skill.",
  "new": {
-  "version": "3.22.0",
-  "current": "3.24.1",
+  "version": "3.25.0",
+  "current": "3.25.0",
   "skills": [
-   "nj-takeover"
+   "nj-toolbox"
   ]
  },
  "groups": [
@@ -15,6 +15,7 @@
    "ar": "المنهج والوكلاء",
    "skills": [
     "nj-method",
+    "nj-toolbox",
     "nj-delegate",
     "nj-agent-ops",
     "nj-supervise",
@@ -234,6 +235,10 @@
   "nj-usermanual": {
    "en": "The method and a gate for narrated bilingual user-manual videos and PDFs: one flow drives the real app, with a live pointer and highlight synced to the voice.",
    "ar": "المنهج وبوابة فحص لأدلة المستخدم ثنائية اللغة، فيديو مع تعليق صوتي وملف PDF: مسار واحد يقود التطبيق الحقيقي، بمؤشر وتظليل حيّين متزامنين مع الصوت."
+  },
+  "nj-toolbox": {
+   "en": "The record of every NJ-Burrito tool. Claude offers the one that fits what you need, says who made it and what it does not do, and installs nothing without your yes.",
+   "ar": "سجل بكل أدوات نادر الزغول. يقترح كلود الأداة التي تناسب حاجتك، ويذكر من صنعها وما لا تفعله، ولا يثبّت شيئاً دون موافقتك."
   }
  },
  "bundled": {

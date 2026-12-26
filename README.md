@@ -9,14 +9,14 @@
 
 # NJ-Kit: Claude Code skills that end in PASS or FAIL
 
-### ✅ One working method and 63 skills for Claude Code. Every skill ends in a script that checks the work.
+### ✅ One working method and 64 skills for Claude Code. Every skill ends in a script that checks the work.
 
 **NJ-Kit by [Nader Alzghoul](https://nj-burrito.github.io/) (NJ-Burrito)**: free, open-source Claude Code skills and plugin, in Arabic and English. [Website](https://nj-burrito.github.io/NJ-Kit/) · [LinkedIn](https://www.linkedin.com/in/nader-alzghoul)
 
 [![Website](https://img.shields.io/badge/website-nj--burrito.github.io%2FNJ--Kit-c2ea4e?labelColor=0e1311)](https://nj-burrito.github.io/NJ-Kit/)
 [![CI](https://github.com/NJ-Burrito/NJ-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/NJ-Burrito/NJ-Kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c2ea4e?labelColor=0e1311)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-63-c2ea4e?labelColor=0e1311)](#whats-inside)
+[![Skills](https://img.shields.io/badge/skills-64-c2ea4e?labelColor=0e1311)](#whats-inside)
 
 <details>
 <summary>🏷️ More badges</summary>
@@ -31,7 +31,7 @@
 </div>
 
 > ### ⚡ In 10 seconds
-> 🧠 **What:** a free method and 63 skills for Claude Code.\
+> 🧠 **What:** a free method and 64 skills for Claude Code.\
 > ✅ **Why:** a script prints **PASS** or **FAIL**. No "should work".\
 > 🚀 **Start:** paste 2 lines into Claude Code. [Go ↓](#plugin)\
 > 🌐 **Website:** [nj-burrito.github.io/NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [بالعربية](https://nj-burrito.github.io/NJ-Kit/ar/)
@@ -48,8 +48,8 @@
 
 | You want… | Take this | Time |
 |---|---|---|
-| 🧩 Claude Code, fastest | [Plugin ↓](#plugin) · 39 skills | ⏱️ 1 min |
-| 🧰 All 63 on a new machine | [Kit installer ↓](#kit) | ⏱️ 5 min |
+| 🧩 Claude Code, fastest | [Plugin ↓](#plugin) · 40 skills | ⏱️ 1 min |
+| 🧰 All 64 on a new machine | [Kit installer ↓](#kit) | ⏱️ 5 min |
 | 📂 Another agent that reads `SKILL.md` | [Copy one skill ↓](#whats-inside) | ⏱️ 1 folder |
 | 🔤 The typeface | [NJ-Font ↓](#nj-font) | ⏱️ 1 min |
 
@@ -85,7 +85,7 @@ All free. 👆 Pick one and skip the rest.
 /plugin install nj-kit@nj-kit
 ```
 
-**2.** Say: **"use nj-method"** ✅ Done. You have 39 skills.
+**2.** Say: **"use nj-method"** ✅ Done. You have 40 skills.
 
 ---
 
@@ -123,6 +123,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 ---
 
 <a id="new"></a>
+
+## 🆕 What's new in 3.25.0
+
+Release: [v3.25.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.25.0).
+
+- 🧰 New skill `nj-toolbox`: one record of all NJ-Burrito tools, [NJ-Font](https://github.com/NJ-Burrito/NJ-Font) included. When you need something one of them does, Claude offers it first, in one line, and says who made it. It also says what the tool does not do, and it never installs anything without your yes.
 
 ## 🆕 What's new in 3.24.1
 
@@ -517,12 +523,12 @@ Also: `scripts/publish-check.py`, the gate every release now passes before it is
 
 <a id="whats-inside"></a>
 
-## 📦 39 Claude Code skills · tap a row to open
+## 📦 40 Claude Code skills · tap a row to open
 
-All 39 come with the plugin. The kit installer adds 24 more (63 in all). Every one ends in a PASS or FAIL gate.
+All 40 come with the plugin. The kit installer adds 24 more (64 in all). Every one ends in a PASS or FAIL gate.
 
 <details open>
-<summary>🧩 <b>In the plugin</b> · 39 skills · generated from each <code>SKILL.md</code></summary>
+<summary>🧩 <b>In the plugin</b> · 40 skills · generated from each <code>SKILL.md</code></summary>
 
 <!-- skills:start -->
 
@@ -531,6 +537,7 @@ All 39 come with the plugin. The kit installer adds 24 more (63 in all). Every o
 | Skill | What it does |
 |---|---|
 | [nj-method](nj-plugin/skills/nj-method) | The owner's default method for every request: analyse, look up skills, plan with checkpoint files, execute, review |
+| [nj-toolbox](nj-plugin/skills/nj-toolbox) | The record of every NJ-Burrito tool, and when to offer one: fonts, webcam, bug reports, SRS documents, LinkedIn posts, RAM, desktop icons, wallpaper, Arabic reels |
 | [nj-delegate](nj-plugin/skills/nj-delegate) | NJ Governance v4 delegation: an Opus Lead decides, Sonnet leads build in worktrees, Haiku helpers do bounded work, under brief and telemetry rules |
 | [nj-agent-ops](nj-plugin/skills/nj-agent-ops) | NJ Governance v4 transport under nj-delegate (which owns roles and briefs): relay.py telemetry, single-writer path claims, KPI verify, file results, batch wakes |
 | [nj-supervise](nj-plugin/skills/nj-supervise) | Briefs delegated workers and detects parked, drifting or undercounting ones |
@@ -614,7 +621,7 @@ You can combine them. NJ-Kit skills are plain `SKILL.md` folders, so they work n
 
 | Project | What it is | Reach for it when |
 |---|---|---|
-| ✅ **NJ-Kit** | A working method and 63 skills. Every skill ends in a PASS or FAIL script. Arabic and English | You want the agent to prove a task is done |
+| ✅ **NJ-Kit** | A working method and 64 skills. Every skill ends in a PASS or FAIL script. Arabic and English | You want the agent to prove a task is done |
 | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic's public repository for Agent Skills | You want the skills Anthropic publishes itself |
 | [obra/superpowers](https://github.com/obra/superpowers) | An agentic skills framework and software development methodology | You want a software development methodology built from skills |
 | [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | A hand-picked list of Claude Code resources: skills, agents, plugins, tools | You want to browse what exists |
@@ -655,7 +662,7 @@ Four free font families for Arabic and Latin, built from open fonts: Sans, Serif
 
 <details><summary>🧠 What is NJ-Kit?</summary>
 
-A free, open-source Claude Code plugin: one working method and 63 skills. Every skill ends in a script gate that prints PASS or FAIL. MIT licence, by Nader Alzghoul.
+A free, open-source Claude Code plugin: one working method and 64 skills. Every skill ends in a script gate that prints PASS or FAIL. MIT licence, by Nader Alzghoul.
 </details>
 
 <details><summary>📂 What are Claude Code skills?</summary>

@@ -110,6 +110,7 @@ picking silently.
 | Port code or a whole app to Rust, or "would Rust help here?" | `nj-rust`: run `rust-anything analyze` first (it only reads); port a unit only when a profile shows the time is in our own code |
 | Product launch: competitors, personas, pricing, go-to-market, landing copy | `nj-competitors`, `nj-personas`, `nj-pricing`, `nj-go-to-market`, `nj-landing-copy` |
 | Which skill exists for a purpose | nj-kit `manifest.json` → `categories` (ten purpose groups) |
+| The user needs a tool, app or font (webcam, bug reports, SRS, LinkedIn posts, RAM, icons, wallpaper, reels), or you are about to suggest or install one (اقترح أداة، أي برنامج أستخدم) | `nj-toolbox` first: our own tools and when each fits; then others |
 | Nothing fits | `skill-creator`, if the thing is worth keeping |
 
 If a search turns up nothing usable, say so instead of pretending a generic
