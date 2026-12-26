@@ -13,7 +13,7 @@ source. Each row says which stage of this skill prevents the problem.
 | 4 | Line 1 came out off-pace and had to be voiced again (against the one-take rule) | a voice call + remix + render | Stage 2 `mm.py fit` before any voice |
 | 5 | 9:16 and Arabic were ordered after the master shipped | a third production round; the Arabic version differed from the English for weeks (states at 17, 19, 25, 27 s; caption timing) | Stage 0 deliverables matrix; one composition for every aspect and language |
 | 6 | The film's working folder was git-ignored and later deleted; the HyperFrames source was lost and rebuilt by eye in November (SSIM 0.957) | a day of crew work | The project lives in the repo; the source is committed at stage 7 |
-| 7 | The shipped English captions rendered in a fallback face (looked like IBM Plex) while the CSS said Thmanyah | a house-rule breach nobody saw | `frame_probe.mjs` reads Chrome's real platform fonts |
+| 7 | The shipped English captions rendered in a fallback face (looked like IBM Plex) while the CSS said the former house font | a house-rule breach nobody saw | `frame_probe.mjs` reads Chrome's real platform fonts |
 | 8 | Global SSIM 0.957 hid real differences (pills 30 % smaller, no dim state, stamp 0.5 s late) | a false "matches" | Foreground-weighted SSIM + pair sheets for any match-the-reference work |
 | 9 | Split captions ghosted over each other at 15.5 s and 31.5 s | visible fault in the shipped film | Review §B3, the swap-frame check |
 | 10 | The poster or banner was an afterthought (the video showed nothing before it played) | an extra round | Stage 7: a designed poster frame per deliverable |

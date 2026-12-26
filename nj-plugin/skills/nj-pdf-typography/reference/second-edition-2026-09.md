@@ -64,7 +64,7 @@ python scripts/otf-to-ttf.py "fonts/licensed/AmmanV3 Sans-700.otf"
 ```
 
 **Converting is itself a licence question.** CFF→TrueType is a modification of
-the font program — if the licence says "no modification" (Thmanyah's
+the font program — if the licence says "no modification" (the former house font's
 `fonts.css` header: *"free commercial use, NO redistribution, NO hosting, NO
 modification. Bundled embed only"*), converting for embedding violates it. Get
 a TrueType-outline variant, or confirmed sign-off, first
@@ -196,7 +196,7 @@ means carrying these four rules yourself, none of them optional:
   the pieces to another font, and split runs are where extraction order goes
   wrong. Families with both scripts in one file (Readex Pro; FF Amman if bought)
   remove the problem entirely.
-- **Thmanyah has no arrows, maths signs or box drawing** (→ ≥ ≤ ≈ ² ₂ ─ │,
+- **The former house font has no arrows, maths signs or box drawing** (→ ≥ ≤ ≈ ² ₂ ─ │,
   measured 2026-10-15 on a 384-page English technical report). Chrome silently
   set them in Times New Roman and `check-pdf.py` failed on the system font.
   Substitute in the HTML before rendering (› or "to", >=, <=, ~, `<sup>`/`<sub>`,

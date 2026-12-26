@@ -16,7 +16,7 @@ An agent is for judgement only.
 | Lead challenged a file that existed (`ls` output truncated) | lead-defect | Lead | `test -f` before a challenge |  |
 | Mermaid left unrendered (`mmdc` missing) → rebuild | tooling | builder | `selftest.py` checks `mmdc` at stage 0 |  |
 | 0 bookmarks in 384 / 389-page PDFs; TOC without page numbers | spec | builder | navigation floor in `check_report.py` |  |
-| Fonts gate banned only Cairo/Arial; a Times fallback would pass | spec | builder | every `pdffonts` row must be Thmanyah | pdf/glyph-gap (safe), tounicode, rtl-title (advise) |
+| Fonts gate banned only Cairo/Arial; a Times fallback would pass | spec | builder | every `pdffonts` row must be an NJ-Font face | pdf/glyph-gap (safe), tounicode, rtl-title (advise) |
 | Core page: 4,882 words, 5 questions; mock target 30 of 40 with a 5-question bank | teaching | page author | objectives + bank + `check_teach.py --path` |  |
 | Answer keys directly under their questions | teaching | page author | key-distance check |  |
 | "not confirmed" vs «غير مؤكد» counts differed on 5 pages | twin | reviser | wider `--pair` |  |
@@ -43,5 +43,5 @@ An agent is for judgement only.
 | v1's quote check accepted a quote from any downloaded file | accuracy | script | `_raw/index.tsv` binds raw file to the entry's own source URL + sha |  |
 | Renderer silently ignored `outline` | tooling | nj-pdf-typography | `renderPdf({outline})` patched 2026-10-16, toy PDF toc = 3 entries |  |
 | Phase A (2026-10-16): two helper scripts held a sqlite write transaction open while spawning `kb.py`, deadlocking `qa.db` for every group ~40 min | tooling | lead | only `kb.py` writes; reads via `mode=ro` closed before any write; find a stuck holder by the `qa.db-journal` handle, not by guessing |  |
-| QA book, final build: Thmanyah glyph gaps (U+201F, arrows, relations) fell back to Times; Arabic PDF ToUnicode broken; RTL title unmatched in `build_report.locate_pages` | tooling | builder | `check_report.py` glyphs gate; hand repairs | pdf/glyph-gap (safe), tounicode, rtl-title (advise) |
+| QA book, final build: the former house font glyph gaps (U+201F, arrows, relations) fell back to Times; Arabic PDF ToUnicode broken; RTL title unmatched in `build_report.locate_pages` | tooling | builder | `check_report.py` glyphs gate; hand repairs | pdf/glyph-gap (safe), tounicode, rtl-title (advise) |
 | QA book: verifier "weak" (entry 2076) | accuracy | author | claim narrowed or retracted, replaced by 2077 | entries/verifier-weak (advise) |
