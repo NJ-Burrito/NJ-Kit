@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://nj-burrito.github.io/NJ-Kit/"><img src="docs/assets/banner.gif" alt="NJ-Kit: a working method for Claude Code. A light walks the six steps of the method; at the gate the word PASS lights up." width="100%"></a>
+<a href="https://nj-burrito.github.io/NJ-Kit/"><img src="docs/assets/banner.gif" alt="NJ-Kit: Put it under water. An inner tube goes under in a test basin, bubbles show the hole and FAIL; it is patched, the water is still and it says PASS." width="100%"></a>
 
 <p align="center"><a href="https://nj-burrito.github.io/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/signature/nj-signature-dark.gif">
@@ -61,7 +61,7 @@ All free. 👆 Pick one and skip the rest.
 
 ## 🔁 How it works · 6 steps, 1 gate
 
-<div align="center"><img src="docs/assets/hero.gif" alt="NJ-Kit at work: you ask for a PDF; the six steps light up in turn: analyse, find the skill, plan, execute, gate, review. The gate prints FAIL, the text is not selectable; after one fix it prints PASS." width="720"></div>
+<div align="center"><img src="docs/assets/hero.gif" alt="The gate as a bubble test: an inner tube under water leaks from one hole, FAIL; one patch, under again, no bubbles, PASS." width="720"></div>
 
 | Step | What happens |
 |---|---|

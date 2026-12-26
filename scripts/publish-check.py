@@ -82,6 +82,8 @@ EXCLUDED_LISTED = re.compile(r'"(?:\./skills/)?(?:' + "|".join(EXCLUDED_SKILLS) 
 MAX_BYTES = 2 * 1024 * 1024
 # Reviewed by a person: the project's own banner artwork, not a recording or a screenshot of a system.
 REVIEWED_LARGE = {"docs/assets/banner.gif", "site/assets/banner.gif"}
+# The site's own hero film, rendered from docs/assets/src/water/ in this repo. These two exact files only.
+OWN_VIDEO = {"site/assets/hero.mp4", "site/assets/hero.webm"}
 # NJ-Font (SIL OFL, its licence beside each copy) is the house face and ships with the kit and the website.
 # Exact files only; any other font file anywhere still fails.
 ALLOWED_FONTS = {"site/assets/fonts/nj-sans.woff2", "site/assets/fonts/nj-serif-display.woff2",
@@ -142,7 +144,7 @@ def scan() -> int:
                 continue
             hits.append(f"{rel}  font-file")
             continue
-        if ext in BINARY_EXT:
+        if ext in BINARY_EXT and rel not in OWN_VIDEO:
             hits.append(f"{rel}  binary-artefact")
             continue
         if p.stat().st_size > MAX_BYTES and rel not in REVIEWED_LARGE:

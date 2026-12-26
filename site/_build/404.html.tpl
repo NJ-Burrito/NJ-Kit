@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 {CSP}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Page not found | NJ-Kit</title>
@@ -13,11 +13,10 @@
 <link rel="icon" type="image/svg+xml" href="{BASE}assets/icons/favicon.svg" sizes="any">
 <link rel="apple-touch-icon" href="{BASE}assets/icons/apple-touch-icon.png">
 <style>
-/* NJ-Kit 404: the page is one failed gate run, in the site's own tokens (index.html "gate readout"). Every URL is absolute: GitHub Pages serves this file for any missing path, at any depth. */
+/* NJ-Kit 404: the page is one failed gate run, in the site's own tokens (index.html, under the water). Every URL is absolute: GitHub Pages serves this file for any missing path, at any depth. */
 @font-face{font-family:"NJ Sans";font-style:normal;font-weight:200 900;font-display:swap;src:url("{BASE}assets/fonts/nj-sans.woff2") format("woff2")}
 @font-face{font-family:"NJ Serif Display";font-style:normal;font-weight:400 700;font-display:swap;src:url("{BASE}assets/fonts/nj-serif-display.woff2") format("woff2")}
-:root{--bg:#0e1311;--bg2:#121815;--raise:#1c2420;--line:rgba(214,232,222,.10);--line2:rgba(214,232,222,.20);--text:#e6ece8;--mute:#9aa7a0;--faint:#87948d;--acc:#c2ea4e;--acc-text:#c2ea4e;--on-acc:#0e1311;--fail:#e8705a;--r:4px;--ease:cubic-bezier(.22,1,.36,1);--sans:"NJ Sans",system-ui,sans-serif;--display:"NJ Serif Display","NJ Sans",serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
-@media (prefers-color-scheme:light){:root{--bg:#eef1ea;--bg2:#e6eae1;--raise:#ffffff;--line:rgba(18,26,22,.10);--line2:rgba(18,26,22,.20);--text:#121a16;--mute:#4e5a54;--faint:#58635d;--acc-text:#476600;--fail:#b63d27}}
+:root{--bg:#03262b;--bg2:#032f35;--raise:#0a464e;--line:rgba(217,243,239,.14);--line2:rgba(217,243,239,.3);--text:#eefaf7;--mute:#c3e0dc;--faint:#a3c8c4;--acc:#c2ea4e;--acc-text:#c2ea4e;--on-acc:#0e1311;--fail:#ff9a82;--r:4px;--ease:cubic-bezier(.22,1,.36,1);--sans:"NJ Sans",system-ui,sans-serif;--display:"NJ Serif Display","NJ Sans",serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
