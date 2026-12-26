@@ -55,6 +55,14 @@ const server = http.createServer((q, r) => {
       "scale=" + width + ":-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", "-loop", "0", file);
 
     if (want("stills")) {
+      /* page pictures cut from the plates: the two close-ups, the tiled wall, the depths, the rubber, the surface */
+      const cut = (plate, vf, name, q = "78") => ff("-i", path.join(ART, "kit-" + plate + ".webp"), "-vf", vf, "-quality", q, out("site/assets/" + name + ".webp"));
+      cut("leak", "crop=384:387:280:360,scale=640:-2:flags=lanczos", "close-fail");
+      cut("pass", "crop=384:387:280:360,scale=640:-2:flags=lanczos", "close-pass");
+      cut("basin", "crop=400:510:0:390", "wall", "70");
+      cut("basin", "crop=1600:510:0:390,split[a][b];[b]vflip[c];[a][c]vstack,gblur=sigma=2.5,scale=1280:-2", "deep", "55");
+      cut("dry", "crop=704:234:464:92,scale=1280:-2:flags=lanczos", "rubber");
+      cut("dry", "null", "surface", "74");
       await open(1280, 640, "&words=1&still=1");
       await shot(3.6, out("site/banner.png")); fs.copyFileSync(out("site/banner.png"), out("docs/assets/banner.png"));
       ff("-i", out("site/banner.png"), "-quality", "80", out("site/assets/banner-poster.webp"));

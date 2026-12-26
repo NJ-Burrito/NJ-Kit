@@ -9,7 +9,7 @@ const Q = new URLSearchParams(location.search), AR = Q.get("lang") === "ar", WOR
   MARK = Q.get("mark") !== "0", STILL = Q.get("still") === "1", FLAT = Q.get("flat") === "1";
 const W = +Q.get("w") || 1280, H = +Q.get("h") || 720, D = 8, PW = 1600, PH = 900, TAU = Math.PI * 2;
 /* geometry of the plates, as fractions of the frame: waterline, hole, patch, and where the dry tube hangs */
-const G = { wl: .405, hx: .2925, hy: .697, px: .2965, py: .721, fly: -.54, flyx: .027 };
+const G = { wl: .405, hx: .2925, hy: .697, px: .2965, py: .721, fly: -.45, flyx: .027, drop: .09 };   /* drop: the dry tube hangs low, so a short screen shows all of it */
 const NAMES = ["basin", "dry", "leak", "pass"];
 const mk = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
 const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
@@ -75,6 +75,10 @@ function sprites() {
   spr.pass = both(sprite(plates.pass, [SUNK, OPENING]), sprite(plates.pass, [VALVE]));
   spr.leak = both(spr.pass, sprite(plates.leak, [PATCH]));   /* the same tube before the patch: the hole */
   spr.patch = sprite(plates.pass, [PATCH]);
+  const low = mk(PW, PH); low.getContext("2d").drawImage(spr.dry, 0, G.drop * PH); spr.dry = low;
+  const dry = mk(PW, PH), g = dry.getContext("2d"); g.drawImage(plates.basin, 0, 0);
+  g.save(); g.beginPath(); g.rect(0, G.wl * PH - 40, PW, 70); g.clip(); g.globalAlpha = .28; g.filter = "blur(3px)"; g.translate(0, 2 * (G.wl - .012) * PH); g.scale(1, -1); g.drawImage(low, 0, 0); g.restore();
+  g.drawImage(low, 0, 0); plates.dry = dry;
 }
 /* the leak plate with its painted stream hidden: the water above the tube comes from the empty basin */
 function quiet() {
@@ -117,7 +121,7 @@ function tube(img, dx, dy, a = 1, patch = 0) {
     const z = 1 + .7 * (1 - patch), cx = (G.px + dx) * PW, cy = (G.py + dy) * PH;
     wt.globalAlpha = patch; wt.save(); wt.translate(cx, cy); wt.scale(z, z); wt.drawImage(spr.patch, -G.px * PW, -G.py * PH); wt.restore(); wt.globalAlpha = 1;
   }
-  wt.globalCompositeOperation = "source-atop"; wt.fillStyle = "rgba(6,92,104,.3)"; wt.fillRect(0, G.wl * PH, PW, PH);
+  wt.globalCompositeOperation = "source-atop"; wt.fillStyle = "rgba(6,92,104,.1)"; wt.fillRect(0, G.wl * PH, PW, PH);
   put(wg, wet, a);
 }
 
@@ -219,7 +223,7 @@ window.ready = (async () => {
     cg.filter = "blur(14px)"; cg.fillStyle = "#000"; cg.beginPath(); cg.ellipse(G.hx * PW, .385 * PH, .045 * PW, .045 * PH, 0, 0, TAU); cg.rect((G.hx - .016) * PW, .39 * PH, .032 * PW, .25 * PH); cg.fill();
     cg.filter = "none"; cg.globalCompositeOperation = "source-in"; cg.drawImage(plates.leak, 0, 0);
     leakQuiet = on(plates.basin, spr.leak);
-    Object.assign(plates, { dry: on(plates.basin, spr.dry), leak: on(plates.basin, column, spr.leak), pass: on(plates.basin, spr.pass) });
+    Object.assign(plates, { dry: plates.dry, leak: on(plates.basin, column, spr.leak), pass: on(plates.basin, spr.pass) });
   }
   if (WORDS) buildWords();
   await document.fonts.load("900 40px 'NJ Sans'", "PASS تم"); await document.fonts.ready;

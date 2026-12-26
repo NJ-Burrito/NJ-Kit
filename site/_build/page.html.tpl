@@ -130,7 +130,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0}
 h2{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.12}
 html[lang=ar] h2{line-height:1.35}
 .lede{color:var(--mute);max-width:60ch;margin:14px 0 0}
-section{padding:clamp(56px,7.5vw,96px) 0;scroll-margin-top:64px}
+section{padding:clamp(36px,5vw,60px) 0;scroll-margin-top:64px}
 #top{padding-bottom:0}
 .n{font-variant-numeric:tabular-nums}
 .nb{white-space:nowrap}
@@ -161,37 +161,40 @@ section{padding:clamp(56px,7.5vw,96px) 0;scroll-margin-top:64px}
 @media (max-width:420px){.nav .gh{display:none}}
 
 /* above the water: nav, headline and the closing call share one pale air */
-.nav,.hero,.final{--text:#0b2a2e;--mute:#274c51;--faint:#3d5f63;--line:rgba(11,42,46,.14);--line2:rgba(11,42,46,.34);--acc-text:#3c5a00;--fail:#a9341f;color:var(--text)}
+.nav,.hero{--text:#0b2a2e;--mute:#274c51;--faint:#3d5f63;--line:rgba(11,42,46,.14);--line2:rgba(11,42,46,.34);--acc-text:#3c5a00;--fail:#a9341f;color:var(--text)}
 .nav{background:rgba(223,230,227,.94)}
-.nav :focus-visible,.hero :focus-visible,.final :focus-visible{outline-color:var(--ink)}
+.nav :focus-visible,.hero :focus-visible{outline-color:var(--ink)}
 .btn-acc{background:var(--text);color:var(--bg)}
-.hero .btn-acc,.final .btn-acc{color:var(--air)}
-@media (max-width:860px){.hero .btn-acc{background:#eefaf7;color:#0b2a2e}}
 
 .hero{background:var(--air);padding:22px 0 0;position:relative}
-.air{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,64px);align-items:end;position:relative;z-index:2}
+.air{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,3vw,48px);align-items:end;position:relative;z-index:2}
 .air>div{min-width:0}
 .hero h1{font-weight:900;letter-spacing:-.025em}
-.hero h1 .big{display:block;font-size:clamp(2.6rem,4.8vw,4.6rem);line-height:1.05}
+.hero h1 .big{display:block;font-size:clamp(2.6rem,4.3vw,3.9rem);line-height:1.05}
 html[lang=ar] .hero h1{letter-spacing:0}
 html[lang=ar] .hero h1 .big{line-height:1.3}
 .hero h1 .kw{display:block;font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:700;line-height:1.45;letter-spacing:0;margin-top:4px;color:var(--mute)}
 .hero h1 em{font-style:normal;color:var(--text)}
-.hero .lede{margin:0;font-size:1rem;line-height:1.55;color:var(--text)}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.hero .start{margin:0;max-width:none}
+.hero .start .lbl{font-size:.85rem;margin-bottom:4px;color:var(--mute)}
+.hero .cmd{background:#fff;border-color:var(--line2)}
+.hero .cmd pre{padding:10px 56px 10px 14px;font-size:.84rem;line-height:1.6}
+.hero .copy{top:8px;background:#fff}
+.hero .small{display:flex;gap:4px 24px;flex-wrap:wrap;margin:0;font-size:.95rem}
+.hero .small a{display:inline-flex;align-items:center;min-height:40px;font-weight:700}
 
 /* the basin: a wordless film, with the ring, the check, FAIL and PASS drawn by the page */
-.tank{margin:12px 0 0;position:relative;overflow:hidden;aspect-ratio:2/1;width:100%;background:#0b6772;container-type:inline-size}
+.tank{margin:8px 0 0;position:relative;overflow:hidden;height:clamp(340px,calc(100vh - 226px),43vw);width:100%;background:#0b6772;container-type:inline-size}
 .tank::before{content:"";position:absolute;inset:0 0 auto;height:9%;background:linear-gradient(var(--air),transparent);z-index:1;pointer-events:none}
 .tank::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#07464e);z-index:1;pointer-events:none}
-.stage{position:absolute;left:0;top:-2.2vw;width:100%;aspect-ratio:16/9;direction:ltr}
+.stage{position:absolute;left:0;bottom:-6.4vw;width:100%;aspect-ratio:16/9;direction:ltr}
 .stage video,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 html[dir=rtl] .stage video{transform:scaleX(-1)}
 .stage svg{pointer-events:none}
 .mk{position:absolute;left:29.5%;top:71%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%)}
 html[dir=rtl] .mk{left:70.5%}
 .mk svg{position:absolute;inset:0}
-.say{position:absolute;left:12.5%;top:58%;transform:translateX(-50%);z-index:2;margin:0;text-align:center;text-shadow:0 2px 14px rgba(2,26,30,.95);color:#fff;width:22%}
+.say{position:absolute;left:12.5%;bottom:28px;transform:translateX(-50%);z-index:2;margin:0;text-align:center;text-shadow:0 2px 14px rgba(2,26,30,.95);color:#fff;width:22%}
 html[dir=rtl] .say{left:87.5%}
 .say b{display:block;font-weight:900;font-size:7cqw;line-height:1}
 .say span{display:block;font-weight:700;font-size:max(.95rem,1.5cqw);line-height:1.4;margin-top:6px;text-wrap:balance}
@@ -204,6 +207,7 @@ html[dir=rtl] .say{left:87.5%}
 .pause svg{width:16px;height:16px;fill:currentColor}
 
 /* the basin floor under the film: the two lines */
+.floor .lede{margin:0;color:var(--text)}
 .floor{--text:#eefaf7;--mute:#c3e0dc;--faint:#a3c8c4;--line2:rgba(217,243,239,.30);--acc-text:#c2ea4e;color:var(--text);background:#07464e;padding:8px 0 40px;position:relative;z-index:2}
 .floor .wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px 48px;align-items:center}
 .floor :focus-visible{outline-color:var(--acc)}
@@ -214,17 +218,14 @@ html[dir=rtl] .say{left:87.5%}
 .facts li{display:flex;align-items:center;gap:8px}
 .facts .ic{width:1.05em;height:1.05em;color:var(--acc-text)}
 @media (max-width:860px){
-  /* phone and tablet: headline, then the basin, then the words and buttons */
-  .hero{display:flex;flex-direction:column;padding-top:16px}
-  .air{display:contents}
-  .air>div{order:1;padding:0 clamp(20px,4vw,48px)}
-  .tank{order:2;aspect-ratio:4/3}
-  .air>div+div{order:3;background:#07464e;color:#eefaf7;padding-top:20px;padding-bottom:12px;--text:#eefaf7;--mute:#c3e0dc;--line2:rgba(217,243,239,.3);--bg:#03262b}
-  .air .lede{color:#eefaf7}
-  .floor{order:4}.floor .wrap{grid-template-columns:minmax(0,1fr)}
-  .stage{left:50%;top:0;height:100%;width:auto;transform:translateX(-52%)}html[dir=rtl] .stage{transform:translateX(-48%)}
-  .say,html[dir=rtl] .say{left:50%;top:auto;bottom:10px;width:92%}.say b{font-size:13cqw}.say span{margin-top:2px}.pause{bottom:auto;top:46%}}
-@media (max-width:480px){.tank{aspect-ratio:1/1}}
+  /* phone and tablet: headline, the two lines, then the basin with the verdict under the ring */
+  .hero{padding-top:12px}
+  .air{grid-template-columns:minmax(0,1fr);gap:10px}
+  .floor .wrap{grid-template-columns:minmax(0,1fr)}
+  .tank{--sw:150vw;height:calc(var(--sw) * .43 + 96px);background:#07464e}
+  .stage{left:50%;bottom:auto;top:calc(var(--sw) * -.068);width:var(--sw);transform:translateX(-52%)}html[dir=rtl] .stage{transform:translateX(-48%)}
+  .say,html[dir=rtl] .say{left:50%;bottom:6px;width:94%}.say b{font-size:12cqw}.say span{margin-top:2px}.pause{bottom:auto;top:10px}}
+@media (max-width:480px){.tank{--sw:175vw}.hero h1 .big{font-size:2.35rem}.hero h1 .kw{font-size:1rem}.hero .cmd pre{font-size:.68rem;padding-right:50px;padding-left:10px}}
 
 /* command box + copy (icon swap: transitions.dev 09) */
 .cmd{position:relative;direction:ltr;text-align:left;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r)}
@@ -407,31 +408,42 @@ footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--ac
   .pill,.tab,.t-icon-swap .t-icon,.t-learn-chevron,.t-learn-arm,.chev,.chip{transition:none!important}
   .faq details::details-content,.more-opts::details-content{transition:none!important;filter:none}
 }
-/* depth: one water column, darker section by section */
-#how{background:linear-gradient(#07464e,#063e46)}
-#try{background:linear-gradient(#063e46,#05363e)}
-#skills{background:linear-gradient(#05363e,#043038)}
-#narration{background:linear-gradient(#043038,#032b31)}
-#does{background:#032b31}
-#compare{background:linear-gradient(#032b31,#03262b)}
-#safe{background:#03262b}
+/* depth: the tiled basin shows through at the top, still deep water by the questions */
+.depths{background:linear-gradient(rgba(4,46,52,.74),rgba(3,36,42,.86) 30%,rgba(3,34,39,.93) 70%,#021d21),#03262b url("{R}assets/deep.webp") top center/max(1280px,100%) repeat-y}
+#how{padding-top:clamp(28px,4vw,48px)}
 #get,#questions,#more{background:#021d21}
-#more{padding-bottom:clamp(72px,9vw,120px)}
-/* how: six depth marks down the side of the basin */
-@media (min-width:761px){
-  .run{display:grid;grid-template-columns:auto minmax(0,1fr)}
-  .run .bar,.run figcaption{grid-column:1/-1}
-  .run .chips{grid-row:2/span 1;flex-direction:column;flex-wrap:nowrap;justify-content:space-between;border-bottom:0;border-inline-end:1px solid var(--line);position:relative;min-width:230px}
-  .run .chip{position:relative;margin-inline-start:26px}
-  .run .chip::before{content:"";position:absolute;inset-inline-start:-26px;top:50%;width:18px;border-top:2px solid var(--line2)}
-}
+#more{padding-bottom:clamp(48px,6vw,80px)}
+/* how: the hole, the patch, and six depth marks on the basin wall */
+.look{display:grid;grid-template-columns:minmax(200px,.62fr) 1fr 1fr;gap:16px;margin-top:28px}
+.look figure{margin:0;display:flex;flex-direction:column}
+.close>div{position:relative;border-radius:14px;overflow:hidden;line-height:0}
+.close img{width:100%;height:auto}
+.close .hole{position:absolute;left:49%;top:69%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid #ff9a82;border-radius:50%}
+.close span{position:absolute;left:50.6%;top:74.7%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.close figcaption{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:10px;font-weight:700;font-size:1.1rem}
+.close figcaption b{font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+.fail figcaption b{color:var(--fail)}.pass figcaption b{color:var(--acc)}
+.wall{border-radius:14px;background:linear-gradient(rgba(3,38,43,.35),rgba(2,24,28,.82)),url("{R}assets/wall.webp") center/cover;display:flex;padding:14px 0}
+.depth{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;width:100%;gap:6px}
+.depth li{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.05rem;padding:6px 12px 6px 0;text-shadow:0 1px 8px rgba(2,24,28,.95)}
+html[dir=rtl] .depth li{padding:6px 0 6px 12px}
+.depth li::before{content:"";width:34px;height:3px;background:#eefaf7;flex:none}
+.depth li.g{color:var(--acc)}.depth li.g::before{background:var(--acc);width:52px}
+@media (max-width:760px){.look{grid-template-columns:1fr 1fr;gap:10px}.wall{grid-column:1/-1;padding:8px 0}.depth{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}.depth li{font-size:.92rem;padding:4px 10px;gap:6px}html[dir=rtl] .depth li{padding:4px 10px}.depth li::before,.depth li.g::before{width:12px}}
 /* every skill row carries a small patch: it turns lime under the pointer */
 .skills li{position:relative;padding-inline-start:28px}
 .skills li::before{content:"";position:absolute;inset-inline-start:0;top:19px;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2);transition:background-color var(--duration-quick) var(--ease)}
 .skills li:hover::before{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 33.5l9.5 9.5L46.5 21' fill='none' stroke='%230e1311' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;border-color:var(--acc)}
-/* safety: four patches */
-.safe dl>div{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface)}
-.safe dt .ic{width:34px;height:34px;padding:7px;border-radius:9px;background:var(--acc);color:var(--on-acc)}
+/* safety: four rubber patches on one stretch of the tube */
+.safe .wrap{display:block}
+.safe dl{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:center;padding:clamp(56px,7vw,92px) clamp(16px,2.4vw,32px);border-radius:24px;background:#7a1f1c url("{R}assets/rubber.webp") center/cover}
+.safe dl>div{background:var(--acc);color:#0e1311;border-radius:22px;padding:18px;box-shadow:0 0 0 5px rgba(194,234,78,.35),0 10px 22px rgba(20,2,2,.45);transform:rotate(-1.6deg);align-self:stretch}
+.safe dl>div:nth-child(even){transform:rotate(1.4deg)}
+.safe dt .ic{color:#0e1311}
+.safe dd{color:#10261c}
+.safe dd code{font-size:.85em;overflow-wrap:anywhere}
+@media (max-width:900px){.safe dl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.safe dl{grid-template-columns:1fr;padding:40px 16px}}
 /* try it: two words that look alike, one of them is a picture */
 .try{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
 .try figure{margin:0;border:1px solid var(--line2);border-radius:14px;background:var(--bg2);display:grid;grid-template-rows:1fr auto;overflow:hidden}
@@ -445,8 +457,15 @@ html[lang=ar] .try .word{line-height:1.7}
 .try [data-r=pass]{color:var(--text)}
 .try-go{margin-top:18px}
 @media (max-width:700px){.try{grid-template-columns:1fr}}
-/* back up through the surface */
-.final{background:var(--air);position:relative}
+/* back up through the surface: the clean plate, the ring above the water */
+.final{--text:#eefaf7;--mute:#d6ebe7;--line2:rgba(255,255,255,.55);--bg:#0b2a2e;position:relative;padding:0;color:#eefaf7;background:#06454c}
+.final>img{display:block;width:100%;height:clamp(360px,56.25vw,760px);object-fit:cover;object-position:50% 0}
+.final>.wrap{display:block;max-width:none;position:absolute;inset:auto 0 0;padding-bottom:clamp(24px,4vw,48px);padding-top:80px;text-align:center;background:linear-gradient(transparent,rgba(2,30,35,.82) 45%)}
+.final .ctas{justify-content:center}
+.final .btn-acc{color:#0b2a2e}
+.final .btn-line{background:rgba(3,38,43,.6)}
+.final .in8{margin:14px 0 0;color:var(--mute);font-size:.95rem}
+.final :focus-visible{outline-color:#c2ea4e}
 .final::before{content:"";position:absolute;inset:-1px 0 auto;height:28px;background:#021d21;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V14C200 26 160 2 120 14S40 26 0 14Z'/%3E%3C/svg%3E") 0 0/240px 28px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V14C200 26 160 2 120 14S40 26 0 14Z'/%3E%3C/svg%3E") 0 0/240px 28px repeat-x}
 footer{background:#021d21}
 </style>
@@ -523,14 +542,14 @@ footer{background:#021d21}
         <h1 data-l="en"><span class="big">Put it under water.</span> <span class="kw"><span class="sr">NJ-Kit: </span>Claude Code skills that end in <em>PASS or&nbsp;FAIL.</em></span></h1>
         <h1 data-l="ar"><span class="big">ضعها تحت الماء.</span> <span class="kw"><span class="sr"><bdi dir="ltr">NJ-Kit</bdi>: </span>مهارات لـ <bdi dir="ltr">Claude Code</bdi> تنتهي كلٌّ منها بـ <em><bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi></em>.</span></h1>
       </div>
-      <div>
-        <p class="lede" data-l="en">NJ-Kit is a free working method and {N_ALL} skills for Claude Code. Every skill ends in a script that checks the result, so “done” means a check ran.</p>
-        <p class="lede" data-l="ar"><bdi dir="ltr">NJ-Kit</bdi> منهج عمل مجاني و{N_ALL} مهارة لـ <bdi dir="ltr">Claude Code</bdi>. تنتهي كل مهارة بسكربت يفحص النتيجة، فتعني «تم» أن فحصًا جرى فعلًا.</p>
-        <div class="ctas">
-          <a class="btn btn-acc" href="#get"><span data-l="en">All install options</span><span data-l="ar">كل طرق التثبيت</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
-          <a class="btn btn-line" href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener"><span data-l="en">Source on GitHub</span><span data-l="ar">الشيفرة على <bdi dir="ltr">GitHub</bdi></span></a>
+        <div class="start">
+          <span class="lbl" data-l="en">Start: paste into Claude Code</span>
+          <span class="lbl" data-l="ar">ابدأ: الصق في <bdi dir="ltr">Claude Code</bdi></span>
+          <div class="cmd"><pre><code id="c-hero">/plugin marketplace add NJ-Burrito/NJ-Kit
+/plugin install nj-kit@nj-kit</code></pre><button class="copy" type="button" data-copy="c-hero" data-state="a" aria-label="Copy" data-l="en"><span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span></button><button class="copy" type="button" data-copy="c-hero" data-state="a" aria-label="نسخ" data-l="ar"><span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span></button></div>
+          <p class="small"><a href="#get"><span data-l="en">All install options</span><span data-l="ar">كل طرق التثبيت</span></a>
+          <a href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener"><span data-l="en">Source on GitHub</span><span data-l="ar">الشيفرة على <bdi dir="ltr">GitHub</bdi></span></a></p>
         </div>
-      </div>
     </div>
     <figure class="tank">
       <div class="stage">
@@ -548,11 +567,9 @@ footer{background:#021d21}
     </figure>
     <div class="floor">
       <div class="wrap">
-        <div class="start">
-          <span class="lbl" data-l="en">Start: paste into Claude Code</span>
-          <span class="lbl" data-l="ar">ابدأ: الصق في <bdi dir="ltr">Claude Code</bdi></span>
-          <div class="cmd"><pre><code id="c-hero">/plugin marketplace add NJ-Burrito/NJ-Kit
-/plugin install nj-kit@nj-kit</code></pre><button class="copy" type="button" data-copy="c-hero" data-state="a" aria-label="Copy" data-l="en"><span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span></button><button class="copy" type="button" data-copy="c-hero" data-state="a" aria-label="نسخ" data-l="ar"><span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span></button></div>
+        <div>
+        <p class="lede" data-l="en">NJ-Kit is a free working method and {N_ALL} skills for Claude Code. Every skill ends in a script that checks the result, so “done” means a check ran.</p>
+        <p class="lede" data-l="ar"><bdi dir="ltr">NJ-Kit</bdi> منهج عمل مجاني و{N_ALL} مهارة لـ <bdi dir="ltr">Claude Code</bdi>. تنتهي كل مهارة بسكربت يفحص النتيجة، فتعني «تم» أن فحصًا جرى فعلًا.</p>
           <p class="after" data-l="en">{N_PLUGIN} skills in about a minute. The kit installer adds the other {N_KIT}.</p>
           <p class="after" data-l="ar">{N_PLUGIN} مهارة في نحو دقيقة، ويضيف مثبّت الحزمة الـ{N_KIT} الباقية.</p>
         </div>
@@ -572,12 +589,28 @@ footer{background:#021d21}
     </div>
   </section>
 
+  <div class="depths">
   <section id="how">
     <div class="wrap">
       <h2 data-l="en">How it works: six steps, then a gate.</h2>
       <h2 data-l="ar">كيف تعمل: ست خطوات، ثم فحص.</h2>
       <p class="lede def" data-l="en">Each skill ends in a script that prints PASS or FAIL. On FAIL, it makes one fix and runs the gate again.</p>
       <p class="lede def" data-l="ar">تنتهي كل مهارة بسكربت يطبع <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>. وعند <bdi dir="ltr">FAIL</bdi> تُجري إصلاحًا واحدًا ثم تعيد الفحص.</p>
+      <div class="look">
+        <div class="wall">
+          <ol class="depth" data-l="en"><li>analyse</li><li>find the skill</li><li>plan</li><li>execute</li><li class=g>gate</li><li>review</li></ol>
+          <ol class="depth" data-l="ar"><li>حلّل</li><li>ابحث عن المهارة</li><li>خطّط</li><li>نفّذ</li><li class=g>افحص</li><li>راجع</li></ol>
+        </div>
+        <figure class="close fail">
+          <div><img src="{R}assets/close-fail.webp" width="640" height="645" loading="lazy" decoding="async" data-l="en" alt="Close-up: bubbles rising from one hole in the inner tube, ringed in coral"><img src="{R}assets/close-fail.webp" width="640" height="645" loading="lazy" decoding="async" data-l="ar" alt="لقطة قريبة: فقاعات تخرج من ثقب واحد في الإطار الداخلي، تحيط به حلقة مرجانية"><i class="hole" aria-hidden="true"></i></div>
+          <figcaption data-l="en"><b dir="ltr">FAIL</b> one fix, run again</figcaption>
+          <figcaption data-l="ar"><b dir="ltr">FAIL</b> إصلاح واحد، ثم فحص من جديد</figcaption>
+        </figure>
+        <figure class="close pass">
+          <div><img src="{R}assets/close-pass.webp" width="640" height="645" loading="lazy" decoding="async" data-l="en" alt="Close-up: the same spot under a lime patch with a check mark, no bubbles"><img src="{R}assets/close-pass.webp" width="640" height="645" loading="lazy" decoding="async" data-l="ar" alt="لقطة قريبة: الموضع نفسه تحت رقعة ليمونية عليها علامة صح، بلا فقاعات"><span aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 33.5l9.5 9.5L46.5 21" fill="none" stroke="#0e1311" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <figcaption><b dir="ltr">PASS</b></figcaption>
+        </figure>
+      </div>
       <figure class="run" data-run="static">
         <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg><b>nj-method</b><span data-l="en">one request, start to finish</span><span data-l="ar">طلب واحد من أوله إلى آخره</span></div>
         <ol class="chips" data-l="en"><li class="chip">analyse</li><li class="chip">find the skill</li><li class="chip">plan</li><li class="chip">execute</li><li class="chip g">gate</li><li class="chip">review</li></ol>
@@ -617,7 +650,7 @@ footer{background:#021d21}
   <section id="try">
     <div class="wrap">
       <h2 data-l="en">Looks done. Now select it.</h2>
-      <h2 data-l="ar">تبدو «تمّ». حدّدها الآن.</h2>
+      <h2 data-l="ar">تبدو جاهزة. حدّدها الآن.</h2>
       <p class="lede" data-l="en">The two words look alike. One is a picture of a word, the other is text. Drag across each one, or press the button.</p>
       <p class="lede" data-l="ar">الكلمتان متشابهتان: إحداهما صورة لكلمة، والأخرى نص. اسحب فوق كلٍّ منهما، أو اضغط الزر.</p>
       <div class="try">
@@ -781,6 +814,8 @@ NEXT     the top 3 voices go to your ear. You decide.</code></pre></div>
     </div>
   </section>
 
+  </div>
+
   <section id="get">
     <div class="wrap">
       <h2 data-l="en">Install NJ-Kit. Pick how you want it.</h2>
@@ -894,6 +929,7 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
   </section>
 
   <section class="final">
+    <img src="{R}assets/surface.webp" width="1600" height="900" loading="lazy" decoding="async" alt="">
     <div class="wrap">
       <div>
         <h2 data-l="en">Free. Two lines to start.</h2>
@@ -902,13 +938,9 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
           <a class="btn btn-acc" href="#get"><span data-l="en">Install</span><span data-l="ar">ثبّتها</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
           <a class="btn btn-line" href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener"><span data-l="en">Star it on GitHub</span><span data-l="ar">ضع نجمة على <bdi dir="ltr">GitHub</bdi></span></a>
         </div>
+        <p class="in8" data-l="en">NJ-Kit in 8 seconds: {N_ALL} skills, every one ending in a PASS or FAIL gate.</p>
+        <p class="in8" data-l="ar"><bdi dir="ltr">NJ-Kit</bdi> في 8 ثوانٍ: {N_ALL} مهارة، وكل واحدة تنتهي بفحص <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>.</p>
       </div>
-      <figure class="shot">
-        <img data-l="en" src="{R}assets/banner-poster.webp" data-gif="{R}assets/banner.gif" alt="NJ-Kit, animated: an inner tube goes under water, bubbles show the hole and FAIL, it is patched, the water is still and it says PASS." width="1280" height="640" loading="lazy" decoding="async">
-        <img data-l="ar" src="{R}assets/banner-poster.webp" data-gif="{R}assets/banner.gif" alt="NJ-Kit متحركة: إطار داخلي يُغمر في الماء، فتدل الفقاعات على الثقب وتظهر FAIL، ثم يُرقَّع ويسكن الماء وتظهر PASS." width="1280" height="640" loading="lazy" decoding="async">
-        <figcaption data-l="en">NJ-Kit in 8 seconds: {N_ALL} skills, every one ending in a PASS or FAIL gate.</figcaption>
-        <figcaption data-l="ar"><bdi dir="ltr">NJ-Kit</bdi> في 8 ثوانٍ: {N_ALL} مهارة، وكل واحدة تنتهي بفحص <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>.</figcaption>
-      </figure>
     </div>
   </section>
 </main>
@@ -961,10 +993,6 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
       navigator.clipboard.writeText(txt).then(function(){b.dataset.state="b";var lv=document.getElementById("live");lv.textContent="";lv.textContent=html.lang==="ar"?"تم النسخ":"Copied";setTimeout(function(){b.dataset.state="a"},1600)},function(){});
     });
   });
-
-  /* the banner film: still poster first, GIF when near the viewport, never under reduced motion */
-  var gifs=[].slice.call(document.querySelectorAll("img[data-gif]"));
-  if(!still&&IO){var gio=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.src=x.target.getAttribute("data-gif");gio.unobserve(x.target)}})},{rootMargin:"300px 0px"});gifs.forEach(function(i){gio.observe(i)})}
 
   /* the basin film: plays twice and rests on PASS; the ring, the check and the words follow its clock.
      The times are the same as timeline() in docs/assets/src/water/scene.js */
