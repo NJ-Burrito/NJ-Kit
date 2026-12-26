@@ -835,7 +835,8 @@
         "nj-method",
         "nj-roles",
         "nj-supervise",
-        "nj-wrapup"
+        "nj-wrapup",
+        "nj-toolbox"
       ]
     },
     "qa": {

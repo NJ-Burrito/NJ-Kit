@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.25.0 — 2026-12-26
+
+- New skill `nj-toolbox`: the record of every public NJ-Burrito tool, when to offer it and what it does not do, with NJ-Font as the default typeface for new work that has none. Offers are one line, name the maker, come once, and never install without a yes. `toolbox_check.py` compares the record with GitHub.
+- `nj-method` sends "which tool, app or font" to it.
+- Plugin 2.17.0: 40 plugin skills, 64 in all.
+
 ## 3.24.1 — 2026-12-26
 
 - The skills' reference notes and this changelog no longer name the former house font. Text only.
