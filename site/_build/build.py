@@ -152,12 +152,13 @@ def skills_ui(d: dict) -> str:
         tabs = "\n".join("          " + tab(g, lang, i == 0) for i, g in enumerate(groups))
         out.append(f'<div class="tabs" role="tablist" aria-label="{label}" data-l="{lang}">\n'
                    f'          <span class="pill" aria-hidden="true"></span>\n{tabs}\n        </div>')
+    out.append('<div class="panels">')   # closed in the template, after the bundled panel
     for i, g in enumerate(d["groups"]):
         rows = "\n".join(
             f'            <li><code>{s}</code><span data-l="en">{htmllib.escape(d["text"][s]["en"], quote=False)}</span>'
             f'<span data-l="ar">{d["text"][s]["ar"]}</span></li>' for s in g["skills"])
         out.append(f'<div class="panel" role="tabpanel" id="p-{g["id"]}" aria-labelledby="tab-{g["id"]}"{"" if i == 0 else " hidden"}>\n'
-                   f'          <ul class="skills">\n{rows}\n          </ul>\n        </div>')
+                   f'          <h3 data-l="en">{g["en"]}</h3><h3 data-l="ar">{g["ar"]}</h3>\n          <ul class="skills">\n{rows}\n          </ul>\n        </div>')
     return "\n        ".join(out)
 
 
@@ -187,6 +188,7 @@ def llms() -> str:
 def build(lang: str) -> str:
     d = load_skills()
     src = TPL.read_text(encoding="utf-8").replace("{SKILLS_UI}", skills_ui(d)).replace("{SKILLS_NEW}", skills_new(d))
+    src = src.replace("{BUNDLED_EN}", d["bundled"]["en"]).replace("{BUNDLED_AR}", d["bundled"]["ar"])
     p = Keep(lang)
     p.feed(src)
     p.close()
@@ -239,7 +241,7 @@ def check_404(html: str) -> list[str]:
 
 def check(lang: str, html: str) -> list[str]:
     bad = []
-    if re.search(r"\{(LANG|DIR|R|SELF|N_[A-Z]+|SKILLS_[A-Z]+)\}", html):
+    if re.search(r"\{(LANG|DIR|R|SELF|N_[A-Z]+|SKILLS_[A-Z]+|BUNDLED_[A-Z]+)\}", html):
         bad.append("placeholder left")
     if "data-l=" in html:
         bad.append("data-l left")

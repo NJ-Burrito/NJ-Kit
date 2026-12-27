@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wr0HVyMbLv6tXUqMa7WJpBVEDbvXAKYm3u8bkjWkUNs=' 'sha256-bRiNOcYgFC9gTuToASIWyMsG0mL144uavIvYsaIlQjg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wr0HVyMbLv6tXUqMa7WJpBVEDbvXAKYm3u8bkjWkUNs=' 'sha256-tCWAHN+hZryRAUeiADBWVftvzfT0mL9r9SR8KCuYztI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
@@ -89,8 +89,7 @@
   --wrap:1200px;
   interpolate-size:allow-keywords;
 }
-/* the generation overlay (transitions.dev ui-generation) speaks in the page's own type */
-html:root:not(.x){--gen-font:var(--sans);--gen-surface:var(--bg)}
+@view-transition{navigation:auto}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:rgba(180,220,52,.25);scrollbar-color:var(--line2) var(--bg);caret-color:var(--acc)}
 body{margin:0;background:var(--bg);color:var(--text);font:450 1.125rem/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -133,7 +132,8 @@ section{padding:clamp(36px,5vw,60px) 0;scroll-margin-top:64px}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
 .brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;font-weight:900;font-size:1.5rem;letter-spacing:-.02em}
 .brand{white-space:nowrap}.brand img{width:46px;height:46px}
-@media (max-width:560px){.nav .wrap{gap:12px}.nav .end{gap:8px}.lang .ic{display:none}.brand{font-size:1.3rem}}
+.lang .s{display:none}
+@media (max-width:560px){.nav .wrap{gap:12px}.nav .end{gap:8px}.lang .ic,.lang .w{display:none}.lang .s{display:inline}.lang{justify-content:center}.brand{font-size:1.3rem}}
 .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
 .nav ul a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-decoration:none;color:var(--mute);font-size:1rem;transition:color var(--duration-quick) var(--ease)}
 .nav ul a:hover{color:var(--text)}
@@ -141,13 +141,26 @@ section{padding:clamp(36px,5vw,60px) 0;scroll-margin-top:64px}
 .lang{display:inline-flex;align-items:center;min-height:44px;min-width:44px;gap:8px;border:1px solid var(--line2);color:var(--text);border-radius:var(--r);padding:9px 12px;font:700 1rem/1 var(--sans);text-decoration:none}
 .lang:hover{border-color:var(--text)}
 .nav .btn{padding:10px 14px;font-size:1rem}
-@media (max-width:1060px){.nav ul{display:none}}
 @media (max-width:560px){.nav .gh{display:none}}
 
 /* the yellow studio: nav, film and the first two lines */
 .nav,.hero{--text:#1d1a22;--mute:#4a3208;--faint:#4a3208;--line:rgba(29,26,34,.2);--line2:rgba(29,26,34,.45);--acc-text:#1d1a22;color:var(--text)}
 .nav{background:var(--studio);backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
-.nav ul a{font-weight:700}.nav ul a:hover{box-shadow:inset 0 -3px var(--ink)}
+.nav ul a{font-weight:700;position:relative}
+.nav ul a::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:3px;border-radius:2px;background:var(--ink);scale:0 1;transition:scale var(--duration-fast) var(--ease)}
+.nav ul a:hover::after{scale:.5 1}.nav ul a[aria-current]::after{scale:1 1}.nav ul a[aria-current]{color:var(--text)}
+.menu{display:none;width:44px;height:44px;place-items:center;border:1px solid var(--line2);border-radius:var(--r);background:none;color:var(--text);cursor:pointer}
+.menu i{grid-area:1/1;width:18px;height:2px;border-radius:1px;background:currentColor;transition:translate var(--duration-fast) var(--ease),rotate var(--duration-fast) var(--ease)}
+.menu i:first-child{translate:0 -4px}.menu i:last-child{translate:0 4px}
+.menu[aria-expanded=true] i:first-child{translate:0 0;rotate:45deg}.menu[aria-expanded=true] i:last-child{translate:0 0;rotate:-45deg}
+@media (max-width:1060px){
+  html.js .menu{display:grid}
+  .nav nav{position:absolute;inset-inline:0;top:100%;background:var(--studio);padding:4px clamp(20px,4vw,48px) 16px;border-radius:0 0 var(--r) var(--r);box-shadow:0 18px 30px -12px rgba(20,8,48,.55);visibility:hidden;opacity:0;translate:0 -8px;transition:opacity 180ms var(--ease),translate 180ms var(--ease),visibility 0s 180ms}
+  .nav nav.open{visibility:visible;opacity:1;translate:0 0;transition:opacity var(--duration-fast) var(--ease),translate var(--duration-fast) var(--ease),visibility 0s}
+  .nav nav ul{display:grid;gap:0}
+  .nav nav a{display:flex;justify-content:flex-start;min-height:48px;font-size:1.15rem;border-bottom:1px solid var(--line)}
+  .nav nav li:last-child a{border:0}.nav nav a::after{bottom:-1px}
+}
 .nav :focus-visible,.hero :focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--cream);outline-offset:0}
 .hero{background:var(--studio);padding:0;position:relative}
 /* the film: 2 to 1, wordless on the left third, where the page writes the headline on the film's own clock */
@@ -192,7 +205,7 @@ html[lang=ar] .start .big{letter-spacing:0;line-height:1.4}
   .film{aspect-ratio:auto;overflow:visible;background:none;container-type:normal}
   html:not(.js) .film,html.still .film{background-image:none}
   .film .pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:#f6b445 url("../assets/hero-still-ar.webp") 100% 50%/cover}
-  .film video{transition:object-position .5s var(--ease)}
+  .film video{transition:object-position .5s var(--ease)} /* motion-ok: a camera move inside the film, not a control */
   .film.logo video{object-position:62% 50%}
   .say,html[lang=ar] .say,html.js:not(.still) .say{position:static;width:auto;opacity:1!important;padding:20px 20px 4px}
   html[lang=ar] .say{direction:rtl}
@@ -200,24 +213,42 @@ html[lang=ar] .start .big{letter-spacing:0;line-height:1.4}
   .say .stop{min-height:5.6rem}
   .say .stop b{font-size:1.6rem;margin-top:12px}.say .stop span{font-size:1.125rem;margin-top:2px}
 }
-@media (max-width:480px){.start .cmd pre,.way .cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media (max-width:480px){.start .cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 
 /* eleven kinds of work, each in the colour it has in the film */
-.works{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.works li{background:var(--c);color:var(--ink);border-radius:var(--r);overflow:hidden;padding-bottom:16px;display:flex;flex-direction:column}
-.works img{width:100%;height:auto;transition:scale 320ms var(--pop);transform-origin:50% 100%}
-.works li:hover img{scale:1.04}
-.works h3{position:relative;background:var(--c);padding:14px 18px 0;font-size:1.65rem;line-height:1.1}
+.works{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+/* picture, name, line and skills sit on the same four lines across a row of cards */
+.works li{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;background:var(--c);color:var(--ink);border-radius:14px;overflow:hidden;overflow:clip;transition:translate var(--duration-fast) var(--ease)}
+.scene{position:relative;aspect-ratio:4/3;overflow:hidden;overflow:clip}
+.scene img,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.scene button svg{position:absolute;inset-block-end:12px;inset-inline-end:12px;width:36px;height:36px;padding:10px;border-radius:50%;background:var(--ink);fill:var(--cream);transition:opacity var(--duration-quick) var(--ease),scale var(--duration-quick) var(--ease)}
+.scene button:active svg{scale:.94}
+.scene.on button svg{opacity:0;scale:.8}
+.works h3{padding:16px 20px 0;font-size:1.65rem;line-height:1.1}
 html[lang=ar] .works h3{line-height:1.4}
-.works p{margin:0;padding:6px 18px 10px;font-weight:600;line-height:1.45}
-.works .names{margin-top:auto;padding:0 12px;display:flex;flex-wrap:wrap}
-.works .names a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font:500 1rem/1 var(--mono);direction:ltr;overflow-wrap:anywhere}
-.works :focus-visible{outline-color:var(--ink);outline-offset:-2px}
-.works .all{--c:var(--lime);padding:22px 18px;gap:14px;justify-content:space-between}
-.works .all img{width:58%;margin:auto}.works .all h3{padding:0}.works .all p{padding:0}
-.works .all .btn{background:var(--ink);color:var(--cream)}
+.works p{margin:0;padding:6px 20px 14px;font-weight:600;line-height:1.45}
+.works .names{display:grid;grid-auto-rows:minmax(44px,1fr);padding-bottom:6px}
+.works .names a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px;border-top:1px solid rgba(29,26,34,.22);font:500 1rem/1.2 var(--mono);text-decoration:none;direction:ltr;transition:background-color var(--duration-quick) var(--ease),color var(--duration-quick) var(--ease)}
+.works .names .ic{width:18px;height:18px;transition:translate var(--duration-quick) var(--ease)}
+.works .names a:active{background:var(--ink);color:var(--c)}
+@media (hover:hover){
+  .works li:hover{translate:0 -4px}
+  .works .names a:hover{background:var(--ink);color:var(--c)}
+  .works .names a:hover .ic{translate:2px -2px}
+}
+.works :focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
+.works .all{--c:var(--lime)}
+.works .all .scene img{inset:9% 0 0;height:88%;object-fit:contain;transition:scale var(--duration-fast) var(--pop);transform-origin:50% 100%}
+.works .all:hover .scene img{scale:1.05}
+.works .all .btn{background:var(--ink);color:var(--cream);margin:0 20px 20px;align-self:end;min-height:48px}
+.works .all .btn:focus-visible{outline-offset:3px}
 @media (max-width:900px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.works{grid-template-columns:minmax(0,1fr)}}
+/* phone: one row you swipe, the next card always showing */
+@media (max-width:620px){
+  .works{grid-template-columns:none;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:min(80vw,340px);gap:0 14px;margin-inline:calc(-1*clamp(20px,4vw,48px));padding-inline:clamp(20px,4vw,48px);scroll-padding-inline:clamp(20px,4vw,48px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .works li{scroll-snap-align:start}
+}
 
 /* command box + copy (icon swap: transitions.dev 09) */
 .cmd{position:relative;direction:ltr;text-align:left;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r)}
@@ -227,40 +258,80 @@ html[lang=ar] .works h3{line-height:1.4}
 .copy{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);border:1px solid var(--line2);background:var(--surface);color:var(--mute);cursor:pointer;transition-property:color,border-color,background-color,transform;transition-duration:var(--duration-quick);transition-timing-function:var(--ease)}
 .copy:hover{color:var(--text);border-color:var(--text)}
 .copy:active{transform:scale(.96)}
-.copy[data-state=b]{color:var(--on-acc);background:var(--acc);border-color:var(--acc)}
+.copy[data-state=b],.copy[data-state=b]:hover{color:var(--on-acc);background:var(--acc);border-color:var(--acc)}
 .t-icon-swap{position:relative;display:inline-grid}
 .t-icon-swap .t-icon{grid-area:1/1;width:17px;height:17px;transition:opacity var(--duration-fast) ease-in-out,filter var(--duration-fast) ease-in-out,transform var(--duration-fast) ease-in-out}
 .copy[data-state=a] .t-icon[data-icon=b],.copy[data-state=b] .t-icon[data-icon=a]{opacity:0;filter:blur(var(--blur-small));transform:scale(.25)}
 
-/* how it works */
-.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 32px;margin:clamp(28px,4vw,40px) 0 0;padding:0;list-style:none}
-.step{border-top:3px solid var(--brass);padding-top:18px}
+/* how it works: pick a request and the four steps answer it, the line filling as far as the work has got */
+.asks{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+html:not(.js) .asks{display:none}
+.asks button{min-height:48px;padding:10px 14px;border:1px solid var(--line2);border-radius:var(--r);background:none;color:var(--text);font:700 1rem/1.3 var(--sans);text-align:start;cursor:pointer;transition:background-color var(--duration-quick) var(--ease),color var(--duration-quick) var(--ease),border-color var(--duration-quick) var(--ease)}
+.asks button:hover{border-color:var(--text)}
+.asks button[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 0;margin:clamp(28px,4vw,40px) 0 0;padding:0;list-style:none}
+.step{position:relative;padding:22px 28px 0 0}
+html[dir=rtl] .step{padding:22px 0 0 28px}
+.step::before,.step::after{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:var(--raise)}
+.step::after{background:var(--brass);transform-origin:0 50%;transition:scale 280ms var(--ease)}
+html[dir=rtl] .step::after{transform-origin:100% 50%}
+.step.wait::after{scale:0 1;transition:none}
 .step h3{font-size:1.3rem;display:flex;align-items:center;gap:10px}
 .step h3 .ic{color:var(--acc-text)}
-.step p{color:var(--mute);margin:6px 0 0}
+.step h3,.step p{transition:opacity var(--duration-fast) var(--ease)}
+.step.wait h3{opacity:.55}.step.wait p{opacity:0;transition:none}
+.step p{color:var(--mute);margin:6px 0 0;min-height:4.8em}
+.step p code{color:var(--acc-text);font-weight:700}
 @media (max-width:960px){.rail{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.rail{grid-template-columns:1fr}}
+@media (max-width:560px){.rail{grid-template-columns:1fr;gap:20px}.step p{min-height:3.2em}}
 
-/* skills explorer, tabs with a sliding pill (transitions.dev 16) */
-.explorer{margin-top:40px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
-.tabs{position:relative;display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
-.tab{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;min-height:44px;gap:9px;background:transparent;border:0;border-radius:var(--r);color:var(--mute);font:700 1rem/1 var(--sans);padding:12px 14px;cursor:pointer;transition:color var(--duration-fast) var(--ease)}
+/* skills explorer: find box, groups with a sliding pill (transitions.dev 16), names that copy */
+.explorer{margin-top:32px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden;overflow:clip}
+.find{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+html:not(.js) .find{display:none}
+.find label{font-weight:700}
+.find input{flex:1 1 14rem;min-width:0;height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg);color:var(--text);font:500 1rem/1 var(--sans)}
+.find input::placeholder{color:var(--mute);opacity:1}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none;width:44px;height:44px;margin-inline-end:-14px;cursor:pointer;background:linear-gradient(45deg,transparent 47%,var(--text) 47% 53%,transparent 53%) 50%/16px 16px no-repeat,linear-gradient(-45deg,transparent 47%,var(--text) 47% 53%,transparent 53%) 50%/16px 16px no-repeat}
+.find output{color:var(--mute);min-width:6.5rem;text-align:end}
+.tabs{position:relative;display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tab{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;min-height:44px;gap:9px;background:transparent;border:0;border-radius:var(--r);color:var(--mute);font:700 1rem/1.25 var(--sans);text-align:start;padding:10px 14px;cursor:pointer;transition:color var(--duration-fast) var(--ease)}
 .tab:hover,.tab[aria-selected=true]{color:var(--text)}
-.tab .n{font:500 1rem/1 var(--mono);color:var(--faint)}
-.pill{position:absolute;z-index:0;top:8px;left:0;height:44px;width:0;border-radius:var(--r);background:var(--raise);box-shadow:inset 0 -2px 0 var(--acc);transition:transform var(--duration-fast) var(--ease),width var(--duration-fast) var(--ease);pointer-events:none}
-.no-pill .tab[aria-selected=true]{background:var(--raise);box-shadow:inset 0 -2px 0 var(--acc)}
-.panel{padding:clamp(18px,3vw,32px)}
+.tab .n{font:500 1rem/1 var(--mono);color:var(--faint);margin-inline-start:auto}
+.tab:focus-visible{outline-offset:-2px}
+.pill{position:absolute;z-index:0;top:0;left:0;height:44px;width:0;border-radius:var(--r);background:var(--raise);transition:transform var(--duration-fast) var(--ease),width var(--duration-fast) var(--ease),height var(--duration-fast) var(--ease),opacity var(--duration-quick) var(--ease);pointer-events:none}
+.finding .pill{opacity:0}.finding .tab[aria-selected=true]:not(:hover){color:var(--mute)}
+.panel{padding:clamp(18px,2.4vw,28px)}
 .panel[hidden]{display:none}
-.skills{list-style:none;margin:0;padding:0;display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
-.skills li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;align-content:start;gap:4px}
+html.js:not(.still) .panel{animation:panel var(--duration-fast) var(--ease)}
+@keyframes panel{from{opacity:0;translate:0 6px}}
+.panel h3{font-size:1.3rem;margin:0 0 6px}
+.finding .panel{padding-bottom:0;animation:none!important}
+.skills{list-style:none;margin:0;padding:0;display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.skills li{padding:12px 0 14px;border-bottom:1px solid var(--line);display:grid;align-content:start;gap:2px}
+.skills li[hidden],.chipset li[hidden]{display:none}
 .skills code{color:var(--acc-text);font-weight:700;font-size:1rem;direction:ltr;unicode-bidi:isolate;justify-self:start}
 .skills span{color:var(--mute);font-size:1rem}
+.use{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-6px 0;padding:0 8px;margin-inline-start:-8px;justify-self:start;border:0;border-radius:var(--r);background:none;color:var(--acc-text);font:inherit;direction:ltr;cursor:pointer;transition:background-color var(--duration-quick) var(--ease)}
+.use:hover{background:var(--raise)}
+.use .t-icon{fill:none;stroke:currentColor;stroke-width:1.75}
+.use[data-state=a] .t-icon[data-icon=b],.use[data-state=b] .t-icon[data-icon=a]{opacity:0;filter:blur(var(--blur-small));transform:scale(.25)}
 .chipset{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 0;padding:0}
 .chipset li{font:500 1rem/1 var(--mono);padding:9px 11px;border:1px solid var(--line2);border-radius:var(--r);direction:ltr}
+.chipset li:has(.use){padding:0}.chipset .use{margin:0;padding:0 12px;color:var(--text)}
 .panel .note{color:var(--mute);margin:0}
-.explorer .foot{padding:16px clamp(18px,3vw,32px);border-top:1px solid var(--line);color:var(--mute);font-size:1rem;display:flex;gap:10px;align-items:center;margin:0}
-.explorer .foot .ic{color:var(--acc-text)}
-@media (max-width:760px){.skills{grid-template-columns:1fr}}
+.none{padding:clamp(18px,2.4vw,28px);margin:0;color:var(--mute)}
+.explorer .foot{padding:14px 16px;border-top:1px solid var(--line);color:var(--mute);font-size:1rem;margin:0}
+html:not(.js) .explorer .foot{display:none}
+@media (min-width:901px){
+  .explorer{display:grid;grid-template-columns:17rem minmax(0,1fr)}
+  .find,.foot{grid-column:1/-1}
+  .tabs{flex-direction:column;border-bottom:0;border-inline-end:1px solid var(--line);padding:12px;overflow:visible}
+  .tab{width:100%}
+  /* one height for every group, so the page below never jumps */
+  html.js .panels{height:37rem;overflow-y:auto;scrollbar-width:thin}
+}
+@media (max-width:760px){.skills{grid-template-columns:1fr}.find output{text-align:start}}
 
 /* what you get: one hairline grid, icons inline with their heading */
 .gets{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 0 0;border-top:1px solid var(--line)}
@@ -287,6 +358,11 @@ html[dir=rtl] .gets>div{padding:26px 0 26px 26px}
 .cmp tr.us{background:color-mix(in srgb,var(--acc) 7%,transparent)}
 .cmp tr.us th{color:var(--acc-text)}
 .cmp tr.us td{color:var(--text)}
+@media (max-width:700px){
+  .cmp{min-width:0}.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cmp tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}.cmp tbody tr:last-child{border:0}
+  .cmp th,.cmp td{display:block;padding:2px 0;border:0}.cmp tr.us{padding-inline:16px}
+}
 .src{color:var(--faint);font-size:1rem;margin:12px 0 0}
 
 /* safety */
@@ -300,13 +376,16 @@ html[dir=rtl] .gets>div{padding:26px 0 26px 26px}
 @media (max-width:560px){.safe dl{grid-template-columns:1fr}}
 
 /* ways to get it */
-.ways{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:40px}
-.way{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.way.main{grid-row:span 2;border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.ways{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;gap:20px;margin-top:40px}
+.way{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.way.kit{grid-column:2;grid-row:1/4}
+.way.main{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .way .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .way h3{font-size:1.4rem;display:flex;align-items:center;gap:10px}
 .way h3 .ic{color:var(--acc-text)}
 .time{font:500 1rem/1 var(--mono);color:var(--mute);border:1px solid var(--line2);border-radius:var(--r);padding:7px 9px;white-space:nowrap}
+.way .cmd pre{padding:14px 54px 14px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+html[lang=ar] .time{font-family:var(--sans);font-weight:600}
 .way p{margin:0;color:var(--mute)}
 .way p strong{color:var(--text)}
 /* learn-more hover: the chevron slides and its arms spread (transitions.dev 24) */
@@ -327,7 +406,7 @@ html[dir=rtl] .t-learn:hover .t-learn-chevron{transform:scaleX(-1) translateX(2p
 .more-opts summary::-webkit-details-marker{display:none}
 .more-opts ul{margin:4px 0 0;padding-inline-start:20px;color:var(--mute)}
 .more-opts li{margin:6px 0}
-@media (max-width:860px){.ways{grid-template-columns:1fr}.way.main{grid-row:auto}}
+@media (max-width:860px){.ways{grid-template-columns:minmax(0,1fr)}.way.kit{grid-column:auto;grid-row:auto}}
 
 /* faq: native details, height and blur eased (transitions.dev 21) where ::details-content exists */
 .faq .wrap{max-width:860px}
@@ -336,6 +415,7 @@ html[dir=rtl] .t-learn:hover .t-learn-chevron{transform:scaleX(-1) translateX(2p
 .faq summary,.more-opts summary{list-style:none}
 .faq summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:700;font-size:1.15rem;min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
+.faq summary{transition:color var(--duration-quick) var(--ease)}.faq summary:hover,.faq details[open]>summary{color:var(--acc-text)}.faq summary:hover .chev{color:var(--acc-text)}
 .chev{color:var(--mute);transition:transform var(--duration-fast) var(--ease)}
 details[open]>summary .chev{transform:scaleY(-1)}
 .faq details p{margin:0 0 22px;color:var(--mute);max-width:64ch}
@@ -347,7 +427,7 @@ details[open]>summary .chev{transform:scaleY(-1)}
 /* more from nader: one row per project, name | what it does | links */
 .projects{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
 .projects li{display:grid;grid-template-columns:11rem 1fr auto;gap:6px 28px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
-.projects h3{font-size:1.1rem;justify-self:start}
+.projects h3{font-size:1.1rem;justify-self:start;transition:color var(--duration-quick) var(--ease)}.projects li:hover h3{color:var(--acc-text)}
 .projects p{margin:0;color:var(--mute)}
 .lk{display:flex;gap:0 20px;flex-wrap:wrap;justify-content:flex-end}
 .lk a,.elsewhere a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--acc-text);font-weight:700;text-decoration:none}
@@ -374,7 +454,8 @@ footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--ac
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .pill,.tab,.t-icon-swap .t-icon,.t-learn-chevron,.t-learn-arm,.chev,.chip{transition:none!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .faq details::details-content,.more-opts::details-content{transition:none!important;filter:none}
 }
 .safe .wrap{display:block}
@@ -386,7 +467,7 @@ footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--ac
 /* back out in the studio */
 .final{--text:#1d1a22;--mute:#4a3208;--line2:rgba(29,26,34,.45);background:var(--studio);color:var(--text)}
 .final .wrap{grid-template-columns:auto 1fr;justify-content:center}
-.final img{width:clamp(180px,26vw,340px);height:auto}
+.final img{width:clamp(180px,26vw,340px);height:auto;transition:scale var(--duration-fast) var(--pop);transform-origin:50% 100%}.final .wrap:has(.btn-acc:hover) img{scale:1.04}
 .final .btn-line{background:var(--cream);border-color:transparent}.final .btn-line:hover{background:var(--ink);color:var(--cream)}
 .final :focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--cream);outline-offset:0}
 @media (max-width:860px){.final .wrap{grid-template-columns:1fr}}
@@ -426,7 +507,7 @@ footer{border-top:0}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="NJ-Kit"><img src="../assets/nj-kit-96.png" width="46" height="46" alt=""><span dir="ltr">NJ-Kit</span></a>
     
-    <nav aria-label="الأقسام">
+    <nav id="menu" aria-label="الأقسام">
       <ul>
         <li><a href="#does">الأعمال</a></li>
         <li><a href="#skills">المهارات</a></li>
@@ -438,9 +519,11 @@ footer{border-top:0}
     </nav>
     <div class="end">
       
-      <a class="lang" href="../" hreflang="en" lang="en"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg>English</a>
+      <a class="lang" href="../" hreflang="en" lang="en" aria-label="English"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg><span class="w">English</span><span class="s" aria-hidden="true">EN</span></a>
       <a class="btn btn-line gh" href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener">GitHub</a>
       <a class="btn btn-acc" href="#get"><span>ثبّت</span></a>
+      
+      <button class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="القائمة"><i></i><i></i></button>
     </div>
   </div>
 </header>
@@ -493,18 +576,18 @@ footer{border-top:0}
       
       <p class="lede">ينفّذ <bdi translate="no" dir="ltr">Claude Code</bdi> الأوامر ويعمل على ملفات حاسوبك، فيستطيع أكثر من كتابة الشيفرة. وهذه المهارات تعلّمه كيف.</p>
       <ul class="works">
-        <li style="--c:var(--planning)"><img src="../assets/work-0.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>التخطيط</span></h3><p>يخطّط للعمل، ويجد له المهارة المناسبة، ويكتب ملخص تسليم للجلسة التالية.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-method" rel="noopener">nj-method</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-handoff" rel="noopener">nj-handoff</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-devil" rel="noopener">nj-devil</a></div></li>
-        <li style="--c:var(--testing)"><img src="../assets/work-1.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>الاختبار</span></h3><p>يحوّل التذاكر إلى اختبارات، ويسجّل الأخطاء في <bdi translate="no" dir="ltr">Jira</bdi> مع أدلتها.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-jira" rel="noopener">nj-jira</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-jira-to-automation" rel="noopener">nj-jira-to-automation</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-automation-suite" rel="noopener">nj-automation-suite</a></div></li>
-        <li style="--c:var(--reports)"><img src="../assets/work-2.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>التقارير</span></h3><p>ملفات <bdi translate="no" dir="ltr">PDF</bdi> بنص قابل للتحديد، ورسوم بيانية، ومخططات سير عمل.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-pdf-typography" rel="noopener">nj-pdf-typography</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-chart" rel="noopener">nj-chart</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-workflow-diagram" rel="noopener">nj-workflow-diagram</a></div></li>
-        <li style="--c:var(--writing)"><img src="../assets/work-3.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>الكتابة</span></h3><p>يصوغ الرسائل، ويكتب السيناريوهات، ويدقّق العربية والإنجليزية.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-drafter" rel="noopener">nj-drafter</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-proofread" rel="noopener">nj-proofread</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-writer" rel="noopener">nj-writer</a></div></li>
-        <li style="--c:var(--code)"><img src="../assets/work-4.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>البرمجة</span></h3><p>يعيد ترتيب الشيفرة المتشابكة، ويكشف الاختبارات المزيّفة، وينقل الشيفرة إلى <bdi translate="no" dir="ltr">Rust</bdi>.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-anti-sabotage" rel="noopener">nj-anti-sabotage</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-untangle-codebase" rel="noopener">nj-untangle-codebase</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-rust" rel="noopener">nj-rust</a></div></li>
-        <li style="--c:var(--pc)"><img src="../assets/work-5.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>حاسوبك</span></h3><p>يستخدم متصفحك وفأرتك وحاسوبك الثاني، وتستأذنك بطاقة قبل أن يمسك الفأرة.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-takeover" rel="noopener">nj-takeover</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-my-browser" rel="noopener">nj-my-browser</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-employee" rel="noopener">nj-employee</a></div></li>
-        <li style="--c:var(--research)"><img src="../assets/work-6.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>البحث</span></h3><p>يجد المصادر، ويتتبّع الرقم إلى أصله، ويراجع الإضافة قبل أن تثبّتها.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-researcher" rel="noopener">nj-researcher</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-evidence" rel="noopener">nj-evidence</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-security-review" rel="noopener">nj-security-review</a></div></li>
-        <li style="--c:var(--design)"><img src="../assets/work-7.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>التصميم</span></h3><p>لوحات هوية وشاشات ومواقع، وفحص للموقع قبل نشره.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-antialgorithm" rel="noopener">nj-antialgorithm</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-brandkit" rel="noopener">nj-brandkit</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-site-audit" rel="noopener">nj-site-audit</a></div></li>
-        <li style="--c:var(--films)"><img src="../assets/work-8.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>الأفلام</span></h3><p>لوحات قصة وقوائم لقطات، وإعلانات، وألعاب تعليمية.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-director" rel="noopener">nj-director</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-multimedia" rel="noopener">nj-multimedia</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-game-anything" rel="noopener">nj-game-anything</a></div></li>
-        <li style="--c:var(--voice)"><img src="../assets/work-9.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>الصوت</span></h3><p>يفرّغ الاجتماعات، وينظّف التسجيل الصوتي، ويختار صوت الراوي.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-listen" rel="noopener">nj-listen</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-voice-clean" rel="noopener">nj-voice-clean</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-narration" rel="noopener">nj-narration</a></div></li>
-        <li style="--c:var(--social)"><img src="../assets/work-10.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span>التواصل</span></h3><p>يصوغ منشورات <bdi translate="no" dir="ltr">LinkedIn</bdi> ويفحصها قبل أن تنشرها.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-linkedin-reach" rel="noopener">nj-linkedin-reach</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-impact-copy" rel="noopener">nj-impact-copy</a></div></li>
-        <li class="all"><img src="../assets/nj-kit-logo.webp" width="720" height="720" loading="lazy" decoding="async" alt=""><h3><span>ثبّت العدّة</span></h3><p>مجانية ومفتوحة المصدر.</p><a class="btn" href="#get"><span>اختر الطريقة</span></a></li>
+        <li style="--c:var(--planning)"><div class="scene" data-i="0"><img src="../assets/work-0.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>التخطيط</span></h3><p>يخطّط للعمل، ويجد له المهارة المناسبة، ويكتب ملخص تسليم للجلسة التالية.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-method" rel="noopener">nj-method<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-handoff" rel="noopener">nj-handoff<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-devil" rel="noopener">nj-devil<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--testing)"><div class="scene" data-i="1"><img src="../assets/work-1.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>الاختبار</span></h3><p>يحوّل التذاكر إلى اختبارات، ويسجّل الأخطاء في <bdi translate="no" dir="ltr">Jira</bdi> مع أدلتها.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-jira" rel="noopener">nj-jira<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-jira-to-automation" rel="noopener">nj-jira-to-automation<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-automation-suite" rel="noopener">nj-automation-suite<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--reports)"><div class="scene" data-i="2"><img src="../assets/work-2.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>التقارير</span></h3><p>ملفات <bdi translate="no" dir="ltr">PDF</bdi> بنص قابل للتحديد، ورسوم بيانية، ومخططات سير عمل.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-pdf-typography" rel="noopener">nj-pdf-typography<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-chart" rel="noopener">nj-chart<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-workflow-diagram" rel="noopener">nj-workflow-diagram<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--writing)"><div class="scene" data-i="3"><img src="../assets/work-3.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>الكتابة</span></h3><p>يصوغ الرسائل، ويكتب السيناريوهات، ويدقّق العربية والإنجليزية.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-drafter" rel="noopener">nj-drafter<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-proofread" rel="noopener">nj-proofread<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-writer" rel="noopener">nj-writer<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--code)"><div class="scene" data-i="4"><img src="../assets/work-4.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>البرمجة</span></h3><p>يعيد ترتيب الشيفرة المتشابكة، ويكشف الاختبارات المزيّفة، وينقل الشيفرة إلى <bdi translate="no" dir="ltr">Rust</bdi>.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-anti-sabotage" rel="noopener">nj-anti-sabotage<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-untangle-codebase" rel="noopener">nj-untangle-codebase<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-rust" rel="noopener">nj-rust<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--pc)"><div class="scene" data-i="5"><img src="../assets/work-5.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>حاسوبك</span></h3><p>يستخدم متصفحك وفأرتك وحاسوبك الثاني، وتستأذنك بطاقة قبل أن يمسك الفأرة.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-takeover" rel="noopener">nj-takeover<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-my-browser" rel="noopener">nj-my-browser<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-employee" rel="noopener">nj-employee<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--research)"><div class="scene" data-i="6"><img src="../assets/work-6.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>البحث</span></h3><p>يجد المصادر، ويتتبّع الرقم إلى أصله، ويراجع الإضافة قبل أن تثبّتها.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-researcher" rel="noopener">nj-researcher<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-evidence" rel="noopener">nj-evidence<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-security-review" rel="noopener">nj-security-review<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--design)"><div class="scene" data-i="7"><img src="../assets/work-7.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>التصميم</span></h3><p>لوحات هوية وشاشات ومواقع، وفحص للموقع قبل نشره.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-antialgorithm" rel="noopener">nj-antialgorithm<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-brandkit" rel="noopener">nj-brandkit<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-site-audit" rel="noopener">nj-site-audit<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--films)"><div class="scene" data-i="8"><img src="../assets/work-8.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>الأفلام</span></h3><p>لوحات قصة وقوائم لقطات، وإعلانات، وألعاب تعليمية.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-director" rel="noopener">nj-director<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-multimedia" rel="noopener">nj-multimedia<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-game-anything" rel="noopener">nj-game-anything<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--voice)"><div class="scene" data-i="9"><img src="../assets/work-9.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>الصوت</span></h3><p>يفرّغ الاجتماعات، وينظّف التسجيل الصوتي، ويختار صوت الراوي.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-listen" rel="noopener">nj-listen<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-voice-clean" rel="noopener">nj-voice-clean<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-narration" rel="noopener">nj-narration<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li style="--c:var(--social)"><div class="scene" data-i="10"><img src="../assets/work-10.webp" width="720" height="540" loading="lazy" decoding="async" alt=""></div><h3><span>التواصل</span></h3><p>يصوغ منشورات <bdi translate="no" dir="ltr">LinkedIn</bdi> ويفحصها قبل أن تنشرها.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-linkedin-reach" rel="noopener">nj-linkedin-reach<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-impact-copy" rel="noopener">nj-impact-copy<svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></li>
+        <li class="all"><div class="scene"><img src="../assets/nj-kit-logo.webp" width="720" height="720" loading="lazy" decoding="async" alt=""></div><h3><span>ثبّت العدّة</span></h3><p>مجانية ومفتوحة المصدر.</p><a class="btn" href="#get"><span>اختر الطريقة</span></a></li>
       </ul>
     </div>
   </section>
@@ -514,6 +597,8 @@ footer{border-top:0}
       
       <h2>أنت تطلب، و<bdi translate="no" dir="ltr">Claude</bdi> يجد المهارة.</h2>
       
+      
+      <div class="asks" role="group" aria-label="جرّب طلبًا"><button type="button" aria-pressed="false">حوّل هذا التقرير إلى PDF</button><button type="button" aria-pressed="false">دقّق هذه الرسالة العربية</button><button type="button" aria-pressed="false">هل هذه الإضافة آمنة؟</button><button type="button" aria-pressed="false">نظّف هذا التسجيل الصوتي</button><button type="button" aria-pressed="false">افحص موقعي قبل نشره</button></div>
       <ol class="rail">
         <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg>اطلب</h3><p>كالمعتاد: «حوّل هذا التقرير إلى <bdi translate="no" dir="ltr">PDF</bdi>».</p></li>
         <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>يجد المهارة</h3><p>الأنسب لطلبك، أو التي تسمّيها: <bdi translate="no" dir="ltr">“use nj-pdf-typography”</bdi>.</p></li>
@@ -534,6 +619,8 @@ footer{border-top:0}
       <ul class="chipset" aria-label="New in 3.25.0"><li>nj-toolbox</li></ul>
       <div class="explorer">
         
+        <div class="find"><label for="q">ابحث عن مهارة</label><input id="q" type="search" placeholder="تدقيق، صوت، pdf" autocomplete="off" spellcheck="false"><output for="q"></output></div>
+        
         <div class="tabs" role="tablist" aria-label="مجموعات المهارات">
           <span class="pill" aria-hidden="true"></span>
           <button class="tab" role="tab" id="tab-m" aria-controls="p-m" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>المنهج والوكلاء<span class="n">16</span></button>
@@ -542,7 +629,9 @@ footer{border-top:0}
           <button class="tab" role="tab" id="tab-a" aria-controls="p-a" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg>الصوت والفيديو والرسوم المتحركة<span class="n">10</span></button>
           <button class="tab" role="tab" id="tab-b" aria-controls="p-b" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>مرفقة مع الحزمة<span class="n">24</span></button>
         </div>
+        <div class="panels">
         <div class="panel" role="tabpanel" id="p-m" aria-labelledby="tab-m">
+          <h3>المنهج والوكلاء</h3>
           <ul class="skills">
             <li><code translate="no">nj-method</code><span>المنهج الافتراضي لكل طلب: حلّل، وابحث عن مهارة، وخطّط بنقاط تحقق، ونفّذ، وراجع.</span></li>
             <li><code translate="no">nj-toolbox</code><span>سجل بكل أدوات نادر الزغول. يقترح كلود الأداة التي تناسب حاجتك، ويذكر من صنعها وما لا تفعله، ولا يثبّت شيئاً دون موافقتك.</span></li>
@@ -563,6 +652,7 @@ footer{border-top:0}
           </ul>
         </div>
         <div class="panel" role="tabpanel" id="p-q" aria-labelledby="tab-q" hidden>
+          <h3>ضمان الجودة و<bdi translate="no" dir="ltr">Jira</bdi></h3>
           <ul class="skills">
             <li><code translate="no">nj-jira</code><span>حلّل التذكرة، وسجّل الأخطاء بأدلتها، وأعد فحص الجودة، واحتفظ بسجل متابعة.</span></li>
             <li><code translate="no">nj-jira-to-automation</code><span>حوّل التذكرة إلى اختبار آلي قابل للتشغيل.</span></li>
@@ -571,9 +661,10 @@ footer{border-top:0}
           </ul>
         </div>
         <div class="panel" role="tabpanel" id="p-d" aria-labelledby="tab-d" hidden>
+          <h3>المستندات والرسوم والكتابة</h3>
           <ul class="skills">
             <li><code translate="no">nj-pdf-typography</code><span>ملفات <bdi translate="no" dir="ltr">PDF</bdi> يبقى نصها حقيقيًا: قابلًا للتحديد والبحث، ثم يُدقَّق.</span></li>
-            <li><code translate="no">nj-proofread</code><span>الهمزة، والتاء المربوطة، ورموز الاتجاه الخفية، والأرقام المختلطة، وعلامات الترقيم اللاتينية داخل النص العربي.</span></li>
+            <li><code translate="no">nj-proofread</code><span>تدقيق العربية والإنجليزية: الهمزة، والتاء المربوطة، ورموز الاتجاه الخفية، والأرقام المختلطة، وعلامات الترقيم اللاتينية داخل النص العربي.</span></li>
             <li><code translate="no">nj-workflow-diagram</code><span>مخططات سير عمل مرسومة من الأدلة ومتوافقة مع <bdi translate="no" dir="ltr">BPMN</bdi>.</span></li>
             <li><code translate="no">nj-writer</code><span>نصوص التعليق الصوتي والسيناريو، بالعربية أو الإنجليزية.</span></li>
             <li><code translate="no">nj-impact-copy</code><span>نصوص تبدأ بالأثر وتستند إلى الأرقام.</span></li>
@@ -585,6 +676,7 @@ footer{border-top:0}
           </ul>
         </div>
         <div class="panel" role="tabpanel" id="p-a" aria-labelledby="tab-a" hidden>
+          <h3>الصوت والفيديو والرسوم المتحركة</h3>
           <ul class="skills">
             <li><code translate="no">nj-listen</code><span>امنح Claude أذنين: يتحول تسجيل الاجتماع إلى من قال ماذا ومتى، محليًا ومجانًا، مع اللهجات العربية.</span></li>
             <li><code translate="no">nj-voice-clean</code><span>اضبط التعليق الصوتي على مستوى ارتفاع البث باستخدام <bdi translate="no" dir="ltr">ffmpeg</bdi> وحده.</span></li>
@@ -599,12 +691,18 @@ footer{border-top:0}
           </ul>
         </div>
         <div class="panel" role="tabpanel" id="p-b" aria-labelledby="tab-b" hidden>
+          <h3>مرفقة مع الحزمة</h3>
           
           <p class="note">البحث والتصميم والعروض، إضافة إلى مهارات تصميم وشيفرة من أطراف خارجية. منها:</p>
           <ul class="chipset">
             <li>nj-evidence</li><li>nj-knowledge-book</li><li>nj-qa-engineer</li><li>nj-roles</li><li>nj-researcher</li><li>nj-style-film</li><li>nj-multimedia</li><li>nj-motion-deck</li><li>nj-laya</li><li>nj-pinterest</li><li>nj-doc-verifier</li><li>nj-safe-delete</li><li>nj-design-recipes</li><li>nj-brandkit</li><li>nj-taste-frontend</li><li>nj-antialgorithm</li><li>nj-premium-design</li><li>nj-minimalist-ui</li><li>nj-redesign</li><li>nj-hyperframes-studio</li><li>nj-video</li><li>nj-codebase-graph</li><li>nj-untangle-codebase</li><li>nj-rust</li>
           </ul>
         </div>
+        
+        <p class="none" hidden>لا توجد مهارة بهذا الوصف. جرّب كلمة أقصر، مثل «صوت» أو «pdf».</p>
+        </div>
+        
+        <p class="foot">اضغط اسم المهارة لنسخ <bdi translate="no" dir="ltr">“use nj-…”</bdi>، ثم الصقه في <bdi translate="no" dir="ltr">Claude Code</bdi> مع طلبك.</p>
       </div>
     </div>
   </section>
@@ -706,14 +804,20 @@ NEXT     the top 3 voices go to your ear. You decide.</code></pre></div>
 /plugin install nj-kit@nj-kit</code></pre><button class="copy" type="button" data-copy="c-plugin" data-state="a" aria-label="نسخ"><span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span></button></div>
           
           <p>ثم قل <strong dir="ltr">“use nj-method”</strong>. صارت لديك 40 مهارة.</p>
-          <div class="top" style="margin-top:14px"><h3><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><span>مثبّت الحزمة</span></h3><span class="time"><span>5 دقائق</span></span></div>
+          </article>
+        <article class="way kit">
+          <div class="top"><h3><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><span>مثبّت الحزمة</span></h3><span class="time"><span>5 دقائق</span></span></div>
           
           <p>المهارات الـ64 كلها على جهاز جديد. يحتاج إلى <bdi translate="no" dir="ltr">Python 3.10+</bdi>.</p>
           <div class="cmd"><pre><code translate="no" id="c-kit">git clone https://github.com/NJ-Burrito/NJ-Kit
 cd NJ-Kit
-python nj-kit/scripts/install.py --check   <span class="c"># preview, changes nothing</span>
-python nj-kit/scripts/install.py           <span class="c"># install</span>
-python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit assets v1</span></code></pre><button class="copy" type="button" data-copy="c-kit" data-state="a" aria-label="نسخ"><span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span></button></div>
+
+<span class="c"># preview, changes nothing</span>
+python nj-kit/scripts/install.py --check
+<span class="c"># install</span>
+python nj-kit/scripts/install.py
+<span class="c"># download NJ-Kit assets v1</span>
+python nj-kit/scripts/fetch_assets.py --all</code></pre><button class="copy" type="button" data-copy="c-kit" data-state="a" aria-label="نسخ"><span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span></button></div>
           
           <p class="fine"><strong>ما الذي يغيره المثبت.</strong> يعرض قائمة 22 مهارة من مصادر خارجية، كل واحدة مثبتة على إصدار (commit) واحد ثابت، ويسألك قبل التنزيل (الخيار <code translate="no" dir="ltr">--yes</code> يتخطى السؤال). ويضيف أيضا خطافات (hooks) وسطر حالة وحدودا في البيئة إلى ملف <code translate="no" dir="ltr">~/.claude/settings.json</code> مع نسخة احتياطية، ويضيف خوادم MCP إلى <code translate="no" dir="ltr">~/.claude.json</code>، ويكتب ملف <code translate="no" dir="ltr">~/.claude/CLAUDE.md</code> محايدا فقط إذا لم يكن لديك ملف. شغل <code translate="no" dir="ltr">--check</code> أولا لترى كل شيء.</p>
           <details class="more-opts"><summary><span>أين تُثبَّت المهارات، والخيارات</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
@@ -821,35 +925,114 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
   if(html.lang==="en"&&/[?&]lang=ar\b/.test(location.search)){location.replace("ar/"+location.hash);return}
   var IO="IntersectionObserver" in window;
 
-  /* tabs + sliding pill */
-  var bar=document.querySelector(".tabs"), pill=bar&&bar.querySelector(".pill");
-  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
-  function place(t,animate){
-    if(!pill)return;
-    if(!animate){var p=pill.style.transition;pill.style.transition="none";pill.style.transform="translateX("+t.offsetLeft+"px)";pill.style.width=t.offsetWidth+"px";void pill.offsetWidth;pill.style.transition=p}
-    else{pill.style.transform="translateX("+t.offsetLeft+"px)";pill.style.width=t.offsetWidth+"px"}
-  }
-  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on});place(t,true)}
-  tabs.forEach(function(t,i){
-    t.addEventListener("click",function(){pick(t)});
-    t.addEventListener("keydown",function(e){
-      var d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!d)return;
-      if(html.dir==="rtl")d=-d;
-      var n=tabs[(i+d+tabs.length)%tabs.length]; pick(n); n.focus(); e.preventDefault();
-    });
-  });
-  function active(){return tabs.filter(function(t){return t.getAttribute("aria-selected")==="true"})[0]||tabs[0]}
-  if(pill){requestAnimationFrame(function(){place(active(),false)});addEventListener("resize",function(){place(active(),false)});if(document.fonts)document.fonts.ready.then(function(){place(active(),false)})}
-  else if(bar){bar.classList.add("no-pill")}
+  var ar=html.lang==="ar", live=document.getElementById("live");
+  function all(q,el){return [].slice.call((el||document).querySelectorAll(q))}
+  function say(t){live.textContent="";setTimeout(function(){live.textContent=t},50)}
+
+  /* the page's own nav: the current section is underlined, the small-screen menu opens and closes, and the other language opens at the same place */
+  (function(){
+    var nav=document.getElementById("menu"), btn=document.querySelector(".menu"), links=all("a",nav), other=document.querySelector(".lang"), home=other.getAttribute("href");
+    function open(on){nav.classList.toggle("open",on);btn.setAttribute("aria-expanded",on)}
+    btn.addEventListener("click",function(){open(btn.getAttribute("aria-expanded")!=="true")});
+    nav.addEventListener("click",function(e){if(e.target.closest("a"))open(false)});
+    document.addEventListener("click",function(e){if(!e.target.closest(".nav"))open(false)});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("open")){open(false);btn.focus()}});
+    if(!IO)return;
+    var spy=new IntersectionObserver(function(en){en.forEach(function(x){
+      if(!x.isIntersecting)return;
+      links.forEach(function(a){if(a.hash==="#"+x.target.id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+      other.setAttribute("href",home+(x.target.id&&x.target.id!=="top"?"#"+x.target.id:""));
+    })},{rootMargin:"-35% 0px -64% 0px"});
+    all("main>section").forEach(function(sec){spy.observe(sec)});
+  })();
 
   /* copy, with an icon swap that confirms */
-  document.querySelectorAll(".copy").forEach(function(b){
-    b.addEventListener("click",function(){
-      var txt=document.getElementById(b.dataset.copy).innerText.replace(/[ \t]+#.*$/gm,"");
-      if(!navigator.clipboard)return;
-      navigator.clipboard.writeText(txt).then(function(){b.dataset.state="b";var lv=document.getElementById("live");lv.textContent="";lv.textContent=html.lang==="ar"?"تم النسخ":"Copied";setTimeout(function(){b.dataset.state="a"},1600)},function(){});
+  function copy(b,txt){
+    function ok(){b.dataset.state="b";say(ar?"تم النسخ":"Copied");clearTimeout(b.t);b.t=setTimeout(function(){b.dataset.state="a"},1600)}
+    function old(){var t=document.createElement("textarea");t.value=txt;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();var done;try{done=document.execCommand("copy")}catch(e){done=false}t.remove();b.focus({preventScroll:true});if(done)ok();else say(ar?"تعذّر النسخ. حدّد النص وانسخه.":"Could not copy. Select the text and copy it.")}
+    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,old);else old();
+  }
+  all(".copy").forEach(function(b){b.addEventListener("click",function(){copy(b,document.getElementById(b.dataset.copy).textContent.replace(/^#.*\n|[ \t]+#.*$/gm,"").replace(/\n{2,}/g,"\n"))})});
+
+  /* skills: groups, a find box over every group, and names that copy "use nj-..." */
+  (function(){
+    var ex=document.querySelector(".explorer"), bar=ex.querySelector(".tabs"), pill=bar.querySelector(".pill"), tabs=all(".tab",bar), panels=all(".panel",ex), box=ex.querySelector(".panels");
+    var q=document.getElementById("q"), out=ex.querySelector("output"), none=ex.querySelector(".none"), wide=matchMedia("(min-width:901px)"), current=tabs[0];
+    var SWAP='<span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span>';
+    var rows=all(".skills li,.chipset li",box);
+    rows.forEach(function(li){
+      var c=li.querySelector("code"), name=(c||li).textContent.trim(), b=document.createElement("button");
+      li.k=norm(li.textContent);b.type="button";b.className="use";b.dataset.state="a";b.setAttribute("aria-label",(ar?"انسخ ":"Copy ")+"use "+name);
+      if(c){li.insertBefore(b,c);b.appendChild(c)}else{li.textContent="";b.textContent=name;li.appendChild(b)}
+      b.insertAdjacentHTML("beforeend",SWAP);b.addEventListener("click",function(){copy(b,"use "+name)});
     });
-  });
+    /* Arabic is matched without its marks, and with one form of alef, yaa and taa marbuta */
+    function norm(t){return t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}
+    function place(animate){
+      if(!animate)pill.style.transition="none";
+      pill.style.transform="translate("+current.offsetLeft+"px,"+current.offsetTop+"px)";pill.style.width=current.offsetWidth+"px";pill.style.height=current.offsetHeight+"px";
+      if(!animate){void pill.offsetWidth;pill.style.transition=""}
+    }
+    function pick(t){
+      current=t;q.value="";find();
+      tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1});
+      box.scrollTop=0;place(true);
+      if(!wide.matches)bar.scrollTo({left:t.offsetLeft-(bar.clientWidth-t.offsetWidth)/2,behavior:still?"auto":"smooth"});
+    }
+    function find(){
+      var words=norm(q.value).split(/\s+/).filter(Boolean), hits=0;
+      ex.classList.toggle("finding",!!words.length);
+      rows.forEach(function(li){var on=words.every(function(w){return li.k.indexOf(w)>=0});li.hidden=!on;hits+=on});
+      panels.forEach(function(p){p.hidden=words.length?!p.querySelector("li:not([hidden])"):p.id!==current.getAttribute("aria-controls")});
+      none.hidden=!words.length||hits>0;
+      out.textContent=words.length?(ar?"النتائج: "+hits:hits+(hits===1?" skill":" skills")):"";
+      if(words.length)box.scrollTop=0;
+    }
+    q.addEventListener("input",find);
+    q.addEventListener("keydown",function(e){if(e.key==="Escape"&&q.value){q.value="";find();e.preventDefault()}});
+    tabs.forEach(function(t,i){
+      t.addEventListener("click",function(){pick(t)});
+      t.addEventListener("keydown",function(e){
+        var d={ArrowRight:html.dir==="rtl"?-1:1,ArrowLeft:html.dir==="rtl"?1:-1,ArrowDown:1,ArrowUp:-1}[e.key], n=e.key==="Home"?0:e.key==="End"?tabs.length-1:d?(i+d+tabs.length)%tabs.length:-1;
+        if(n<0)return;pick(tabs[n]);tabs[n].focus();e.preventDefault();
+      });
+    });
+    function relayout(){bar.setAttribute("aria-orientation",wide.matches?"vertical":"horizontal");place(false)}
+    requestAnimationFrame(relayout);addEventListener("resize",relayout);if(document.fonts)document.fonts.ready.then(relayout);
+  })();
+
+  /* you ask: the four steps answer the request you pick, one after the other; a second pick starts again from there */
+  (function(){
+    var A=ar?[
+      ["nj-pdf-typography","يبني الملف بنص حقيقي قابل للتحديد، والخطوط داخله.","يفحص الخطوط والنص داخل ملف PDF الناتج."],
+      ["nj-proofread","يقرأ النحو والأسلوب واختيار الكلمات.","يمسح سكربت الحروف الفارسية والرموز المخفية والأرقام المختلطة."],
+      ["nj-security-review","يقرأ تعليماتها وخطّافاتها وسكربتاتها.","يعرض الدليل على كل خطر، والقرار لك."],
+      ["nj-voice-clean","يزيل الهدير والفحيح وحدّة حرف السين، ثم يوازن الصوت.","يقيس علوّ الصوت ويضبطه على المستوى المطلوب."],
+      ["nj-site-audit","يفتح الصفحات ويفحص الخصوصية والروابط والظهور في البحث.","يسرد ما وجده، وما يجب أن يقرّره إنسان."]
+    ]:[
+      ["nj-pdf-typography","Builds the file with real text you can select, and the fonts inside it.","Audits the fonts and text in the finished PDF."],
+      ["nj-proofread","Reads for grammar, wording and agreement.","A script scans for Persian letters, hidden characters and mixed numerals."],
+      ["nj-security-review","Reads its instructions, hooks and scripts.","Shows the evidence for each risk. You decide."],
+      ["nj-voice-clean","Takes out rumble, hiss and sharp s sounds, then evens the voice.","Measures the loudness and sets it to the target."],
+      ["nj-site-audit","Opens the pages and checks privacy, links and search.","Lists what it found, and what a person has to decide."]
+    ];
+    var asks=all(".asks button"), steps=all(".rail .step"), timers=[];
+    asks.forEach(function(b,i){b.addEventListener("click",function(){
+      timers.forEach(clearTimeout);timers=[];
+      asks.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+      var t=[b.textContent,A[i][0],A[i][1],A[i][2]];
+      steps.forEach(function(st,n){
+        var p=st.querySelector("p");st.classList.add("wait");
+        function show(){
+          if(n===1){p.textContent="";var c=document.createElement("code");c.dir="ltr";c.translate=false;c.textContent=t[1];p.appendChild(c)}
+          else p.textContent=n?t[n]:ar?"«"+t[0]+"»":"“"+t[0]+"”";
+          void st.offsetWidth;st.classList.remove("wait");
+        }
+        if(still)show();else timers.push(setTimeout(show,n*320));
+      });
+      say(t.slice(1).join(". "));
+    })});
+  })();
 
   /* the film: the headline, the name of the stop and the pressed chip follow its clock.
      Frame numbers are the film's own (30 a second); the file opens on the logo, at film frame 840 of 896 */
@@ -883,25 +1066,25 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
     new IntersectionObserver(function(en){if(stopped)return;if(en[0].isIntersecting)play();else v.pause()},{threshold:.15}).observe(v);
   })();
 
+  /* the cards: each scene plays once when you point at it, press it, or swipe to it. It starts and ends on the still picture */
   if(still||!IO)return;
-  /* heavy motion code loads only after the visitor starts moving through the page */
-  var armed=false;function arm(){if(armed)return;armed=true;["scroll","pointerdown","keydown"].forEach(function(e){removeEventListener(e,arm)});lazyGen()}
-  ["scroll","pointerdown","keydown"].forEach(function(e){addEventListener(e,arm,{passive:true})});
-
-  /* the skills explorer draws itself once (transitions.dev ui-generation), wide screens only */
-  var ex=document.querySelector(".explorer");
-  function lazyGen(){if(!ex||!matchMedia("(min-width: 900px)").matches)return;
-    var gen=null;
-    var pre=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;pre.disconnect();
-      var l=document.createElement("link");l.rel="stylesheet";l.href=R+"vendor/ui-generation.css";document.head.appendChild(l);
-      import(R+"vendor/ui-generation.js").then(function(m){gen=m.generate}).catch(function(){});
-    },{rootMargin:"900px 0px"});
-    pre.observe(ex);
-    var go=new IntersectionObserver(function(en){if(!en[0].isIntersecting||!gen)return;go.disconnect();
-      gen(ex,{mode:"skeleton",duration:1600,done:html.lang==="ar"?"المهارات جاهزة":"Skills ready",steps:html.lang==="ar"?["تخطيط","رسم البنية","كتابة الأنماط","إضافة الحركة"]:undefined});
-    },{rootMargin:"0px 0px -12% 0px"});
-    go.observe(ex);
+  var hover=matchMedia("(hover:hover)").matches;
+  function scene(sc){
+    var li=sc.parentNode, v=null, b=document.createElement("button");
+    b.type="button";b.setAttribute("aria-label",(ar?"شغّل مشهد ":"Play the scene: ")+li.querySelector("h3").textContent);
+    b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5 14 8 3.5 14.5z"/></svg>';sc.appendChild(b);
+    function play(){
+      if(!v){v=document.createElement("video");v.muted=true;v.playsInline=true;v.tabIndex=-1;v.setAttribute("aria-hidden","true");v.src=R+"assets/work-"+sc.dataset.i+".mp4";sc.insertBefore(v,b);
+        v.addEventListener("ended",function(){sc.classList.remove("on")});v.addEventListener("error",function(){sc.classList.remove("on")})}
+      else if(!v.paused&&!v.ended)return;
+      sc.classList.add("on");v.currentTime=0;v.play().catch(function(){sc.classList.remove("on")});
+    }
+    b.addEventListener("click",play);
+    if(hover)li.addEventListener("pointerenter",play);
+    return play;
   }
+  var plays=new Map();all(".scene[data-i]").forEach(function(sc){plays.set(sc,scene(sc))});
+  if(!hover){var seen=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){seen.unobserve(x.target);plays.get(x.target)()}})},{threshold:.95});plays.forEach(function(_,sc){seen.observe(sc)})}
 })();
 </script>
 </body>

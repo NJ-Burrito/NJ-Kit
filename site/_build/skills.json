@@ -143,8 +143,8 @@
    "ar": "ملفات <bdi dir=\"ltr\">PDF</bdi> يبقى نصها حقيقيًا: قابلًا للتحديد والبحث، ثم يُدقَّق."
   },
   "nj-proofread": {
-   "en": "Hamza, taa marbuta, bidi characters, mixed numerals, Latin punctuation in Arabic.",
-   "ar": "الهمزة، والتاء المربوطة، ورموز الاتجاه الخفية، والأرقام المختلطة، وعلامات الترقيم اللاتينية داخل النص العربي."
+   "en": "Proofreads Arabic and English: hamza, taa marbuta, bidi characters, mixed numerals, Latin punctuation in Arabic.",
+   "ar": "تدقيق العربية والإنجليزية: الهمزة، والتاء المربوطة، ورموز الاتجاه الخفية، والأرقام المختلطة، وعلامات الترقيم اللاتينية داخل النص العربي."
   },
   "nj-workflow-diagram": {
    "en": "Workflow figures drawn from evidence, BPMN-correct.",
