@@ -82,8 +82,8 @@ EXCLUDED_LISTED = re.compile(r'"(?:\./skills/)?(?:' + "|".join(EXCLUDED_SKILLS) 
 MAX_BYTES = 2 * 1024 * 1024
 # Reviewed on 2026-12-27: the project's own rendered film and logo, not a recording or a screenshot of a system. These exact files only.
 REVIEWED_LARGE = {"docs/assets/nj-kit.webp", *(f"site/assets/hero-{l}.{x}" for l in ("en", "ar") for x in ("mp4", "webm"))}
-# The site's own hero film, one cut per language. These four exact files only.
-OWN_VIDEO = {f"site/assets/hero-{l}.{x}" for l in ("en", "ar") for x in ("mp4", "webm")}
+# The site's own hero film, one cut per language, and eleven silent 1.6 s loops cut from it for the cards. These exact files only.
+OWN_VIDEO = {f"site/assets/hero-{l}.{x}" for l in ("en", "ar") for x in ("mp4", "webm")} | {f"site/assets/work-{i}.mp4" for i in range(11)}
 # NJ-Font (SIL OFL, its licence beside each copy) is the house face and ships with the kit and the website.
 # Exact files only; any other font file anywhere still fails.
 ALLOWED_FONTS = {"site/assets/fonts/nj-sans.woff2", "site/assets/fonts/nj-mono.woff2",
