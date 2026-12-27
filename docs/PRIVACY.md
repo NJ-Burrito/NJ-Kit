@@ -1,6 +1,6 @@
 # NJ-Kit privacy statement
 
-Last updated: 2026-10-22. Applies to NJ-Kit (the `nj-kit` plugin and its skills in https://github.com/NJ-Burrito/NJ-Kit).
+Last updated: 2026-12-27. Applies to NJ-Kit (the `nj-kit` plugin and its skills in https://github.com/NJ-Burrito/NJ-Kit).
 NJ-Kit is independent open source software (MIT). It is not affiliated with Anthropic.
 
 ## Short version
@@ -19,9 +19,10 @@ This list comes from reading the scripts in `nj-plugin/skills/`. Anything not li
 | `nj-pdf-typography` (`fetch-fonts.mjs`) | `https://fonts.googleapis.com` | A request for the open-licence font family you name. Only when you run the font fetch. |
 | `nj-jira`, `nj-wrapup`, `nj-qa-pipeline`, `nj-jira-to-automation` | Your own Jira server, at the address you give | The tickets, comments and attachments you tell the skill to file, using the user and password you supply through environment variables or a credentials file on your machine (`~/.claude/secrets/jira.json` for `nj-rank`). The skills are written not to print, log or store the password, and send it only to your Jira server. These skills are for people who run a Jira instance; do not install them if you do not. |
 | `nj-agent-ops` (`relay.py`) | None | Writes a run ledger and result files in the project folder you run it in. Nothing leaves the machine. |
+| Update notice (`nj-toolbox/scripts/nj_notice.py`) | `https://api.github.com/repos/NJ-Burrito/NJ-Kit/releases` | A plain request for the release numbers, in the background, at most once every 6 hours, when you use a skill of the plugin. No data about you, your project or the skill is sent; GitHub sees your IP address, as with any visit. |
 | All other skills | None | Instructions and local scripts only (for example proofreading, PDF checks, ffmpeg voice cleaning). |
 
-The plugin has no install hooks: nothing runs when you install it. The repository keeps no project archives or research logs. The heavy parts (the graphify package, a researcher source registry, tashkeel evidence runs) live in the release "NJ-Kit assets v1", not in the tree: `nj-kit/scripts/fetch_assets.py` downloads them when you run it, from PyPI or this repository's GitHub release, and checks a sha256 first.
+Nothing runs when you install the plugin. It has one small hook, the update notice below, which runs when one of its skills is used. The repository keeps no project archives or research logs. The heavy parts (the graphify package, a researcher source registry, tashkeel evidence runs) live in the release "NJ-Kit assets v1", not in the tree: `nj-kit/scripts/fetch_assets.py` downloads them when you run it, from PyPI or this repository's GitHub release, and checks a sha256 first.
 
 ## What stays on your machine
 
@@ -33,11 +34,11 @@ Skills are instructions your assistant follows. The text of your requests, and a
 
 ## Third parties
 
-Openverse, Google Fonts and your Jira server have their own terms and privacy policies. NJ-Kit contacts them only as shown in the table, and only when you run the matching script.
+Openverse, Google Fonts, GitHub and your Jira server have their own terms and privacy policies. NJ-Kit contacts them only as shown in the table.
 
 ## Update check
 
-NJ-Kit performs no update check. You get new versions when you run `/plugin marketplace update nj-kit` or reinstall.
+Each time you use a skill of the plugin, one line shows the installed version and says when a newer one is out. A separate background process asks GitHub for the release numbers at most every 6 hours and keeps the answer in `~/.cache/nj-kit/latest.json`. It never updates anything by itself. Turn it off by setting the environment variable `NJ_KIT_NOTICE=off`.
 
 ## Contact
 

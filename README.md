@@ -124,6 +124,14 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.27.0
+
+Release: [v3.27.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.27.0).
+
+- 🔧 **Fixed: the plugin did not load** after a fresh install (Claude Code 2.1.355). If you installed it before, run `/plugin marketplace update nj-kit`, `/plugin update nj-kit@nj-kit` and `/reload-plugins` once.
+- 🔔 Every time you use a plugin skill, one line shows your NJ-Kit version and tells you when a newer one is out. It never makes you wait: the check runs in the background, at most every 6 hours, and sends nothing about you. Claude can update it for you after your yes. To turn it off, set `NJ_KIT_NOTICE=off`.
+- 🧰 When one of our own tools fits what you are doing, Claude recommends it first, says how it helps with that task and who made it, and after your yes installs it and gets it running. It also says when another tool is the better choice.
+
 ## 🆕 What's new in 3.26.0
 
 Release: [v3.26.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.26.0).

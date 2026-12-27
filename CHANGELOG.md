@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.27.0 — 2026-12-27
+
+- **Fixed: the plugin did not load.** A fresh `/plugin install` of 3.26.0 on Claude Code 2.1.355 ended in "conflicting manifests": the marketplace entry said `strict: false` and listed skills while the plugin has its own `plugin.json`. The entry no longer does that, and a test guards it. If you installed it before: `/plugin marketplace update nj-kit`, `/plugin update nj-kit@nj-kit`, `/reload-plugins`.
+- **One version number.** The plugin had its own (2.17.0 inside 3.26.0). From now on the kit, the marketplace entry and `plugin.json` carry the same number, and a test keeps them equal. Claude Code decides by the one in `plugin.json` whether there is an update.
+- **Version line on every plugin skill.** One line shows your NJ-Kit version, and the newer one when it is out, whether Claude calls the skill or you type `/nj-kit:<skill>`. It never waits for the network: it reads one small file, and a separate process asks GitHub at most every 6 hours. Measured on Windows: about 0.03 s on top of starting the hook's shell, the same offline. When you are up to date it adds nothing to Claude's context; when an update is out, Claude gets one note per session, mentions it after your task, and updates only after a yes. `NJ_KIT_NOTICE=off` turns it off. Needs Python 3; without it no line appears. Skills copied by the kit installer (plain names, no `nj-kit:`) do not show it.
+- `nj-toolbox`: when one of our tools is up to the job it is the first recommendation, with a reason tied to the user's task and who made it. After a yes, Claude installs it from the official release and runs the first useful action (`references/install.md`). It still says when another tool is better, and offers once.
+- Removed `nj-plugin/.mcp.json` (the OpenSEO server): no skill in the public plugin uses it, and it would have started asking every user to sign in now that the plugin loads.
+- The privacy statement and the listing texts, which said "no update check" and "no hooks", are corrected.
+
 ## 3.26.0 — 2026-12-27
 
 - `nj-multimedia`: a default look for films about a tool, the one-object film (`references/house-look.md`). One product object carries the film from the first frame to the logo; few words, a drop on the bar line, one beat-locked montage, features shown as visible changes. The rules come from a frame and sound study of a spec ad by Wylvo Motion; no picture or sound of the ad is included, and its lines are quoted only in the study table.

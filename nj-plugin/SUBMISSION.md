@@ -19,7 +19,7 @@ done by you; nothing is submitted automatically. Model: the Profile-Wrap checkli
 | `.claude-plugin/plugin.json` in the submitted folder | `nj-plugin/.claude-plugin/plugin.json` |
 | Name lowercase, digits, hyphens, not reserved, no "claude-" or "anthropic-" | `nj-kit` |
 | README, `LICENSE`, `license` field | repo README, MIT in both |
-| No hooks, no MCP launchers | none in the plugin |
+| Hooks, MCP launchers | one hook (the update notice, `nj-toolbox/scripts/nj_notice.py`); no MCP launchers |
 | No credentials | none in the repo; `SECURITY.md` and CI keep it so |
 | Directory fields | `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`, `homepage`, `repository` set; no `icon` yet (add one only if the portal asks) |
 
