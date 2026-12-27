@@ -245,6 +245,14 @@ signal the report has about its own completeness.
 
 ---
 
+## The README is a page too
+
+Run `python scripts/readme_check.py README.md` (dead jump links, missing files, buried release notes). Then read the first screen as a
+stranger: what it is, who it is for, what to do. Say what the tool does for the reader, not how it checks itself. Delete any claim
+nobody measured ("in one minute", "posts people read"), and compare every count in every language with the source.
+When a story or a tagline changes, search all its homes: page, README, meta and share text, FAQ data, `llms.txt`, 404, plugin manifest,
+repository description, portfolio, profile, mirrors.
+
 ## References
 
 The Group G scripts and every reference file, with what each holds and when to open it, are listed in [references/file-map.md](references/file-map.md); read it when you need one that no step above names. Before quoting a statute, directive, WCAG criterion or RFC in a client-facing report, open [references/standards.md](references/standards.md).

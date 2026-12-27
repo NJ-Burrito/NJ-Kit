@@ -22,3 +22,6 @@ source. Each row says which stage of this skill prevents the problem.
 | 13 | The strongest beat ("ASKED FOR SINCE 2008") came from a sourced public ticket; risky lines ("one press installs it", "always recording") were caught by marketing | quality, kept | Stage 1 `claims.md`, a source per claim |
 | 14 | The accepted film's rule of one continuous stage with no cuts (0 scene cuts measured) gave it its "alive" feel | quality, kept | `craft.md` §1 |
 | 15 | The owner chose a 29 s reel as the target for every tool film (2026-12-27): one object carries it, about 77 spoken words a minute, the picture on the beat. The house habit was wall-to-wall narration with a caption strip | direction | `house-look.md`; `mm.py fit` film pace; review §B12–14 |
+| 16 | A film ended on an invented logo scene and was judged by stills only at first; the owner wanted opening and ending to join in a loop | a second render night | `web-hero.md`; nj-animation-direction rule 17 |
+| 17 | A flat logo was shown as if final; the owner wanted it made with the film's own 3D objects | a round | Build the logo from the film's scene, and say "sketch" when it is one |
+| 18 | The film sat behind a button in the preview page, and the owner saw no film | a round | The thing to be judged plays by itself, on top, muted, with a sound button |
