@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.28.0 — 2026-12-27
+
+- **New look: the box.** A small lime toolbox opens and a whole shelf of tools comes out of it, one scene for each of eleven kinds of work. The website, the README, the logo, the icons, the share cards and the 404 page are redrawn around it, in English and Arabic. The film on the website has sound, and a button for each kind of work that jumps to its scene.
+- **README and website say what the kit does, in plain words**, instead of how its checks work. The README went from 881 lines to about 430: the older release notes are here, in the changelog. The Arabic part had old numbers; it is rewritten.
+- **NJ-Font update reminder.** When NJ-Font is installed on your computer and a newer one is out, the version line says so, and Claude offers the update once per session, after your task. It reads the version from the font file itself, and asks GitHub about NJ-Font only when NJ-Font is installed.
+- The website no longer loads GSAP or the serif font.
+
 ## 3.27.0 — 2026-12-27
 
 - **Fixed: the plugin did not load.** A fresh `/plugin install` of 3.26.0 on Claude Code 2.1.355 ended in "conflicting manifests": the marketplace entry said `strict: false` and listed skills while the plugin has its own `plugin.json`. The entry no longer does that, and a test guards it. If you installed it before: `/plugin marketplace update nj-kit`, `/plugin update nj-kit@nj-kit`, `/reload-plugins`.
@@ -329,6 +336,10 @@
 - **Kit: `nj-untangle-codebase`** (caldoai/skills, MIT, licence included).
 - **README and website grouped by purpose**: `scripts/skill-table.py` writes one table per group from `site/_build/skills.json`.
 - **Cleanup:** ruff F401/F541/F841 over the Python (unused imports, empty f-strings, unused variables), one dead statement in `nj-evidence/scripts/kb.py`; all self-tests pass.
+
+## 2.4.4 — 2026-11-12
+
+- **New skill `nj-listen`:** gives Claude ears. A meeting recording (audio or video, multitrack, minutes to hours) becomes a timed, speaker-labelled transcript, locally, free and open source, with no cloud call. Built for Arabic dialects with English words mid-sentence: Whisper large-v3-turbo on the Intel iGPU through OpenVINO, sherpa-onnx speakers, names from each attendee's self-introduction. Measured on a laptop with no graphics card: 49.8 minutes of audio in 18.8 minutes.
 
 ## 2.4.3 — 2026-11-12
 

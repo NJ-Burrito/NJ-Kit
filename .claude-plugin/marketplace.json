@@ -1,6 +1,6 @@
 {
   "name": "nj-kit",
-  "description": "Claude Code skills that end in PASS or FAIL: a working method, QA and Jira, PDFs, Arabic and English, agent teams.",
+  "description": "One small kit of Claude Code skills, for eleven kinds of work, in Arabic and English.",
   "owner": {
     "name": "Nader Alzghoul (NJ-Burrito)",
     "email": "naderalzghoulbusiness@gmail.com",
@@ -10,8 +10,8 @@
     {
       "name": "nj-kit",
       "source": "./nj-plugin",
-      "description": "A working method and 40 Claude Code skills that end in a script gate printing PASS or FAIL: delegation and agent ops, session handoff, QA and Jira, PDF and Arabic-English proofreading.",
-      "version": "3.27.0",
+      "description": "40 Claude Code skills for eleven kinds of work: planning, testing, reports, writing, code, your PC, research, design, films, voice and social. In Arabic and English.",
+      "version": "3.28.0",
       "skills": [
         "./skills/nj-agent-halo",
         "./skills/nj-agent-ops",
@@ -64,7 +64,7 @@
         "claude-code",
         "skills",
         "verification",
-        "pass-fail",
+        "productivity",
         "qa",
         "playwright",
         "jira",

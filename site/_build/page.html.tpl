@@ -6,11 +6,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#dfe6e3">
+<meta name="theme-color" content="#ffca42">
 <title data-l="en">NJ-Kit: free Claude Code skills plugin by Nader Alzghoul</title>
 <title data-l="ar">NJ-Kit: مهارات وإضافة Claude Code (كلود كود) من نادر الزغول</title>
-<meta data-l="en" name="description" content="NJ-Kit by Nader Alzghoul (NJ-Burrito): a free Claude Code plugin: a working method and {N_ALL} skills, each ending in a PASS or FAIL script. MIT, Arabic and English.">
-<meta data-l="ar" name="description" content="NJ-Kit من نادر الزغول (NJ-Burrito): إضافة مجانية ومفتوحة المصدر لـ Claude Code (كلود كود) فيها منهج عمل و{N_ALL} مهارة، تنتهي كل منها بسكربت PASS أو FAIL. برخصة MIT.">
+<meta data-l="en" name="description" content="NJ-Kit by Nader Alzghoul (NJ-Burrito): {N_ALL} free skills for Claude Code and eleven kinds of work: planning, testing, reports, writing, code, research, design, films and more.">
+<meta data-l="ar" name="description" content="NJ-Kit من نادر الزغول (NJ-Burrito): إضافة مجانية ومفتوحة المصدر لـ Claude Code (كلود كود) فيها {N_ALL} مهارة لأحد عشر نوعًا من العمل: التخطيط والاختبار والتقارير والكتابة والبرمجة والبحث والتصميم والأفلام وغيرها.">
 <link rel="canonical" href="{SELF}">
 <link rel="alternate" hreflang="en" href="https://nj-burrito.github.io/NJ-Kit/">
 <link rel="alternate" hreflang="ar" href="https://nj-burrito.github.io/NJ-Kit/ar/">
@@ -20,47 +20,47 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NJ-Burrito">
 <meta property="og:url" content="{SELF}">
-<meta data-l="en" property="og:title" content="NJ-Kit: Claude Code skills that end in PASS or FAIL">
-<meta data-l="ar" property="og:title" content="NJ-Kit: مهارات Claude Code تنتهي بـ PASS أو FAIL">
-<meta data-l="en" property="og:description" content="A working method and {N_ALL} skills for Claude Code. Every skill ends in a script that prints PASS or FAIL. Free, MIT, Arabic and English.">
-<meta data-l="ar" property="og:description" content="منهج عمل و{N_ALL} مهارة لـ Claude Code. تنتهي كل مهارة بسكربت يطبع PASS أو FAIL. مجانية، برخصة MIT، بالعربية والإنجليزية.">
+<meta data-l="en" property="og:title" content="NJ-Kit: one small kit, eleven kinds of work">
+<meta data-l="ar" property="og:title" content="NJ-Kit: عدّة صغيرة لأحد عشر نوعًا من العمل">
+<meta data-l="en" property="og:description" content="{N_ALL} free skills for Claude Code, on any computer. In Arabic and English.">
+<meta data-l="ar" property="og:description" content="{N_ALL} مهارة مجانية لبرنامج Claude Code، على أي حاسوب، بالعربية والإنجليزية.">
 <meta data-l="en" property="og:image" content="https://nj-burrito.github.io/NJ-Kit/banner.png">
 <meta data-l="ar" property="og:image" content="https://nj-burrito.github.io/NJ-Kit/og-ar.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:type" content="image/png">
-<meta data-l="en" property="og:image:alt" content="NJ-Kit: Put it under water. An inner tube in a test basin, bubbles rising from one hole marked FAIL. {N_ALL} skills for Claude Code.">
-<meta data-l="ar" property="og:image:alt" content="NJ-Kit: ضعها تحت الماء. إطار داخلي في حوض فحص، وفقاعات تخرج من ثقب واحد تحته كلمة FAIL. {N_ALL} مهارة لـ Claude Code.">
+<meta data-l="en" property="og:image:alt" content="An open lime toolbox with a film reel, a red cursor and a speech bubble in it, beside the words NJ-Kit, Skills for Claude Code.">
+<meta data-l="ar" property="og:image:alt" content="صندوق أدوات ليموني مفتوح فيه بكرة فيلم ومؤشر أحمر وفقاعة كلام، وبجانبه NJ-Kit، مهارات لبرنامج Claude Code.">
 <meta data-l="en" property="og:locale" content="en_US">
 <meta data-l="en" property="og:locale:alternate" content="ar_JO">
 <meta data-l="ar" property="og:locale" content="ar_JO">
 <meta data-l="ar" property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta data-l="en" name="twitter:title" content="NJ-Kit: Claude Code skills that end in PASS or FAIL">
-<meta data-l="ar" name="twitter:title" content="NJ-Kit: مهارات Claude Code تنتهي بـ PASS أو FAIL">
-<meta data-l="en" name="twitter:description" content="A working method and {N_ALL} skills for Claude Code. Every skill ends in a script that prints PASS or FAIL. Free, MIT.">
-<meta data-l="ar" name="twitter:description" content="منهج عمل و{N_ALL} مهارة لـ Claude Code. تنتهي كل مهارة بسكربت يطبع PASS أو FAIL. مجانية، برخصة MIT.">
+<meta data-l="en" name="twitter:title" content="NJ-Kit: one small kit, eleven kinds of work">
+<meta data-l="ar" name="twitter:title" content="NJ-Kit: عدّة صغيرة لأحد عشر نوعًا من العمل">
+<meta data-l="en" name="twitter:description" content="{N_ALL} free skills for Claude Code, on any computer. In Arabic and English.">
+<meta data-l="ar" name="twitter:description" content="{N_ALL} مهارة مجانية لبرنامج Claude Code، على أي حاسوب، بالعربية والإنجليزية.">
 <meta data-l="en" name="twitter:image" content="https://nj-burrito.github.io/NJ-Kit/banner.png">
 <meta data-l="ar" name="twitter:image" content="https://nj-burrito.github.io/NJ-Kit/og-ar.png">
-<link rel="icon" href="{R}assets/icons/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="{R}assets/icons/favicon.svg" sizes="any">
+<link rel="icon" href="{R}assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="{R}assets/icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="{R}assets/icons/apple-touch-icon.png">
 <script type="application/ld+json" data-l="en">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://nj-burrito.github.io/NJ-Kit/#website","name":"NJ-Kit","url":"https://nj-burrito.github.io/NJ-Kit/","inLanguage":["en","ar"],"publisher":{"@id":"https://nj-burrito.github.io/#person"}},
 {"@type":"Person","@id":"https://nj-burrito.github.io/#person","name":"Nader Alzghoul","alternateName":["نادر الزغول","NJ-Burrito","NJ Burrito","NJBurrito","NJ"],"jobTitle":"QA Automation Engineer","address":{"@type":"PostalAddress","addressLocality":"Amman","addressCountry":"JO"},"url":"https://nj-burrito.github.io/","sameAs":["https://github.com/NJ-Burrito","https://www.linkedin.com/in/nader-alzghoul","https://nj-burrito.github.io/","https://nj-burrito.github.io/QA-Wrap/","https://nj-burrito.github.io/Business-Wrap/","https://nj-burrito.github.io/NJ-Kit/","https://nj-burrito.github.io/NJ-Whip/","https://nj-burrito.github.io/NJ-Flush/","https://nj-burrito.github.io/NJ-Sort/","https://nj-burrito.github.io/Profile-Wrap/","https://nj-burrito.github.io/NJ-Camera/","https://nj-burrito.github.io/NJ-Font/","https://nj-burrito.github.io/story-wrap/","https://github.com/NJ-Burrito/Story-Wrap"]},
-{"@type":"SoftwareApplication","@id":"https://nj-burrito.github.io/NJ-Kit/#app","name":"NJ-Kit","alternateName":["NJ Kit","nj-kit","nj_kit","NJ_Kit","NJKit","NJ-Kit Claude Code plugin","NJ-Kit Claude Code skills"],"applicationCategory":"DeveloperApplication","applicationSubCategory":"Claude Code plugin","operatingSystem":"Windows, macOS, Linux","url":"https://nj-burrito.github.io/NJ-Kit/","downloadUrl":"https://github.com/NJ-Burrito/NJ-Kit","codeRepository":"https://github.com/NJ-Burrito/NJ-Kit","sameAs":["https://github.com/NJ-Burrito/NJ-Kit"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"inLanguage":["en","ar"],"keywords":["Claude Code skills","Claude Code plugin","Agent Skills","SKILL.md","PASS or FAIL gate","Arabic"],"description":"A free, open-source Claude Code plugin: one working method and {N_ALL} skills. Every skill ends in a script gate that prints PASS or FAIL. Arabic and English first-class.","image":"https://nj-burrito.github.io/NJ-Kit/banner.png","screenshot":["https://nj-burrito.github.io/NJ-Kit/banner.png","https://nj-burrito.github.io/NJ-Kit/assets/banner.gif"],"featureList":["{N_ALL} skills for Claude Code, {N_PLUGIN} installed by the plugin","Every skill ends in a script gate that prints PASS or FAIL","Installs as a Claude Code plugin in two lines, or as plain SKILL.md folders for any agent","Arabic and English first-class, right-to-left included"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://nj-burrito.github.io/#person"}},
+{"@type":"SoftwareApplication","@id":"https://nj-burrito.github.io/NJ-Kit/#app","name":"NJ-Kit","alternateName":["NJ Kit","nj-kit","nj_kit","NJ_Kit","NJKit","NJ-Kit Claude Code plugin","NJ-Kit Claude Code skills"],"applicationCategory":"DeveloperApplication","applicationSubCategory":"Claude Code plugin","operatingSystem":"Windows, macOS, Linux","url":"https://nj-burrito.github.io/NJ-Kit/","downloadUrl":"https://github.com/NJ-Burrito/NJ-Kit","codeRepository":"https://github.com/NJ-Burrito/NJ-Kit","sameAs":["https://github.com/NJ-Burrito/NJ-Kit"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"inLanguage":["en","ar"],"keywords":["Claude Code skills","Claude Code plugin","Agent Skills","SKILL.md","PASS or FAIL gate","Arabic"],"description":"{N_ALL} free, open-source skills for Claude Code and eleven kinds of work, on any computer. In Arabic and English.","image":"https://nj-burrito.github.io/NJ-Kit/banner.png","screenshot":["https://nj-burrito.github.io/NJ-Kit/banner.png","https://nj-burrito.github.io/NJ-Kit/assets/nj-kit-logo.webp"],"featureList":["{N_ALL} skills for Claude Code, {N_PLUGIN} installed by the plugin","Every skill ends in a script gate that prints PASS or FAIL","Installs as a Claude Code plugin in two lines, or as plain SKILL.md folders for any agent","Arabic and English first-class, right-to-left included"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://nj-burrito.github.io/#person"}},
 {"@type":"FAQPage","@id":"https://nj-burrito.github.io/NJ-Kit/#faq","inLanguage":"en","mainEntity":[
-{"@type":"Question","name":"What is NJ-Kit?","acceptedAnswer":{"@type":"Answer","text":"NJ-Kit is a free, open-source Claude Code plugin: one working method and {N_ALL} skills. Every skill ends in a script gate that prints PASS or FAIL. It is MIT licensed, by Nader Alzghoul."}},
+{"@type":"Question","name":"What is NJ-Kit?","acceptedAnswer":{"@type":"Answer","text":"NJ-Kit is a free, open-source Claude Code plugin: {N_ALL} skills for eleven kinds of work, from planning a job to checking a post. It is MIT licensed, by Nader Alzghoul."}},
 {"@type":"Question","name":"What are Claude Code skills?","acceptedAnswer":{"@type":"Answer","text":"A skill is a folder with a SKILL.md file of instructions, plus any scripts it needs. Claude Code reads each skill's description and loads the skill when a task matches it."}},
-{"@type":"Question","name":"What is a gate?","acceptedAnswer":{"@type":"Answer","text":"A script at the end of a skill that checks the result and prints PASS or FAIL. On FAIL, the skill makes one fix and runs the gate again."}},
+{"@type":"Question","name":"Do I have to be a developer?","acceptedAnswer":{"@type":"Answer","text":"You need Claude Code installed. After that you ask in plain words, and most of the kit is not about code."}},
 {"@type":"Question","name":"How do I install NJ-Kit?","acceptedAnswer":{"@type":"Answer","text":"In Claude Code, run /plugin marketplace add NJ-Burrito/NJ-Kit, then /plugin install nj-kit@nj-kit. That takes about a minute and gives you {N_PLUGIN} skills. The kit installer adds the other {N_KIT}."}},
-{"@type":"Question","name":"How is NJ-Kit different from Anthropic's skills repository?","acceptedAnswer":{"@type":"Answer","text":"Anthropic's repository is its public collection of Agent Skills. NJ-Kit is an independent kit built around one working method, and every one of its skills ends in a PASS or FAIL script. You can install both."}},
+{"@type":"Question","name":"How is NJ-Kit different from Anthropic's skills repository?","acceptedAnswer":{"@type":"Answer","text":"Anthropic's repository is its public collection of Agent Skills. NJ-Kit is an independent kit for eleven kinds of work, not only code, in Arabic and English. You can install both."}},
 {"@type":"Question","name":"Does it work with agents other than Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Any agent that reads SKILL.md files can use the skill folders directly, with no installer. The plugin route is for Claude Code."}},
 {"@type":"Question","name":"Is NJ-Kit made by Anthropic?","acceptedAnswer":{"@type":"Answer","text":"No. NJ-Kit is an independent project by Nader Alzghoul, not affiliated with or endorsed by Anthropic."}},
 {"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is open source under the MIT licence."}},
 {"@type":"Question","name":"Do I need all of it?","acceptedAnswer":{"@type":"Answer","text":"No. Copy one skill folder into ~/.claude/skills/ and it works on its own."}},
-{"@type":"Question","name":"Does it work in Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes. Arabic and English are both first-class, right-to-left included, and the site has an Arabic page at https://nj-burrito.github.io/NJ-Kit/ar/."}},
+{"@type":"Question","name":"Does it work in Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can ask in Arabic, documents come out right to left, and there is a proofreader for Arabic text, and the site has an Arabic page at https://nj-burrito.github.io/NJ-Kit/ar/."}},
 {"@type":"Question","name":"Will paths work on my machine?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set the variables a skill names, like NJ_PLUGIN_ROOT, or keep the defaults."}}]}
 ]}
 </script>
@@ -68,13 +68,13 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://nj-burrito.github.io/NJ-Kit/#website","name":"NJ-Kit","url":"https://nj-burrito.github.io/NJ-Kit/","inLanguage":["en","ar"],"publisher":{"@id":"https://nj-burrito.github.io/#person"}},
 {"@type":"Person","@id":"https://nj-burrito.github.io/#person","name":"Nader Alzghoul","alternateName":["نادر الزغول","NJ-Burrito","NJ Burrito","NJBurrito","NJ"],"jobTitle":"QA Automation Engineer","address":{"@type":"PostalAddress","addressLocality":"Amman","addressCountry":"JO"},"url":"https://nj-burrito.github.io/","sameAs":["https://github.com/NJ-Burrito","https://www.linkedin.com/in/nader-alzghoul","https://nj-burrito.github.io/","https://nj-burrito.github.io/QA-Wrap/","https://nj-burrito.github.io/Business-Wrap/","https://nj-burrito.github.io/NJ-Kit/","https://nj-burrito.github.io/NJ-Whip/","https://nj-burrito.github.io/NJ-Flush/","https://nj-burrito.github.io/NJ-Sort/","https://nj-burrito.github.io/Profile-Wrap/","https://nj-burrito.github.io/NJ-Camera/","https://nj-burrito.github.io/NJ-Font/","https://nj-burrito.github.io/story-wrap/","https://github.com/NJ-Burrito/Story-Wrap"]},
-{"@type":"SoftwareApplication","@id":"https://nj-burrito.github.io/NJ-Kit/#app","name":"NJ-Kit","alternateName":["NJ Kit","nj-kit","nj_kit","NJ_Kit","NJKit","NJ-Kit Claude Code plugin","NJ-Kit Claude Code skills"],"applicationCategory":"DeveloperApplication","applicationSubCategory":"Claude Code plugin","operatingSystem":"Windows, macOS, Linux","url":"https://nj-burrito.github.io/NJ-Kit/ar/","downloadUrl":"https://github.com/NJ-Burrito/NJ-Kit","codeRepository":"https://github.com/NJ-Burrito/NJ-Kit","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"inLanguage":"ar","keywords":["مهارات Claude Code","إضافة Claude Code","مهارات الوكلاء","SKILL.md","العربية"],"description":"إضافة مجانية ومفتوحة المصدر لـ Claude Code: منهج عمل واحد و{N_ALL} مهارة، تنتهي كل منها بسكربت فحص يطبع PASS أو FAIL. العربية والإنجليزية بالمستوى نفسه.","image":"https://nj-burrito.github.io/NJ-Kit/og-ar.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://nj-burrito.github.io/#person"}},
+{"@type":"SoftwareApplication","@id":"https://nj-burrito.github.io/NJ-Kit/#app","name":"NJ-Kit","alternateName":["NJ Kit","nj-kit","nj_kit","NJ_Kit","NJKit","NJ-Kit Claude Code plugin","NJ-Kit Claude Code skills"],"applicationCategory":"DeveloperApplication","applicationSubCategory":"Claude Code plugin","operatingSystem":"Windows, macOS, Linux","url":"https://nj-burrito.github.io/NJ-Kit/ar/","downloadUrl":"https://github.com/NJ-Burrito/NJ-Kit","codeRepository":"https://github.com/NJ-Burrito/NJ-Kit","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"inLanguage":"ar","keywords":["مهارات Claude Code","إضافة Claude Code","مهارات الوكلاء","SKILL.md","العربية"],"description":"{N_ALL} مهارة مجانية ومفتوحة المصدر لبرنامج Claude Code، لأحد عشر نوعًا من العمل، على أي حاسوب، بالعربية والإنجليزية.","image":"https://nj-burrito.github.io/NJ-Kit/og-ar.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://nj-burrito.github.io/#person"}},
 {"@type":"FAQPage","@id":"https://nj-burrito.github.io/NJ-Kit/ar/#faq","inLanguage":"ar","mainEntity":[
-{"@type":"Question","name":"ما هي NJ-Kit؟","acceptedAnswer":{"@type":"Answer","text":"NJ-Kit إضافة مجانية ومفتوحة المصدر لـ Claude Code: منهج عمل واحد و{N_ALL} مهارة. تنتهي كل مهارة بسكربت فحص يطبع PASS أو FAIL. برخصة MIT، من صنع نادر الزغول."}},
+{"@type":"Question","name":"ما هي NJ-Kit؟","acceptedAnswer":{"@type":"Answer","text":"NJ-Kit إضافة مجانية ومفتوحة المصدر لـ Claude Code: {N_ALL} مهارة لأحد عشر نوعًا من العمل، من التخطيط إلى فحص المنشورات. برخصة MIT، من صنع نادر الزغول."}},
 {"@type":"Question","name":"ما هي مهارات Claude Code؟","acceptedAnswer":{"@type":"Answer","text":"المهارة مجلد فيه ملف SKILL.md يضم التعليمات، ومعه أي سكربتات يحتاجها. يقرأ Claude Code وصف كل مهارة ويحمّلها حين تطابق المهمةُ وصفَها."}},
-{"@type":"Question","name":"ما هو الفحص؟","acceptedAnswer":{"@type":"Answer","text":"سكربت في نهاية المهارة يفحص النتيجة ويطبع PASS أو FAIL. وعند FAIL تُجري المهارة إصلاحًا واحدًا ثم تعيد الفحص."}},
+{"@type":"Question","name":"هل يجب أن أكون مبرمجًا؟","acceptedAnswer":{"@type":"Answer","text":"تحتاج إلى تثبيت Claude Code، ثم تطلب بكلماتك العادية. ومعظم العدّة ليس عن البرمجة."}},
 {"@type":"Question","name":"كيف أثبّت NJ-Kit؟","acceptedAnswer":{"@type":"Answer","text":"في Claude Code نفّذ /plugin marketplace add NJ-Burrito/NJ-Kit ثم /plugin install nj-kit@nj-kit. يستغرق ذلك نحو دقيقة ويمنحك {N_PLUGIN} مهارة، ويضيف مثبّت الحزمة الـ{N_KIT} الباقية."}},
-{"@type":"Question","name":"ما الفرق بين NJ-Kit ومستودع المهارات من Anthropic؟","acceptedAnswer":{"@type":"Answer","text":"مستودع Anthropic هو مجموعتها العامة من مهارات الوكلاء. أما NJ-Kit فحزمة مستقلة مبنية حول منهج عمل واحد، وتنتهي كل مهارة فيها بسكربت يطبع PASS أو FAIL. ويمكنك تثبيت الاثنين معًا."}},
+{"@type":"Question","name":"ما الفرق بين NJ-Kit ومستودع المهارات من Anthropic؟","acceptedAnswer":{"@type":"Answer","text":"مستودع Anthropic هو مجموعتها العامة من مهارات الوكلاء. أما NJ-Kit فعدّة مستقلة لأحد عشر نوعًا من العمل، لا للبرمجة وحدها، بالعربية والإنجليزية. ويمكنك تثبيت الاثنين معًا."}},
 {"@type":"Question","name":"هل تعمل مع وكلاء غير Claude Code؟","acceptedAnswer":{"@type":"Answer","text":"يمكن لأي وكيل يقرأ ملفات SKILL.md استخدام مجلدات المهارات مباشرة بلا مثبّت. أما مسار الإضافة فهو لـ Claude Code."}},
 {"@type":"Question","name":"هل NJ-Kit من Anthropic؟","acceptedAnswer":{"@type":"Answer","text":"لا. NJ-Kit مشروع مستقل من نادر الزغول، وغير تابع لشركة Anthropic ولا معتمد منها."}},
 {"@type":"Question","name":"هل هي مجانية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، مفتوحة المصدر برخصة MIT."}},
@@ -83,35 +83,35 @@
 {"@type":"Question","name":"هل تعمل المسارات على جهازي؟","acceptedAnswer":{"@type":"Answer","text":"نعم. اضبط المتغيرات التي تذكرها المهارة، مثل NJ_PLUGIN_ROOT، أو أبقِ القيم الافتراضية."}}]}
 ]}
 </script>
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(c){c.add("js");if(!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("still")})(document.documentElement.classList)</script>
 <style>
 
-/* NJ-Kit identity: "put it under water". Pale air above the line, pool teal below it, darker with every
-   section. Lime means PASS (the patch), coral means FAIL, nothing else borrows them. NJ-Font, self-hosted. */
+/* NJ-Kit: outside the box it is the yellow studio, inside it is the purple lining. Lime, yellow and brass are
+   painted surfaces, never letters on a light ground. Every text pair measures 7:1 or more. NJ-Font, self-hosted. */
 @font-face{font-family:"NJ Sans";font-style:normal;font-weight:200 900;font-display:swap;src:url("{R}assets/fonts/nj-sans.woff2") format("woff2")}
-@font-face{font-family:"NJ Serif Display";font-style:normal;font-weight:400 700;font-display:swap;src:url("{R}assets/fonts/nj-serif-display.woff2") format("woff2")}
+@font-face{font-family:"NJ Mono";font-style:normal;font-weight:500;font-display:swap;src:url("{R}assets/fonts/nj-mono.woff2") format("woff2")}
 :root{
-  --bg:#03262b; --bg2:#032f35; --surface:#06383f; --raise:#0a464e;
-  --line:rgba(217,243,239,.14); --line2:rgba(217,243,239,.30);
-  --text:#eefaf7; --mute:#c3e0dc; --faint:#a3c8c4;
-  --acc:#c2ea4e; --acc-text:#c2ea4e; --on-acc:#0e1311; --fail:#ff9a82;
-  --glow:rgba(194,234,78,.10); --img-edge:rgba(255,255,255,.14);
-  --air:#dfe6e3; --ink:#0b2a2e;
+  --lime:#b4dc34; --lime-hi:#cdec5e; --lime-lo:#86b016; --studio:#ffca42; --cream:#fffaf0; --ink:#1d1a22; --brass:#ffd873;
+  --planning:#8fd6ff; --testing:#ff9d7a; --reports:#c7b5ff; --writing:#8fe0c4; --code:#ffd34d; --pc:#ff9fbd; --research:#a9dc6a; --design:#7fc4ff; --films:#ffae5c; --voice:#d9a8ff; --social:#7fdccf;
+  --bg:#1f0f45; --bg2:#2c1860; --surface:#2c1860; --raise:#3f1f86;
+  --line:rgba(255,250,240,.16); --line2:rgba(255,250,240,.38);
+  --text:#fffaf0; --mute:#d9cdf5; --faint:#d9cdf5;
+  --acc:#b4dc34; --acc-text:#cdec5e; --on-acc:#1d1a22;
   color-scheme:dark;
-  --r:4px;
-  --duration-quick:150ms; --duration-fast:250ms; --duration-slow:400ms; --duration-very-slow:500ms;
-  --ease-smooth-out:cubic-bezier(.22,1,.36,1); --ease:var(--ease-smooth-out);
+  --r:10px;
+  --duration-quick:150ms; --duration-fast:250ms;
+  --ease-smooth-out:cubic-bezier(.22,1,.36,1); --ease:var(--ease-smooth-out); --pop:cubic-bezier(.3,1.6,.5,1);
   --blur-small:2px; --distance-medium:12px;
-  --sans:"NJ Sans",system-ui,sans-serif; --display:"NJ Serif Display","NJ Sans",serif;
-  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --sans:"NJ Sans",system-ui,sans-serif;
+  --mono:"NJ Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
   --wrap:1200px;
   interpolate-size:allow-keywords;
 }
 /* the generation overlay (transitions.dev ui-generation) speaks in the page's own type */
 html:root:not(.x){--gen-font:var(--sans);--gen-surface:var(--bg)}
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:rgba(194,234,78,.18);scrollbar-color:var(--line2) var(--bg);caret-color:var(--acc)}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:rgba(180,220,52,.25);scrollbar-color:var(--line2) var(--bg);caret-color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--text);font:450 1.125rem/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 html[lang=ar] body{line-height:1.8}
 ::selection{background:var(--acc);color:var(--on-acc)}
 a{color:inherit;text-underline-offset:4px}
@@ -120,14 +120,14 @@ p{text-wrap:pretty}
 .ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 html[dir=rtl] .flip{transform:scaleX(-1)}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-code,.code{font-family:var(--mono);font-size:.9em}
+code,.code{font-family:var(--mono);font-size:max(1rem,.9em)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:var(--r)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:30;background:var(--acc);color:var(--on-acc);padding:10px 14px;border-radius:var(--r);font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
-h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0}
-h2{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.12}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.06}
 html[lang=ar] h2{line-height:1.35}
 .lede{color:var(--mute);max-width:60ch;margin:14px 0 0}
 section{padding:clamp(36px,5vw,60px) 0;scroll-margin-top:64px}
@@ -138,7 +138,9 @@ section{padding:clamp(36px,5vw,60px) 0;scroll-margin-top:64px}
 /* buttons: press = scale .96 (make-interfaces-feel-better) */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:10px;padding:13px 18px;border-radius:var(--r);font:700 1rem/1 var(--sans);text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition-property:transform,background-color,border-color;transition-duration:var(--duration-quick);transition-timing-function:var(--ease)}
 .btn:active{transform:scale(.96)}
-.btn-acc{background:var(--acc);color:var(--on-acc)}
+.btn-acc{background:var(--lime);color:var(--ink);font-weight:800;box-shadow:inset 0 3px var(--lime-hi),inset 0 -5px var(--lime-lo),0 5px 0 rgba(29,26,34,.9);transition-property:translate,box-shadow}
+.btn-acc:hover{translate:0 -2px;box-shadow:inset 0 3px var(--lime-hi),inset 0 -5px var(--lime-lo),0 7px 0 rgba(29,26,34,.9)}
+.btn-acc:active{transform:none;translate:0 5px;box-shadow:inset 0 3px var(--lime-hi),inset 0 -5px var(--lime-lo),0 0 0 var(--ink)}
 .btn-acc .ic{transition:transform var(--duration-fast) var(--ease)}
 .btn-acc:hover .ic{transform:translateY(2px)}
 .btn-line{border-color:var(--line2);color:var(--text);background:transparent}
@@ -147,91 +149,99 @@ section{padding:clamp(36px,5vw,60px) 0;scroll-margin-top:64px}
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
-.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;font-weight:700;font-size:1.125rem}
-.mark{width:26px;height:26px;border-radius:var(--r);background:var(--acc);color:var(--on-acc);display:grid;place-items:center}
-.mark .ic{width:17px;height:17px;stroke-width:3}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;font-weight:900;font-size:1.5rem;letter-spacing:-.02em}
+.brand{white-space:nowrap}.brand img{width:46px;height:46px}
+@media (max-width:560px){.nav .wrap{gap:12px}.nav .end{gap:8px}.lang .ic{display:none}.brand{font-size:1.3rem}}
 .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
-.nav ul a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-decoration:none;color:var(--mute);font-size:.95rem;transition:color var(--duration-quick) var(--ease)}
+.nav ul a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-decoration:none;color:var(--mute);font-size:1rem;transition:color var(--duration-quick) var(--ease)}
 .nav ul a:hover{color:var(--text)}
 .nav .end{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
-.lang{display:inline-flex;align-items:center;min-height:44px;min-width:44px;gap:8px;border:1px solid var(--line2);color:var(--text);border-radius:var(--r);padding:9px 12px;font:700 .9rem/1 var(--sans);text-decoration:none}
+.lang{display:inline-flex;align-items:center;min-height:44px;min-width:44px;gap:8px;border:1px solid var(--line2);color:var(--text);border-radius:var(--r);padding:9px 12px;font:700 1rem/1 var(--sans);text-decoration:none}
 .lang:hover{border-color:var(--text)}
-.nav .btn{padding:10px 14px;font-size:.92rem}
-@media (max-width:900px){.nav ul{display:none}}
-@media (max-width:420px){.nav .gh{display:none}}
+.nav .btn{padding:10px 14px;font-size:1rem}
+@media (max-width:1060px){.nav ul{display:none}}
+@media (max-width:560px){.nav .gh{display:none}}
 
-/* above the water: nav, headline and the closing call share one pale air */
-.nav,.hero{--text:#0b2a2e;--mute:#274c51;--faint:#3d5f63;--line:rgba(11,42,46,.14);--line2:rgba(11,42,46,.34);--acc-text:#3c5a00;--fail:#a9341f;color:var(--text)}
-.nav{background:rgba(223,230,227,.94)}
-.nav :focus-visible,.hero :focus-visible{outline-color:var(--ink)}
-.btn-acc{background:var(--text);color:var(--bg)}
+/* the yellow studio: nav, film and the first two lines */
+.nav,.hero{--text:#1d1a22;--mute:#4a3208;--faint:#4a3208;--line:rgba(29,26,34,.2);--line2:rgba(29,26,34,.45);--acc-text:#1d1a22;color:var(--text)}
+.nav{background:var(--studio);backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+.nav ul a{font-weight:700}.nav ul a:hover{box-shadow:inset 0 -3px var(--ink)}
+.nav :focus-visible,.hero :focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--cream);outline-offset:0}
+.hero{background:var(--studio);padding:0;position:relative}
+/* the film: 2 to 1, wordless on the left third, where the page writes the headline on the film's own clock */
+.film{margin:0;position:relative;aspect-ratio:2/1;container-type:inline-size;overflow:hidden;direction:ltr;background:#f6b445 url("{R}assets/hero-poster-{LANG}.webp") center/cover}
+html:not(.js) .film,html.still .film{background-image:url("{R}assets/hero-still-{LANG}.webp")}
+html.still .film video{display:none}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block}
+.say{position:absolute;left:5%;top:21%;width:25.5%;z-index:1;color:#241606}
+html[lang=ar] .say{direction:rtl;top:19%}
+html.js:not(.still) .say{opacity:0}
+.say h1{font-size:4.55cqw;line-height:.98;letter-spacing:-.025em;text-wrap:initial}
+html[lang=ar] .say h1{font-size:4.1cqw;line-height:1.22}
+.say .stop b{display:block;font-weight:900;font-size:3.2cqw;line-height:1.05;letter-spacing:-.015em;margin-top:2.2cqw}
+.say .stop span{display:block;font-weight:600;font-size:max(1rem,1.65cqw);line-height:1.35;margin-top:.6cqw}
+html[lang=ar] .say .stop b{line-height:1.3;letter-spacing:0;margin-top:1.3cqw}html[lang=ar] .say .stop span{line-height:1.6}
+.ctl{position:absolute;z-index:3;right:14px;bottom:14px;display:flex;gap:8px}
+.ctl button{width:44px;height:44px;border-radius:var(--r);border:0;background:rgba(29,26,34,.86);color:var(--cream);display:grid;place-items:center;cursor:pointer}
+.ctl button[hidden]{display:none}
+.ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stops{list-style:none;margin:0;padding:12px clamp(14px,2vw,28px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:var(--ink)}
+.stops li{flex:1 0 auto}
+.stops button{width:100%;min-height:44px;padding:0 14px;border:0;border-radius:var(--r);background:#35303f;color:var(--cream);font:700 1rem/1 var(--sans);cursor:pointer;white-space:nowrap;transition:background-color var(--duration-quick) var(--ease)}
+.stops button:hover{background:#4c455a}
+.stops button[aria-pressed=true]{background:var(--c);color:var(--ink)}
+.hero .stops button:focus-visible{outline-color:var(--cream);box-shadow:none;outline-offset:-3px}
+html:not(.js) .stops,html.still .stops{display:none}
+.start{padding-block:clamp(28px,4vw,52px)}
+.start .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);align-items:center}
+.start .wrap>div{min-width:0}
+.start .big{margin:0;font-weight:900;font-size:clamp(1.6rem,2.7vw,2.3rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+html[lang=ar] .start .big{letter-spacing:0;line-height:1.4}
+.start .sub{margin:12px 0 0;font-weight:550;max-width:52ch}
+.start .lbl{display:block;font-weight:800;margin:0 0 8px}
+.start .cmd{background:var(--ink);border:0}.start .cmd pre{color:var(--lime-hi)}
+.start .copy{background:#35303f;color:var(--cream);border-color:transparent}.start .copy:hover{border-color:var(--cream);color:var(--cream)}
+.start .small{display:flex;gap:4px 24px;flex-wrap:wrap;margin:10px 0 0}
+.start .small a{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+@media (max-width:860px){.start .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  /* phone: the film fills a taller frame and the words come under it */
+  .hero{display:flex;flex-direction:column}
+  .film{aspect-ratio:auto;overflow:visible;background:none;container-type:normal}
+  html:not(.js) .film,html.still .film{background-image:none}
+  .film .pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:#f6b445 url("{R}assets/hero-still-{LANG}.webp") 100% 50%/cover}
+  .film video{transition:object-position .5s var(--ease)}
+  .film.logo video{object-position:62% 50%}
+  .say,html[lang=ar] .say,html.js:not(.still) .say{position:static;width:auto;opacity:1!important;padding:20px 20px 4px}
+  html[lang=ar] .say{direction:rtl}
+  .say h1,html[lang=ar] .say h1{font-size:clamp(2.3rem,11vw,3.4rem)}
+  .say .stop{min-height:5.6rem}
+  .say .stop b{font-size:1.6rem;margin-top:12px}.say .stop span{font-size:1.125rem;margin-top:2px}
+}
+@media (max-width:480px){.start .cmd pre,.way .cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 
-.hero{background:var(--air);padding:22px 0 0;position:relative}
-.air{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,3vw,48px);align-items:end;position:relative;z-index:2}
-.air>div{min-width:0}
-.hero h1{font-weight:900;letter-spacing:-.025em}
-.hero h1 .big{display:block;font-size:clamp(2.6rem,4.3vw,3.9rem);line-height:1.05}
-html[lang=ar] .hero h1{letter-spacing:0}
-html[lang=ar] .hero h1 .big{line-height:1.3}
-.hero h1 .kw{display:block;font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:700;line-height:1.45;letter-spacing:0;margin-top:4px;color:var(--mute)}
-.hero h1 em{font-style:normal;color:var(--text)}
-.hero .start{margin:0;max-width:none}
-.hero .start .lbl{font-size:.85rem;margin-bottom:4px;color:var(--mute)}
-.hero .cmd{background:#fff;border-color:var(--line2)}
-.hero .cmd pre{padding:10px 56px 10px 14px;font-size:.84rem;line-height:1.6}
-.hero .copy{top:8px;background:#fff}
-.hero .small{display:flex;gap:4px 24px;flex-wrap:wrap;margin:0;font-size:.95rem}
-.hero .small a{display:inline-flex;align-items:center;min-height:40px;font-weight:700}
-
-/* the basin: a wordless film, with the ring, the check, FAIL and PASS drawn by the page */
-.tank{margin:8px 0 0;position:relative;overflow:hidden;height:clamp(340px,calc(100vh - 226px),43vw);width:100%;background:#0b6772;container-type:inline-size}
-.tank::before{content:"";position:absolute;inset:0 0 auto;height:9%;background:linear-gradient(var(--air),transparent);z-index:1;pointer-events:none}
-.tank::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#07464e);z-index:1;pointer-events:none}
-.stage{position:absolute;left:0;bottom:-6.4vw;width:100%;aspect-ratio:16/9;direction:ltr}
-.stage video,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-html[dir=rtl] .stage video{transform:scaleX(-1)}
-.stage svg{pointer-events:none}
-.mk{position:absolute;left:29.5%;top:71%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%)}
-html[dir=rtl] .mk{left:70.5%}
-.mk svg{position:absolute;inset:0}
-.say{position:absolute;left:12.5%;bottom:28px;transform:translateX(-50%);z-index:2;margin:0;text-align:center;text-shadow:0 2px 14px rgba(2,26,30,.95);color:#fff;width:22%}
-html[dir=rtl] .say{left:87.5%}
-.say b{display:block;font-weight:900;font-size:7cqw;line-height:1}
-.say span{display:block;font-weight:700;font-size:max(.95rem,1.5cqw);line-height:1.4;margin-top:6px;text-wrap:balance}
-.say::before{content:"";position:absolute;inset:-18% -22%;z-index:-1;background:radial-gradient(closest-side,rgba(2,30,35,.82),rgba(2,30,35,.6) 60%,transparent)}
-.say.fail b{color:#ff9a82}.say.pass b{color:#c2ea4e}
-.say.pass,.mk .tick{opacity:0}
-.mk .tick{transform:translateY(7%)}
-.pause{position:absolute;z-index:3;inset-inline-end:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(3,38,43,.72);color:#fff;display:grid;place-items:center;cursor:pointer}
-.pause[hidden]{display:none}
-.pause svg{width:16px;height:16px;fill:currentColor}
-
-/* the basin floor under the film: the two lines */
-.floor .lede{margin:26px 0 0;color:var(--text)}
-.floor{--text:#eefaf7;--mute:#c3e0dc;--faint:#a3c8c4;--line2:rgba(217,243,239,.30);--acc-text:#c2ea4e;color:var(--text);background:#07464e;padding:8px 0 40px;position:relative;z-index:2}
-.floor .wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px 48px;align-items:center}
-.floor :focus-visible{outline-color:var(--acc)}
-.start{min-width:0}
-.start .lbl{display:block;font-weight:700;margin:0 0 8px}
-.start .after{color:var(--mute);font-size:.95rem;margin:10px 0 0}
-.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--mute);font-size:1rem}
-.facts li{display:flex;align-items:center;gap:8px}
-.facts .ic{width:1.05em;height:1.05em;color:var(--acc-text)}
-@media (max-width:860px){
-  /* phone and tablet: headline, the two lines, then the basin with the verdict under the ring */
-  .hero{padding-top:12px}
-  .air{grid-template-columns:minmax(0,1fr);gap:10px}
-  .floor .wrap{grid-template-columns:minmax(0,1fr)}
-  .tank{--sw:150vw;height:calc(var(--sw) * .43 + 96px);background:#07464e}
-  .stage{left:50%;bottom:auto;top:calc(var(--sw) * -.068);width:var(--sw);transform:translateX(-52%)}html[dir=rtl] .stage{transform:translateX(-48%)}
-  .say,html[dir=rtl] .say{left:50%;bottom:6px;width:94%}.say b{font-size:12cqw}.say span{margin-top:2px}.pause{bottom:auto;top:10px}}
-@media (max-width:480px){.tank{--sw:175vw}.hero h1 .big{font-size:2.35rem}.hero h1 .kw{font-size:1rem}.hero .cmd pre{font-size:.68rem;padding-right:50px;padding-left:10px}}
+/* eleven kinds of work, each in the colour it has in the film */
+.works{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.works li{background:var(--c);color:var(--ink);border-radius:var(--r);overflow:hidden;padding-bottom:16px;display:flex;flex-direction:column}
+.works img{width:100%;height:auto;transition:scale 320ms var(--pop);transform-origin:50% 100%}
+.works li:hover img{scale:1.04}
+.works h3{position:relative;background:var(--c);padding:14px 18px 0;font-size:1.65rem;line-height:1.1}
+html[lang=ar] .works h3{line-height:1.4}
+.works p{margin:0;padding:6px 18px 10px;font-weight:600;line-height:1.45}
+.works .names{margin-top:auto;padding:0 12px;display:flex;flex-wrap:wrap}
+.works .names a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font:500 1rem/1 var(--mono);direction:ltr;overflow-wrap:anywhere}
+.works :focus-visible{outline-color:var(--ink);outline-offset:-2px}
+.works .all{--c:var(--lime);padding:22px 18px;gap:14px;justify-content:space-between}
+.works .all img{width:58%;margin:auto}.works .all h3{padding:0}.works .all p{padding:0}
+.works .all .btn{background:var(--ink);color:var(--cream)}
+@media (max-width:900px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.works{grid-template-columns:minmax(0,1fr)}}
 
 /* command box + copy (icon swap: transitions.dev 09) */
 .cmd{position:relative;direction:ltr;text-align:left;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r)}
-.cmd pre{margin:0;padding:16px 60px 16px 16px;overflow-x:auto;font:400 .92rem/1.7 var(--mono);color:var(--text)}
+.cmd pre{margin:0;padding:16px 60px 16px 16px;overflow-x:auto;font:400 1rem/1.7 var(--mono);color:var(--text)}
 .cmd .c{color:var(--faint)}
-@media (max-width:420px){.cmd pre{font-size:.8rem;padding-right:54px}}
+
 .copy{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);border:1px solid var(--line2);background:var(--surface);color:var(--mute);cursor:pointer;transition-property:color,border-color,background-color,transform;transition-duration:var(--duration-quick);transition-timing-function:var(--ease)}
 .copy:hover{color:var(--text);border-color:var(--text)}
 .copy:active{transform:scale(.96)}
@@ -240,52 +250,33 @@ html[dir=rtl] .say{left:87.5%}
 .t-icon-swap .t-icon{grid-area:1/1;width:17px;height:17px;transition:opacity var(--duration-fast) ease-in-out,filter var(--duration-fast) ease-in-out,transform var(--duration-fast) ease-in-out}
 .copy[data-state=a] .t-icon[data-icon=b],.copy[data-state=b] .t-icon[data-icon=a]{opacity:0;filter:blur(var(--blur-small));transform:scale(.25)}
 
-/* how it works: the gate run (the page's one authored motion moment) */
-#how .def{max-width:64ch;margin:14px 0 0}
-.run{margin:clamp(28px,4vw,44px) 0 0;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg2);overflow:hidden}
-.run .bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--mute);font-size:.9rem}
-.run .bar b{color:var(--text);white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:14px 16px;border-bottom:1px solid var(--line)}
-.chip{font-weight:700;font-size:.92rem;padding:7px 11px;border-radius:var(--r);border:1px solid var(--line2);color:var(--text);transition-property:background-color,border-color,color,opacity;transition-duration:var(--duration-fast);transition-timing-function:var(--ease)}
-.chip.g{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-.run[data-run=armed] .chip:not(.lit){color:var(--faint);border-color:var(--line);background:transparent}
-.log{list-style:none;margin:0;padding:12px 16px 16px;font:400 .95rem/1.5 var(--mono);direction:ltr;text-align:left}
-html[lang=ar] .log{font-family:var(--sans);direction:rtl;text-align:right}
-.ln{display:grid;grid-template-columns:5.5em 1fr auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
-.ln:last-child{border-bottom:0}
-.ln .who{color:var(--faint)}
-.ln .res{font:700 .85rem/1 var(--display);letter-spacing:.06em;padding:6px 9px;border-radius:var(--r);direction:ltr}
-.ln.is-fail .res{color:var(--fail);border:1px solid color-mix(in srgb,var(--fail) 55%,transparent)}
-.ln.is-pass .res{color:var(--on-acc);background:var(--acc);display:inline-flex;align-items:center;gap:6px}
-.check{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.run figcaption{padding:10px 16px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
-@media (max-width:560px){.ln{grid-template-columns:1fr auto}.ln .who{grid-column:1/-1;font-size:.85rem;margin-bottom:-6px}}
-.rail{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 32px;margin:clamp(28px,4vw,40px) 0 0;padding:0;list-style:none}
-.step{border-top:1px solid var(--line2);padding-top:18px}
-.step:last-child{border-top-color:var(--acc)}
+/* how it works */
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 32px;margin:clamp(28px,4vw,40px) 0 0;padding:0;list-style:none}
+.step{border-top:3px solid var(--brass);padding-top:18px}
 .step h3{font-size:1.3rem;display:flex;align-items:center;gap:10px}
 .step h3 .ic{color:var(--acc-text)}
 .step p{color:var(--mute);margin:6px 0 0}
-@media (max-width:760px){.rail{grid-template-columns:1fr}}
+@media (max-width:960px){.rail{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.rail{grid-template-columns:1fr}}
 
 /* skills explorer, tabs with a sliding pill (transitions.dev 16) */
 .explorer{margin-top:40px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
 .tabs{position:relative;display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
-.tab{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;min-height:44px;gap:9px;background:transparent;border:0;border-radius:var(--r);color:var(--mute);font:700 .95rem/1 var(--sans);padding:12px 14px;cursor:pointer;transition:color var(--duration-fast) var(--ease)}
+.tab{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;min-height:44px;gap:9px;background:transparent;border:0;border-radius:var(--r);color:var(--mute);font:700 1rem/1 var(--sans);padding:12px 14px;cursor:pointer;transition:color var(--duration-fast) var(--ease)}
 .tab:hover,.tab[aria-selected=true]{color:var(--text)}
-.tab .n{font:400 .8rem/1 var(--mono);color:var(--faint)}
+.tab .n{font:500 1rem/1 var(--mono);color:var(--faint)}
 .pill{position:absolute;z-index:0;top:8px;left:0;height:44px;width:0;border-radius:var(--r);background:var(--raise);box-shadow:inset 0 -2px 0 var(--acc);transition:transform var(--duration-fast) var(--ease),width var(--duration-fast) var(--ease);pointer-events:none}
 .no-pill .tab[aria-selected=true]{background:var(--raise);box-shadow:inset 0 -2px 0 var(--acc)}
 .panel{padding:clamp(18px,3vw,32px)}
 .panel[hidden]{display:none}
 .skills{list-style:none;margin:0;padding:0;display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
 .skills li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;align-content:start;gap:4px}
-.skills code{color:var(--acc-text);font-weight:700;font-size:.95rem;direction:ltr;unicode-bidi:isolate;justify-self:start}
-.skills span{color:var(--mute);font-size:.98rem}
+.skills code{color:var(--acc-text);font-weight:700;font-size:1rem;direction:ltr;unicode-bidi:isolate;justify-self:start}
+.skills span{color:var(--mute);font-size:1rem}
 .chipset{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 0;padding:0}
-.chipset li{font:400 .9rem/1 var(--mono);padding:9px 11px;border:1px solid var(--line2);border-radius:var(--r);direction:ltr}
+.chipset li{font:500 1rem/1 var(--mono);padding:9px 11px;border:1px solid var(--line2);border-radius:var(--r);direction:ltr}
 .panel .note{color:var(--mute);margin:0}
-.explorer .foot{padding:16px clamp(18px,3vw,32px);border-top:1px solid var(--line);color:var(--mute);font-size:.95rem;display:flex;gap:10px;align-items:center;margin:0}
+.explorer .foot{padding:16px clamp(18px,3vw,32px);border-top:1px solid var(--line);color:var(--mute);font-size:1rem;display:flex;gap:10px;align-items:center;margin:0}
 .explorer .foot .ic{color:var(--acc-text)}
 @media (max-width:760px){.skills{grid-template-columns:1fr}}
 
@@ -298,7 +289,6 @@ html[dir=rtl] .gets>div{padding:26px 0 26px 26px}
 .gets dt{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;line-height:1.3}
 .gets dt .ic{color:var(--acc-text)}
 .gets dd{margin:8px 0 0;color:var(--mute)}
-.gets .big{font:700 1rem/1 var(--display);letter-spacing:.06em;color:var(--on-acc);background:var(--acc);padding:5px 8px;border-radius:var(--r)}
 @media (max-width:900px){.gets{grid-template-columns:1fr 1fr}.gets>div{border-inline-end:0!important;padding-inline:0!important}.gets>div:nth-child(odd){border-inline-end:1px solid var(--line)!important;padding-inline-end:24px!important}.gets>div:nth-child(even){padding-inline-start:24px!important}}
 @media (max-width:600px){.gets{grid-template-columns:1fr}.gets>div{border-inline-end:0!important;padding-inline:0!important}}
 
@@ -306,7 +296,7 @@ html[dir=rtl] .gets>div{padding:26px 0 26px 26px}
 .tw{overflow-x:auto;margin-top:36px;border-block:1px solid var(--line)}
 .cmp{width:100%;border-collapse:collapse;min-width:640px;font-size:1rem}
 .cmp th,.cmp td{padding:16px 18px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
-.cmp thead th{color:var(--faint);font-weight:700;font-size:.9rem;background:var(--bg2)}
+.cmp thead th{color:var(--faint);font-weight:700;font-size:1rem;background:var(--bg2)}
 .cmp tbody tr:last-child td,.cmp tbody tr:last-child th{border-bottom:0}
 .cmp tbody th{font-weight:700;white-space:nowrap}
 .cmp tbody th a{text-decoration:none}
@@ -315,7 +305,7 @@ html[dir=rtl] .gets>div{padding:26px 0 26px 26px}
 .cmp tr.us{background:color-mix(in srgb,var(--acc) 7%,transparent)}
 .cmp tr.us th{color:var(--acc-text)}
 .cmp tr.us td{color:var(--text)}
-.src{color:var(--faint);font-size:.9rem;margin:12px 0 0}
+.src{color:var(--faint);font-size:1rem;margin:12px 0 0}
 
 /* safety */
 .safe .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
@@ -323,7 +313,7 @@ html[dir=rtl] .gets>div{padding:26px 0 26px 26px}
 .safe dt{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem}
 .safe dt .ic{color:var(--acc-text)}
 .safe dd{margin:8px 0 0;color:var(--mute)}
-.safe .aside{margin-top:24px;color:var(--mute);font-size:.95rem;border-top:1px solid var(--line);padding-top:14px}
+.safe .aside{margin-top:24px;color:var(--mute);font-size:1rem;border-top:1px solid var(--line);padding-top:14px}
 @media (max-width:860px){.safe .wrap{grid-template-columns:1fr}}
 @media (max-width:560px){.safe dl{grid-template-columns:1fr}}
 
@@ -334,7 +324,7 @@ html[dir=rtl] .gets>div{padding:26px 0 26px 26px}
 .way .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .way h3{font-size:1.4rem;display:flex;align-items:center;gap:10px}
 .way h3 .ic{color:var(--acc-text)}
-.time{font:400 .85rem/1 var(--mono);color:var(--mute);border:1px solid var(--line2);border-radius:var(--r);padding:7px 9px;white-space:nowrap}
+.time{font:500 1rem/1 var(--mono);color:var(--mute);border:1px solid var(--line2);border-radius:var(--r);padding:7px 9px;white-space:nowrap}
 .way p{margin:0;color:var(--mute)}
 .way p strong{color:var(--text)}
 /* learn-more hover: the chevron slides and its arms spread (transitions.dev 24) */
@@ -386,15 +376,12 @@ html[dir=rtl] .lk a:hover .ic{transform:scaleX(-1) translate(2px,-2px)}
 .elsewhere{margin:18px 0 0;color:var(--mute);display:flex;flex-wrap:wrap;gap:0 22px;align-items:center}
 @media (max-width:860px){.projects li{grid-template-columns:1fr}.lk{justify-content:flex-start}}
 
-/* final: the banner film closes the page, still poster first */
+/* final */
 .final .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
 .final .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.shot{margin:0}
-.shot img{width:100%;height:auto;border-radius:var(--r);background:var(--surface);outline:1px solid var(--img-edge);outline-offset:-1px}
-.shot figcaption{margin-top:10px;color:var(--mute);font-size:.95rem;line-height:1.5}
 @media (max-width:860px){.final .wrap{grid-template-columns:1fr}}
 
-footer{padding:40px 0 56px;border-top:1px solid rgba(217,243,239,.14);color:var(--mute);font-size:.95rem}
+footer{padding:40px 0 56px;border-top:1px solid rgba(217,243,239,.14);color:var(--mute);font-size:1rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
 footer p{margin:0}
 footer .wrap{flex-direction:column}
@@ -408,89 +395,38 @@ footer .sig{inline-size:min(100%,13rem);color:var(--text);--nj-sig-glow:var(--ac
   .pill,.tab,.t-icon-swap .t-icon,.t-learn-chevron,.t-learn-arm,.chev,.chip{transition:none!important}
   .faq details::details-content,.more-opts::details-content{transition:none!important;filter:none}
 }
-/* depth: the tiled basin shows through at the top, still deep water by the questions */
-.depths{background:linear-gradient(rgba(4,46,52,.74),rgba(3,36,42,.86) 30%,rgba(3,34,39,.93) 70%,#021d21),#03262b url("{R}assets/deep.webp") top center/max(1280px,100%) repeat-y}
-#how{padding-top:clamp(28px,4vw,48px)}
-#get,#questions,#more{background:#021d21}
-#more{padding-bottom:clamp(48px,6vw,80px)}
-/* how: the hole, the patch, and six depth marks on the basin wall */
-.look{display:grid;grid-template-columns:minmax(200px,.62fr) 1fr 1fr;gap:16px;margin-top:28px}
-.look figure{margin:0;display:flex;flex-direction:column}
-.close>div{position:relative;border-radius:14px;overflow:hidden;line-height:0}
-.close img{width:100%;height:auto}
-.close .hole{position:absolute;left:49%;top:69%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid #ff9a82;border-radius:50%}
-.close span{position:absolute;left:50.6%;top:74.7%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%)}
-.close figcaption{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:10px;font-weight:700;font-size:1.1rem}
-.close figcaption b{font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:1.1}
-.fail figcaption b{color:var(--fail)}.pass figcaption b{color:var(--acc)}
-.wall{border-radius:14px;background:linear-gradient(rgba(3,38,43,.35),rgba(2,24,28,.82)),url("{R}assets/wall.webp") center/cover;display:flex;padding:14px 0}
-.depth{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;width:100%;gap:6px}
-.depth li{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.05rem;padding:6px 12px 6px 0;text-shadow:0 1px 8px rgba(2,24,28,.95)}
-html[dir=rtl] .depth li{padding:6px 0 6px 12px}
-.depth li::before{content:"";width:34px;height:3px;background:#eefaf7;flex:none}
-.depth li.g{color:var(--acc)}.depth li.g::before{background:var(--acc);width:52px}
-@media (max-width:760px){.look{grid-template-columns:1fr 1fr;gap:10px}.wall{grid-column:1/-1;padding:8px 0}.depth{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}.depth li{font-size:.92rem;padding:4px 10px;gap:6px}html[dir=rtl] .depth li{padding:4px 10px}.depth li::before,.depth li.g::before{width:12px}}
-/* every skill row carries a small patch: it turns lime under the pointer */
-.skills li{position:relative;padding-inline-start:28px}
-.skills li::before{content:"";position:absolute;inset-inline-start:0;top:19px;width:14px;height:14px;border-radius:4px;border:1px solid var(--line2);transition:background-color var(--duration-quick) var(--ease)}
-.skills li:hover::before{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 33.5l9.5 9.5L46.5 21' fill='none' stroke='%230e1311' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;border-color:var(--acc)}
-/* safety: four rubber patches on one stretch of the tube */
 .safe .wrap{display:block}
-.safe dl{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:center;padding:clamp(56px,7vw,92px) clamp(16px,2.4vw,32px);border-radius:24px;background:#7a1f1c url("{R}assets/rubber.webp") center/cover}
-.safe dl>div{background:var(--acc);color:#0e1311;border-radius:22px;padding:18px;box-shadow:0 0 0 5px rgba(194,234,78,.35),0 10px 22px rgba(20,2,2,.45);transform:rotate(-1.6deg);align-self:stretch}
-.safe dl>div:nth-child(even){transform:rotate(1.4deg)}
-.safe dt .ic{color:#0e1311}
-.safe dd{color:#10261c}
-.safe dd code{font-size:.85em;overflow-wrap:anywhere}
+.safe dl{margin-top:28px;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.safe dl>div{background:var(--surface);border-radius:var(--r);padding:22px}
+.safe dd code{font-size:.9em;overflow-wrap:anywhere}
 @media (max-width:900px){.safe dl{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.safe dl{grid-template-columns:1fr;padding:40px 16px}}
-/* try it: two words that look alike, one of them is a picture */
-.try{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
-.try figure{margin:0;border:1px solid var(--line2);border-radius:14px;background:var(--bg2);display:grid;grid-template-rows:1fr auto;overflow:hidden}
-.try canvas,.try .word{width:100%;height:auto;align-self:center;justify-self:center}
-.try canvas{image-rendering:pixelated;aspect-ratio:12/5;cursor:text;touch-action:pan-y}
-.try .word{margin:0;text-align:center;font-weight:900;font-size:clamp(5rem,13vw,10rem);line-height:1.25;cursor:text;-webkit-user-select:all;user-select:all;width:auto}
-.try figcaption{display:flex;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);min-height:64px;color:var(--mute)}
-.try figcaption b{font-weight:900;font-size:1.6rem;min-width:3.2em;color:var(--faint)}
-html[lang=ar] .try .word{line-height:1.7}
-.try [data-r=fail] b{color:var(--fail)}.try [data-r=pass] b{color:var(--acc)}
-.try [data-r=pass]{color:var(--text)}
-.try-go{margin-top:18px}
-@media (max-width:700px){.try{grid-template-columns:1fr}}
-/* back up through the surface: the clean plate, the ring above the water */
-.final{--text:#eefaf7;--mute:#d6ebe7;--line2:rgba(255,255,255,.55);--bg:#0b2a2e;position:relative;padding:0;color:#eefaf7;background:#06454c}
-.final>img{display:block;width:100%;height:clamp(360px,56.25vw,760px);object-fit:cover;object-position:50% 0}
-.final>.wrap{display:block;max-width:none;position:absolute;inset:auto 0 0;padding-bottom:clamp(24px,4vw,48px);padding-top:80px;text-align:center;background:linear-gradient(transparent,rgba(2,30,35,.82) 45%)}
-.final .ctas{justify-content:center}
-.final .btn-acc{color:#0b2a2e}
-.final .btn-line{background:rgba(3,38,43,.6)}
-.final .in8{margin:14px 0 0;color:var(--mute);font-size:.95rem}
-.final :focus-visible{outline-color:#c2ea4e}
-.final::before{content:"";position:absolute;inset:-1px 0 auto;height:28px;background:#021d21;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V14C200 26 160 2 120 14S40 26 0 14Z'/%3E%3C/svg%3E") 0 0/240px 28px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V14C200 26 160 2 120 14S40 26 0 14Z'/%3E%3C/svg%3E") 0 0/240px 28px repeat-x}
-footer{background:#021d21}
+@media (max-width:560px){.safe dl{grid-template-columns:1fr}}
+/* back out in the studio */
+.final{--text:#1d1a22;--mute:#4a3208;--line2:rgba(29,26,34,.45);background:var(--studio);color:var(--text)}
+.final .wrap{grid-template-columns:auto 1fr;justify-content:center}
+.final img{width:clamp(180px,26vw,340px);height:auto}
+.final .btn-line{background:var(--cream);border-color:transparent}.final .btn-line:hover{background:var(--ink);color:var(--cream)}
+.final :focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--cream);outline-offset:0}
+@media (max-width:860px){.final .wrap{grid-template-columns:1fr}}
+footer{border-top:0}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <!--ICONS: Lucide icons, ISC licence (lucide.dev)-->
-<symbol id="i-scan-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="1" /><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></symbol>
 <symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
 <symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol>
-<symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></symbol>
 <symbol id="i-circle-check-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335" /><path d="m9 11 3 3L22 4" /></symbol>
-<symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
 <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5" /><path d="M15 8V2" /><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /><path d="M9 8V2" /></symbol>
 <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol>
 <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
 <symbol id="i-folder-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" /><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" /><path d="M3 5a2 2 0 0 0 2 2h3" /><path d="M3 3v13a2 2 0 0 0 2 2h3" /></symbol>
-<symbol id="i-monitor-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v4" /><path d="m14.305 7.53.923-.382" /><path d="m15.228 4.852-.923-.383" /><path d="m16.852 3.228-.383-.924" /><path d="m16.852 8.772-.383.923" /><path d="m19.148 3.228.383-.924" /><path d="m19.53 9.696-.382-.924" /><path d="m20.772 4.852.924-.383" /><path d="m20.772 7.148.924.383" /><path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7" /><path d="M8 21h8" /><circle cx="18" cy="6" r="3" /></symbol>
 <symbol id="i-key-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
 <symbol id="i-trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
 <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
-<symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
 <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
 <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
 <symbol id="i-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
@@ -506,10 +442,10 @@ footer{background:#021d21}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="NJ-Kit"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span dir="ltr">NJ-Kit</span></a>
+    <a class="brand" href="#top" aria-label="NJ-Kit"><img src="{R}assets/nj-kit-96.png" width="46" height="46" alt=""><span dir="ltr">NJ-Kit</span></a>
     <nav aria-label="Sections" data-l="en">
       <ul>
-        <li><a href="#how">How it works</a></li>
+        <li><a href="#does">What it does</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#narration">NJ-Narration</a></li>
         <li><a href="#compare">Compare</a></li>
@@ -519,7 +455,7 @@ footer{background:#021d21}
     </nav>
     <nav aria-label="الأقسام" data-l="ar">
       <ul>
-        <li><a href="#how">طريقة العمل</a></li>
+        <li><a href="#does">الأعمال</a></li>
         <li><a href="#skills">المهارات</a></li>
         <li><a href="#narration"><bdi dir="ltr">NJ-Narration</bdi></a></li>
         <li><a href="#compare">مقارنة</a></li>
@@ -531,143 +467,91 @@ footer{background:#021d21}
       <a class="lang" data-l="en" href="ar/" hreflang="ar" lang="ar"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg>العربية</a>
       <a class="lang" data-l="ar" href="../" hreflang="en" lang="en"><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg>English</a>
       <a class="btn btn-line gh" href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener">GitHub</a>
+      <a class="btn btn-acc" href="#get"><span data-l="en">Install</span><span data-l="ar">ثبّت</span></a>
     </div>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap air">
-      <div>
-        <h1 data-l="en"><span class="big">Put it under water.</span> <span class="kw"><span class="sr">NJ-Kit: </span>Claude Code skills that end in <em>PASS or&nbsp;FAIL.</em></span></h1>
-        <h1 data-l="ar"><span class="big">ضعها تحت الماء.</span> <span class="kw"><span class="sr"><bdi dir="ltr">NJ-Kit</bdi>: </span>مهارات لـ <bdi dir="ltr">Claude Code</bdi> تنتهي كلٌّ منها بـ <em><bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi></em>.</span></h1>
+    <figure class="film">
+      <div class="pic">
+        <video muted loop playsinline preload="none" width="1600" height="800" aria-hidden="true" tabindex="-1">
+          <source src="{R}assets/hero-{LANG}.webm" type="video/webm"><source src="{R}assets/hero-{LANG}.mp4" type="video/mp4">
+        </video>
+        <div class="ctl" data-l="en"><button type="button" class="snd" hidden aria-label="Turn the sound on" data-on="Turn the sound off"></button><button type="button" class="pause" hidden aria-label="Pause the film" data-on="Play the film"></button></div>
+        <div class="ctl" data-l="ar"><button type="button" class="snd" hidden aria-label="شغّل الصوت" data-on="أوقف الصوت"></button><button type="button" class="pause" hidden aria-label="أوقف الفيلم" data-on="شغّل الفيلم"></button></div>
       </div>
-        <div class="start">
-          <span class="lbl" data-l="en">Start: paste into Claude Code</span>
-          <span class="lbl" data-l="ar">ابدأ: الصق في <bdi dir="ltr">Claude Code</bdi></span>
+      <div class="say">
+        <h1 data-l="en">All of this came&nbsp;out of&nbsp;that.<span class="sr"> NJ-Kit: skills for Claude Code.</span></h1>
+        <h1 data-l="ar">كل هذا خرج من&nbsp;هذا الصندوق.<span class="sr"> <bdi dir="ltr">NJ-Kit</bdi>: مهارات لبرنامج <bdi dir="ltr">Claude Code</bdi>.</span></h1>
+        <p class="stop" aria-hidden="true" data-l="en" style="margin:0"><b>One small kit</b><span>Eleven kinds of work, on any computer.</span></p>
+        <p class="stop" aria-hidden="true" data-l="ar" style="margin:0"><b>عدّة صغيرة</b><span>أحد عشر نوعًا من العمل، على أي حاسوب.</span></p>
+      </div>
+      <figcaption class="sr" data-l="en">A small lime toolbox opens and a whole shelf of tools comes out of it. It visits eleven kinds of work, one scene each, then opens into the NJ-Kit logo.</figcaption>
+      <figcaption class="sr" data-l="ar">صندوق أدوات ليموني صغير يُفتح فتخرج منه أدوات تملأ رفوفًا كاملة، ثم يزور أحد عشر نوعًا من العمل، لكل منها مشهد، وينفتح في النهاية على شعار <bdi dir="ltr">NJ-Kit</bdi>.</figcaption>
+    </figure>
+    <ul class="stops" data-l="en" aria-label="Jump to a kind of work in the film"><li style="--c:var(--planning)"><button type="button" aria-pressed="false" data-i="1"><span data-l="en">Planning</span><span data-l="ar">التخطيط</span></button></li><li style="--c:var(--testing)"><button type="button" aria-pressed="false" data-i="2"><span data-l="en">Testing</span><span data-l="ar">الاختبار</span></button></li><li style="--c:var(--reports)"><button type="button" aria-pressed="false" data-i="3"><span data-l="en">Reports</span><span data-l="ar">التقارير</span></button></li><li style="--c:var(--writing)"><button type="button" aria-pressed="false" data-i="4"><span data-l="en">Writing</span><span data-l="ar">الكتابة</span></button></li><li style="--c:var(--code)"><button type="button" aria-pressed="false" data-i="5"><span data-l="en">Code</span><span data-l="ar">البرمجة</span></button></li><li style="--c:var(--pc)"><button type="button" aria-pressed="false" data-i="6"><span data-l="en">Your PC</span><span data-l="ar">حاسوبك</span></button></li><li style="--c:var(--research)"><button type="button" aria-pressed="false" data-i="7"><span data-l="en">Research</span><span data-l="ar">البحث</span></button></li><li style="--c:var(--design)"><button type="button" aria-pressed="false" data-i="8"><span data-l="en">Design</span><span data-l="ar">التصميم</span></button></li><li style="--c:var(--films)"><button type="button" aria-pressed="false" data-i="9"><span data-l="en">Films</span><span data-l="ar">الأفلام</span></button></li><li style="--c:var(--voice)"><button type="button" aria-pressed="false" data-i="10"><span data-l="en">Voice</span><span data-l="ar">الصوت</span></button></li><li style="--c:var(--social)"><button type="button" aria-pressed="false" data-i="11"><span data-l="en">Social</span><span data-l="ar">التواصل</span></button></li></ul>
+    <ul class="stops" data-l="ar" aria-label="انتقل إلى نوع من العمل في الفيلم"><li style="--c:var(--planning)"><button type="button" aria-pressed="false" data-i="1"><span data-l="en">Planning</span><span data-l="ar">التخطيط</span></button></li><li style="--c:var(--testing)"><button type="button" aria-pressed="false" data-i="2"><span data-l="en">Testing</span><span data-l="ar">الاختبار</span></button></li><li style="--c:var(--reports)"><button type="button" aria-pressed="false" data-i="3"><span data-l="en">Reports</span><span data-l="ar">التقارير</span></button></li><li style="--c:var(--writing)"><button type="button" aria-pressed="false" data-i="4"><span data-l="en">Writing</span><span data-l="ar">الكتابة</span></button></li><li style="--c:var(--code)"><button type="button" aria-pressed="false" data-i="5"><span data-l="en">Code</span><span data-l="ar">البرمجة</span></button></li><li style="--c:var(--pc)"><button type="button" aria-pressed="false" data-i="6"><span data-l="en">Your PC</span><span data-l="ar">حاسوبك</span></button></li><li style="--c:var(--research)"><button type="button" aria-pressed="false" data-i="7"><span data-l="en">Research</span><span data-l="ar">البحث</span></button></li><li style="--c:var(--design)"><button type="button" aria-pressed="false" data-i="8"><span data-l="en">Design</span><span data-l="ar">التصميم</span></button></li><li style="--c:var(--films)"><button type="button" aria-pressed="false" data-i="9"><span data-l="en">Films</span><span data-l="ar">الأفلام</span></button></li><li style="--c:var(--voice)"><button type="button" aria-pressed="false" data-i="10"><span data-l="en">Voice</span><span data-l="ar">الصوت</span></button></li><li style="--c:var(--social)"><button type="button" aria-pressed="false" data-i="11"><span data-l="en">Social</span><span data-l="ar">التواصل</span></button></li></ul>
+    <div class="start">
+      <div class="wrap">
+        <div>
+          <p class="big" data-l="en">One small kit. Eleven kinds of work. On any computer.</p>
+          <p class="big" data-l="ar">عدّة صغيرة، لأحد عشر نوعًا من العمل، على أي حاسوب.</p>
+          <p class="sub" data-l="en">{N_ALL} free skills for Claude Code. Ask in plain words, or name the skill you want.</p>
+          <p class="sub" data-l="ar">{N_ALL} مهارة مجانية لبرنامج <bdi dir="ltr">Claude Code</bdi>. اطلب بكلماتك، أو سمِّ المهارة التي تريدها.</p>
+        </div>
+        <div>
+          <span class="lbl" data-l="en">Paste these two lines into Claude Code</span>
+          <span class="lbl" data-l="ar">الصق هذين السطرين في <bdi dir="ltr">Claude Code</bdi></span>
           <div class="cmd"><pre><code id="c-hero">/plugin marketplace add NJ-Burrito/NJ-Kit
 /plugin install nj-kit@nj-kit</code></pre><button class="copy" type="button" data-copy="c-hero" data-state="a" aria-label="Copy" data-l="en"><span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span></button><button class="copy" type="button" data-copy="c-hero" data-state="a" aria-label="نسخ" data-l="ar"><span class="t-icon-swap" aria-hidden="true"><svg class="t-icon" data-icon="a"><use href="#i-copy"/></svg><svg class="t-icon" data-icon="b"><use href="#i-check"/></svg></span></button></div>
           <p class="small"><a href="#get"><span data-l="en">All install options</span><span data-l="ar">كل طرق التثبيت</span></a>
           <a href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener"><span data-l="en">Source on GitHub</span><span data-l="ar">الشيفرة على <bdi dir="ltr">GitHub</bdi></span></a></p>
         </div>
-    </div>
-    <figure class="tank">
-      <div class="stage">
-        <video muted playsinline preload="none" width="1280" height="720" poster="{R}assets/hero-poster.webp" aria-hidden="true" tabindex="-1">
-          <source src="{R}assets/hero.webm" type="video/webm"><source src="{R}assets/hero.mp4" type="video/mp4">
-        </video>
-        <span class="mk" aria-hidden="true"><svg class="ring-f" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#ff8a70" stroke-width="4"/></svg><svg class="tick" viewBox="0 0 64 64"><path d="M18 33.5l9.5 9.5L46.5 21" fill="none" stroke="#0e1311" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 13) scale(.6)"/></svg></span>
-      </div>
-      <p class="say fail" aria-hidden="true"><b>FAIL</b><span data-l="en">A FAIL names the file, the line, the rule.</span><span data-l="ar">يُسمّي الملف والسطر والقاعدة.</span></p>
-      <p class="say pass" aria-hidden="true"><b>PASS</b><span data-l="en">One fix, run again.</span><span data-l="ar">إصلاح واحد، ثم فحص من جديد.</span></p>
-      <button class="pause" type="button" hidden aria-label="Pause the film" data-play="Play the film" data-l="en"></button>
-      <button class="pause" type="button" hidden aria-label="أوقف الفيلم" data-play="شغّل الفيلم" data-l="ar"></button>
-      <figcaption class="sr" data-l="en">A bicycle inner tube is pushed under water in a test basin. Bubbles rise from one hole: FAIL. It is patched, goes under again, the water is still: PASS.</figcaption>
-      <figcaption class="sr" data-l="ar">إطار داخلي يُغمر في حوض فحص. تخرج الفقاعات من ثقب واحد: <bdi dir="ltr">FAIL</bdi>. يُرقَّع ويُغمر من جديد فيسكن الماء: <bdi dir="ltr">PASS</bdi>.</figcaption>
-    </figure>
-    <div class="floor">
-      <div class="wrap">
-        <div>
-        <p class="lede" data-l="en">NJ-Kit is a free working method and {N_ALL} skills for Claude Code. Every skill ends in a script that checks the result, so “done” means a check ran.</p>
-        <p class="lede" data-l="ar"><bdi dir="ltr">NJ-Kit</bdi> منهج عمل مجاني و{N_ALL} مهارة لـ <bdi dir="ltr">Claude Code</bdi>. تنتهي كل مهارة بسكربت يفحص النتيجة، فتعني «تم» أن فحصًا جرى فعلًا.</p>
-          <p class="after" data-l="en">{N_PLUGIN} skills in about a minute. The kit installer adds the other {N_KIT}.</p>
-          <p class="after" data-l="ar">{N_PLUGIN} مهارة في نحو دقيقة، ويضيف مثبّت الحزمة الـ{N_KIT} الباقية.</p>
-        </div>
-        <div>
-        <ul class="facts" data-l="en">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Free, MIT licence</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Arabic and English</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Any agent that reads <code>SKILL.md</code></li>
-        </ul>
-        <ul class="facts" data-l="ar">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>مجانية برخصة <bdi dir="ltr">MIT</bdi></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>العربية والإنجليزية</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>أي وكيل يقرأ <code dir="ltr">SKILL.md</code></li>
-        </ul>
-        </div>
       </div>
     </div>
   </section>
 
-  <div class="depths">
+  <section id="does">
+    <div class="wrap">
+      <h2 data-l="en">What comes out of the box</h2>
+      <h2 data-l="ar">ماذا يخرج من الصندوق؟</h2>
+      <p class="lede" data-l="en">Claude Code runs commands and works on the files on your computer, so it can do more than write code. These skills teach it how.</p>
+      <p class="lede" data-l="ar">ينفّذ <bdi dir="ltr">Claude Code</bdi> الأوامر ويعمل على ملفات حاسوبك، فيستطيع أكثر من كتابة الشيفرة. وهذه المهارات تعلّمه كيف.</p>
+      <ul class="works">
+        <li style="--c:var(--planning)"><img src="{R}assets/work-0.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Planning</span><span data-l="ar">التخطيط</span></h3><p data-l="en">Plans the job, finds the skill for it, and writes a handoff for the next session.</p><p data-l="ar">يخطّط للعمل، ويجد له المهارة المناسبة، ويكتب ملخص تسليم للجلسة التالية.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-method" rel="noopener">nj-method</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-handoff" rel="noopener">nj-handoff</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-devil" rel="noopener">nj-devil</a></div></li>
+        <li style="--c:var(--testing)"><img src="{R}assets/work-1.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Testing</span><span data-l="ar">الاختبار</span></h3><p data-l="en">Turns tickets into Playwright tests, and files Jira bugs with evidence.</p><p data-l="ar">يحوّل التذاكر إلى اختبارات، ويسجّل الأخطاء في <bdi dir="ltr">Jira</bdi> مع أدلتها.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-jira" rel="noopener">nj-jira</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-jira-to-automation" rel="noopener">nj-jira-to-automation</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-automation-suite" rel="noopener">nj-automation-suite</a></div></li>
+        <li style="--c:var(--reports)"><img src="{R}assets/work-2.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Reports</span><span data-l="ar">التقارير</span></h3><p data-l="en">PDFs with text you can select, charts and workflow diagrams.</p><p data-l="ar">ملفات <bdi dir="ltr">PDF</bdi> بنص قابل للتحديد، ورسوم بيانية، ومخططات سير عمل.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-pdf-typography" rel="noopener">nj-pdf-typography</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-chart" rel="noopener">nj-chart</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-workflow-diagram" rel="noopener">nj-workflow-diagram</a></div></li>
+        <li style="--c:var(--writing)"><img src="{R}assets/work-3.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Writing</span><span data-l="ar">الكتابة</span></h3><p data-l="en">Drafts emails, writes scripts, proofreads Arabic and English.</p><p data-l="ar">يصوغ الرسائل، ويكتب السيناريوهات، ويدقّق العربية والإنجليزية.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-drafter" rel="noopener">nj-drafter</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-proofread" rel="noopener">nj-proofread</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-writer" rel="noopener">nj-writer</a></div></li>
+        <li style="--c:var(--code)"><img src="{R}assets/work-4.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Code</span><span data-l="ar">البرمجة</span></h3><p data-l="en">Restructures a messy codebase, catches faked or weakened tests, ports code to Rust.</p><p data-l="ar">يعيد ترتيب الشيفرة المتشابكة، ويكشف الاختبارات المزيّفة، وينقل الشيفرة إلى <bdi dir="ltr">Rust</bdi>.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-anti-sabotage" rel="noopener">nj-anti-sabotage</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-untangle-codebase" rel="noopener">nj-untangle-codebase</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-rust" rel="noopener">nj-rust</a></div></li>
+        <li style="--c:var(--pc)"><img src="{R}assets/work-5.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Your PC</span><span data-l="ar">حاسوبك</span></h3><p data-l="en">Uses your own browser, mouse and second PC. A card asks before it takes the mouse.</p><p data-l="ar">يستخدم متصفحك وفأرتك وحاسوبك الثاني، وتستأذنك بطاقة قبل أن يمسك الفأرة.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-takeover" rel="noopener">nj-takeover</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-my-browser" rel="noopener">nj-my-browser</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-employee" rel="noopener">nj-employee</a></div></li>
+        <li style="--c:var(--research)"><img src="{R}assets/work-6.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Research</span><span data-l="ar">البحث</span></h3><p data-l="en">Finds sources, traces a number to where it came from, reviews a plugin before you install it.</p><p data-l="ar">يجد المصادر، ويتتبّع الرقم إلى أصله، ويراجع الإضافة قبل أن تثبّتها.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-researcher" rel="noopener">nj-researcher</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-evidence" rel="noopener">nj-evidence</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-security-review" rel="noopener">nj-security-review</a></div></li>
+        <li style="--c:var(--design)"><img src="{R}assets/work-7.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Design</span><span data-l="ar">التصميم</span></h3><p data-l="en">Brand boards, screens and websites, and a check of a site before it ships.</p><p data-l="ar">لوحات هوية وشاشات ومواقع، وفحص للموقع قبل نشره.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-antialgorithm" rel="noopener">nj-antialgorithm</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-brandkit" rel="noopener">nj-brandkit</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-site-audit" rel="noopener">nj-site-audit</a></div></li>
+        <li style="--c:var(--films)"><img src="{R}assets/work-8.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Films</span><span data-l="ar">الأفلام</span></h3><p data-l="en">Storyboards and shot lists, commercials, and learning games.</p><p data-l="ar">لوحات قصة وقوائم لقطات، وإعلانات، وألعاب تعليمية.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-director" rel="noopener">nj-director</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-kit/bundled/nj-multimedia" rel="noopener">nj-multimedia</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-game-anything" rel="noopener">nj-game-anything</a></div></li>
+        <li style="--c:var(--voice)"><img src="{R}assets/work-9.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Voice</span><span data-l="ar">الصوت</span></h3><p data-l="en">Transcribes meetings, cleans a voice recording, casts a narrator.</p><p data-l="ar">يفرّغ الاجتماعات، وينظّف التسجيل الصوتي، ويختار صوت الراوي.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-listen" rel="noopener">nj-listen</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-voice-clean" rel="noopener">nj-voice-clean</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-narration" rel="noopener">nj-narration</a></div></li>
+        <li style="--c:var(--social)"><img src="{R}assets/work-10.webp" width="530" height="380" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Social</span><span data-l="ar">التواصل</span></h3><p data-l="en">Drafts and checks LinkedIn posts before you publish.</p><p data-l="ar">يصوغ منشورات <bdi dir="ltr">LinkedIn</bdi> ويفحصها قبل أن تنشرها.</p><div class="names"><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-linkedin-reach" rel="noopener">nj-linkedin-reach</a><a href="https://github.com/NJ-Burrito/NJ-Kit/tree/main/nj-plugin/skills/nj-impact-copy" rel="noopener">nj-impact-copy</a></div></li>
+        <li class="all"><img src="{R}assets/nj-kit-logo.webp" width="720" height="720" loading="lazy" decoding="async" alt=""><h3><span data-l="en">Install the kit</span><span data-l="ar">ثبّت العدّة</span></h3><p data-l="en">Free and open source.</p><p data-l="ar">مجانية ومفتوحة المصدر.</p><a class="btn" href="#get"><span data-l="en">Pick a way</span><span data-l="ar">اختر الطريقة</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section id="how">
     <div class="wrap">
-      <h2 data-l="en">How it works: six steps, then a gate.</h2>
-      <h2 data-l="ar">كيف تعمل: ست خطوات، ثم فحص.</h2>
-      <p class="lede def" data-l="en">Each skill ends in a script that prints PASS or FAIL. On FAIL, it makes one fix and runs the gate again.</p>
-      <p class="lede def" data-l="ar">تنتهي كل مهارة بسكربت يطبع <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>. وعند <bdi dir="ltr">FAIL</bdi> تُجري إصلاحًا واحدًا ثم تعيد الفحص.</p>
-      <div class="look">
-        <div class="wall">
-          <ol class="depth" data-l="en"><li>analyse</li><li>find the skill</li><li>plan</li><li>execute</li><li class=g>gate</li><li>review</li></ol>
-          <ol class="depth" data-l="ar"><li>حلّل</li><li>ابحث عن المهارة</li><li>خطّط</li><li>نفّذ</li><li class=g>افحص</li><li>راجع</li></ol>
-        </div>
-        <figure class="close fail">
-          <div><img src="{R}assets/close-fail.webp" width="640" height="645" loading="lazy" decoding="async" data-l="en" alt="Close-up: bubbles rising from one hole in the inner tube, ringed in coral"><img src="{R}assets/close-fail.webp" width="640" height="645" loading="lazy" decoding="async" data-l="ar" alt="لقطة قريبة: فقاعات تخرج من ثقب واحد في الإطار الداخلي، تحيط به حلقة مرجانية"><i class="hole" aria-hidden="true"></i></div>
-          <figcaption data-l="en"><b dir="ltr">FAIL</b> one fix, run again</figcaption>
-          <figcaption data-l="ar"><b dir="ltr">FAIL</b> إصلاح واحد، ثم فحص من جديد</figcaption>
-        </figure>
-        <figure class="close pass">
-          <div><img src="{R}assets/close-pass.webp" width="640" height="645" loading="lazy" decoding="async" data-l="en" alt="Close-up: the same spot under a lime patch with a check mark, no bubbles"><img src="{R}assets/close-pass.webp" width="640" height="645" loading="lazy" decoding="async" data-l="ar" alt="لقطة قريبة: الموضع نفسه تحت رقعة ليمونية عليها علامة صح، بلا فقاعات"><span aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 33.5l9.5 9.5L46.5 21" fill="none" stroke="#0e1311" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <figcaption><b dir="ltr">PASS</b></figcaption>
-        </figure>
-      </div>
-      <figure class="run" data-run="static">
-        <div class="bar"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg><b>nj-method</b><span data-l="en">one request, start to finish</span><span data-l="ar">طلب واحد من أوله إلى آخره</span></div>
-        <ol class="chips" data-l="en"><li class="chip">analyse</li><li class="chip">find the skill</li><li class="chip">plan</li><li class="chip">execute</li><li class="chip g">gate</li><li class="chip">review</li></ol>
-        <ol class="chips" data-l="ar"><li class="chip">حلّل</li><li class="chip">ابحث عن المهارة</li><li class="chip">خطّط</li><li class="chip">نفّذ</li><li class="chip g">افحص</li><li class="chip">راجع</li></ol>
-        <ol class="log" data-l="en">
-          <li class="ln"><span class="who">you</span><span>make the report as a PDF</span></li>
-          <li class="ln"><span class="who">skill</span><span>nj-pdf-typography</span></li>
-          <li class="ln is-fail"><span class="who">gate</span><span>text is selectable</span><span class="res">FAIL</span></li>
-          <li class="ln"><span class="who">fix</span><span>one change, then the gate runs again</span></li>
-          <li class="ln is-pass"><span class="who">gate</span><span>text is selectable</span><span class="res"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>PASS</span></li>
-          <li class="ln"><span class="who">review</span><span>result matches the request</span></li>
-        </ol>
-        <ol class="log" data-l="ar">
-          <li class="ln"><span class="who">أنت</span><span>حوّل التقرير إلى ملف <bdi dir="ltr">PDF</bdi></span></li>
-          <li class="ln"><span class="who">المهارة</span><span dir="ltr">nj-pdf-typography</span></li>
-          <li class="ln is-fail"><span class="who">الفحص</span><span>النص قابل للتحديد</span><span class="res">FAIL</span></li>
-          <li class="ln"><span class="who">إصلاح</span><span>تغيير واحد، ثم يُعاد الفحص</span></li>
-          <li class="ln is-pass"><span class="who">الفحص</span><span>النص قابل للتحديد</span><span class="res"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>PASS</span></li>
-          <li class="ln"><span class="who">المراجعة</span><span>النتيجة تطابق الطلب</span></li>
-        </ol>
-        <figcaption data-l="en">One run, illustrated: the gate fails, one fix, the gate passes.</figcaption>
-        <figcaption data-l="ar">مثال توضيحي لتشغيل واحد: يفشل الفحص، ثم إصلاح واحد، ثم ينجح الفحص.</figcaption>
-      </figure>
+      <h2 data-l="en">You ask. Claude finds the right skill.</h2>
+      <h2 data-l="ar">أنت تطلب، و<bdi dir="ltr">Claude</bdi> يجد المهارة.</h2>
       <ol class="rail" data-l="en">
-        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>Install</h3><p>The plugin, or the kit installer.</p></li>
-        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg>Ask</h3><p>Ask for work as usual.</p></li>
-        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Read the gate</h3><p>PASS or FAIL, from a script. No “should work”.</p></li>
+        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg>Ask</h3><p>As usual: “make this report a PDF”.</p></li>
+        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>It finds the skill</h3><p>The one that fits, or the one you name: “use nj-pdf-typography”.</p></li>
+        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>It does the work</h3><p>On your computer, by that skill's steps.</p></li>
+        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg>It checks the result</h3><p>With a script where one exists, and it tells you what it could not check.</p></li>
       </ol>
       <ol class="rail" data-l="ar">
-        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>ثبّت</h3><p>الإضافة، أو مثبّت الحزمة.</p></li>
-        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg>اطلب</h3><p>اطلب العمل كما تفعل عادةً.</p></li>
-        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg>اقرأ النتيجة</h3><p><bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi> من سكربت، لا «يُفترض أن يعمل».</p></li>
+        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg>اطلب</h3><p>كالمعتاد: «حوّل هذا التقرير إلى <bdi dir="ltr">PDF</bdi>».</p></li>
+        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>يجد المهارة</h3><p>الأنسب لطلبك، أو التي تسمّيها: <bdi dir="ltr">“use nj-pdf-typography”</bdi>.</p></li>
+        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>ينفّذ العمل</h3><p>على حاسوبك، بخطوات تلك المهارة.</p></li>
+        <li class="step"><h3><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg>يفحص النتيجة</h3><p>بسكربت حيث يوجد، ويخبرك بما لم يستطع فحصه.</p></li>
       </ol>
-    </div>
-  </section>
-
-  <section id="try">
-    <div class="wrap">
-      <h2 data-l="en">Looks done. Now select it.</h2>
-      <h2 data-l="ar">تبدو جاهزة. حدّدها الآن.</h2>
-      <p class="lede" data-l="en">The two words look alike. One is a picture of a word, the other is text. Drag across each one, or press the button.</p>
-      <p class="lede" data-l="ar">الكلمتان متشابهتان: إحداهما صورة لكلمة، والأخرى نص. اسحب فوق كلٍّ منهما، أو اضغط الزر.</p>
-      <div class="try">
-        <figure>
-          <canvas width="120" height="50" role="img" data-l="en" aria-label="The word done, as a picture">done</canvas>
-          <canvas width="120" height="50" role="img" data-l="ar" aria-label="كلمة تمّ، على شكل صورة">تمّ</canvas>
-          <figcaption data-r="" id="r-pic"><b dir="ltr">?</b><span data-l="en" data-t="The gate: text is not selectable.">Not checked yet.</span><span data-l="ar" data-t="الفحص: النص غير قابل للتحديد.">لم يُفحص بعد.</span></figcaption>
-        </figure>
-        <figure>
-          <p class="word" id="word" data-l="en">done</p>
-          <p class="word" id="word" data-l="ar">تمّ</p>
-          <figcaption data-r="" id="r-text"><b dir="ltr">?</b><span data-l="en" data-t="The gate: text is selectable.">Not checked yet.</span><span data-l="ar" data-t="الفحص: النص قابل للتحديد.">لم يُفحص بعد.</span></figcaption>
-        </figure>
-      </div>
-      <button class="btn btn-line try-go" type="button"><span data-l="en">Select both</span><span data-l="ar">حدّد الكلمتين</span></button>
-      <p class="src" data-l="en">The same check NJ-Kit runs on a PDF: a picture of a document fails.</p>
-      <p class="src" data-l="ar">هو الفحص نفسه الذي تجريه <bdi dir="ltr">NJ-Kit</bdi> على ملف <bdi dir="ltr">PDF</bdi>: صورة المستند لا تنجح.</p>
     </div>
   </section>
 
@@ -687,7 +571,6 @@ footer{background:#021d21}
             <li>nj-evidence</li><li>nj-knowledge-book</li><li>nj-qa-engineer</li><li>nj-roles</li><li>nj-researcher</li><li>nj-style-film</li><li>nj-multimedia</li><li>nj-motion-deck</li><li>nj-laya</li><li>nj-pinterest</li><li>nj-doc-verifier</li><li>nj-safe-delete</li><li>nj-design-recipes</li><li>nj-brandkit</li><li>nj-taste-frontend</li><li>nj-antialgorithm</li><li>nj-premium-design</li><li>nj-minimalist-ui</li><li>nj-redesign</li><li>nj-hyperframes-studio</li><li>nj-video</li><li>nj-codebase-graph</li><li>nj-untangle-codebase</li><li>nj-rust</li>
           </ul>
         </div>
-        <p class="foot"><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg><span data-l="en">Every skill ends with a script gate: PASS or FAIL.</span><span data-l="ar">كل مهارة تنتهي ببوابة فحص من سكربت: <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>.</span></p>
       </div>
     </div>
   </section>
@@ -696,8 +579,8 @@ footer{background:#021d21}
     <div class="wrap">
       <h2 data-l="en">NJ-Narration: the right voice for your story, with no noise around it.</h2>
       <h2 data-l="ar"><bdi dir="ltr">NJ-Narration</bdi>: الصوت المناسب لقصتك، بلا ضجيج حوله.</h2>
-      <p class="lede" data-l="en">A skill for Claude Code that picks and cleans a narrator's voice. It checks every step with a script and prints PASS or FAIL. In the plugin since 2.0.2.</p>
-      <p class="lede" data-l="ar">مهارة لـ <bdi dir="ltr">Claude Code</bdi> تختار صوت الراوي وتنظّفه، وتفحص كل خطوة بسكربت يطبع <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>. وهي ضمن الإضافة منذ الإصدار 2.0.2.</p>
+      <p class="lede" data-l="en">A skill for Claude Code that picks and cleans a narrator's voice, and measures every step. In the plugin since 2.0.2.</p>
+      <p class="lede" data-l="ar">مهارة لـ <bdi dir="ltr">Claude Code</bdi> تختار صوت الراوي وتنظّفه، وتقيس نتيجة كل خطوة. وهي ضمن الإضافة منذ الإصدار 2.0.2.</p>
       <dl class="gets" data-l="en">
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Scout a voice that fits</dt><dd>You describe the character: age, origin, accent, mood. The skill turns it into numbers and measures licensed voices against them.</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>Engineer it once, at the source</dt><dd>The reference clip is cleaned once, and every line is voiced once. No re-voicing until one sounds right.</dd></div>
@@ -735,29 +618,6 @@ NEXT     the top 3 voices go to your ear. You decide.</code></pre></div>
     </div>
   </section>
 
-  <section id="does">
-    <div class="wrap">
-      <h2 data-l="en">What it does for you.</h2>
-      <h2 data-l="ar">ماذا تقدّم لك؟</h2>
-      <dl class="gets" data-l="en">
-        <div><dt><span class="big" dir="ltr">PASS</span>Gates, not guesses</dt><dd>A skill can't say PASS unless the check ran.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg>One method for every request</dt><dd>A tested skill first. Then a check against your request.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg><span>Arabic and English, both <span class="nb">first-class</span></span></dt><dd>Right-to-left included, with a proofreader for Arabic text.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Agent teams with rules</dt><dd>A Lead decides, workers build, helpers do bounded work.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-folder-tree"/></svg>Take one skill, or all of them</dt><dd>Copy one folder into <code dir="ltr">~/.claude/skills/</code> and it works on its own.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-monitor-cog"/></svg>Not tied to one machine</dt><dd>Set the variables a skill names, or keep the defaults.</dd></div>
-      </dl>
-      <dl class="gets" data-l="ar">
-        <div><dt><span class="big" dir="ltr">PASS</span>فحص لا تخمين</dt><dd>لا تقول المهارة <bdi dir="ltr">PASS</bdi> إلا إذا جرى الفحص فعلًا.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg>منهج واحد لكل طلب</dt><dd>مهارة مُختبَرة أولًا، ثم مراجعة مقابل طلبك.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg>العربية والإنجليزية بالمستوى نفسه</dt><dd>مع دعم الكتابة من اليمين إلى اليسار، ومدقق لغوي للنص العربي.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>فرق وكلاء بقواعد واضحة</dt><dd>القائد يقرّر، والعمّال يبنون، والمساعدون يؤدّون مهامّ محدودة.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-folder-tree"/></svg>خذ مهارة واحدة أو كلها</dt><dd>انسخ مجلدًا واحدًا إلى <code dir="ltr">~/.claude/skills/</code> ويعمل وحده.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-monitor-cog"/></svg>غير مرتبطة بجهاز واحد</dt><dd>اضبط المتغيرات التي تذكرها المهارة، أو أبقِ القيم الافتراضية.</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <section id="compare">
     <div class="wrap">
       <h2 data-l="en">NJ-Kit and other Claude Code skill collections.</h2>
@@ -768,7 +628,7 @@ NEXT     the top 3 voices go to your ear. You decide.</code></pre></div>
         <table class="cmp" data-l="en">
           <thead><tr><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">Reach for it when</th></tr></thead>
           <tbody>
-            <tr class="us"><th scope="row">NJ-Kit</th><td>A working method and {N_ALL} skills. Every skill ends in a PASS or FAIL script. Arabic and English.</td><td>You want the agent to prove a task is done.</td></tr>
+            <tr class="us"><th scope="row">NJ-Kit</th><td>{N_ALL} skills for eleven kinds of work, not only code. Arabic and English.</td><td>You want help with the whole job, not just the code.</td></tr>
             <tr><th scope="row"><a href="https://github.com/anthropics/skills" rel="noopener">anthropics/skills</a></th><td>Anthropic's public repository for Agent Skills.</td><td>You want the skills Anthropic publishes itself.</td></tr>
             <tr><th scope="row"><a href="https://github.com/obra/superpowers" rel="noopener">obra/superpowers</a></th><td>An agentic skills framework and software development methodology.</td><td>You want a software development methodology built from skills.</td></tr>
             <tr><th scope="row"><a href="https://github.com/hesreallyhim/awesome-claude-code" rel="noopener">awesome-claude-code</a></th><td>A hand-picked list of Claude Code resources: skills, agents, plugins, tools.</td><td>You want to browse what exists.</td></tr>
@@ -777,7 +637,7 @@ NEXT     the top 3 voices go to your ear. You decide.</code></pre></div>
         <table class="cmp" data-l="ar">
           <thead><tr><th scope="col">المشروع</th><th scope="col">ما هو</th><th scope="col">متى تختاره</th></tr></thead>
           <tbody>
-            <tr class="us"><th scope="row" dir="ltr">NJ-Kit</th><td>منهج عمل و{N_ALL} مهارة، تنتهي كل منها بسكربت <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>، بالعربية والإنجليزية.</td><td>تريد أن يثبت الوكيل أن المهمة أُنجزت.</td></tr>
+            <tr class="us"><th scope="row" dir="ltr">NJ-Kit</th><td>{N_ALL} مهارة لأحد عشر نوعًا من العمل، لا للبرمجة وحدها، بالعربية والإنجليزية.</td><td>تريد عونًا في العمل كله، لا في الشيفرة وحدها.</td></tr>
             <tr><th scope="row"><a href="https://github.com/anthropics/skills" rel="noopener" dir="ltr">anthropics/skills</a></th><td>المستودع العام لمهارات الوكلاء من <bdi dir="ltr">Anthropic</bdi>.</td><td>تريد المهارات التي تنشرها <bdi dir="ltr">Anthropic</bdi> بنفسها.</td></tr>
             <tr><th scope="row"><a href="https://github.com/obra/superpowers" rel="noopener" dir="ltr">obra/superpowers</a></th><td>إطار مهارات للوكلاء ومنهجية لتطوير البرمجيات.</td><td>تريد منهجية لتطوير البرمجيات مبنية على المهارات.</td></tr>
             <tr><th scope="row"><a href="https://github.com/hesreallyhim/awesome-claude-code" rel="noopener" dir="ltr">awesome-claude-code</a></th><td>قائمة منتقاة من موارد <bdi dir="ltr">Claude Code</bdi>: مهارات ووكلاء وإضافات وأدوات.</td><td>تريد أن تتصفح ما هو موجود.</td></tr>
@@ -801,20 +661,18 @@ NEXT     the top 3 voices go to your ear. You decide.</code></pre></div>
       </div>
       <dl data-l="en">
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>No secrets</dt><dd>Keys and URLs come from your environment or <code dir="ltr">~/.claude/secrets/</code>.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg>Safe deletes</dt><dd>To the recycle bin, never <code dir="ltr">rm -rf</code>.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Real gates</dt><dd>A skill can't say PASS unless the check ran.</dd></div>
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg>Safe deletes</dt><dd>Its delete skill uses the recycle bin, never <code dir="ltr">rm -rf</code>.</dd></div>
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg>Asks first</dt><dd>Before it takes your mouse, keyboard or screen, a card asks you.</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Guard hook</dt><dd>Sub-agents can't read secret paths.</dd></div>
       </dl>
       <dl data-l="ar">
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg>لا أسرار في الشيفرة</dt><dd>المفاتيح والروابط تأتي من بيئتك أو من <code dir="ltr">~/.claude/secrets/</code>.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg>حذف آمن</dt><dd>إلى سلة المحذوفات، وليس <code dir="ltr">rm -rf</code> أبدًا.</dd></div>
-        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-circle-check-big"/></svg>فحص حقيقي</dt><dd>لا تقول المهارة <bdi dir="ltr">PASS</bdi> إلا إذا جرى الفحص فعلًا.</dd></div>
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg>حذف آمن</dt><dd>تحذف مهارة الحذف إلى سلة المحذوفات، وليس بأمر <code dir="ltr">rm -rf</code> أبدًا.</dd></div>
+        <div><dt><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg>يستأذن أولًا</dt><dd>قبل أن يستخدم الفأرة أو لوحة المفاتيح أو الشاشة، تستأذنك بطاقة.</dd></div>
         <div><dt><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>خطّاف حماية</dt><dd>لا يستطيع الوكلاء الفرعيون قراءة مسارات الأسرار.</dd></div>
       </dl>
     </div>
   </section>
-
-  </div>
 
   <section id="get">
     <div class="wrap">
@@ -833,7 +691,7 @@ NEXT     the top 3 voices go to your ear. You decide.</code></pre></div>
           <p data-l="ar">ثم قل <strong dir="ltr">“use nj-method”</strong>. صارت لديك {N_PLUGIN} مهارة.</p>
           <div class="top" style="margin-top:14px"><h3><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><span data-l="en">Kit installer</span><span data-l="ar">مثبّت الحزمة</span></h3><span class="time"><span data-l="en">5 minutes</span><span data-l="ar">5 دقائق</span></span></div>
           <p data-l="en">All {N_ALL} skills on a new machine. Needs Python 3.10+.</p>
-          <p data-l="ar">المهارات الأربعون كلها على جهاز جديد. يحتاج إلى <bdi dir="ltr">Python 3.10+</bdi>.</p>
+          <p data-l="ar">المهارات الـ{N_ALL} كلها على جهاز جديد. يحتاج إلى <bdi dir="ltr">Python 3.10+</bdi>.</p>
           <div class="cmd"><pre><code id="c-kit">git clone https://github.com/NJ-Burrito/NJ-Kit
 cd NJ-Kit
 python nj-kit/scripts/install.py --check   <span class="c"># preview, changes nothing</span>
@@ -875,24 +733,24 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
       <h2 data-l="en">Questions about <span class="nb">NJ-Kit</span> and Claude Code skills</h2>
       <h2 data-l="ar">أسئلة عن <bdi dir="ltr">NJ-Kit</bdi> ومهارات <bdi dir="ltr">Claude Code</bdi></h2>
       <div data-l="en">
-        <details><summary><span>What is NJ-Kit?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>NJ-Kit is a free, open-source Claude Code plugin: one working method and {N_ALL} skills. Every skill ends in a script gate that prints PASS or FAIL. It is MIT licensed, by Nader Alzghoul.</p></details>
+        <details><summary><span>What is NJ-Kit?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>NJ-Kit is a free, open-source Claude Code plugin: {N_ALL} skills for eleven kinds of work, from planning a job to checking a post. It is MIT licensed, by Nader Alzghoul.</p></details>
         <details><summary><span>What are Claude Code skills?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>A skill is a folder with a <code>SKILL.md</code> file of instructions, plus any scripts it needs. Claude Code reads each skill's description and loads the skill when a task matches it.</p></details>
-        <details><summary><span>What is a gate?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>A script at the end of a skill that checks the result and prints PASS or FAIL. On FAIL, the skill makes one fix and runs the gate again. <a href="#how">See one run</a>.</p></details>
+        <details><summary><span>Do I have to be a developer?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>You need Claude Code installed. After that you ask in plain words, and most of the kit is not about code.</p></details>
         <details><summary><span>How do I install NJ-Kit?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>In Claude Code, run <code dir="ltr">/plugin marketplace add NJ-Burrito/NJ-Kit</code>, then <code dir="ltr">/plugin install nj-kit@nj-kit</code>. That takes about a minute and gives you {N_PLUGIN} skills. The <a href="#get">kit installer</a> adds the other {N_KIT}.</p></details>
-        <details><summary><span>How is NJ-Kit different from Anthropic's skills repository?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Anthropic's repository is its public collection of Agent Skills. NJ-Kit is an independent kit built around one working method, and every one of its skills ends in a PASS or FAIL script. You can install both. <a href="#compare">Compare them</a>.</p></details>
+        <details><summary><span>How is NJ-Kit different from Anthropic's skills repository?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Anthropic's repository is its public collection of Agent Skills. NJ-Kit is an independent kit for eleven kinds of work, not only code, in Arabic and English. You can install both. <a href="#compare">Compare them</a>.</p></details>
         <details><summary><span>Does it work with agents other than Claude Code?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Any agent that reads <code dir="ltr">SKILL.md</code> files can use the skill folders directly, with no installer. The plugin route is for Claude Code.</p></details>
         <details><summary><span>Is NJ-Kit made by Anthropic?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>No. NJ-Kit is an independent project by Nader Alzghoul, not affiliated with or endorsed by Anthropic.</p></details>
         <details><summary><span>Is it free?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Yes. It is open source under the MIT licence.</p></details>
         <details><summary><span>Do I need all of it?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>No. Copy one skill folder into <code dir="ltr">~/.claude/skills/</code> and it works on its own.</p></details>
-        <details><summary><span>Does it work in Arabic?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Yes. Arabic and English are both first-class, right-to-left included. This page is also <a href="ar/" hreflang="ar">in Arabic</a>.</p></details>
+        <details><summary><span>Does it work in Arabic?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Yes. You can ask in Arabic, documents come out right to left, and there is a proofreader for Arabic text. This page is also <a href="ar/" hreflang="ar">in Arabic</a>.</p></details>
         <details><summary><span>Will paths work on my machine?</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>Yes. Set the variables a skill names, like <code dir="ltr">NJ_PLUGIN_ROOT</code>, or keep the defaults.</p></details>
       </div>
       <div data-l="ar">
-        <details><summary><span>ما هي <bdi dir="ltr">NJ-Kit</bdi>؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p><bdi dir="ltr">NJ-Kit</bdi> إضافة مجانية ومفتوحة المصدر لـ <bdi dir="ltr">Claude Code</bdi>: منهج عمل واحد و{N_ALL} مهارة. تنتهي كل مهارة بسكربت فحص يطبع <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>. برخصة <bdi dir="ltr">MIT</bdi>، من صنع نادر الزغول.</p></details>
+        <details><summary><span>ما هي <bdi dir="ltr">NJ-Kit</bdi>؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p><bdi dir="ltr">NJ-Kit</bdi> إضافة مجانية ومفتوحة المصدر لـ <bdi dir="ltr">Claude Code</bdi>: {N_ALL} مهارة لأحد عشر نوعًا من العمل، من التخطيط إلى فحص المنشورات. برخصة <bdi dir="ltr">MIT</bdi>، من صنع نادر الزغول.</p></details>
         <details><summary><span>ما هي مهارات <bdi dir="ltr">Claude Code</bdi>؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>المهارة مجلد فيه ملف <code dir="ltr">SKILL.md</code> يضم التعليمات، ومعه أي سكربتات يحتاجها. يقرأ <bdi dir="ltr">Claude Code</bdi> وصف كل مهارة ويحمّلها حين تطابق المهمةُ وصفَها.</p></details>
-        <details><summary><span>ما هو الفحص؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>سكربت في نهاية المهارة يفحص النتيجة ويطبع <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>. وعند <bdi dir="ltr">FAIL</bdi> تُجري المهارة إصلاحًا واحدًا ثم تعيد الفحص. <a href="#how">شاهد مثالًا</a>.</p></details>
+        <details><summary><span>هل يجب أن أكون مبرمجًا؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>تحتاج إلى تثبيت <bdi dir="ltr">Claude Code</bdi>، ثم تطلب بكلماتك العادية. ومعظم العدّة ليس عن البرمجة.</p></details>
         <details><summary><span>كيف أثبّت <bdi dir="ltr">NJ-Kit</bdi>؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>في <bdi dir="ltr">Claude Code</bdi> نفّذ <code dir="ltr">/plugin marketplace add NJ-Burrito/NJ-Kit</code> ثم <code dir="ltr">/plugin install nj-kit@nj-kit</code>. يستغرق ذلك نحو دقيقة ويمنحك {N_PLUGIN} مهارة، ويضيف <a href="#get">مثبّت الحزمة</a> الـ{N_KIT} الباقية.</p></details>
-        <details><summary><span>ما الفرق بين <bdi dir="ltr">NJ-Kit</bdi> ومستودع المهارات من <bdi dir="ltr">Anthropic</bdi>؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>مستودع <bdi dir="ltr">Anthropic</bdi> هو مجموعتها العامة من مهارات الوكلاء. أما <bdi dir="ltr">NJ-Kit</bdi> فحزمة مستقلة مبنية حول منهج عمل واحد، وتنتهي كل مهارة فيها بسكربت يطبع <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>. ويمكنك تثبيت الاثنين معًا. <a href="#compare">قارن بينها</a>.</p></details>
+        <details><summary><span>ما الفرق بين <bdi dir="ltr">NJ-Kit</bdi> ومستودع المهارات من <bdi dir="ltr">Anthropic</bdi>؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>مستودع <bdi dir="ltr">Anthropic</bdi> هو مجموعتها العامة من مهارات الوكلاء. أما <bdi dir="ltr">NJ-Kit</bdi> فعدّة مستقلة لأحد عشر نوعًا من العمل، لا للبرمجة وحدها، بالعربية والإنجليزية. ويمكنك تثبيت الاثنين معًا. <a href="#compare">قارن بينها</a>.</p></details>
         <details><summary><span>هل تعمل مع وكلاء غير <bdi dir="ltr">Claude Code</bdi>؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>يمكن لأي وكيل يقرأ ملفات <code dir="ltr">SKILL.md</code> استخدام مجلدات المهارات مباشرة بلا مثبّت. أما مسار الإضافة فهو لـ <bdi dir="ltr">Claude Code</bdi>.</p></details>
         <details><summary><span>هل <bdi dir="ltr">NJ-Kit</bdi> من <bdi dir="ltr">Anthropic</bdi>؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>لا. <bdi dir="ltr">NJ-Kit</bdi> مشروع مستقل من نادر الزغول، وغير تابع لشركة <bdi dir="ltr">Anthropic</bdi> ولا معتمد منها.</p></details>
         <details><summary><span>هل هي مجانية؟</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>نعم، مفتوحة المصدر برخصة <bdi dir="ltr">MIT</bdi>.</p></details>
@@ -929,8 +787,8 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
   </section>
 
   <section class="final">
-    <img src="{R}assets/surface.webp" width="1600" height="900" loading="lazy" decoding="async" alt="">
     <div class="wrap">
+      <img src="{R}assets/nj-kit-logo.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
       <div>
         <h2 data-l="en">Free. Two lines to start.</h2>
         <h2 data-l="ar">مجانية، وتبدأ بسطرين.</h2>
@@ -938,8 +796,6 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
           <a class="btn btn-acc" href="#get"><span data-l="en">Install</span><span data-l="ar">ثبّتها</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
           <a class="btn btn-line" href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener"><span data-l="en">Star it on GitHub</span><span data-l="ar">ضع نجمة على <bdi dir="ltr">GitHub</bdi></span></a>
         </div>
-        <p class="in8" data-l="en">NJ-Kit in 8 seconds: {N_ALL} skills, every one ending in a PASS or FAIL gate.</p>
-        <p class="in8" data-l="ar"><bdi dir="ltr">NJ-Kit</bdi> في 8 ثوانٍ: {N_ALL} مهارة، وكل واحدة تنتهي بفحص <bdi dir="ltr">PASS</bdi> أو <bdi dir="ltr">FAIL</bdi>.</p>
       </div>
     </div>
   </section>
@@ -994,86 +850,42 @@ python nj-kit/scripts/fetch_assets.py --all <span class="c"># download NJ-Kit as
     });
   });
 
-  /* the basin film: plays twice and rests on PASS; the ring, the check and the words follow its clock.
-     The times are the same as timeline() in docs/assets/src/water/scene.js */
+  /* the film: the headline, the name of the stop and the pressed chip follow its clock.
+     Frame numbers are the film's own (30 a second); the file opens on the logo, at film frame 840 of 896 */
   (function(){
-    var v=document.querySelector(".tank video"); if(!v||still||!IO)return;
-    var q=function(s){return document.querySelector(".tank "+s)}, fail=q(".say.fail"), pass=q(".say.pass"), ring=q(".ring-f"), tick=q(".tick"), btn=q(".pause");
-    var ICON={on:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>',off:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z"/></svg>'};
-    var pauseLabel=btn.getAttribute("aria-label"), runs=0, stopped=false, raf=0;
-    function seg(t,a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)))}
-    function ease(v){return v*v*(3-2*v)}
+    var f=document.querySelector(".film"), v=f&&f.querySelector("video"); if(!v||still||!IO)return;
+    var say=f.querySelector(".say"), stop=f.querySelector(".stop"), name=stop.querySelector("b"), line=stop.querySelector("span");
+    var pause=f.querySelector(".pause"), snd=f.querySelector(".snd"), chips=[].slice.call(document.querySelectorAll(".stops button"));
+    var W=[[["One small kit", "Eleven kinds of work, on any computer."], ["Planning", "Plans the job, and remembers it next time."], ["Testing", "Tests your app and files the bugs."], ["Reports", "Clean documents and charts, in Arabic and English."], ["Writing", "Emails, scripts and copy."], ["Code", "Untangles it, guards it, moves it to Rust."], ["Your PC", "Works on your computer, and asks first."], ["Research", "Finds the sources and checks the facts."], ["Design", "Brands, screens and websites."], ["Films", "Films, animation and learning games."], ["Voice", "Narration, music and clean sound."], ["Social", "Drafts posts, and checks them first."]], [["عدّة صغيرة", "أحد عشر نوعًا من العمل، على أي حاسوب."], ["التخطيط", "يخطّط للعمل، ويتذكّره في المرة القادمة."], ["الاختبار", "يختبر تطبيقك ويسجّل الأخطاء."], ["التقارير", "مستندات ورسوم بيانية واضحة، بالعربية والإنجليزية."], ["الكتابة", "رسائل ونصوص وسيناريوهات."], ["البرمجة", "يرتّب الشيفرة ويحميها وينقلها إلى Rust."], ["حاسوبك", "يعمل على حاسوبك، ويستأذنك أولًا."], ["البحث", "يجد المصادر ويتحقق من الحقائق."], ["التصميم", "هويات وشاشات ومواقع."], ["الأفلام", "أفلام ورسوم متحركة وألعاب تعليمية."], ["الصوت", "تعليق صوتي وموسيقى وصوت نقي."], ["التواصل", "يصوغ المنشورات ويفحصها أولًا."]]][html.lang==="ar"?1:0], now=0, stopped=false, raf=0;
+    var S='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="', E='"/></svg>', SPK="M11 5 6 9H2v6h4l5 4z";
+    var ICON={pause:S+"M8 5v14M16 5v14"+E,play:S+"M7 4l13 8-13 8z"+E,on:S+SPK+"M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"+E,off:S+SPK+"M22 9l-6 6M16 9l6 6"+E};
+    function clamp(x){return Math.max(0,Math.min(1,x))}
     function draw(){
-      var t=v.currentTime;
-      fail.style.opacity=seg(t,2.8,3.1)*(1-seg(t,4,4.2));
-      pass.style.opacity=seg(t,5.9,6.2)*(1-seg(t,7,7.3));
-      ring.style.opacity=seg(t,2.7,3)*(1-seg(t,3.9,4.1));
-      tick.style.opacity=seg(t,4.95,5.35)*(1-seg(t,7,7.25));
-      /* the tube is lifted to be patched: the check rides with it (0.13 of the frame = 81% of this box) */
-      tick.style.transform="translateY("+(7-81*ease(seg(t,4.05,4.65))*(1-ease(seg(t,5.15,5.8))))+"%)";
-      if(runs>=1&&t>=6.5){stopped=true;v.pause()}
+      var n=(Math.round(v.currentTime*30)+840)%896, i=n<176?0:Math.min(11,1+Math.floor((n-176)/56));
+      say.style.opacity=n<796?clamp((n+1)/8)*clamp((794-n)/8):0;
+      f.classList.toggle("logo",n>=790);
+      if(n>=794)i=0;
+      if(i!==now){now=i;name.textContent=W[i][0];line.textContent=W[i][1];chips.forEach(function(c){c.setAttribute("aria-pressed",+c.dataset.i===i)})}
       raf=v.paused?0:requestAnimationFrame(draw);
     }
-    function paint(){btn.innerHTML=v.paused?ICON.off:ICON.on;btn.setAttribute("aria-label",v.paused?btn.dataset.play:pauseLabel)}
-    v.addEventListener("play",function(){btn.hidden=false;paint();if(!raf)raf=requestAnimationFrame(draw)});
-    v.addEventListener("pause",paint);
-    v.addEventListener("ended",function(){runs++;v.play().catch(function(){})});
-    btn.addEventListener("click",function(){if(v.paused){if(stopped){stopped=false;runs=0;v.currentTime=0}v.play().catch(function(){})}else{stopped=true;v.pause()}});
-    new IntersectionObserver(function(en){if(stopped)return;if(en[0].isIntersecting)v.play().catch(function(){});else v.pause()},{threshold:.2}).observe(v);
-  })();
-
-  /* try it: the picture cannot be selected, the text can */
-  (function(){
-    var pic=document.querySelector(".try canvas"), word=document.getElementById("word"), go=document.querySelector(".try-go");
-    if(!pic||!word)return;
-    function draw(){var g=pic.getContext("2d");g.clearRect(0,0,120,50);g.fillStyle="#eefaf7";g.textAlign="center";g.textBaseline="alphabetic";g.font="900 34px 'NJ Sans', sans-serif";g.fillText(pic.textContent.trim(),60,32)}
-    draw(); if(document.fonts)document.fonts.load("900 40px 'NJ Sans'",pic.textContent).then(draw);
-    function set(id,r){var f=document.getElementById(id);if(f.dataset.r===r)return;f.dataset.r=r;f.querySelector("b").textContent=r.toUpperCase();var s=f.querySelector("span");s.textContent=s.dataset.t;var lv=document.getElementById("live");lv.textContent=r.toUpperCase()+". "+s.dataset.t}
-    pic.addEventListener("pointerdown",function(){set("r-pic","fail")});
-    document.addEventListener("selectionchange",function(){var s=getSelection();if(s&&!s.isCollapsed&&s.containsNode(word,true))set("r-text","pass")});
-    go.addEventListener("click",function(){var r=document.createRange();r.selectNodeContents(word);var s=getSelection();s.removeAllRanges();s.addRange(r);set("r-pic","fail");set("r-text","pass")});
+    function paint(){
+      pause.innerHTML=v.paused?ICON.play:ICON.pause;snd.innerHTML=v.muted?ICON.off:ICON.on;
+      pause.setAttribute("aria-label",v.paused?pause.dataset.on:pause.dataset.off);snd.setAttribute("aria-label",v.muted?snd.dataset.off:snd.dataset.on);
+    }
+    [pause,snd].forEach(function(b){b.dataset.off=b.getAttribute("aria-label")});
+    function play(){return v.play().catch(function(){pause.hidden=false;say.style.opacity=1;paint()})}
+    v.addEventListener("play",function(){pause.hidden=snd.hidden=false;paint();if(!raf)raf=requestAnimationFrame(draw)});
+    v.addEventListener("pause",paint);v.addEventListener("volumechange",paint);v.addEventListener("seeked",function(){if(!raf)raf=requestAnimationFrame(draw)});
+    pause.addEventListener("click",function(){stopped=!v.paused;if(v.paused)play();else v.pause()});
+    snd.addEventListener("click",function(){v.muted=!v.muted;if(v.paused){stopped=false;play()}});
+    chips.forEach(function(c){c.addEventListener("click",function(){stopped=false;v.currentTime=(176+(c.dataset.i-1)*56+2+56)/30;play()})});
+    new IntersectionObserver(function(en){if(stopped)return;if(en[0].isIntersecting)play();else v.pause()},{threshold:.15}).observe(v);
   })();
 
   if(still||!IO)return;
   /* heavy motion code loads only after the visitor starts moving through the page */
-  var armed=false;function arm(){if(armed)return;armed=true;["scroll","pointerdown","keydown"].forEach(function(e){removeEventListener(e,arm)});lazyRun();lazyGen()}
+  var armed=false;function arm(){if(armed)return;armed=true;["scroll","pointerdown","keydown"].forEach(function(e){removeEventListener(e,arm)});lazyGen()}
   ["scroll","pointerdown","keydown"].forEach(function(e){addEventListener(e,arm,{passive:true})});
-
-  /* the gate run: GSAP (self-hosted, lazy) plays it once when it scrolls in */
-  function load(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-  var run=document.querySelector(".run");
-  function lazyRun(){if(!run)return;
-    var rio=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;rio.disconnect();
-      load(R+"vendor/gsap.min.js").then(function(){return load(R+"vendor/ScrollTrigger.min.js")}).then(gateRun).catch(function(){});
-    },{rootMargin:"600px 0px"});
-    rio.observe(run);
-  }
-  function gateRun(){
-    var gsap=window.gsap; gsap.registerPlugin(window.ScrollTrigger);
-    var q=gsap.utils.selector(run), chips=q(".chip"), lines=q(".ln"), fail=q(".is-fail")[0], pass=q(".is-pass")[0], tick=q(".is-pass .check path")[0];
-    var len=Math.ceil(tick.getTotalLength())+1;
-    run.setAttribute("data-run","armed");
-    function lite(i){return function(){chips[i].classList.add("lit")}}
-    var tl=gsap.timeline({paused:true,defaults:{duration:.5,ease:"expo.out"},onComplete:function(){run.setAttribute("data-run","done")}});
-    tl.addLabel("ask")
-      .from(lines[0],{autoAlpha:0,y:12,filter:"blur(3px)"},"ask")
-      .call(lite(0),null,"ask+=.35")
-      .call(lite(1),null,"ask+=.75")
-      .from(lines[1],{autoAlpha:0,y:12,filter:"blur(3px)"},"ask+=.75")
-      .call(lite(2),null,"ask+=1.15")
-      .call(lite(3),null,"ask+=1.5")
-      .addLabel("gate","ask+=1.9")
-      .call(lite(4),null,"gate")
-      .from(fail,{autoAlpha:0,y:12,filter:"blur(3px)"},"gate")
-      .to(fail,{keyframes:{x:[-6,6,-4,4,0]},duration:.4,ease:"none"},"gate+=.35")
-      .from(lines[3],{autoAlpha:0,y:12,filter:"blur(3px)"},"gate+=.95")
-      .addLabel("pass","gate+=1.55")
-      .from(pass,{autoAlpha:0,y:12,filter:"blur(3px)"},"pass")
-      .fromTo(tick,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:.5,ease:"power2.out"},"pass+=.2")
-      .call(lite(5),null,"pass+=.7")
-      .from(lines[5],{autoAlpha:0,y:12,filter:"blur(3px)"},"pass+=.7");
-    window.ScrollTrigger.create({trigger:run,start:"top 72%",once:true,onEnter:function(){tl.play()}});
-  }
 
   /* the skills explorer draws itself once (transitions.dev ui-generation), wide screens only */
   var ex=document.querySelector(".explorer");
