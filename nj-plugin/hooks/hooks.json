@@ -1,0 +1,29 @@
+{
+  "description": "One line with the NJ-Kit version on every skill use; NJ_KIT_NOTICE=off turns it off",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -S -E \"${CLAUDE_PLUGIN_ROOT}/skills/nj-toolbox/scripts/nj_notice.py\" 2>/dev/null || python3 -S -E \"${CLAUDE_PLUGIN_ROOT}/skills/nj-toolbox/scripts/nj_notice.py\" 2>/dev/null || true",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "matcher": "nj-kit:.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -S -E \"${CLAUDE_PLUGIN_ROOT}/skills/nj-toolbox/scripts/nj_notice.py\" 2>/dev/null || python3 -S -E \"${CLAUDE_PLUGIN_ROOT}/skills/nj-toolbox/scripts/nj_notice.py\" 2>/dev/null || true",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

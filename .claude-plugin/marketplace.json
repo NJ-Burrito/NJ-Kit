@@ -11,8 +11,7 @@
       "name": "nj-kit",
       "source": "./nj-plugin",
       "description": "A working method and 40 Claude Code skills that end in a script gate printing PASS or FAIL: delegation and agent ops, session handoff, QA and Jira, PDF and Arabic-English proofreading.",
-      "version": "3.26.0",
-      "strict": false,
+      "version": "3.27.0",
       "skills": [
         "./skills/nj-agent-halo",
         "./skills/nj-agent-ops",
