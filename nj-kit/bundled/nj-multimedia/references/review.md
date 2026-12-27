@@ -27,7 +27,7 @@ snapshots, not on a full re-render.
    streams, about −14 LUFS, pairs matching.
 2. `frame_probe.mjs`: 0 axis faults > 1 px, 0 non-house rendered faces, 0
    Arabic text faults, 0 page errors.
-3. Captions: on-set times within 2 frames of `timing.json`. No ghosting on a
+3. Captions (only when burned in): on-set times within 2 frames of `timing.json`. No ghosting on a
    swap frame. Each caption window ≥ 0.3 s per word.
 4. Latin runs inside Arabic lines appear in the right order (check a still
    of each).
@@ -42,6 +42,13 @@ snapshots, not on a full re-render.
     data. Third-party logos are neutral tiles.
 11. The owner's earlier notes (the project's `LESSONS.md`) are each checked
     by name.
+
+12. Default look (`house-look.md`), each with its frame time: the carrier is in frame 0 and in every part; no logo
+    before the end; the product enters by 25 %; the drop is on a bar line after a breath; hard cuts only as
+    rule 5 allows; the opening image returns before the logo.
+13. Sound off: problem, product and result are still clear from the contact sheet alone.
+14. Beat lock: `earshot critique` (`nj-sound-judge`) shows "visual events on the beat grid" at least twice its
+    chance value (the source: 69 % against 25 %). Not installed: write "not checked".
 
 ## C. Verdict
 

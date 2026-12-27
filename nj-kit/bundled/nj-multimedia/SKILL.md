@@ -29,6 +29,11 @@ in the 2026-11-10 rebuild (`references/lessons.md`).
 5. **Every file is a checkpoint.** Each stage leaves files the next stage
    reads, so a revision re-runs one stage, not the film.
 
+**The default look (owner, 2026-12-27): the one-object film.** Read
+[references/house-look.md](references/house-look.md) before stage 0 of any film about one of the owner's tools, reels
+included: one product object carries the film from frame 0 to the logo, few words, a drop on the bar line, one beat-locked
+montage, features shown as visible changes. Where it and `craft.md` differ, it wins.
+
 ## Stages (each one leaves files, and a gate checks them before the next)
 
 Run the gate before every stage. Exit 1 means do not start:
@@ -94,10 +99,11 @@ Read [references/production.md](references/production.md) before stage 4: the so
 | Rule | Value |
 |---|---|
 | Voice | Kore, `google/gemini-3.1-flash-tts-preview` via OpenRouter, a style per line from nj-writer `voice-styles.json`, **one take per line**, no transcriber, judge or other model |
-| Pace | EN 150 wpm; AR 110–120 wpm; atempo fitting with a cap of 1.7×, no re-voice |
+| Look | the one-object film (`references/house-look.md`) unless BRIEF.md § look says otherwise |
+| Pace | EN 150 wpm; AR 110–120 wpm inside a line; over the whole film at most 90 (EN) / 70 (AR); atempo fitting with a cap of 1.7×, no re-voice |
 | Type | NJ-Font only (Serif Display headlines, Sans/Serif Text body); Cairo banned; house sizes −2 |
-| Ground | dark, never pure black; colour means a state (failure / user action / success) |
-| Captions | the spoken words exactly, at most two lines, ≥ 0.3 s per word, never straddling a beat change |
+| Ground | dark, never pure black; a light ground is allowed in the montage and interface beats; colour means a state (failure / user action / success) |
+| Captions | one-object film: no caption strip, the type is the picture, `.srt` in the release kit. With `captions: burned` or another look: the spoken words exactly, at most two lines, ≥ 0.3 s per word, never straddling a beat change |
 | Truth | no real client data; neutral tiles for third-party logos; every number sourced in `claims.md` |
 | Crew model | the session's working model; the 2026-10-23 reference run used Opus 5.5 for every crew |
 | Browsers | own throwaway profile, headless for checks, closed by whoever opened them |
@@ -105,6 +111,7 @@ Read [references/production.md](references/production.md) before stage 4: the so
 ## Files
 
 - `references/crew-briefs.md`: the six crew briefs, ready to fill.
+- `references/house-look.md`: the default look, measured from the owner's chosen reel: rules, sound, time profile, pre-board test.
 - `references/craft.md`: directing, motion grammar, pacing, sound and
   Arabic rules (shot sizes, eases per object type, the 40 s pacing profile).
 - `references/review.md`: the animatic and render checklists.

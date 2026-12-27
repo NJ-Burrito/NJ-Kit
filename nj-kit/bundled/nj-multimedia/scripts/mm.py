@@ -154,7 +154,12 @@ def fit(path):
             out.append(f"  {l.get('id', '?'):>4} {l['start']:6.2f}-{l['end']:6.2f}  win {win:5.2f}s  est {est:5.2f}s  {w:2d} w {stops} stop  {verdict}")
         pace = words_total / speech * 60 if speech else 0
         out.append(f"  pace inside line windows: {pace:.0f} wpm (target {wpm:g}); words {words_total}")
-    out.append("FIT PASS" if not bad else f"FIT FAIL ({bad} line faults)")
+        # whole-film pace: the picture carries the film (house-look.md §4); a talkier look sets film_wpm_max
+        cap, film = float(v.get("film_wpm_max") or (70 if lang == "ar" else 90)), words_total * 60 / length
+        over = film > cap + 1e-6
+        bad += over
+        out.append(f"  pace over the whole film: {film:.0f} wpm (max {cap:g})" + ("  FAIL too many words for the film" if over else ""))
+    out.append("FIT PASS" if not bad else f"FIT FAIL ({bad} faults)")
     text = "\n".join(out)
     print(text)
     (path.parent / "fit.txt").write_text(text + "\n", encoding="utf-8")
@@ -273,7 +278,20 @@ def selftest():
                                 {"id": "L02", "start": 2.8, "end": 3.6, "text": "Press."}])
         sp.write_text(json.dumps(bad), encoding="utf-8")
         assert not fit(sp), "too-long line and silence crossing must fail"
-        ar = {"length": 4.0, "lang": "ar", "lines": [{"id": "L01", "start": 0.2, "end": 3.0, "text": "كان الخلل حقيقيا، لكن الدليل ضاع."}]}
+        # same word counts and windows as the reel behind house-look.md (its own lines are not ours to ship)
+        reel = {"length": 29.0, "lines": [{"id": f"R{i}", "start": a, "end": b, "text": x} for i, (a, b, x) in enumerate([
+            (0.0, 5.0, "One two three four, five six seven eight nine ten eleven twelve."),
+            (5.0, 7.4, "One two three four, five."), (13.8, 15.3, "One two three."),
+            (16.6, 19.0, "One two three four five."), (19.8, 22.5, "One two three four five six."),
+            (25.6, 27.2, "One two."), (27.2, 29.0, "One two three four.")])]}
+        sp.write_text(json.dumps(reel), encoding="utf-8")
+        assert fit(sp), "a script paced like the reference reel must fit"
+        wall = {"length": 6.0, "lines": [{"id": "L01", "start": 0.0, "end": 6.0, "text": "word " * 14}]}
+        sp.write_text(json.dumps(wall), encoding="utf-8")
+        assert not fit(sp), "wall-to-wall narration must fail the film pace"
+        sp.write_text(json.dumps(dict(wall, film_wpm_max=150)), encoding="utf-8")
+        assert fit(sp), "film_wpm_max must override the film pace"
+        ar = {"length": 4.0, "lang": "ar", "film_wpm_max": 115, "lines": [{"id": "L01", "start": 0.2, "end": 3.0, "text": "كان الخلل حقيقيا، لكن الدليل ضاع."}]}
         sp.write_text(json.dumps(ar, ensure_ascii=False), encoding="utf-8")
         assert fit(sp), "arabic line at 115 wpm must fit"
         mp4 = proj / "out" / "t.mp4"

@@ -37,6 +37,9 @@ Every line below is a rejection the owner made *after* a full render, and a rend
 costs an hour of workers — so these belong in the film bible's acceptance list,
 tested by the critic before anyone looks at frames.
 
+- **A film about one of the owner's tools uses the one-object look** (owner, 2026-12-27):
+  `nj-multimedia` `references/house-look.md`. It has no caption strip; the caption
+  rule below is for every other film.
 - **Captions are the spoken words**, verbatim, chunked, on screen while they are
   said. Card copy that paraphrases the voice reads as the caption talking about
   something else.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.26.0 — 2026-12-27
+
+- `nj-multimedia`: a default look for films about a tool, the one-object film (`references/house-look.md`). One product object carries the film from the first frame to the logo; few words, a drop on the bar line, one beat-locked montage, features shown as visible changes. The rules come from a frame and sound study of a spec ad by Wylvo Motion; no picture or sound of the ad is included, and its lines are quoted only in the study table.
+- **Changed behaviour:** `mm.py fit` also fails a script that is too talkative over the whole film: more than 90 words a minute in English, 70 in Arabic. Set `film_wpm_max` in `script.json` for a talkier look.
+- Captions are not burned in by default in this look; the `.srt` still ships. `captions: burned` in the brief brings them back.
+- **Not tested on a full film yet:** the script gate and its self-test pass; no film has been made with the new look.
+
 ## 3.25.1 — 2026-12-26
 
 - `nj-safe-delete`: deleting a junction or a symlink removes only the link. It used to send the folder the link points to to the Recycle Bin. Broken links are removed too, and `test_trash.py` proves both.
