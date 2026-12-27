@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wr0HVyMbLv6tXUqMa7WJpBVEDbvXAKYm3u8bkjWkUNs=' 'sha256-aFMCJHifYH3X8Ll6BqCJ44xlPD3Nr29FikjI8B4YuPw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wr0HVyMbLv6tXUqMa7WJpBVEDbvXAKYm3u8bkjWkUNs=' 'sha256-JdqTE6WBDRxnDEj5/G/WDUc9FFRQ06ZqqezE/VecnJk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
@@ -224,7 +224,8 @@ html[lang=ar] .start .big{letter-spacing:0;line-height:1.4}
 .scene button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
 .scene button svg{position:absolute;inset-block-end:12px;inset-inline-end:12px;width:36px;height:36px;padding:10px;border-radius:50%;background:var(--ink);fill:var(--cream);transition:opacity var(--duration-quick) var(--ease),scale var(--duration-quick) var(--ease)}
 .scene button:active svg{scale:.94}
-.scene.on button svg{opacity:0;scale:.8}
+.works:not(.paused) .scene button:not(:hover,:focus-visible) svg{opacity:0;scale:.8}
+.scene video{opacity:0}.scene.on video{opacity:1}
 .works h3{padding:16px 20px 0;font-size:1.65rem;line-height:1.1}
 html[lang=ar] .works h3{line-height:1.4}
 .works p{margin:0;padding:6px 20px 14px;font-weight:600;line-height:1.45}
@@ -1066,25 +1067,23 @@ python nj-kit/scripts/fetch_assets.py --all</code></pre><button class="copy" typ
     new IntersectionObserver(function(en){if(stopped)return;if(en[0].isIntersecting)play();else v.pause()},{threshold:.15}).observe(v);
   })();
 
-  /* the cards: each scene plays once when you point at it, press it, or swipe to it. It starts and ends on the still picture */
+  /* the cards: every scene on screen plays over and over, and rests off screen. Pressing any picture pauses them all, pressing again resumes */
   if(still||!IO)return;
-  var hover=matchMedia("(hover:hover)").matches;
-  function scene(sc){
-    var li=sc.parentNode, v=null, b=document.createElement("button");
-    b.type="button";b.setAttribute("aria-label",(ar?"شغّل مشهد ":"Play the scene: ")+li.querySelector("h3").textContent);
-    b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5 14 8 3.5 14.5z"/></svg>';sc.appendChild(b);
-    function play(){
-      if(!v){v=document.createElement("video");v.muted=true;v.playsInline=true;v.tabIndex=-1;v.setAttribute("aria-hidden","true");v.src=R+"assets/work-"+sc.dataset.i+".mp4";sc.insertBefore(v,b);
-        v.addEventListener("ended",function(){sc.classList.remove("on")});v.addEventListener("error",function(){sc.classList.remove("on")})}
-      else if(!v.paused&&!v.ended)return;
-      sc.classList.add("on");v.currentTime=0;v.play().catch(function(){sc.classList.remove("on")});
+  (function(){
+    var off=false, cards=all(".scene[data-i]"), PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>', PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5 14 8 3.5 14.5z"/></svg>';
+    function run(sc){
+      var v=sc.v;clearTimeout(sc.t);
+      if(off||!sc.seen){if(v)v.pause();return}
+      if(!v){v=sc.v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.tabIndex=-1;v.setAttribute("aria-hidden","true");v.src=R+"assets/work-"+sc.dataset.i+".mp4";
+        v.addEventListener("playing",function(){sc.classList.add("on")});v.addEventListener("error",function(){sc.classList.remove("on")});sc.insertBefore(v,sc.b)}
+      sc.t=setTimeout(function(){v.play().catch(function(){sc.classList.remove("on")})},sc.dataset.i%3*260);   /* neighbours do not jump in step */
     }
-    b.addEventListener("click",play);
-    if(hover)li.addEventListener("pointerenter",play);
-    return play;
-  }
-  var plays=new Map();all(".scene[data-i]").forEach(function(sc){plays.set(sc,scene(sc))});
-  if(!hover){var seen=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){seen.unobserve(x.target);plays.get(x.target)()}})},{threshold:.95});plays.forEach(function(_,sc){seen.observe(sc)})}
+    function label(){cards.forEach(function(sc){sc.b.innerHTML=off?PLAY:PAUSE;sc.b.setAttribute("aria-label",off?(ar?"شغّل المشاهد":"Play the scenes"):(ar?"أوقف المشاهد":"Pause the scenes"))});document.querySelector(".works").classList.toggle("paused",off)}
+    cards.forEach(function(sc){sc.b=document.createElement("button");sc.b.type="button";sc.appendChild(sc.b);sc.b.addEventListener("click",function(){off=!off;label();cards.forEach(run)})});
+    label();
+    var eye=new IntersectionObserver(function(en){en.forEach(function(x){x.target.seen=x.isIntersecting;run(x.target)})},{rootMargin:"120px"});
+    cards.forEach(function(sc){eye.observe(sc)});
+  })();
 })();
 </script>
 </body>
