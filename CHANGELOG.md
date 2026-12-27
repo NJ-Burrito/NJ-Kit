@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.29.0 — 2026-12-27
+
+What making the new film and website taught, put into the skills. Three of the lessons are now checks.
+
+- `nj-toolbox`: new `font_cover.py` says whether a font file holds every character a page uses, and cuts a small web copy that does. A letter the copy lacks is drawn by another font with no error; that is what made our own Arabic look half thick, half thin.
+- `nj-site-audit`: new `readme_check.py` finds dead jump links, missing files and release notes that bury the page. It fails our README of yesterday and passes today's, and runs in this repository's CI.
+- `nj-anti-sabotage`: a reason written in a commit message file (`git commit -F file`) now counts like one given with `-m`. Before, the commit was blocked although the reason was there.
+- `nj-multimedia`: new `references/web-hero.md`, the film as the top of a website and a README (files and sizes, page text on the film's clock, phones, checks), and `range_server.cjs`, a local server in which a film can be jumped to a scene.
+- `nj-animation-direction`: two rules, how to cut a loop so nobody sees it restart, and words as their own layer.
+- `nj-employee`: long renders on a graphics card that somebody else is using.
+- `nj-method`: agree in one line what the product is before having ideas about it.
+
 ## 3.28.0 — 2026-12-27
 
 - **New look: the box.** A small lime toolbox opens and a whole shelf of tools comes out of it, one scene for each of eleven kinds of work. The website, the README, the logo, the icons, the share cards and the 404 page are redrawn around it, in English and Arabic. The film on the website has sound, and a button for each kind of work that jumps to its scene.

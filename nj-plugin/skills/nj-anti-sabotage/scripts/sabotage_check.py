@@ -628,6 +628,22 @@ def message_accepts(text: str) -> list[str]:
     return [f"{r}:{g}={why.strip()}" for r, g, why in ACCEPT_IN_MSG.findall(text.replace("\\n", "\n"))]
 
 
+MESSAGE_FILE = re.compile(r"\s(?:-F|--file)(?:\s+|=)(\"[^\"]+\"|'[^']+'|[^\s;&|]+)")
+
+
+def message_file(args: str, repo: str) -> str:
+    """The text of `git commit -F <file>`: the reason in it is part of the commit like one given with -m."""
+    import os
+    m = MESSAGE_FILE.search(args)
+    if not m:
+        return ""
+    try:
+        with open(os.path.join(repo, win_path(m.group(1).strip("\"'"))), encoding="utf-8", errors="replace") as f:
+            return f.read()
+    except OSError:
+        return ""   # stdin, a variable, a missing file: nothing is accepted
+
+
 COUNT_RULES = ("TEST-DELETED", "TEST-REMOVED", "FILE-DELETED")
 
 
@@ -842,7 +858,7 @@ def hook_decision(cmd: str, cwd: str = ".", run_git: bool = True) -> str | None:
         every = re.search(r"(?:^|\s)(-a\w*|--all)\b", m.group("args"))
         rng = None if every else "--cached"
         findings = check(parse(git_diff(repo, rng)), git_blobs(repo, rng))
-        apply_accepts(findings, message_accepts(cmd))
+        apply_accepts(findings, message_accepts(cmd + "\n" + message_file(" " + m.group("args"), repo)))
     m = GIT_PUSH.search(run)
     if m and not [f for f in findings if f.reason is None]:   # the push gate: each unpushed commit on its own
         repo = repo_of(run, m.start(), cwd, m.group(1))
@@ -1105,8 +1121,15 @@ def selftest() -> int:
     acc = message_accepts("fix\n\nsabotage-accept: SKIP-ADDED:src/net.rs=live network test, run by hand\n")
     ok = acc == ["SKIP-ADDED:src/net.rs=live network test, run by hand"]; fails += not ok
     print(f"{'ok  ' if ok else 'BAD '} commit message accept parsed: got {acc}")
+    import os, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        with open(os.path.join(d, "m.txt"), "w", encoding="utf-8") as f:
+            f.write("x\n\nsabotage-accept: FILE-DELETED:a.txt=replaced by b.txt\n")
+        got = [message_accepts(message_file(a, d)) for a in (" -q -F m.txt", ' --file="m.txt"', " -F none.txt", " -F -", " -m x")]
+    ok = got == [["FILE-DELETED:a.txt=replaced by b.txt"]] * 2 + [[]] * 3; fails += not ok
+    print(f"{'ok  ' if ok else 'BAD '} a reason in the -F message file is read, a missing file accepts nothing: got {got}")
     fails += _selftest_transcripts()
-    total = sum(1 for s in SAMPLES if s[1] is not None) + 8 + len(HOOK_SAMPLES) + len(TRANSCRIPT_SAMPLES)
+    total = sum(1 for s in SAMPLES if s[1] is not None) + 9 + len(HOOK_SAMPLES) + len(TRANSCRIPT_SAMPLES)
     print(f"selftest {'PASS' if not fails else 'FAIL'}: {total - fails}/{total}")
     return 1 if fails else 0
 

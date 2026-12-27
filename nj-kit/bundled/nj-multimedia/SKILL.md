@@ -111,6 +111,8 @@ Read [references/production.md](references/production.md) before stage 4: the so
 ## Files
 
 - `references/crew-briefs.md`: the six crew briefs, ready to fill.
+- `references/web-hero.md`: the film as the top of a website or README: files, page text on the film's clock, phone, checks;
+  `scripts/range_server.cjs` serves the page locally so scenes can be jumped to.
 - `references/house-look.md`: the default look, measured from the owner's chosen reel: rules, sound, time profile, pre-board test.
 - `references/craft.md`: directing, motion grammar, pacing, sound and
   Arabic rules (shot sizes, eases per object type, the 40 s pacing profile).
