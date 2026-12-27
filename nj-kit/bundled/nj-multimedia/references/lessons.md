@@ -21,3 +21,4 @@ source. Each row says which stage of this skill prevents the problem.
 | 12 | Takes came out slow for the registered styles; the tempo cap had to be raised mid-run | rulings mid-production | Pace band + tempo cap 1.7 in BRIEF; deterministic fitting order in the sound brief |
 | 13 | The strongest beat ("ASKED FOR SINCE 2008") came from a sourced public ticket; risky lines ("one press installs it", "always recording") were caught by marketing | quality, kept | Stage 1 `claims.md`, a source per claim |
 | 14 | The accepted film's rule of one continuous stage with no cuts (0 scene cuts measured) gave it its "alive" feel | quality, kept | `craft.md` §1 |
+| 15 | The owner chose a 29 s reel as the target for every tool film (2026-12-27): one object carries it, about 77 spoken words a minute, the picture on the beat. The house habit was wall-to-wall narration with a caption strip | direction | `house-look.md`; `mm.py fit` film pace; review §B12–14 |

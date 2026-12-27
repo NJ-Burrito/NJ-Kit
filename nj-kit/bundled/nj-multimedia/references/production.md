@@ -67,6 +67,7 @@ the owner asked (site, desktop). Commit the source (`build/`, `proposal/`,
   "silences": [[9.5, 10.0]],
   "lines": [ { "id": "L01", "start": 0.4, "end": 2.1, "text": "Cannot reproduce. Closed.", "style": "story" } ] }
 ```
+`film_wpm_max` (optional) lifts the whole-film limit of 90 (EN) / 70 (AR) for a talkier look.
 Arabic: `"lang": "ar", "wpm": 115`, with `text` plain (as shown on screen) and
 `tts` with full tashkeel (voice input only). Brand names stay Latin in both
 (`QA Wrap`), and are spoken as in English.

@@ -124,6 +124,12 @@ python nj-kit/scripts/fetch_assets.py --all    # 📦 download NJ-Kit assets v1
 
 <a id="new"></a>
 
+## 🆕 What's new in 3.26.0
+
+Release: [v3.26.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.26.0).
+
+- 🎬 `nj-multimedia` has a default look for films about a tool: the one-object film. One object from the product carries the film from the first frame to the logo, with few words, a drop on the beat and features you can see happen. The script check now stops a film that talks too much. No full film has been made with it yet.
+
 ## 🆕 What's new in 3.25.1
 
 Release: [v3.25.1 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.25.1).

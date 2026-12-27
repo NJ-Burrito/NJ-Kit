@@ -15,6 +15,9 @@ slot is not a question: use the fallback and note it under *Fallbacks used*.
 - kind (commercial / launch / brand film / teaser): fallback: commercial
 - length seconds: REQUIRED
 - audience: REQUIRED
+- look: fallback: one-object film (references/house-look.md)
+- carrier object (the one product object that carries the film): fallback: the creative crew proposes three, the director picks
+- captions (srt / burned): fallback: srt
 - why this film (verbatim owner words, e.g. what was wrong with the last one): REQUIRED
 - what to emphasise: fallback: the crew decides from claims.md
 - references (videos, sites, owner's portfolio, posts): REQUIRED
@@ -28,7 +31,7 @@ slot is not a question: use the fallback and note it under *Fallbacks used*.
 
 ## House (defaults from SKILL.md; write changes under overrides)
 - voice: Kore, google/gemini-3.1-flash-tts-preview via OpenRouter, one take per line
-- pace: en 150 wpm, ar 115 wpm, tempo cap 1.7
+- pace: en 150 wpm, ar 115 wpm inside a line; whole film at most 90 / 70 (film_wpm_max in script.json); tempo cap 1.7
 - type: NJ-Font only, house sizes -2
 - crew model: fallback: session model
 - overrides: fallback: none

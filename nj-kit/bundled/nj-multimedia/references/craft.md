@@ -8,7 +8,8 @@ only on purpose and write down why.
 
 ## 1. The stage
 
-- **One continuous stage, no hard cuts.** Beats change by objects arriving,
+- **One continuous stage, no hard cuts** (the default look allows them in its
+  one beat-locked montage, `house-look.md` rule 5). Beats change by objects arriving,
   transforming (a graphic match: scattered pieces become the logo, a dot
   becomes a card) and leaving. Size changes by scaling the world (push-in or
   pull-out), not by cutting.
@@ -55,6 +56,8 @@ label, not twenty tweens. Seek-safe: no callbacks, seeded randomness only.
 
 ## 4. The arc and the pacing (40 s profile of the accepted film)
 
+For the default look use the time profile in `house-look.md` §7 instead.
+
 | Act | Time | Job |
 |---|---|---|
 | Hook + problem | 0–9.4 s | felt before explained: the pain the viewer knows |
@@ -71,7 +74,7 @@ feature). Music at 120 BPM makes 40 s exactly 20 bars, with the drop on bar 6
 
 - The voice describes what is on screen at that moment, never a different
   thing.
-- **Captions are the spoken words**, following the voice: at most two lines,
+- **Captions, when burned in, are the spoken words**, following the voice: at most two lines,
   broken at phrase boundaries, at least 0.3 s per word. A caption never
   straddles a beat change, and a split caption swaps cleanly (the old line is
   gone before the new one is readable).
