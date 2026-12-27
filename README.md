@@ -385,8 +385,8 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 | 📄 [**Business-Wrap**](https://nj-burrito.github.io/Business-Wrap/) | Evidence in, one document in two languages. [Source](https://github.com/NJ-Burrito/Business-Wrap) |
 | 🧾 [**Profile-Wrap**](https://nj-burrito.github.io/Profile-Wrap/) | Your LinkedIn on autopilot, you stay the boss. [Source](https://github.com/NJ-Burrito/Profile-Wrap) |
 | ⚡ [**NJ-Whip**](https://nj-burrito.github.io/NJ-Whip/) | An on-screen whip for Windows. [Source](https://github.com/NJ-Burrito/NJ-Whip) |
-| 🧹 [**NJ-Flush**](https://nj-burrito.github.io/NJ-Flush/) | A free Windows RAM cleaner. |
-| 🗂️ [**NJ-Sort**](https://nj-burrito.github.io/NJ-Sort/) | Keeps Windows desktop icons where you put them, even after File Explorer restarts. |
+| 🧹 [**NJ-Flush**](https://nj-burrito.github.io/NJ-Flush/) | A free Windows RAM cleaner. [Source](https://github.com/NJ-Burrito/NJ-Flush) |
+| 🗂️ [**NJ-Sort**](https://nj-burrito.github.io/NJ-Sort/) | Keeps Windows desktop icons where you put them, even after File Explorer restarts. [Source](https://github.com/NJ-Burrito/NJ-Sort) |
 | 🖼️ [**NJ-Wallpaper**](https://nj-burrito.github.io/NJ-Wallpaper/) | A light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet that only pretends. [Source](https://github.com/NJ-Burrito/NJ-Wallpaper) |
 | 🎩 [**NJ-Camera**](https://nj-burrito.github.io/NJ-Camera/) | Webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings. [Source](https://github.com/NJ-Burrito/NJ-Camera) |
 | 🔤 [**NJ-Font**](https://nj-burrito.github.io/NJ-Font/) | Four free font families for Arabic and Latin, built from open fonts. [Source](https://github.com/NJ-Burrito/NJ-Font) |

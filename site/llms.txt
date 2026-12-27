@@ -27,8 +27,8 @@
 - [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/): browser extension that turns a test session into a bug report
 - [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/): by the same author
 - [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/): an on-screen whip for Windows
-- [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/): a free Windows RAM cleaner
-- [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/): keeps Windows desktop icons where you put them, even after File Explorer restarts
+- [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/): a free Windows RAM cleaner (source: https://github.com/NJ-Burrito/NJ-Flush)
+- [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/): keeps Windows desktop icons where you put them, even after File Explorer restarts (source: https://github.com/NJ-Burrito/NJ-Sort)
 - [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): a light live wallpaper for Windows, free and open source (MIT, Rust): your video or picture behind the icons, with a seasonal pet that only pretends (source: https://github.com/NJ-Burrito/NJ-Wallpaper)
 - [NJ-Camera](https://nj-burrito.github.io/NJ-Camera/): webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings (source: https://github.com/NJ-Burrito/NJ-Camera)
 - [NJ-Font](https://nj-burrito.github.io/NJ-Font/): four free font families for Arabic and Latin, built from open fonts (source: https://github.com/NJ-Burrito/NJ-Font)
