@@ -80,13 +80,13 @@ VENDORED_SKIPS = {"nj-kit/bundled/nj-taste-frontend/": {"long-digits", "phone", 
 EXCLUDED_SKILLS = ("nj-" + "qa", "nj-" + "rank")
 EXCLUDED_LISTED = re.compile(r'"(?:\./skills/)?(?:' + "|".join(EXCLUDED_SKILLS) + r')"')
 MAX_BYTES = 2 * 1024 * 1024
-# Reviewed by a person: the project's own banner artwork, not a recording or a screenshot of a system.
-REVIEWED_LARGE = {"docs/assets/banner.gif", "site/assets/banner.gif"}
-# The site's own hero film, rendered from docs/assets/src/water/ in this repo. These two exact files only.
-OWN_VIDEO = {"site/assets/hero.mp4", "site/assets/hero.webm"}
+# Reviewed on 2026-12-27: the project's own rendered film and logo, not a recording or a screenshot of a system. These exact files only.
+REVIEWED_LARGE = {"docs/assets/nj-kit.webp", *(f"site/assets/hero-{l}.{x}" for l in ("en", "ar") for x in ("mp4", "webm"))}
+# The site's own hero film, one cut per language. These four exact files only.
+OWN_VIDEO = {f"site/assets/hero-{l}.{x}" for l in ("en", "ar") for x in ("mp4", "webm")}
 # NJ-Font (SIL OFL, its licence beside each copy) is the house face and ships with the kit and the website.
 # Exact files only; any other font file anywhere still fails.
-ALLOWED_FONTS = {"site/assets/fonts/nj-sans.woff2", "site/assets/fonts/nj-serif-display.woff2",
+ALLOWED_FONTS = {"site/assets/fonts/nj-sans.woff2", "site/assets/fonts/nj-mono.woff2",
                  "nj-plugin/skills/nj-workflow-diagram/mermaid/fonts/NJSans[wght].woff2",
                  *(f"nj-kit/fonts/nj-font/{face}.ttf" for face in (
                      "NJSans-Regular", "NJSans-Medium", "NJSans-Bold", "NJSerifText-Regular", "NJSerifText-Medium",

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """One line on every use of an NJ-Kit plugin skill: the installed version, and the newer one when there is one.
+When NJ-Font is installed on this computer, the same line says when a newer NJ-Font is out.
 
 A Claude Code hook (stdin = the hook's JSON), built to cost nothing: it only reads one small file and prints. It never waits for the
 network. When the saved answer is older than 6 hours it starts a separate process that asks GitHub, and the next use shows the result.
@@ -18,6 +19,7 @@ import time
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://api.github.com/repos/NJ-Burrito/NJ-Kit/releases?per_page=30"
 NOTES = "https://github.com/NJ-Burrito/NJ-Kit/releases"
+FONT_API, FONT_NOTES = API.replace("NJ-Kit", "NJ-Font"), NOTES.replace("NJ-Kit", "NJ-Font")
 FRESH, RETRY = 6 * 3600, 1800
 
 
@@ -35,6 +37,33 @@ def newest(tags):
     """The highest vX.Y.Z; other releases (assets) do not count."""
     found = [n for n in map(number, tags) if n]
     return max(found) if found else None
+
+
+def font_dirs():
+    home, env = os.path.expanduser("~"), os.environ.get
+    if env("NJ_FONT_DIR"):
+        return [env("NJ_FONT_DIR")]
+    if os.name == "nt":
+        return [os.path.join(env("LOCALAPPDATA") or home, "Microsoft", "Windows", "Fonts"), os.path.join(env("WINDIR") or "C:\\Windows", "Fonts")]
+    return [os.path.join(home, "Library", "Fonts"), "/Library/Fonts", os.path.join(home, ".local", "share", "fonts"), os.path.join(home, ".fonts")]
+
+
+def font_have():
+    """The NJ-Font installed here, from the revision in the file's own head table: 1.101 is release 1.1.1. None when there is none."""
+    import struct
+    for d in font_dirs():
+        for name in ("NJSans-Regular.ttf", "NJSans[wght].ttf"):
+            try:
+                with open(os.path.join(d, name), "rb") as f:
+                    for _ in range(struct.unpack(">4xH6x", f.read(12))[0]):
+                        tag, at = struct.unpack(">4s4xI4x", f.read(16))
+                        if tag == b"head":
+                            f.seek(at + 4)
+                            rev = round(struct.unpack(">i", f.read(4))[0] / 65536 * 1000)
+                            return rev // 1000, rev // 100 % 10, rev % 100
+            except (OSError, struct.error):
+                pass
+    return None
 
 
 def skill_of(event):
@@ -76,13 +105,23 @@ def refresh_in_background():
     subprocess.Popen([sys.executable, os.path.abspath(__file__), "--refresh"], **quiet)
 
 
-def refresh():
+def ask_github(url):
     import urllib.request
-    req = urllib.request.Request(API, headers={"User-Agent": "nj-kit-notice"})
-    with urllib.request.urlopen(req, timeout=10) as r:
-        top = newest(x.get("tag_name") for x in json.load(r) if not x.get("prerelease") and not x.get("draft"))
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "nj-kit-notice"}), timeout=10) as r:
+        tags = [str(x.get("tag_name")) for x in json.load(r) if not x.get("prerelease") and not x.get("draft")]
+    top = newest(t + ".0" if t.count(".") == 1 else t for t in tags)  # NJ-Font's v1.1 is 1.1.0
+    return ".".join(map(str, top)) if top else None
+
+
+def refresh():
+    top, font = ask_github(API), None
+    if font_have():
+        try:
+            font = ask_github(FONT_API)
+        except (OSError, ValueError):
+            pass
     if top:
-        save({**load(), "at": time.time(), "ok": True, "version": ".".join(map(str, top))})
+        save({**load(), "at": time.time(), "ok": True, "version": top, **({"font": font} if font else {})})
 
 
 def answer(event, have, seen):
@@ -100,6 +139,22 @@ def answer(event, have, seen):
     return out, n
 
 
+def with_font(out, event, have, seen):
+    """Adds the NJ-Font line when the installed one is older. The note for Claude comes once per session."""
+    new = number(seen.get("font"))
+    if not have or not new or new <= have:
+        return False
+    v, n = ".".join(map(str, have)), ".".join(map(str, new))
+    out["systemMessage"] += f" | NJ-Font {v} is installed, {n} is out: {FONT_NOTES}"
+    if seen.get("font_told") == [event.get("session_id"), n]:
+        return False
+    hook = out.setdefault("hookSpecificOutput", {"hookEventName": event.get("hook_event_name", "PreToolUse"), "additionalContext": ""})
+    hook["additionalContext"] = (hook["additionalContext"] + (
+        f" NJ-Font {v} is installed on this computer, {n} is out. After the user's task, tell them in one line and offer to update it. Only "
+        "after a yes follow the NJ-Font row of nj-toolbox/references/install.md.")).strip()
+    return n
+
+
 def main():
     if os.environ.get("NJ_KIT_NOTICE", "").lower() in ("off", "0", "no"):
         return
@@ -110,13 +165,16 @@ def main():
         return
     seen, now = load(), time.time()
     out, told = answer(event, have, seen)
+    font_told = with_font(out, event, font_have(), seen)
     print(json.dumps(out), flush=True)
     ask = due(seen, now)
     if ask:
         seen.update(at=now, ok=False)
     if told:
         seen["told"] = [event.get("session_id"), told]
-    if ask or told:
+    if font_told:
+        seen["font_told"] = [event.get("session_id"), font_told]
+    if ask or told or font_told:
         save(seen)
     if ask:
         refresh_in_background()
@@ -136,6 +194,14 @@ def selftest():
     assert "3.28.0" in again["systemMessage"] and "hookSpecificOutput" not in again and told is False
     assert answer(use, (3, 27, 0), {"version": "3.27.0"})[0] == {"systemMessage": "NJ-Kit 3.27.0 (nj-chart), up to date"}
     assert answer(use, (3, 27, 0), {})[0] == {"systemMessage": "NJ-Kit 3.27.0 (nj-chart)"}
+    out, _ = answer(use, (3, 27, 0), {"version": "3.27.0"})
+    assert with_font(out, use, (1, 1, 0), {"font": "1.1.1"}) == "1.1.1" and "NJ-Font 1.1.0 is installed, 1.1.1 is out" in out["systemMessage"]
+    assert "Only after a yes" in out["hookSpecificOutput"]["additionalContext"]
+    for have, seen in ((None, {"font": "1.1.1"}), ((1, 1, 1), {"font": "1.1.1"}), ((1, 1, 0), {}), ((1, 1, 0), {"font": "x"})):
+        out, _ = answer(use, (3, 27, 0), {"version": "3.27.0"})
+        assert with_font(out, use, have, seen) is False and out == {"systemMessage": "NJ-Kit 3.27.0 (nj-chart), up to date"}
+    out, _ = answer(use, (3, 27, 0), {"version": "3.27.0"})
+    assert with_font(out, use, (1, 1, 0), {"font": "1.1.1", "font_told": ["a", "1.1.1"]}) is False and "hookSpecificOutput" not in out
     print("PASS selftest")
 
 

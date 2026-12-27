@@ -2,67 +2,45 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AOYa07mJFk6D3fem138Eyi0Nz7OsWm3acj9GggHroyQ='; style-src 'sha256-M1Hr6Yp7u+loLPGq5KmZ2oiLr5jcPvPjO/cob6f8eZE='; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ixprmU7v+HzTpu4mG3MW8WSeNDdiuQcioVl1Cf76YlA='; style-src 'sha256-nlPM791kVEWEABEuFwMlcgpz4qIRsJptCxJFsGbaoHo='; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Page not found | NJ-Kit</title>
-<meta name="description" content="No page exists at this path. NJ-Kit is a free Claude Code plugin: a working method and skills that end in a PASS or FAIL script.">
-<link rel="icon" href="https://nj-burrito.github.io/NJ-Kit/assets/icons/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="https://nj-burrito.github.io/NJ-Kit/assets/icons/favicon.svg" sizes="any">
+<meta name="description" content="No page exists at this path. NJ-Kit is a free kit of skills for Claude Code.">
+<link rel="icon" href="https://nj-burrito.github.io/NJ-Kit/assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="https://nj-burrito.github.io/NJ-Kit/assets/icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="https://nj-burrito.github.io/NJ-Kit/assets/icons/apple-touch-icon.png">
 <style>
-/* NJ-Kit 404: the page is one failed gate run, in the site's own tokens (index.html, under the water). Every URL is absolute: GitHub Pages serves this file for any missing path, at any depth. */
+/* NJ-Kit 404: the box, open and empty. Every URL is absolute: GitHub Pages serves this file for any missing path, at any depth. */
 @font-face{font-family:"NJ Sans";font-style:normal;font-weight:200 900;font-display:swap;src:url("https://nj-burrito.github.io/NJ-Kit/assets/fonts/nj-sans.woff2") format("woff2")}
-@font-face{font-family:"NJ Serif Display";font-style:normal;font-weight:400 700;font-display:swap;src:url("https://nj-burrito.github.io/NJ-Kit/assets/fonts/nj-serif-display.woff2") format("woff2")}
-:root{--bg:#03262b;--bg2:#032f35;--raise:#0a464e;--line:rgba(217,243,239,.14);--line2:rgba(217,243,239,.3);--text:#eefaf7;--mute:#c3e0dc;--faint:#a3c8c4;--acc:#c2ea4e;--acc-text:#c2ea4e;--on-acc:#0e1311;--fail:#ff9a82;--r:4px;--ease:cubic-bezier(.22,1,.36,1);--sans:"NJ Sans",system-ui,sans-serif;--display:"NJ Serif Display","NJ Sans",serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;color-scheme:dark}
+:root{--studio:#ffca42;--ink:#1d1a22;--mute:#4a3208;--lime:#b4dc34;--cream:#fffaf0;--r:10px;--sans:"NJ Sans",system-ui,sans-serif;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--studio);color:var(--ink);font:500 1.125rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 html[lang=ar] body{line-height:1.8}
 html[lang=en] [data-l=ar],html[lang=ar] [data-l=en]{display:none}
 a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:var(--r)}
-.wrap{max-width:760px;margin:0 auto;padding:0 clamp(20px,4vw,32px)}
-.nav{border-bottom:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--cream)}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 .nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
-.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;font-weight:700;font-size:1.125rem}
-.mark{width:26px;height:26px;border-radius:var(--r);background:var(--acc);color:var(--on-acc);display:grid;place-items:center}
-.mark svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.lang{margin-inline-start:auto;display:none;align-items:center;min-height:44px;min-width:44px;justify-content:center;border:1px solid var(--line2);color:var(--text);border-radius:var(--r);padding:9px 14px;font:700 .9rem/1 var(--sans);text-decoration:none}
-.lang:hover{border-color:var(--text)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.5rem;letter-spacing:-.02em;white-space:nowrap}
+.lang{margin-inline-start:auto;display:none;align-items:center;min-height:44px;border:1px solid rgba(29,26,34,.45);border-radius:var(--r);padding:9px 14px;font-weight:700;line-height:1;text-decoration:none}
+.lang:hover{border-color:var(--ink)}
 html.js[lang=en] .lang[data-l=en],html.js[lang=ar] .lang[data-l=ar]{display:inline-flex}
-main.wrap{padding-top:clamp(40px,8vw,88px);padding-bottom:64px}
-h1{margin:0;font:700 clamp(2rem,5vw,3rem)/1.1 var(--display);letter-spacing:-.02em}
-html[lang=ar] h1{line-height:1.35;letter-spacing:0}
-.lede{margin:14px 0 0;color:var(--mute);max-width:52ch}
-.run{margin:clamp(28px,5vw,44px) 0 0;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg2);overflow:hidden}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--mute);font-size:.9rem}
-.bar b{color:var(--text);font-family:var(--mono);font-weight:400}
-.bar .exit{font-family:var(--mono);color:var(--fail)}
-ol,ul{list-style:none;margin:0;padding:0}
-.log{padding:6px 16px 10px;font:400 .95rem/1.5 var(--mono);direction:ltr;text-align:left}
-html[lang=ar] .log{font-family:var(--sans);direction:rtl;text-align:right}
-.ln{display:grid;grid-template-columns:7rem 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
-.ln:last-child{border-bottom:0}
-.who{color:var(--faint)}
-.cmd{display:block;direction:ltr;text-align:left;font-family:var(--mono);overflow-wrap:anywhere}
-.cmd .p{color:var(--acc-text)}
-.ln.c{grid-template-columns:1fr}
-.res{font:700 .85rem/1 var(--display);letter-spacing:.06em;padding:6px 9px;border-radius:var(--r);direction:ltr;color:var(--fail);border:1px solid color-mix(in srgb,var(--fail) 55%,transparent)}
-.next{border-top:1px solid var(--line)}
-.next a{display:grid;grid-template-columns:7rem 1fr auto;gap:12px;align-items:center;min-height:48px;padding:10px 16px;text-decoration:none;border-bottom:1px solid var(--line);transition:background-color 150ms var(--ease)}
-.next li:last-child a{border-bottom:0}
-.next a:hover{background:var(--raise)}
-.next a:focus-visible{outline-offset:-2px}
-.next .t{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;font-weight:700}
-.next a:hover .t{text-decoration-color:var(--acc)}
-.next .to{direction:ltr;font:400 .85rem/1.3 var(--mono);color:var(--mute);overflow-wrap:anywhere;text-align:end}
-.next .who{font:400 .95rem/1.4 var(--mono)}
-html[lang=ar] .next .who{font-family:var(--sans)}
-@media (max-width:560px){.ln{grid-template-columns:1fr auto}.ln .who{grid-column:1/-1;font-size:.85rem;margin-bottom:-6px}.next a{grid-template-columns:5.5rem 1fr}.next .to{display:none}}
-@media (prefers-reduced-motion:no-preference){.ln,.next li{animation:in 250ms var(--ease) both}.ln:nth-child(2){animation-delay:120ms}.ln:nth-child(3){animation-delay:260ms}.next li:nth-child(3n+1){animation-delay:420ms}.next li:nth-child(3n+2){animation-delay:500ms}.next li:nth-child(3n){animation-delay:580ms}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+main{flex:1;display:flex;align-items:center;padding:24px 0 64px}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px);align-items:center}
+main img{width:100%;height:auto;border-radius:var(--r)}
+h1{margin:0;font-weight:900;font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.02;letter-spacing:-.025em}
+html[lang=ar] h1{line-height:1.3;letter-spacing:0}
+.lede{margin:14px 0 0;color:var(--mute);max-width:44ch}
+.lede bdi{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;padding:0;list-style:none}
+.go a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:var(--r);background:var(--cream);font-weight:800;text-decoration:none}
+.go a:hover{background:var(--ink);color:var(--cream)}
+.go .main{background:var(--lime);box-shadow:inset 0 3px #cdec5e,inset 0 -5px #86b016,0 5px 0 var(--ink)}
+@media (max-width:760px){main{align-items:flex-start}main .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 (function(){var d=document.documentElement,p=location.pathname,s=p,T={en:"Page not found | NJ-Kit",ar:"الصفحة غير موجودة | NJ-Kit"};
@@ -73,38 +51,27 @@ function lang(){var h=location.hash;return h==="#en"?"en":h==="#ar"?"ar":/(^|\/)
 function set(){var l=lang(),sw=document.activeElement&&document.activeElement.classList.contains("lang");d.lang=l;d.dir=l==="ar"?"rtl":"ltr";document.title=T[l];
  if(sw)document.getElementById(l==="ar"?"to-en":"to-ar").focus()}
 addEventListener("hashchange",set);set();
-addEventListener("DOMContentLoaded",function(){document.getElementById("path").textContent=s})})();
+addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".path").forEach(function(e){e.textContent=s})})})();
 </script>
 </head>
 <body>
 <header class="nav">
 <div class="wrap">
-<a class="brand" href="https://nj-burrito.github.io/NJ-Kit/" aria-label="NJ-Kit"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span dir="ltr">NJ-Kit</span></a>
+<a class="brand" href="https://nj-burrito.github.io/NJ-Kit/" aria-label="NJ-Kit"><img src="https://nj-burrito.github.io/NJ-Kit/assets/nj-kit-96.png" width="46" height="46" alt=""><span dir="ltr">NJ-Kit</span></a>
 <a class="lang" id="to-ar" data-l="en" href="#ar" hreflang="ar" lang="ar">العربية</a>
 <a class="lang" id="to-en" data-l="ar" href="#en" hreflang="en" lang="en">English</a>
 </div>
 </header>
-<main class="wrap">
-<h1><span data-l="en">This page didn't pass the gate.</span><span data-l="ar">هذه الصفحة لم تجتز البوابة.</span></h1>
-<p class="lede"><span data-l="en">No page exists at this path. On FAIL, make one fix, then run the gate again.</span><span data-l="ar">لا توجد صفحة في هذا المسار. عند الفشل يُجرى إصلاح واحد ثم يُعاد الفحص.</span></p>
-<figure class="run">
-<div class="bar"><b>page_exists.py</b><span class="exit" dir="ltr">exit 1</span></div>
-<ol class="log">
-<li class="ln c"><span class="cmd"><span class="p">$</span> python page_exists.py <bdi id="path" dir="ltr">this path</bdi></span></li>
-<li class="ln"><span class="who"><span data-l="en">status</span><span data-l="ar">الحالة</span></span><span><span data-l="en">GitHub Pages answered 404</span><span data-l="ar">ردّت GitHub Pages بالحالة <bdi dir="ltr">404</bdi></span></span><span></span></li>
-<li class="ln"><span class="who"><span data-l="en">check</span><span data-l="ar">الفحص</span></span><span><span data-l="en">a page exists at this path</span><span data-l="ar">توجد صفحة في هذا المسار</span></span><span class="res">FAIL</span></li>
-</ol>
-<nav class="next" aria-label="Next steps">
-<ul>
-<li data-l="en"><a href="https://nj-burrito.github.io/NJ-Kit/"><span class="who">home</span><span class="t">Back to the NJ-Kit page</span><span class="to">/NJ-Kit/</span></a></li>
-<li data-l="en"><a href="https://nj-burrito.github.io/NJ-Kit/#skills"><span class="who">skills</span><span class="t">See the skills and their gates</span><span class="to">/NJ-Kit/#skills</span></a></li>
-<li data-l="en"><a href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener"><span class="who">source</span><span class="t">Read the source on GitHub</span><span class="to">github.com/NJ-Burrito/NJ-Kit</span></a></li>
-<li data-l="ar"><a href="https://nj-burrito.github.io/NJ-Kit/ar/"><span class="who">الرئيسية</span><span class="t">عودة إلى صفحة NJ-Kit</span><span class="to">/NJ-Kit/ar/</span></a></li>
-<li data-l="ar"><a href="https://nj-burrito.github.io/NJ-Kit/ar/#skills"><span class="who">المهارات</span><span class="t">تصفّح المهارات وفحص كل واحدة</span><span class="to">/NJ-Kit/ar/#skills</span></a></li>
-<li data-l="ar"><a href="https://github.com/NJ-Burrito/NJ-Kit" rel="noopener"><span class="who">المصدر</span><span class="t">اقرأ المصدر على GitHub</span><span class="to">github.com/NJ-Burrito/NJ-Kit</span></a></li>
-</ul>
-</nav>
-</figure>
+<main>
+<div class="wrap">
+<img src="https://nj-burrito.github.io/NJ-Kit/assets/empty.webp" width="960" height="720" alt="">
+<div>
+<h1><span data-l="en">This box is empty.</span><span data-l="ar">هذا الصندوق فارغ.</span></h1>
+<p class="lede"><span data-l="en">There is no page at <bdi class="path" dir="ltr">this address</bdi>. The full one is on the home page.</span><span data-l="ar">لا توجد صفحة على العنوان <bdi class="path" dir="ltr">المطلوب</bdi>. الصندوق الممتلئ في الصفحة الرئيسية.</span></p>
+<ul class="go" data-l="en"><li><a class="main" href="https://nj-burrito.github.io/NJ-Kit/">Open the full box</a></li><li><a href="https://nj-burrito.github.io/NJ-Kit/#skills">See the skills</a></li></ul>
+<ul class="go" data-l="ar"><li><a class="main" href="https://nj-burrito.github.io/NJ-Kit/ar/">افتح الصندوق الممتلئ</a></li><li><a href="https://nj-burrito.github.io/NJ-Kit/ar/#skills">شاهد المهارات</a></li></ul>
+</div>
+</div>
 </main>
 </body>
 </html>

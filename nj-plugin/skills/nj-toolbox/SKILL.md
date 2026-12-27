@@ -59,7 +59,7 @@ A project that already has a typeface or a brand guide keeps it.
 
 Every plugin skill shows one line with the installed NJ-Kit version, and the newer one when it is out (`scripts/nj_notice.py`, a hook that
 never waits for the network). When an update is out, finish the user's task first, then say it in one line, once per session, and offer
-to run it. Update only after a yes. `NJ_KIT_NOTICE=off` turns the line off.
+to run it. Update only after a yes. When NJ-Font is installed on the computer and a newer one is out, the same line says so. `NJ_KIT_NOTICE=off` turns the line off.
 
 ## Gate
 

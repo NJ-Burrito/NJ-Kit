@@ -7,7 +7,7 @@ click it away for them. Every download goes in a new folder of its own.
 
 | Tool | Install | First useful action |
 | --- | --- | --- |
-| NJ-Font | Website or app: copy the needed file from `variable/` in the release zip next to the project's other fonts, with `OFL.txt`, and add the `@font-face` from its README. Desktop: the files in `ttf/` | Set it on the text the user is working on and show the page. Line height 1.6 or more for Arabic with full tashkeel |
+| NJ-Font | Website or app: copy the needed file from `variable/` in the release zip next to the project's other fonts, with `OFL.txt`, and add the `@font-face` from its README. Desktop: the files in `ttf/` | Set it on the text the user is working on and show the page. Line height 1.6 or more for Arabic with full tashkeel. **Update of an installed copy:** download the new zip, have them select the files in `ttf/`, right-click, **Install**, and choose to replace; then restart the programs that use it |
 | NJ-Camera | Unzip, start `NJ-Camera.exe`, press **Start camera**; Windows asks permission the first time | Choose the effect they asked for, then have them pick the camera **NJ-Camera** in their call |
 | QA-Wrap | Unzip the file for their browser. They switch on **Developer mode** on the extensions page and press **Load unpacked** (their click, about 3 minutes) | Open the page they are testing and start a recording |
 | Business-Wrap | In Claude Code, the plugin lines from its README | `/business-wrap:new --type <type>` for the document they need |

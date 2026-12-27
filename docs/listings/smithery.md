@@ -36,7 +36,7 @@ Productivity, Developer Tools, Writing
 
 ## Screenshots
 
-- `docs/assets/hero.gif` (NJ-Kit overview): https://raw.githubusercontent.com/NJ-Burrito/NJ-Kit/main/docs/assets/hero.gif
+- `docs/assets/nj-kit.webp` (NJ-Kit overview): https://raw.githubusercontent.com/NJ-Burrito/NJ-Kit/main/docs/assets/nj-kit.webp
 
 ## Links
 
