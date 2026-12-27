@@ -78,6 +78,12 @@ Stage templates: `templates/brief.md`, `blocking.md`, `review-animatic.md`,
 15. **Sound is direction.** A frame-pinned sound table; picture lock before sound; re-pin after any length change (EX-077, EX-035).
 16. **Never copy the bad parts of other skills:** no auto-launched servers, no pipe-to-shell installs, no paid third-party model calls (house rule: Claude models only; voice = the one Kore model, one take), no wildcard `allowed-tools` (EX section 9).
 
+17. **A loop is cut inside a hold, and its seams are looked at.** Build the ending so its last frame runs into the first, then start the
+    file in the middle of the logo hold, at a quiet spot in the sound: it opens and closes on the logo, and the restart is not seen. Measure
+    the frame difference across the join against its neighbours, and view every second frame of each scene change in the finished file.
+18. **Words are their own layer.** Bake no headline, label or logo line into a render: a wording fix, a font fix or a second language then costs
+    minutes, not a night. Bring text in only after whatever crosses it has left the frame.
+
 ## Engine hand-off
 
 | Engine | Use when | Rules |

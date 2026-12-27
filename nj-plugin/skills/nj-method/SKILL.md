@@ -55,6 +55,9 @@ output.
 
 ## 1. Analyse before reaching for anything
 
+Before ideas about a product, say in one line what it is and have the user agree: its README may be old. A whole round of
+concepts was once built on "it prints PASS or FAIL" when the owner meant "one kit for every craft".
+
 Name the deliverable, its language(s), its audience, and what "done" means. A
 ministry submission, a client manual and an internal note are three different
 documents from the same facts. State the reading if it is ambiguous rather than

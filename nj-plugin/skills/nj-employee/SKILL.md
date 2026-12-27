@@ -75,6 +75,12 @@ THINK, COMMAND, RUN ON THE PC, OBSERVE, DECIDE. Every step ends in evidence: exi
 the opened picture for a render, a screenshot before and after a screen action, a comparison for a copy.
 After three failures of the same step, stop and say what is blocking.
 
+**Long renders.** Save every frame as its own file and skip the ones that exist, so a stop costs one frame. Killing the SSH side does not
+stop the program on the PC: keep a stop script that knows your own process. Before starting, see who else is on the graphics card; two
+scenes that together exceed its memory make both crawl (14 s a frame became 3 to 9 minutes). For shots that show one object, open a copy
+of the scene with everything else removed, and prove two frames match the full scene. Estimate from the frames of the last ten minutes,
+as a range, and say what the range depends on.
+
 - Work only under `<root>` on the PC. Keep the system drive clear: installs and caches go to the work drive.
 - Downloads: official release, checksum compared before unpacking.
 - Long jobs run in the background as one job with a log; do other work, read the log when it ends.

@@ -210,12 +210,13 @@ Not sure where to start? Say **“use nj-method”**: it plans the job, finds th
 
 <a id="new"></a>
 
-## 🆕 What's new in 3.28.0
+## 🆕 What's new in 3.29.0
 
-Release: [v3.28.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.28.0).
+Release: [v3.29.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.29.0).
 
-- 🧰 **New look: the box.** A new film, logo and [website](https://nj-burrito.github.io/NJ-Kit/), in English and Arabic.
-- 🔤 **NJ-Font update reminder.** If NJ-Font is installed on your computer and a newer one is out, the version line says so and Claude offers to update it.
+- 🔤 **Font check** in `nj-toolbox`: does the font file hold every letter your page uses? It can cut a small web copy too.
+- 📄 **README check** in `nj-site-audit`: dead links, missing files, buried release notes.
+- 🎬 **A film on top of a website**: a tested recipe in `nj-multimedia`, and rules for a loop nobody sees restart.
 
 Every earlier version: [CHANGELOG.md](CHANGELOG.md).
 
