@@ -15,6 +15,7 @@ Drafts only. Sending, posting and filing belong to other skills or to the owner.
 | "a message to send" about test results | `references/email.md` § Result message | `result` |
 | Jira Bug, Task, comment | `references/jira.md` | `bug` · `task` · `comment` |
 | Mattermost post | `references/mattermost.md` | `mattermost` |
+| notice replies on Mattermost | `references/mattermost.md` § Hearing the answer | `mm_watch.ps1 -SelfTest` |
 | preview the Bugs before filing | `references/preview.md` | `html` |
 
 Read only the page you need. A project's own rules (its ticket template, its people) win over these pages.

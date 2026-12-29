@@ -11,7 +11,7 @@
       "name": "nj-kit",
       "source": "./nj-plugin",
       "description": "40 Claude Code skills for eleven kinds of work: planning, testing, reports, writing, code, your PC, research, design, films, voice and social. In Arabic and English.",
-      "version": "3.29.0",
+      "version": "3.30.0",
       "skills": [
         "./skills/nj-agent-halo",
         "./skills/nj-agent-ops",
