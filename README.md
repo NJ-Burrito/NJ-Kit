@@ -210,13 +210,11 @@ Not sure where to start? Say **“use nj-method”**: it plans the job, finds th
 
 <a id="new"></a>
 
-## 🆕 What's new in 3.29.0
+## 🆕 What's new in 3.30.0
 
-Release: [v3.29.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.29.0).
+Release: [v3.30.0 on GitHub](https://github.com/NJ-Burrito/NJ-Kit/releases/tag/v3.30.0).
 
-- 🔤 **Font check** in `nj-toolbox`: does the font file hold every letter your page uses? It can cut a small web copy too.
-- 📄 **README check** in `nj-site-audit`: dead links, missing files, buried release notes.
-- 🎬 **A film on top of a website**: a tested recipe in `nj-multimedia`, and rules for a loop nobody sees restart.
+- 🔔 **Hear the answer on Mattermost** in `nj-drafter`: a small Windows script watches all your chats and wakes Claude when somebody writes. No token, no cost while it waits, and it never prints or keeps what they say.
 
 Every earlier version: [CHANGELOG.md](CHANGELOG.md).
 

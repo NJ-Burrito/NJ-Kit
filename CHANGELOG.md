@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.30.0 — 2026-12-29
+
+- `nj-drafter`: new `mm_watch.ps1`. A message sent through a Mattermost webhook has no way to hear its answer. This script waits in the background and ends, which wakes Claude, when any chat, channel or followed thread shows something new. It reads the unread marks of the open desktop app through Windows accessibility: no access token, no model call, no click, and no message text is printed or kept. In the chat that is open, which gets no unread mark, it compares who wrote last. Windows only, with the app open and in English. It cannot see more plain messages in a channel that is already unread. `references/mattermost.md` says how to use it and what to do on a wake.
+
 ## 3.29.0 — 2026-12-27
 
 What making the new film and website taught, put into the skills. Three of the lessons are now checks.
