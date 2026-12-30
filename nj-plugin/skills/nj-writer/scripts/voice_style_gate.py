@@ -164,6 +164,7 @@ def check(manifest, text_only=False):
 
 def selftest():
     reg = load()
+    brands = [v for k, v in (reg.get("latin_brands") or {}).items() if not k.startswith("_")]
     s = next(x for x in reg["styles"] if x["id"] == "manual")
     good = {"id": 1, "lang": "en", "style": "manual", "direction": s["direction"],
             "text": " ".join(["word"] * 25), "seconds": 10.0, "tempo": 1.2}
@@ -182,7 +183,7 @@ def selftest():
             continue
         n += 1
         vis, tts = st["sample_ar"], st["sample_ar_tashkeel"]
-        assert tts_fails(st["id"], vis, tts) == [], (st["id"], tts_fails(st["id"], vis, tts))
+        assert tts_fails(st["id"], vis, tts, brands) == [], (st["id"], tts_fails(st["id"], vis, tts, brands))
     assert n >= 5, n
     ref = reg["styles"][0]
     vis, tts = ref["sample_ar"], ref["sample_ar_tashkeel"]
@@ -216,11 +217,15 @@ def selftest():
     assert any("words" in x for x in tts_fails(1, lv, "مِلَفُّ بِي دِي إِفْ الْآنَ جِدًّا"))
     assert any("words" in x for x in tts_fails(1, "ملف الآن", "مِلَفُّ جِدًّا الْآنَ"))
     # registered Latin brand (the owner 2026-11-10): kept Latin in tts_text passes; unregistered Latin still fails
-    qb = [["QA Wrap", "QA-Wrap"]]
-    assert tts_fails(1, "احصل على QA-Wrap.", "اِحْصُلْ عَلَى QA Wrap.", qb) == [], tts_fails(1, "احصل على QA-Wrap.", "اِحْصُلْ عَلَى QA Wrap.", qb)
-    assert any("words" in x for x in tts_fails(1, "احصل على QA-Wrap.", "اِحْصُلْ عَلَى QA Wrap.")), "no registry: still fails"
-    assert any("words" in x for x in tts_fails(1, lv, "مِلَفُّ PDF الْآنَ", qb)), "unregistered Latin still fails"
-    assert any("words" in x for x in tts_fails(1, "احصل على QA-Wrap الآن", "اِحْصُلْ عَلَى QA Wrap", qb)), "missing Arabic word still fails"
+    # Brand forms come from voice-styles.json latin_brands, never a hard-coded product name.
+    assert brands, "no registered Latin brand in voice-styles.json"
+    forms = brands[0]
+    b_tts, b_vis = max(forms, key=len), min(forms, key=len)
+    f = tts_fails(1, f"احصل على {b_vis}.", f"اِحْصُلْ عَلَى {b_tts}.", brands)
+    assert f == [], f
+    assert any("words" in x for x in tts_fails(1, f"احصل على {b_vis}.", f"اِحْصُلْ عَلَى {b_tts}.")), "no registry: still fails"
+    assert any("words" in x for x in tts_fails(1, lv, "مِلَفُّ PDF الْآنَ", brands)), "unregistered Latin still fails"
+    assert any("words" in x for x in tts_fails(1, f"احصل على {b_vis} الآن", f"اِحْصُلْ عَلَى {b_tts}", brands)), "missing Arabic word still fails"
     # --text-only: no seconds/tempo needed; text faults still fail; audio faults are not looked at
     to = lambda **k: check({"lines": [{k2: v for k2, v in dict(ar(), **k).items() if k2 not in ("seconds", "tempo")}]}, text_only=True)  # noqa: E731
     assert to() == [], to()
